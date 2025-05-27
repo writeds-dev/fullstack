@@ -65,7 +65,7 @@ export default function Join() {
           <Image
             width={600}
             height={300}
-            src="/About/map.png"
+            src="/About/map.webp"
             alt="Restaurant map"
             className="w-full"
           />

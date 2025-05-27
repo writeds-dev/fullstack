@@ -113,7 +113,7 @@ export default function Founders() {
                   <p>
                     Nora Jain is the Co-Founder and COO of Gourmet Chefs, LLC and Tabla
                     Franchise LLC., and the visionary behind the Tabla Restaurant Brand.
-                    With a Master’s degree in Structural Engineering from Arizona State
+                    With a Master's degree in Structural Engineering from Arizona State
                     University, Nora combines her technical expertise with a deep passion
                     for the culinary arts.
                   </p>
@@ -156,7 +156,7 @@ export default function Founders() {
                   Nora Jain
                 </h3>
                 <p className="text-gray-300 uppercase text-sm tracking-wider mt-1">
-                  Co-Founder &amp; President
+                  Co-Founder & President
                 </p>
               </figcaption>
             </figure>

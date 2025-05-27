@@ -1,8 +1,6 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-
 
 const images = [
   '/About/Lakenona.webp',
@@ -39,12 +37,7 @@ export default function TablaFranchisePage() {
         </div>
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center">
-          <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.9 }}
-            className="max-w-xl mx-auto md:mx-0 px-4 sm:px-0"
-          >
+          <div className="max-w-xl mx-auto md:mx-0 px-4 sm:px-0">
             <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold leading-tight mb-5 sm:mb-6">
               Let’s Know <span className="text-[#7D0C0C]">Tabla </span>
             </h1>
@@ -68,15 +61,12 @@ export default function TablaFranchisePage() {
               </svg>
               Get Started
             </a>
-          </motion.div>
+          </div>
 
           {/* Carousel - hidden on mobile */}
-          <motion.div
-            initial={{ opacity: 0, x: 50 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.9 }}
+          <div
             className="hidden md:flex flex-col items-center relative px-4"
-            style={{ minWidth: 0 }} 
+            style={{ minWidth: 0 }}
           >
             <div
               className="relative flex items-center justify-center
@@ -100,14 +90,11 @@ export default function TablaFranchisePage() {
                   : 'w-28 h-40 sm:w-36 sm:h-52 md:w-[260px] md:h-[280px] lg:w-[320px] lg:h-[340px]';
 
                 return (
-                  <motion.img
+                  <img
                     key={i}
                     src={src}
                     alt={`Slide ${i + 1}`}
                     className={`absolute rounded-2xl shadow-xl object-cover transition-transform duration-700 ease-in-out ${transformClass} ${sizeClasses}`}
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: isActive ? 1 : 0 }}
-                    transition={{ duration: 0.7 }}
                     loading="lazy"
                     decoding="async"
                     draggable={false}
@@ -118,40 +105,31 @@ export default function TablaFranchisePage() {
             </div>
 
             {/* Floating Location Text */}
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.h3
-                key={index}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -20 }}
-                transition={{ duration: 0.6 }}
-                className="
-                  absolute top-6 left-1/2 transform -translate-x-1/2
-                  text-xl sm:text-2xl md:text-3xl
-                  font-extrabold font-sans
-                  text-[#7D0C0C]
-                  bg-white
-                  px-6 py-2 rounded-xl
-                  pointer-events-none select-none
-                  z-40
-                  tracking-wide
-                  whitespace-nowrap
-                  shadow-md
-                  border-2 border-[#7D0C0C]
-                "
-                style={{ maxWidth: '90vw' }}
-              >
-                {locations[index]}
-              </motion.h3>
-            </AnimatePresence>
-          </motion.div>
+            <h3
+              className="
+                absolute top-6 left-1/2 transform -translate-x-1/2
+                text-xl sm:text-2xl md:text-3xl
+                font-extrabold font-sans
+                text-[#7D0C0C]
+                bg-white
+                px-6 py-2 rounded-xl
+                pointer-events-none select-none
+                z-40
+                tracking-wide
+                whitespace-nowrap
+                shadow-md
+                border-2 border-[#7D0C0C]
+              "
+              style={{ maxWidth: '90vw' }}
+            >
+              {locations[index]}
+            </h3>
+          </div>
         </div>
       </section>
 
       {/* Our Story Section */}
-      <section
-        className="relative py-20 overflow-hidden bg-[#f9f6f2]"
-      >
+      <section className="relative py-20 overflow-hidden bg-[#f9f6f2]">
         {/* Background subtle pattern */}
         <div
           className="absolute inset-0 pointer-events-none opacity-5 bg-[url('https://www.transparenttextures.com/patterns/asfalt-light.png')]"
@@ -233,10 +211,7 @@ export default function TablaFranchisePage() {
             }`}
           >
             {/* Image */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.6 }}
+            <div
               className={`relative col-span-5 rounded-3xl shadow-lg overflow-hidden group max-w-full min-w-0 ${
                 i % 2 === 0 ? 'md:col-start-8' : 'md:col-start-1'
               }`}
@@ -252,13 +227,10 @@ export default function TablaFranchisePage() {
                 <h4 className="text-gray-900 font-extrabold text-lg truncate">{founder.name}</h4>
                 <p className="text-red-700 font-semibold uppercase text-sm tracking-wide truncate">{founder.role}</p>
               </div>
-            </motion.div>
+            </div>
 
             {/* Text */}
-            <motion.div
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7 }}
+            <div
               className={`col-span-7 space-y-6 max-w-full min-w-0 ${
                 i % 2 === 0 ? 'md:text-left' : 'md:text-right'
               }`}
@@ -287,52 +259,46 @@ export default function TablaFranchisePage() {
                   <path d="M5 12h14M12 5l7 7-7 7" />
                 </svg>
               </button>
-            </motion.div>
+            </div>
           </div>
         ))}
       </section>
 
       {/* Our Journey & Milestones */}
       <section className="w-full bg-white py-10 relative overflow-x-hidden">
-        <div
-          className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-20 relative z-10"
-          style={{
-            backgroundImage: "url('/About/geo.png')",
-            backgroundRepeat: 'no-repeat',
-            backgroundPosition: 'center top',
-            backgroundSize: 'contain',
-            pointerEvents: 'none',
-          }}
-        >
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-center text-black mb-6">
-            Our Journey & Milestones
-          </h2>
-          <p className="max-w-3xl mx-auto text-center text-gray-700 mb-10 text-lg sm:text-xl font-medium">
-            Explore the story behind Tabla’s rise and commitment to authentic flavors.
-          </p>
-        </div>
-        <div className="w-full max-w-screen overflow-hidden shadow-xl border-t border-b border-blue-200 relative z-10">
-          <img
-            src="/Investment/journey.png"
-            alt="Company timeline"
-            className="w-full h-auto object-contain"
-            loading="lazy"
-            decoding="async"
-            draggable={false}
-          />
-        </div>
-      </section>
+  <div
+    className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-20 relative z-10"
+    style={{
+      backgroundImage: "url('/About/geo.png')",
+      backgroundRepeat: 'no-repeat',
+      backgroundPosition: 'center top',
+      backgroundSize: 'contain',
+      pointerEvents: 'none',
+    }}
+  >
+    <h2 className="text-3xl sm:text-4xl font-extrabold text-center text-black mb-6">
+      Our Journey & Milestones
+    </h2>
+    <p className="max-w-3xl mx-auto text-center text-gray-700 mb-10 text-lg sm:text-xl font-medium">
+      Explore the story behind Tabla’s rise and commitment to authentic flavors.
+    </p>
+  </div>
+  <div className="w-full max-w-7xl mx-auto overflow-hidden shadow-xl border-t border-b border-blue-200 relative z-10">
+    <img
+      src="/About/1.png"
+      alt="Company timeline"
+      className="w-full max-h-[600px] object-contain mx-auto"
+      loading="lazy"
+      decoding="async"
+      draggable={false}
+    />
+  </div>
+</section>
 
       {/* Our Vision Section */}
       <section className="bg-gradient-to-b from-[#fff9ec] via-[#fffdfa] to-white py-16 sm:py-20 md:py-24 lg:py-28 xl:py-32 px-6 sm:px-10 md:px-16 lg:px-24">
         <div className="max-w-4xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            viewport={{ once: true }}
-            className="relative border-l-8 border-[#F4D58D] pl-8 sm:pl-10 md:pl-12 space-y-8 bg-white rounded-3xl shadow-2xl p-8 sm:p-10 md:p-12 max-w-full min-w-0"
-          >
+          <div className="relative border-l-8 border-[#F4D58D] pl-8 sm:pl-10 md:pl-12 space-y-8 bg-white rounded-3xl shadow-2xl p-8 sm:p-10 md:p-12 max-w-full min-w-0">
             <div className="absolute -top-6 sm:-top-7 left-8 bg-[#F4D58D] text-white w-10 h-10 sm:w-12 sm:h-12 rounded-full flex items-center justify-center shadow-lg">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -353,7 +319,7 @@ export default function TablaFranchisePage() {
             <p className="text-base sm:text-lg md:text-xl text-gray-700 leading-relaxed font-light max-w-3xl">
               To be the catalyst that propels the revolution of Indian food and provide a profitable enterprise for our franchises where they can maximize their ROI.
             </p>
-          </motion.div>
+          </div>
         </div>
       </section>
     </main>

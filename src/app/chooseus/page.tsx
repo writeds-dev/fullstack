@@ -48,7 +48,7 @@ const features = [
     icon: <FaChartLine className="text-red-500 text-3xl mb-4" />,
     title: 'Proven Business Model',
     desc: 'A track record of successful restaurants across multiple locations in Orlando and Texas.',
-    image:"/About/map.png",
+    image:"/About/map.webp",
   },
 ];
 

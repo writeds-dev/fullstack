@@ -38,14 +38,14 @@ const inclusions = [
     subtitle: 'Building and Renovations',
     description:
       'Build your unit and leasehold improvements to meet the standards set by Tabla from a brand and operational perspective.',
-    img: '/Investment/construct2.jpg',
+    img: '/Investment/construct2.webp',
   },
   {
     icon: <Sofa />,
     title: 'Furniture, Fixtures, and Equipment',
     subtitle: 'Office and Store Setup',
     description: 'Furniture and equipment needed to fully furnish the space.',
-    img: 'shared/furniture.jpg',
+    img: 'Investment/lake.webp',
   },
   {
     icon: <Package />,
@@ -53,7 +53,7 @@ const inclusions = [
     subtitle: 'Stock and Supplies',
     description:
       'Article items necessary for unit operations including ingredients, packaging, etc.',
-    img: '/Investment/intial.jpg',
+    img: '/Investment/intial.webp',
   },
   {
     icon: <PartyPopper />,
@@ -61,7 +61,7 @@ const inclusions = [
     subtitle: 'Launch Campaign',
     description:
       'Targeted local and social media campaigns to create hype and drive traffic on opening day.',
-    img: '/Investment/open.jpg',
+    img: '/Investment/open.webp',
   },
   {
     icon: <DollarSign />,
@@ -69,7 +69,7 @@ const inclusions = [
     subtitle: 'Operational Funds',
     description:
       'Payment of initial costs for payroll, inventory, utilities, and operating costs before revenue starts generating.',
-    img: '/Investment/intialinvest.jpg',
+    img: '/Investment/intialinvest.webp',
   },
   {
     icon: <Flag />,
@@ -77,7 +77,7 @@ const inclusions = [
     subtitle: 'Brand Visibility',
     description:
       'Branded indoor and outdoor signage to increase visibility while enhancing our brand.',
-    img: '/Investment/signage.jpg',
+    img: '/Investment/signage.webp',
   },
   {
     icon: <Monitor />,
@@ -85,7 +85,7 @@ const inclusions = [
     subtitle: 'Technology Setup',
     description:
       'Modern point-of-sale and inventory management and reservations software to function seamlessly on a daily basis.',
-    img: '/Investment/system.jpg',
+    img: '/Investment/system.webp',
   },
   {
     icon: <UserCheck />,
@@ -93,7 +93,7 @@ const inclusions = [
     subtitle: 'Onsite Support',
     description:
       'Onsite training and support for the opening and staff training prior to the launch.',
-    img: '/Investment/Support.jpg',
+    img: '/Investment/Support.webp',
   },
   {
     icon: <FileText />,
@@ -101,7 +101,7 @@ const inclusions = [
     subtitle: 'Operations Manuals',
     description:
       'In place to ensure that the food quality and customer experience is consistent.',
-    img: '/Investment/op.jpg',
+    img: '/Investment/op.webp',
   },
 ];
 

@@ -93,27 +93,26 @@ export default function ContactPage() {
           </div>
 
           {/* Socials (optional) */}
-         <div className="mt-12 w-full max-w-md sm:max-w-lg md:max-w-full rounded-2xl overflow-hidden shadow-2xl mx-auto">
-  <img
-    src="/About/map.png"
-    alt="Location map of Tabla"
-    className="w-full h-auto object-cover transition-transform duration-300 hover:scale-105"
-    loading="lazy"
-  />
-  <div className="flex gap-6 mt-12 text-pink-300">
-            <Facebook className="w-6 h-6 cursor-pointer hover:text-pink-100" />
-            <Twitter className="w-6 h-6 cursor-pointer hover:text-pink-100" />
-            <Instagram className="w-6 h-6 cursor-pointer hover:text-pink-100" />
+          <div className="mt-12 w-full max-w-md sm:max-w-lg md:max-w-full rounded-2xl overflow-hidden shadow-2xl mx-auto">
+            <img
+              src="/About/map.png"
+              alt="Location map of Tabla"
+              className="w-full h-auto object-cover transition-transform duration-300 hover:scale-105"
+              loading="lazy"
+            />
+            <div className="flex gap-6 mt-12 text-pink-300">
+              <Facebook className="w-6 h-6 cursor-pointer hover:text-pink-100" />
+              <Twitter className="w-6 h-6 cursor-pointer hover:text-pink-100" />
+              <Instagram className="w-6 h-6 cursor-pointer hover:text-pink-100" />
+            </div>
           </div>
-</div>
-
         </div>
 
         {/* Contact Form */}
         <div className="md:col-span-7 p-12 bg-white rounded-tr-3xl rounded-br-3xl shadow-inner">
           <h2 className="text-3xl font-extrabold text-gray-900 mb-3">Get in Touch</h2>
           <p className="text-gray-600 mb-10">
-            Questions? Proposals? We’d love to hear from you. Send us a message.
+            Questions? Proposals? We&apos;d love to hear from you. Send us a message.
           </p>
 
           <form onSubmit={formik.handleSubmit} noValidate className="space-y-6">
