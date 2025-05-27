@@ -64,7 +64,7 @@ export default function Founders() {
             <div>
               <div className="text-gray-800 max-w-xl mx-auto">
                 <p className="mb-6 text-lg leading-relaxed tracking-wide">
-                  Anshu Jain, who graduated from Ohio State University's esteemed
+                  Anshu Jain, who graduated from Ohio State University&apos;s esteemed
                   Fisher College of Business, is an entrepreneur with more than 25
                   years of experience in the hospitality industry. Anshu Jain co-founded
                   both Stealth Management Group and Tabla by uniquely blending strong
@@ -74,7 +74,7 @@ export default function Founders() {
 
                 <aside
                   className="relative text-lg leading-relaxed tracking-wide border-l-4 border-[#7D0C0C] pl-5 italic bg-yellow-50 rounded-md shadow-sm pb-8"
-                  aria-label="About Anshu Jain's business growth"
+                  aria-label="About Anshu Jain&apos;s business growth"
                 >
                   <p>
                     What started as a single restaurant in 2008 has grown into a franchise
@@ -108,12 +108,12 @@ export default function Founders() {
               <div className="max-w-xl mx-auto text-gray-800">
                 <aside
                   className="text-lg leading-relaxed tracking-wide border-l-4 border-[#7D0C0C] pl-5 bg-yellow-50 rounded-md shadow-sm italic"
-                  aria-label="About Nora Jain's role and background"
+                  aria-label="About Nora Jain&apos;s role and background"
                 >
                   <p>
                     Nora Jain is the Co-Founder and COO of Gourmet Chefs, LLC and Tabla
                     Franchise LLC., and the visionary behind the Tabla Restaurant Brand.
-                    With a Master's degree in Structural Engineering from Arizona State
+                    With a Master&apos;s degree in Structural Engineering from Arizona State
                     University, Nora combines her technical expertise with a deep passion
                     for the culinary arts.
                   </p>
@@ -156,7 +156,7 @@ export default function Founders() {
                   Nora Jain
                 </h3>
                 <p className="text-gray-300 uppercase text-sm tracking-wider mt-1">
-                  Co-Founder & President
+                  Co-Founder &amp; President
                 </p>
               </figcaption>
             </figure>

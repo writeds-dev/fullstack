@@ -77,11 +77,11 @@ export default function Home() {
         <div className="relative z-10 max-w-7xl w-full px-6 md:px-12 grid grid-cols-1 md:grid-cols-2 items-center gap-16 py-24">
           <div>
             <h1 className="text-4xl md:text-5xl font-extrabold text-white leading-tight">
-              We’re Here to Help <br />
+              We&apos;re Here to Help <br />
             </h1>
 
             <p className="text-white text-2xl md:text-xl font-medium mt-8 max-w-2xl leading-relaxed tracking-wide">
-              Have a question about our menu, reservations, franchise or events? Our team at Tabla is happy to assist. Call us, message us, or stop by — we’re always here to help you enjoy the best dining experience.{" "}
+              Have a question about our menu, reservations, franchise or events? Our team at Tabla is happy to assist. Call us, message us, or stop by — we&apos;re always here to help you enjoy the best dining experience.{" "}
               <span className="text-yellow-400 font-semibold underline">proven success</span>!
             </p>
 
@@ -200,7 +200,7 @@ export default function Home() {
               Franchise with{" "}
               <span className="text-red-600">Tabla</span>
               <br />
-              & Unlock Your{" "}
+              &amp; Unlock Your{" "}
               <span className="text-yellow-400 underline decoration-yellow-400 decoration-2">
                 E2 Visa
               </span>{" "}
@@ -252,7 +252,7 @@ export default function Home() {
             Take the Leap with <span className="text-yellow-400 drop-shadow-lg">Tabla</span>
           </h2>
           <p className="text-lg md:text-xl text-gray-300 mb-10 max-w-3xl mx-auto leading-relaxed">
-            Partner with a brand that's redefining dining across America. Join our journey and bring Tabla's signature experience to your city.
+            Partner with a brand that&apos;s redefining dining across America. Join our journey and bring Tabla&apos;s signature experience to your city.
           </p>
           <button
             onClick={goToForm}
