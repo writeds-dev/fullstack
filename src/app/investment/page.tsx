@@ -1,0 +1,448 @@
+'use client';
+
+import { useRouter } from "next/navigation";
+import { useEffect, useState } from 'react';
+import {
+  Home,
+  Sofa,
+  Package,
+  PartyPopper,
+  DollarSign,
+  Flag,
+  Monitor,
+  UserCheck,
+  FileText,
+  TrendingUp,
+  Megaphone,
+  MapPin,
+  Cpu,
+  Star,
+  Wine,
+} from 'lucide-react';
+
+function InfoItem({ icon, label, value }: { icon: React.ReactNode; label: string; value: string }) {
+  return (
+    <div className="flex items-start gap-4">
+      <div className="text-2xl">{icon}</div>
+      <div>
+        {label && <p className="text-lg font-semibold text-gray-800">{label}</p>}
+        <p className="text-sm text-gray-600">{value}</p>
+      </div>
+    </div>
+  );
+}
+
+const inclusions = [
+  {
+    icon: <Home />,
+    title: 'Construction and Leasehold Improvements',
+    subtitle: 'Building and Renovations',
+    description:
+      'Build your unit and leasehold improvements to meet the standards set by Tabla from a brand and operational perspective.',
+    img: '/Investment/construct2.jpg',
+  },
+  {
+    icon: <Sofa />,
+    title: 'Furniture, Fixtures, and Equipment',
+    subtitle: 'Office and Store Setup',
+    description: 'Furniture and equipment needed to fully furnish the space.',
+    img: 'shared/furniture.jpg',
+  },
+  {
+    icon: <Package />,
+    title: 'Initial Inventory',
+    subtitle: 'Stock and Supplies',
+    description:
+      'Article items necessary for unit operations including ingredients, packaging, etc.',
+    img: '/Investment/intial.jpg',
+  },
+  {
+    icon: <PartyPopper />,
+    title: 'Marketing for Grand Opening',
+    subtitle: 'Launch Campaign',
+    description:
+      'Targeted local and social media campaigns to create hype and drive traffic on opening day.',
+    img: '/Investment/open.jpg',
+  },
+  {
+    icon: <DollarSign />,
+    title: 'Initial Working Capital',
+    subtitle: 'Operational Funds',
+    description:
+      'Payment of initial costs for payroll, inventory, utilities, and operating costs before revenue starts generating.',
+    img: '/Investment/intialinvest.jpg',
+  },
+  {
+    icon: <Flag />,
+    title: 'Eye-catching Branded Signage',
+    subtitle: 'Brand Visibility',
+    description:
+      'Branded indoor and outdoor signage to increase visibility while enhancing our brand.',
+    img: '/Investment/signage.jpg',
+  },
+  {
+    icon: <Monitor />,
+    title: 'Restaurant Software Systems',
+    subtitle: 'Technology Setup',
+    description:
+      'Modern point-of-sale and inventory management and reservations software to function seamlessly on a daily basis.',
+    img: '/Investment/system.jpg',
+  },
+  {
+    icon: <UserCheck />,
+    title: 'Training and Onsite Support',
+    subtitle: 'Onsite Support',
+    description:
+      'Onsite training and support for the opening and staff training prior to the launch.',
+    img: '/Investment/Support.jpg',
+  },
+  {
+    icon: <FileText />,
+    title: 'Operations Manuals and SOP (Standard Operating Procedures)',
+    subtitle: 'Operations Manuals',
+    description:
+      'In place to ensure that the food quality and customer experience is consistent.',
+    img: '/Investment/op.jpg',
+  },
+];
+
+const cards = [
+  {
+    icon: <DollarSign />,
+    title: 'Royalty',
+    subtitle: '6% of Gross Sales/Week',
+    desc: 'We utilize the royalty funds to ensure your success by providing continued support and training.',
+  },
+  {
+    icon: <Megaphone />,
+    title: 'Brand Development Fund',
+    subtitle: '2% of Gross Revenue/Week',
+    desc: 'We run constant brand awareness campaigns and business development initiatives across all outlets.',
+  },
+  {
+    icon: <MapPin />,
+    title: 'Local Advertising',
+    subtitle: '2% of Gross Revenue/Month',
+    desc: 'Used for hyper-local marketing efforts to drive traffic and boost community presence.',
+  },
+  {
+    icon: <Cpu />,
+    title: 'Technology Fee',
+    subtitle: '$500/month (Fast Casual) | $750/month (Fine Dining)',
+    desc: 'Covers advanced systems to improve operations and elevate the customer experience.',
+  },
+];
+
+const headings = [
+  { title: 'Own Your Future', subtitle: 'Become a Tabla Franchisee Today' },
+  { title: 'Serve Excellence', subtitle: 'Join the Tabla Legacy' },
+  { title: 'A Taste of Success', subtitle: 'Launch Your Tabla Franchise' },
+  { title: 'Craft Your Legacy', subtitle: 'Partner with Tabla Today' },
+  { title: 'Elevate Dining', subtitle: 'Embark on Your Tabla Journey' },
+  { title: 'Lead the Table', subtitle: 'Franchise with Tabla' },
+];
+
+export default function FranchiseDetails() {
+  const [index, setIndex] = useState(0);
+  const router = useRouter();
+
+  const goToForm = () => {
+    router.push("/contactUs");
+  };
+
+  // Update index without animation
+  useEffect(() => {
+    const iv = setInterval(() => {
+      setIndex((i) => (i + 1) % headings.length);
+    }, 5000);
+    return () => clearInterval(iv);
+  }, []);
+
+  return (
+    <div className="font-sans text-gray-800">
+      {/* Franchise Header */}
+      <section className="relative text-white py-32 px-6 md:px-20 overflow-hidden bg-black">
+        {/* Background Image */}
+        <div className="absolute inset-0 bg-black opacity-30">
+          <img
+            src="/shared/aboutus03.jpeg"
+            alt="Tabla Franchise"
+            className="w-full h-full object-cover object-center opacity-60"
+          />
+          <div className="absolute inset-0" />
+          <div className="absolute inset-0 bg-pattern opacity-10" />
+        </div>
+
+        {/* Content */}
+        <div className="relative z-10 max-w-7xl mx-auto grid md:grid-cols-2 items-center gap-16">
+          <div className="space-y-8 text-center md:text-left">
+            <h1 className="text-4xl lg:text-5xl font-extrabold font-serif leading-tight drop-shadow-[0_2px_8px_rgba(0,0,0,0.5)]">
+              <span
+                className="
+                  bg-gradient-to-r from-yellow-400 via-yellow-300 to-yellow-600
+                  bg-clip-text text-transparent
+                  font-bold p-2
+                  drop-shadow-md
+                  tracking-wide
+                  select-none
+                  text-lg md:text-5xl
+                  font-sans
+                "
+              >
+                Tabla Franchise
+              </span>
+
+              <br />
+              A Chance to be a Part of Tabla’s Legacy!
+            </h1>
+            <p className="text-lg leading-relaxed opacity-95 font-light drop-shadow-[0_1px_3px_rgba(0,0,0,0.3)]">
+              Join a brand that blends tradition, innovation, and community. Choose your option - A cozy Fast Casual place or an elegant Fine Dining experience.
+            </p>
+            <button
+              onClick={goToForm}
+              className="relative inline-flex items-center justify-center px-12 py-4 text-lg font-bold text-[#892430] bg-white rounded-full shadow-lg cursor-pointer overflow-hidden group transition-all duration-300
+                hover:text-white hover:bg-gradient-to-r hover:from-[#b54e3c] hover:to-[#892430]"
+            >
+              <span
+                className="absolute inset-0 bg-gradient-to-r from-[#b54e3c] to-[#892430] opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-full"
+              />
+              <span className="relative z-10">Contact Now</span>
+              <span
+                className="absolute rounded-full bg-white opacity-20 w-0 h-0 group-hover:w-40 group-hover:h-40 transition-all duration-500 ease-out"
+                style={{ top: "50%", left: "50%", transform: "translate(-50%, -50%)" }}
+              />
+            </button>
+          </div>
+          <div className="relative group perspective-1000">
+            {/* Static heading block instead of animated */}
+            <div
+              className="
+                absolute -bottom-10 left-1/2
+                transform -translate-x-1/2
+                bg-white text-[#892430]
+                w-72 p-5
+                rounded-2xl shadow-xl
+                border border-orange-200
+                backdrop-blur-sm cursor-pointer
+                text-center
+              "
+              style={{ transformStyle: 'preserve-3d' }}
+            >
+              <h4 className="font-bold text-2xl mb-1">{headings[index].title}</h4>
+              <p className="text-sm opacity-80">{headings[index].subtitle}</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Investment Breakdown */}
+      <section className="py-20 px-6 md:px-20 bg-gradient-to-br from-orange-50 to-orange-100">
+        <h2 className="text-5xl font-extrabold mb-20 text-center text-gray-900">
+          Investment Breakdown
+        </h2>
+
+        <div className="max-w-6xl mx-auto space-y-24 relative">
+          {/* Vertical line */}
+          <div className="hidden md:block absolute top-16 bottom-0 left-1/2 w-1 bg-gradient-to-b from-yellow-400 to-orange-500 rounded-full translate-x-[-50%]" />
+
+          {/* FAST CASUAL */}
+          <div className="flex flex-col md:flex-row items-center gap-16 md:odd:flex-row-reverse">
+            {/* Image */}
+            <div className="w-full md:w-1/2 rounded-3xl shadow-lg overflow-hidden border border-yellow-300 cursor-pointer hover:scale-105 transform transition duration-300">
+              <img
+                src="https://img.freepik.com/free-photo/close-up-delicious-food_23-2149304396.jpg"
+                alt="Fast Casual"
+                className="w-full h-[360px] object-cover"
+              />
+            </div>
+
+            {/* Content Card */}
+            <div className="relative w-full md:w-1/2 bg-white rounded-3xl shadow-xl p-10 border border-yellow-300">
+              {/* Floating Icon */}
+              <div className="absolute -left-12 top-10 bg-gradient-to-tr from-yellow-400 to-orange-500 w-20 h-20 rounded-full flex items-center justify-center text-4xl text-white shadow-lg ring-4 ring-white">
+                <Home />
+              </div>
+
+              <h3 className="text-3xl font-extrabold text-gray-900 mb-6">Fast Casual Restaurant</h3>
+              <div className="space-y-5 text-gray-700 text-base">
+                <InfoItem icon={<DollarSign />} label="Startup Investment" value="$185,000 to $400,000" />
+                <InfoItem icon={<FileText />} label="Franchise Fee" value="$36,000" />
+                <InfoItem
+                  icon={<Star />}
+                  label="Description"
+                  value="Ideal for entrepreneurs looking for a streamlined and profitable model with lower startup costs."
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* FINE DINING */}
+          <div className="flex flex-col md:flex-row items-center gap-16 md:odd:flex-row">
+            {/* Image */}
+            <div className="w-full md:w-1/2 rounded-3xl shadow-lg overflow-hidden border border-red-400 cursor-pointer hover:scale-105 transform transition duration-300">
+              <img
+                src="/shared/aboutus01.jpeg"
+                alt="Fine Dining"
+                className="w-full h-[360px] object-cover"
+              />
+            </div>
+
+            {/* Content Card */}
+            <div className="relative w-full md:w-1/2 bg-white rounded-3xl shadow-xl p-10 border border-red-400">
+              {/* Floating Icon */}
+              <div className="absolute -right-12 top-10 bg-gradient-to-tr from-red-400 to-yellow-400 w-20 h-20 rounded-full flex items-center justify-center text-4xl text-white shadow-lg ring-4 ring-white">
+                <Wine />
+              </div>
+
+              <h3 className="text-3xl font-extrabold text-gray-900 mb-6">Fine Dining Restaurant</h3>
+              <div className="space-y-5 text-gray-700 text-base">
+                <InfoItem icon={<DollarSign />} label="Startup Investment" value="$324,000 to $691,000" />
+                <InfoItem icon={<FileText />} label="Franchise Fee" value="$45,000" />
+                <InfoItem
+                  icon={<Star />}
+                  label="Description"
+                  value="Perfect for owners seeking to provide a premium dining experience with higher revenue potential."
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Ongoing Investment Structure */}
+      <section
+        className="py-24 px-6 md:px-20 bg-white relative overflow-hidden"
+        style={{
+          backgroundImage: "url('/shared/palm.png')",
+          backgroundRepeat: 'no-repeat',
+          backgroundPosition: 'top right',
+          backgroundSize: 'contain',
+        }}
+      >
+        <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-center relative z-10">
+          {/* Left Side Text */}
+          <div className="max-w-xl mx-auto text-center md:text-left">
+            <h2
+              className="text-5xl font-extrabold mb-6 leading-tight
+                bg-gradient-to-r from-[#b54e3c] via-[#892430] to-[#b54e3c]
+                bg-clip-text text-transparent
+                drop-shadow-lg"
+            >
+              Ongoing Investment
+            </h2>
+            <p className="text-black text-lg max-w-md mx-auto md:mx-0 leading-relaxed">
+              Our ongoing investment model is designed to support your success from day one. You’ll benefit from industry-leading tools, marketing support, and hands-on guidance.
+            </p>
+
+            <div className="flex gap-4 mt-6">
+              <button onClick={goToForm} className="bg-[#7D0C0C] cursor-pointer text-white font-semibold py-3 px-6 rounded-xl shadow-lg transition hover:scale-105 hover:bg-[#a51111] duration-300">
+                Join Tabla Franchise
+              </button>
+            </div>
+          </div>
+
+          {/* Right Side Cards */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            {cards.map((card, i) => (
+              <div
+                key={i}
+                className="bg-white shadow-lg rounded-2xl p-6 transform transition duration-300 hover:shadow-2xl hover:scale-105 hover:-translate-y-1"
+              >
+                <div className="text-3xl mb-2">{card.icon}</div>
+                <h4 className="font-semibold text-gray-800 mb-1">{card.title}</h4>
+                <p className="text-sm text-gray-600 font-medium mb-1">{card.subtitle}</p>
+                <p className="text-sm text-gray-500">{card.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Investment Inclusions */}
+      <section className="bg-[#0f121a] py-20 px-6 md:px-20 overflow-hidden max-w-7xl mx-auto space-y-12">
+        {/* Heading */}
+        <div className="text-left mb-16 max-w-4xl mx-auto">
+          <h2 className="text-4xl md:text-5xl font-bold text-white">
+            Your Initial Startup Investment: What’s Included?
+          </h2>
+        </div>
+
+        {/* Cards */}
+        {inclusions.map((item, idx) => {
+          const isEven = idx % 2 === 0; // even index: image left, text right
+
+          return (
+            <div
+              key={idx}
+              className={`flex flex-col md:flex-row items-center bg-[#1f2735] rounded-xl border border-gray-700 shadow-md p-6 ${
+                isEven ? "" : "md:flex-row-reverse"
+              }`}
+            >
+              {/* Image */}
+              <div className="w-full md:w-[300px] rounded-lg overflow-hidden border-4 border-white mb-6 md:mb-0">
+                {item.img ? (
+                  <img
+                    src={item.img}
+                    alt={item.title}
+                    className="w-full h-48 md:h-full object-cover rounded-lg"
+                    style={{ aspectRatio: "16/9" }}
+                  />
+                ) : (
+                  <div className="flex items-center justify-center w-full h-48 md:h-full text-white text-6xl drop-shadow-lg bg-gradient-to-br from-[#b54e3c] to-[#892430] rounded-lg">
+                    {item.icon}
+                  </div>
+                )}
+              </div>
+
+              {/* Vertical line with orange dot */}
+              <div className="hidden md:flex relative justify-center items-center w-10 mx-6">
+                <div className="border-l border-gray-700 h-32"></div>
+                <div className="absolute bg-[#f3704b] w-4 h-4 rounded-full left-1/2 -translate-x-1/2"></div>
+              </div>
+
+              {/* Text */}
+              <div className={`flex-1 max-w-md ${isEven ? "text-left" : "text-right"}`}>
+                <h3 className="text-white text-2xl font-semibold mb-2">{item.title}</h3>
+                {item.subtitle && (
+                  <h4 className="text-[#f3704b] font-semibold mb-3">{item.subtitle}</h4>
+                )}
+                {item.description && (
+                  <p className="text-gray-400 text-sm md:text-base leading-relaxed">
+                    {item.description}
+                  </p>
+                )}
+              </div>
+            </div>
+          );
+        })}
+      </section>
+
+      {/* Call To Action */}
+      <section className="relative bg-black text-white py-12 overflow-hidden">
+        <div className="absolute inset-0">
+          <img
+            src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?auto=format&fit=crop&w=1400&q=80"
+            alt="Tabla Ambience"
+            className="w-full h-full object-cover opacity-30"
+          />
+          <div className="absolute inset-0 bg-[#892430]/80 mix-blend-multiply" />
+        </div>
+
+        <div className="relative z-10 text-center px-6 md:px-16 max-w-3xl mx-auto">
+          <h2 className="text-3xl md:text-4xl font-bold mb-4 leading-snug">
+            Join a brand that values authenticity and unforgettable guest experiences.
+          </h2>
+          <p className="text-lg opacity-90 mb-6">
+            Ready to take the first step? Contact us today to schedule a consultation and start your Tabla journey!
+          </p>
+          <button
+            onClick={goToForm}
+            className="bg-white text-[#892430] px-8 py-3 rounded-full font-semibold hover:bg-yellow-100 transition hover:scale-105"
+          >
+            Contact Now
+          </button>
+        </div>
+      </section>
+    </div>
+  );
+}
