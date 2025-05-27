@@ -15,7 +15,7 @@ export default function HeroBanner() {
         <div className="hero-bgimg absolute inset-0 -z-20">
           <Image
             className="object-cover"
-            src={"/FineDine/Crousel/04.jpg"}
+            src={"/FineDine/Crousel/04.webp"}
             fill
             priority
             alt={"Banner Image"}

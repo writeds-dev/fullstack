@@ -17,7 +17,7 @@ export default function ModernIndian() {
 
         <div className="relative flex-shrink-0 w-full max-w-[400px] md:max-w-[400px] rounded-[20px] overflow-hidden shadow-lg bg-[url('/FastCasual/leaf.png')] bg-no-repeat bg-right-bottom bg-[length:150px]">
           <Image
-            src="/FastCasual/05.jpg"
+            src="/FastCasual/05.webp"
             alt="Grilled Chicken with Salad"
             width={400}
             height={400}
@@ -25,7 +25,7 @@ export default function ModernIndian() {
             priority
           />
           <Image
-            src="/FastCasual/04.jpg"
+            src="/FastCasual/04.webp"
             alt="fast casual"
             width={200}
             height={200}
@@ -158,7 +158,7 @@ export default function ModernIndian() {
           <div className="flex justify-center flex-shrink-0">
             <div className="w-[280px] h-[280px] rounded-xl shadow-lg overflow-hidden">
               <Image
-                src="/Contact/plate.Webp"
+                src="/Contact/plate.webp"
                 alt="Fine Dine Image"
                 width={280}
                 height={280}

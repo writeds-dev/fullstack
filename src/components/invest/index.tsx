@@ -37,7 +37,7 @@ export default function Invest() {
           <Image
   width={800}
   height={700}
-  src="/Contact/new.png"
+  src="/Contact/new.webp"
   alt="Invest"
   className="object-cover w-full h-full"
   priority
