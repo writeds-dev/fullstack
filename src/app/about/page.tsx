@@ -2,13 +2,13 @@
 
 import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowRightCircle } from 'lucide-react';
+
 
 const images = [
-  '/About/Lakenona.jpg',
-  '/About/orlando.jpg',
-  '/About/oviedo.jpg',
-  '/About/Winterpark.jpg',
+  '/About/Lakenona.webp',
+  '/About/orlando.webp',
+  '/About/oviedo.webp',
+  '/About/Winterpark.webp',
 ];
 
 const locations = ['Lake Nona', 'Orlando', 'Oviedo', 'WinterPark'];
@@ -76,7 +76,7 @@ export default function TablaFranchisePage() {
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.9 }}
             className="hidden md:flex flex-col items-center relative px-4"
-            style={{ minWidth: 0 }} // prevent overflow from flex children
+            style={{ minWidth: 0 }} 
           >
             <div
               className="relative flex items-center justify-center

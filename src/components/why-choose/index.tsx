@@ -23,7 +23,7 @@ export default function WhyChoose() {
         <div className="relative flex justify-center md:justify-start">
           <div className="relative  overflow-hidden shadow-2xl ring-4 ring-[#9F0712] ring-opacity-70">
             <Image
-              src="/Contact/tabla.jpg"
+              src="/Contact/tabla.webp"
               alt="Restaurant"
               width={400}
               height={400}

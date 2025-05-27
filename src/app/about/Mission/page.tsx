@@ -52,49 +52,6 @@ const focusItems = [
   },
 ];
 
-const coreValues: CoreValue[] = [
-  {
-    label: "Authenticity",
-    desc: "True to the rich traditions and flavors of Indian cuisine.",
-    color: "bg-purple-200",
-  },
-  {
-    label: "Hospitality",
-    desc: "Making every guest feel welcomed and valued.",
-    color: "bg-yellow-200",
-  },
-  {
-    label: "Integrity",
-    desc: "Honesty and transparency in everything we do.",
-    color: "bg-green-200",
-  },
-  {
-    label: "Commitment",
-    desc: "Delivering quality and excellence consistently.",
-    color: "bg-pink-200",
-  },
-  {
-    label: "Guest-Friendly",
-    desc: "Comfort, service, and satisfaction at every step.",
-    color: "bg-blue-200",
-  },
-  {
-    label: "Teamwork",
-    desc: "Respect and collaboration in every team.",
-    color: "bg-orange-200",
-  },
-  {
-    label: "Creativity",
-    desc: "Innovating in food, service, and experiences.",
-    color: "bg-red-200",
-  },
-  {
-    label: "Eco-Friendliness",
-    desc: "Sustainable choices for a better planet.",
-    color: "bg-teal-200",
-  },
-];
-
 export default function FranchisePage() {
   const [index, setIndex] = useState(0);
   const [isMounted, setIsMounted] = useState(false);

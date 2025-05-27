@@ -34,8 +34,6 @@ export default function ModernIndian() {
         >
           <div className="absolute inset-0 bg-white/20"></div>
         </div>
-
-        {/* Left Images with leaf background */}
         <motion.div
           className="relative flex-shrink-0 w-full max-w-[400px] md:max-w-[400px] rounded-[20px] overflow-hidden shadow-lg bg-[url('/FastCasual/leaf.png')] bg-no-repeat bg-right-bottom bg-[length:150px]"
           variants={itemVariants}
@@ -50,7 +48,7 @@ export default function ModernIndian() {
           />
           <Image
             src="/FastCasual/04.jpg"
-            alt="Pumpkin Soup"
+            alt="fast casual"
             width={200}
             height={200}
             className="absolute bottom-[-15px] right-[-15px] w-[100px] sm:w-[140px] md:w-[180px] rounded-[20px] object-cover shadow-xl"
@@ -149,7 +147,7 @@ export default function ModernIndian() {
     >
       <div className="w-[280px] h-[280px] rounded-xl shadow-lg overflow-hidden">
         <Image
-          src="/Contact/customer.jpg"
+          src="/Contact/customer.webp"
           alt="Fine Dine"
           width={280}
           height={280}
@@ -209,7 +207,7 @@ export default function ModernIndian() {
     >
       <div className="w-[280px] h-[280px] rounded-xl shadow-lg overflow-hidden">
         <Image
-          src="/Contact/plate.jpeg"
+          src="/Contact/plate.Webp"
           alt="Fine Dine Image"
           width={280}
           height={280}
@@ -251,7 +249,7 @@ export default function ModernIndian() {
     >
       <div className="w-[280px] h-[280px] rounded-xl shadow-lg overflow-hidden">
         <Image
-          src="/Contact/lemon.jpeg"
+          src="/Contact/lemon.webp"
           alt="Fine Dine"
           width={280}
           height={280}

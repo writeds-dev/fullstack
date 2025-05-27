@@ -20,7 +20,6 @@ interface StateOverlay {
 }
 
 export default function Join() {
-  // Green markers data (unchanged)
   const markers: Marker[] = [
     { id: 1, top: "65%", left: "45%", label: "Location 1: FORT WORTH" },
     { id: 2, top: "45%", left: "62%", label: "Location 2: Schaumberg" },

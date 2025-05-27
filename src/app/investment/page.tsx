@@ -12,12 +12,11 @@ import {
   Monitor,
   UserCheck,
   FileText,
-  TrendingUp,
+  Star,
+  Wine,
   Megaphone,
   MapPin,
   Cpu,
-  Star,
-  Wine,
 } from 'lucide-react';
 
 function InfoItem({ icon, label, value }: { icon: React.ReactNode; label: string; value: string }) {
@@ -150,7 +149,6 @@ export default function FranchiseDetails() {
     router.push("/contactUs");
   };
 
-  // Update index without animation
   useEffect(() => {
     const iv = setInterval(() => {
       setIndex((i) => (i + 1) % headings.length);
@@ -160,9 +158,7 @@ export default function FranchiseDetails() {
 
   return (
     <div className="font-sans text-gray-800">
-      {/* Franchise Header */}
       <section className="relative text-white py-32 px-6 md:px-20 overflow-hidden bg-black">
-        {/* Background Image */}
         <div className="absolute inset-0 bg-black opacity-30">
           <img
             src="/shared/aboutus03.jpeg"
@@ -172,8 +168,6 @@ export default function FranchiseDetails() {
           <div className="absolute inset-0" />
           <div className="absolute inset-0 bg-pattern opacity-10" />
         </div>
-
-        {/* Content */}
         <div className="relative z-10 max-w-7xl mx-auto grid md:grid-cols-2 items-center gap-16">
           <div className="space-y-8 text-center md:text-left">
             <h1 className="text-4xl lg:text-5xl font-extrabold font-serif leading-tight drop-shadow-[0_2px_8px_rgba(0,0,0,0.5)]">
@@ -214,7 +208,6 @@ export default function FranchiseDetails() {
             </button>
           </div>
           <div className="relative group perspective-1000">
-            {/* Static heading block instead of animated */}
             <div
               className="
                 absolute -bottom-10 left-1/2
@@ -242,12 +235,9 @@ export default function FranchiseDetails() {
         </h2>
 
         <div className="max-w-6xl mx-auto space-y-24 relative">
-          {/* Vertical line */}
           <div className="hidden md:block absolute top-16 bottom-0 left-1/2 w-1 bg-gradient-to-b from-yellow-400 to-orange-500 rounded-full translate-x-[-50%]" />
 
-          {/* FAST CASUAL */}
           <div className="flex flex-col md:flex-row items-center gap-16 md:odd:flex-row-reverse">
-            {/* Image */}
             <div className="w-full md:w-1/2 rounded-3xl shadow-lg overflow-hidden border border-yellow-300 cursor-pointer hover:scale-105 transform transition duration-300">
               <img
                 src="https://img.freepik.com/free-photo/close-up-delicious-food_23-2149304396.jpg"
@@ -256,9 +246,7 @@ export default function FranchiseDetails() {
               />
             </div>
 
-            {/* Content Card */}
             <div className="relative w-full md:w-1/2 bg-white rounded-3xl shadow-xl p-10 border border-yellow-300">
-              {/* Floating Icon */}
               <div className="absolute -left-12 top-10 bg-gradient-to-tr from-yellow-400 to-orange-500 w-20 h-20 rounded-full flex items-center justify-center text-4xl text-white shadow-lg ring-4 ring-white">
                 <Home />
               </div>
@@ -276,9 +264,7 @@ export default function FranchiseDetails() {
             </div>
           </div>
 
-          {/* FINE DINING */}
           <div className="flex flex-col md:flex-row items-center gap-16 md:odd:flex-row">
-            {/* Image */}
             <div className="w-full md:w-1/2 rounded-3xl shadow-lg overflow-hidden border border-red-400 cursor-pointer hover:scale-105 transform transition duration-300">
               <img
                 src="/shared/aboutus01.jpeg"
@@ -287,9 +273,7 @@ export default function FranchiseDetails() {
               />
             </div>
 
-            {/* Content Card */}
             <div className="relative w-full md:w-1/2 bg-white rounded-3xl shadow-xl p-10 border border-red-400">
-              {/* Floating Icon */}
               <div className="absolute -right-12 top-10 bg-gradient-to-tr from-red-400 to-yellow-400 w-20 h-20 rounded-full flex items-center justify-center text-4xl text-white shadow-lg ring-4 ring-white">
                 <Wine />
               </div>
@@ -320,7 +304,6 @@ export default function FranchiseDetails() {
         }}
       >
         <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-center relative z-10">
-          {/* Left Side Text */}
           <div className="max-w-xl mx-auto text-center md:text-left">
             <h2
               className="text-5xl font-extrabold mb-6 leading-tight
@@ -341,7 +324,6 @@ export default function FranchiseDetails() {
             </div>
           </div>
 
-          {/* Right Side Cards */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
             {cards.map((card, i) => (
               <div
@@ -360,16 +342,14 @@ export default function FranchiseDetails() {
 
       {/* Investment Inclusions */}
       <section className="bg-[#0f121a] py-20 px-6 md:px-20 overflow-hidden max-w-7xl mx-auto space-y-12">
-        {/* Heading */}
         <div className="text-left mb-16 max-w-4xl mx-auto">
           <h2 className="text-4xl md:text-5xl font-bold text-white">
             Your Initial Startup Investment: What’s Included?
           </h2>
         </div>
 
-        {/* Cards */}
         {inclusions.map((item, idx) => {
-          const isEven = idx % 2 === 0; // even index: image left, text right
+          const isEven = idx % 2 === 0;
 
           return (
             <div
@@ -378,7 +358,6 @@ export default function FranchiseDetails() {
                 isEven ? "" : "md:flex-row-reverse"
               }`}
             >
-              {/* Image */}
               <div className="w-full md:w-[300px] rounded-lg overflow-hidden border-4 border-white mb-6 md:mb-0">
                 {item.img ? (
                   <img
@@ -394,13 +373,11 @@ export default function FranchiseDetails() {
                 )}
               </div>
 
-              {/* Vertical line with orange dot */}
               <div className="hidden md:flex relative justify-center items-center w-10 mx-6">
                 <div className="border-l border-gray-700 h-32"></div>
                 <div className="absolute bg-[#f3704b] w-4 h-4 rounded-full left-1/2 -translate-x-1/2"></div>
               </div>
 
-              {/* Text */}
               <div className={`flex-1 max-w-md ${isEven ? "text-left" : "text-right"}`}>
                 <h3 className="text-white text-2xl font-semibold mb-2">{item.title}</h3>
                 {item.subtitle && (
