@@ -22,7 +22,7 @@ export default async function Home() {
       <Invest />
       <ModernIndian />
       <FineDining />
-      <Awards />
+      {/* <Awards /> */}
       <Steps />
       <Join />
       <Requirements />

@@ -1,7 +1,7 @@
 "use client";
 
 import axios from "axios";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { useFormik } from "formik";
 import * as Yup from "yup";
@@ -26,6 +26,11 @@ export default function Form() {
 
   const [showSnackbar, setShowSnackbar] = useState(false);
   const [isSubmitForm, setSubmitForm] = useState(false);
+
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const currentUrl = `${pathname}?${searchParams?.toString()}`;
+
 
   const formik = useFormik({
     initialValues: {
@@ -76,6 +81,7 @@ export default function Form() {
             address: values.location,
             restaurantManagementExperience: values.restaurantManagementExperience,
             fundsAvailable: values.fundsAvailable,
+            url: currentUrl
           },
         };
 
@@ -105,9 +111,10 @@ export default function Form() {
               <p>Name: ${values?.name}</p></br>
               <p>Email ID: ${values?.email}</p></br>
               <p>Phone Number: ${values?.phone}</p></br>
-              <p>Event Location: ${values?.location}</p></br>
+              <p>Location: ${values?.location}</p></br>
               <p>Restaurant Magement Experience: ${values?.restaurantManagementExperience}</p></br>
               <p>Funds Available: ${values?.fundsAvailable}</p></br>
+              <p>URL: ${currentUrl}</p></br>
             `,
           },
           {
@@ -129,9 +136,10 @@ export default function Form() {
               <p>Name: ${values?.name}</p></br>
               <p>Email ID: ${values?.email}</p></br>
               <p>Phone Number: ${values?.phone}</p></br>
-              <p>Event Location: ${values?.location}</p></br>
+              <p>Location: ${values?.location}</p></br>
               <p>Restaurant Magement Experience: ${values?.restaurantManagementExperience}</p></br>
               <p>Funds Available: ${values?.fundsAvailable}</p></br>
+              <p>URL: ${currentUrl}</p></br>
             `,
           },
           {
