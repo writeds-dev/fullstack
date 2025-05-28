@@ -244,7 +244,7 @@ export default function Home() {
 
           <div className="relative rounded-3xl overflow-hidden shadow-2xl border border-gray-700">
             <Image
-              src="/shared/flight.jpg"
+              src="/shared/flight.webp"
               alt="Tabla Franchise Opportunity"
               width={800}
               height={450}
