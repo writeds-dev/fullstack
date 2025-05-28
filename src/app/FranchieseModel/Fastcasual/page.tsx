@@ -139,7 +139,7 @@ export default function TablaFranchisePage() {
         <div className="flex flex-col md:flex-row justify-between gap-8 flex-1 px-4 md:px-16 w-full">
           <div className="flex flex-col items-center text-center flex-1 mx-auto md:max-w-none h-full justify-center">
             <img
-              src="/shared/tablafact.jpg"
+              src="/shared/tablafact.webp"
               alt="Chef preparing food"
               className="w-full max-w-[400px] h-auto object-cover rounded-[20px] mb-6"
             />
@@ -166,7 +166,7 @@ export default function TablaFranchisePage() {
 
           <div className="flex flex-col items-center text-center flex-1 mx-auto h-full justify-center">
             <img
-              src="/shared/tbc.jpg"
+              src="/shared/tbc.webp"
               alt="Chef preparing food"
               className="w-full max-w-[400px] h-auto object-cover rounded-[20px] mb-6"
             />
@@ -241,17 +241,17 @@ export default function TablaFranchisePage() {
               {
                 title: "Fast Casual Dining",
                 description: "Quick service with a sit-down atmosphere.",
-                img: "/shared/FastCasual.jpg",
+                img: "/shared/FastCasual.webp",
               },
               {
                 title: "Focused Menu",
                 description: "Simple, high-quality dishes centered on Indian cuisine.",
-                img: "/shared/menu2.jpg",
+                img: "/shared/menu2.webp",
               },
               {
                 title: "Pre-Order Trays",
                 description: "Ideal for offices, parties, and group events.",
-                img: "/shared/lunch.jpg",
+                img: "/shared/lunch.webp",
               },
             ].map((item, index) => (
               <article
@@ -433,7 +433,7 @@ export default function TablaFranchisePage() {
           <div className="absolute top-0 left-1/2 -translate-x-1/2 w-72 h-36 md:w-[400px] md:h-[200px] bg-[#7D0C0C] rounded-t-full"></div>
           <div className="relative z-10 w-72 h-72 md:w-[400px] md:h-[400px] rounded-full border border-orange-300 overflow-hidden">
             <Image
-              src="/FastCasual/okok.png"
+              src="/FastCasual/okok.webp"
               alt="Crab and seafood"
               className="object-cover w-full h-full p-1"
               priority

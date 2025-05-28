@@ -161,7 +161,7 @@ export default function FranchiseDetails() {
       <section className="relative text-white py-32 px-6 md:px-20 overflow-hidden bg-black">
         <div className="absolute inset-0 bg-black opacity-30">
           <img
-            src="/shared/aboutus03.jpeg"
+            src="/shared/aboutus03.webp"
             alt="Tabla Franchise"
             className="w-full h-full object-cover object-center opacity-60"
           />
@@ -240,7 +240,7 @@ export default function FranchiseDetails() {
           <div className="flex flex-col md:flex-row items-center gap-16 md:odd:flex-row-reverse">
             <div className="w-full md:w-1/2 rounded-3xl shadow-lg overflow-hidden border border-yellow-300 cursor-pointer hover:scale-105 transform transition duration-300">
               <img
-                src="https://img.freepik.com/free-photo/close-up-delicious-food_23-2149304396.jpg"
+                src="/Investment/fastcasual.jpg"
                 alt="Fast Casual"
                 className="w-full h-[360px] object-cover"
               />
@@ -267,7 +267,7 @@ export default function FranchiseDetails() {
           <div className="flex flex-col md:flex-row items-center gap-16 md:odd:flex-row">
             <div className="w-full md:w-1/2 rounded-3xl shadow-lg overflow-hidden border border-red-400 cursor-pointer hover:scale-105 transform transition duration-300">
               <img
-                src="/shared/aboutus01.jpeg"
+                src="/Investment/finedine.webp"
                 alt="Fine Dining"
                 className="w-full h-[360px] object-cover"
               />

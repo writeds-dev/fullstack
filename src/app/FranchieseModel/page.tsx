@@ -51,22 +51,22 @@ const features: Feature[] = [
 const packages = [
   {
     title: "Full-Service Dining",
-    image: "/FineDine/11.jpg",
+    image: "/FineDine/03.webp",
     description: "Comfortable seating arrangement for in-house fine dining with seating for 90 to 150 guests."
   },
   {
     title: "Expansive Menu",
-    image: "/FineDine/10.png",
+    image: "/FineDine/10.webp",
     description: "Indian, Chinese, and Thai cuisine with authentic flavors and fusion dishes."
   },
   {
     title: "Full Bar",
-    image: "/Mission/cocktail.jpg",
+    image: "/FineDine/cocktail.webp",
     description: "Enhance the dining experience with alcoholic (optional) and non-alcoholic beverages."
   },
   {
     title: "Events",
-    image: "/Mission/event1.jpeg",
+    image: "/FineDine/event.webp",
     description: "Host special occasions and celebrations at your location."
   }
 ];
@@ -150,7 +150,7 @@ export default function FineDiningPage() {
 
       <section
         className="relative text-gray-900 py-24 px-6 md:px-20 overflow-hidden bg-cover bg-center"
-        style={{ backgroundImage: "url('/shared/leafe.png')" }}
+        style={{ backgroundImage: "url('/shared/leafe.webp')" }}
         aria-label="Our True Beliefs"
       >
         <div className="relative max-w-7xl mx-auto grid md:grid-cols-2 items-center gap-16 z-10">
@@ -219,7 +219,7 @@ export default function FineDiningPage() {
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
           <div className="space-y-8">
             <Image
-              src="/FineDine/Tabla.jpg"
+              src="/FineDine/Tabla.webp"
               alt="Tabla Chef"
               width={800}
               height={600}
