@@ -18,7 +18,7 @@ export default function ModernIndian() {
         <div className="relative flex-shrink-0 w-full max-w-[400px] md:max-w-[400px] rounded-[20px] overflow-hidden shadow-lg bg-[url('/FastCasual/leaf.png')] bg-no-repeat bg-right-bottom bg-[length:150px]">
           <Image
             src="/FastCasual/05.webp"
-            alt="Grilled Chicken with Salad"
+            alt="fastcasual"
             width={400}
             height={400}
             className="w-full h-auto object-cover aspect-square"
@@ -26,7 +26,7 @@ export default function ModernIndian() {
           />
           <Image
             src="/FastCasual/04.webp"
-            alt="fast casual"
+            alt="fast casual2"
             width={200}
             height={200}
             className="absolute bottom-[-15px] right-[-15px] w-[100px] sm:w-[140px] md:w-[180px] rounded-[20px] object-cover shadow-xl"
