@@ -1,15 +1,16 @@
-'use client';
+"use client";
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState } from "react";
+import Image from "next/image";
 
 const images = [
-  '/About/Lakenona.webp',
-  '/About/orlando.webp',
-  '/About/oviedo.webp',
-  '/About/Winterpark.webp',
+  "/About/Lakenona.webp",
+  "/About/orlando.webp",
+  "/About/oviedo.webp",
+  "/About/Winterpark.webp",
 ];
 
-const locations = ['Lake Nona', 'Orlando', 'Oviedo', 'WinterPark'];
+const locations = ["Lake Nona", "Orlando", "Oviedo", "WinterPark"];
 
 export default function TablaFranchisePage() {
   const [index, setIndex] = useState(0);
@@ -26,12 +27,12 @@ export default function TablaFranchisePage() {
       {/* Hero Section */}
       <section className="relative bg-gradient-to-br from-[#0e0e0e] via-[#1a1a1a] to-[#111] text-white py-16 sm:py-20 md:py-24 lg:py-28 xl:py-32 overflow-hidden shadow-2xl">
         <div className="absolute inset-0">
-          <img
+          <Image
             src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?auto=format&fit=crop&w=1400&q=80"
             alt="Tabla Ambience"
             className="w-full h-full object-cover opacity-10"
-            loading="lazy"
-            decoding="async"
+            fill
+            priority={false}
           />
           <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-transparent" />
         </div>
@@ -42,7 +43,14 @@ export default function TablaFranchisePage() {
               Let’s Know <span className="text-[#7D0C0C]">Tabla </span>
             </h1>
             <p className="text-gray-300 text-sm sm:text-base md:text-lg mb-6 sm:mb-8 leading-relaxed">
-              Tabla Indian Restaurant isn’t just about food — it’s about bringing people together over the rich, vibrant flavors of India. What started in 2008 as a family-run restaurant in Orlando by Anshu and Nora Jain has grown into a beloved name across the U.S. Known for its flavorful Indian, Indo-Chinese, and Thai dishes, Tabla mixes tradition with creativity in every bite. From comforting curries to fusion street food, Tabla serves up something for everyone — now right here in Schaumburg.
+              Tabla Indian Restaurant isn’t just about food — it’s about bringing
+              people together over the rich, vibrant flavors of India. What started
+              in 2008 as a family-run restaurant in Orlando by Anshu and Nora Jain
+              has grown into a beloved name across the U.S. Known for its flavorful
+              Indian, Indo-Chinese, and Thai dishes, Tabla mixes tradition with
+              creativity in every bite. From comforting curries to fusion street
+              food, Tabla serves up something for everyone — now right here in
+              Schaumburg.
             </p>
             <a
               href="#founders"
@@ -80,25 +88,24 @@ export default function TablaFranchisePage() {
                 const diff = (i - index + images.length) % images.length;
                 const isActive = diff === 0;
                 const transformClass = {
-                  0: 'z-30 scale-100',
-                  1: 'translate-x-14 sm:translate-x-20 z-20 scale-90 opacity-60',
-                  [images.length - 1]: '-translate-x-14 sm:-translate-x-20 z-20 scale-90 opacity-60',
-                }[diff] || 'opacity-0 scale-90 z-10';
+                  0: "z-30 scale-100",
+                  1: "translate-x-14 sm:translate-x-20 z-20 scale-90 opacity-60",
+                  [images.length - 1]: "-translate-x-14 sm:-translate-x-20 z-20 scale-90 opacity-60",
+                }[diff] || "opacity-0 scale-90 z-10";
 
                 const sizeClasses = isActive
-                  ? 'w-36 h-52 sm:w-48 sm:h-64 md:w-[340px] md:h-[380px] lg:w-[420px] lg:h-[440px]'
-                  : 'w-28 h-40 sm:w-36 sm:h-52 md:w-[260px] md:h-[280px] lg:w-[320px] lg:h-[340px]';
+                  ? "w-36 h-52 sm:w-48 sm:h-64 md:w-[340px] md:h-[380px] lg:w-[420px] lg:h-[440px]"
+                  : "w-28 h-40 sm:w-36 sm:h-52 md:w-[260px] md:h-[280px] lg:w-[320px] lg:h-[340px]";
 
                 return (
-                  <img
+                  <Image
                     key={i}
                     src={src}
                     alt={`Slide ${i + 1}`}
                     className={`absolute rounded-2xl shadow-xl object-cover transition-transform duration-700 ease-in-out ${transformClass} ${sizeClasses}`}
-                    loading="lazy"
-                    decoding="async"
-                    draggable={false}
-                    style={{ userSelect: 'none' }}
+                    width={isActive ? 420 : 320}
+                    height={isActive ? 440 : 340}
+                    priority={false}
                   />
                 );
               })}
@@ -120,7 +127,7 @@ export default function TablaFranchisePage() {
                 shadow-md
                 border-2 border-[#7D0C0C]
               "
-              style={{ maxWidth: '90vw' }}
+              style={{ maxWidth: "90vw" }}
             >
               {locations[index]}
             </h3>
@@ -145,10 +152,13 @@ export default function TablaFranchisePage() {
 
             <div className="text-gray-700 text-base sm:text-lg space-y-6 leading-relaxed">
               <p>
-                We started Tabla in 2008 with a vision to bring authentic and good quality Indian food to our hometown, Orlando.
+                We started Tabla in 2008 with a vision to bring authentic and good
+                quality Indian food to our hometown, Orlando.
               </p>
               <p>
-                What began as a local restaurant quickly became a community favorite. Later, we added a ballroom to allow guests a welcoming space to meet, celebrate, and create memories over delicious food.
+                What began as a local restaurant quickly became a community favorite.
+                Later, we added a ballroom to allow guests a welcoming space to meet,
+                celebrate, and create memories over delicious food.
               </p>
             </div>
 
@@ -162,7 +172,11 @@ export default function TablaFranchisePage() {
                 <path d="M7.17 6A5.994 5.994 0 0 0 2 12c0 3.31 2.69 6 6 6v-2a4 4 0 0 1 0-8h1V6H7.17zm10 0A5.994 5.994 0 0 0 12 12c0 3.31 2.69 6 6 6v-2a4 4 0 0 1 0-8h1V6h-1.83z" />
               </svg>
               <p className="pl-10 relative z-10">
-                “The passion and drive to take <span className="font-bold text-[#b94800]">Tabla</span> to the next step—closer to the dream of becoming a franchise and evolving as a company. What started as a way to serve a city is now a mission to serve the nation.”
+                “The passion and drive to take{" "}
+                <span className="font-bold text-[#b94800]">Tabla</span> to the next
+                step—closer to the dream of becoming a franchise and evolving as a
+                company. What started as a way to serve a city is now a mission to
+                serve the nation.”
               </p>
             </blockquote>
           </div>
@@ -187,41 +201,45 @@ export default function TablaFranchisePage() {
         id="founders"
         className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-20 py-16 sm:py-20 md:py-24 lg:py-28 space-y-12 bg-gray-50 text-gray-900"
       >
-        {[{
-          name: 'Anshu Jain',
-          role: 'Founder & CEO',
-          title: 'grow the Tabla franchise with bold vision',
-          image: 'shared/AnshuJain.webp',
-          bio: `Anshu Jain has been learning, innovating, and leading for over 25 years. 
-            As a co-founder of Stealth Management Group, Anshu owns and manages multiple hotels and businesses all over the country.
-            Envisioning a nationwide presence for Tabla, Nora began working with franchise development companies and regulators in 2023 to register as a nationwide franchisor.`,
-        }, {
-          name: 'Nora Jain',
-          role: 'Co-Founder & President',
-          title: 'shape the future of Tabla’s identity',
-          image: 'shared/NoraJain.webp',
-          bio: `Nora Jain is the Co-Founder and COO of Gourmet Chefs, LLC and Tabla Franchise LLC., 
-            and the visionary behind the Tabla Restaurant Brand. With a master's degree in Structural Engineering 
-            from Arizona State University, Nora combines her technical expertise with a deep passion for the culinary arts.`,
-        }].map((founder, i) => (
+        {[
+          {
+            name: "Anshu Jain",
+            role: "Founder & CEO",
+            title: "grow the Tabla franchise with bold vision",
+            image: "shared/AnshuJain.webp",
+            bio: `Anshu Jain has been learning, innovating, and leading for over 25 years. 
+                As a co-founder of Stealth Management Group, Anshu owns and manages multiple hotels and businesses all over the country.
+                Envisioning a nationwide presence for Tabla, Nora began working with franchise development companies and regulators in 2023 to register as a nationwide franchisor.`,
+          },
+          {
+            name: "Nora Jain",
+            role: "Co-Founder & President",
+            title: "shape the future of Tabla’s identity",
+            image: "shared/NoraJain.webp",
+            bio: `Nora Jain is the Co-Founder and COO of Gourmet Chefs, LLC and Tabla Franchise LLC., 
+                and the visionary behind the Tabla Restaurant Brand. With a master's degree in Structural Engineering 
+                from Arizona State University, Nora combines her technical expertise with a deep passion for the culinary arts.`,
+          },
+        ].map((founder, i) => (
           <div
             key={founder.name}
             className={`grid grid-cols-1 md:grid-cols-12 gap-8 items-center max-w-full min-w-0 ${
-              i % 2 === 0 ? 'md:grid-flow-row-dense' : ''
+              i % 2 === 0 ? "md:grid-flow-row-dense" : ""
             }`}
           >
             {/* Image */}
             <div
               className={`relative col-span-5 rounded-3xl shadow-lg overflow-hidden group max-w-full min-w-0 ${
-                i % 2 === 0 ? 'md:col-start-8' : 'md:col-start-1'
+                i % 2 === 0 ? "md:col-start-8" : "md:col-start-1"
               }`}
             >
-              <img
-                src={founder.image}
+              <Image
+                src={`/${founder.image}`}
                 alt={founder.name}
                 className="w-full h-full object-cover rounded-3xl transition-transform duration-500 group-hover:scale-105"
-                loading="lazy"
-                decoding="async"
+                width={700}
+                height={700}
+                priority={false}
               />
               <div className="absolute bottom-5 left-5 bg-white bg-opacity-90 backdrop-blur-sm rounded-3xl p-4 max-w-[80%] shadow-md">
                 <h4 className="text-gray-900 font-extrabold text-lg truncate">{founder.name}</h4>
@@ -232,14 +250,16 @@ export default function TablaFranchisePage() {
             {/* Text */}
             <div
               className={`col-span-7 space-y-6 max-w-full min-w-0 ${
-                i % 2 === 0 ? 'md:text-left' : 'md:text-right'
+                i % 2 === 0 ? "md:text-left" : "md:text-right"
               }`}
             >
               <span className="inline-block bg-red-100 text-red-700 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold uppercase tracking-wide">
                 Founder Insight
               </span>
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold leading-tight">
-                I’m <span className="underline decoration-red-600">{founder.name}</span>, and I’m here to {founder.title}
+                I’m{" "}
+                <span className="underline decoration-red-600">{founder.name}</span>, and
+                I’m here to {founder.title}
               </h2>
 
               <blockquote className="relative bg-white border-l-8 border-red-600 rounded-xl p-6 shadow-lg italic text-gray-800 font-serif text-base sm:text-lg leading-relaxed before:absolute before:top-3 before:left-6 before:text-6xl before:text-red-100 before:opacity-30 before:select-none before:pointer-events-none before:content-['“']">
@@ -266,34 +286,34 @@ export default function TablaFranchisePage() {
 
       {/* Our Journey & Milestones */}
       <section className="w-full bg-white py-10 relative overflow-x-hidden">
-  <div
-    className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-20 relative z-10"
-    style={{
-      backgroundImage: "url('/About/geo.png')",
-      backgroundRepeat: 'no-repeat',
-      backgroundPosition: 'center top',
-      backgroundSize: 'contain',
-      pointerEvents: 'none',
-    }}
-  >
-    <h2 className="text-3xl sm:text-4xl font-extrabold text-center text-black mb-6">
-      Our Journey & Milestones
-    </h2>
-    <p className="max-w-3xl mx-auto text-center text-gray-700 mb-10 text-lg sm:text-xl font-medium">
-      Explore the story behind Tabla’s rise and commitment to authentic flavors.
-    </p>
-  </div>
-  <div className="w-full max-w-7xl mx-auto overflow-hidden shadow-xl border-t border-b border-blue-200 relative z-10">
-    <img
-      src="/Investment/journey.png"
-      alt="Company timeline"
-      className="w-full max-h-[600px] object-contain mx-auto"
-      loading="lazy"
-      decoding="async"
-      draggable={false}
-    />
-  </div>
-</section>
+        <div
+          className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-20 relative z-10"
+          style={{
+            backgroundImage: "url('/About/geo.png')",
+            backgroundRepeat: "no-repeat",
+            backgroundPosition: "center top",
+            backgroundSize: "contain",
+            pointerEvents: "none",
+          }}
+        >
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-center text-black mb-6">
+            Our Journey & Milestones
+          </h2>
+          <p className="max-w-3xl mx-auto text-center text-gray-700 mb-10 text-lg sm:text-xl font-medium">
+            Explore the story behind Tabla’s rise and commitment to authentic flavors.
+          </p>
+        </div>
+        <div className="w-full max-w-7xl mx-auto overflow-hidden shadow-xl border-t border-b border-blue-200 relative z-10">
+          <Image
+            src="/Investment/journey.png"
+            alt="Company timeline"
+            className="w-full max-h-[600px] object-contain mx-auto"
+            width={1400}
+            height={600}
+            priority={false}
+          />
+        </div>
+      </section>
 
       {/* Our Vision Section */}
       <section className="bg-gradient-to-b from-[#fff9ec] via-[#fffdfa] to-white py-16 sm:py-20 md:py-24 lg:py-28 xl:py-32 px-6 sm:px-10 md:px-16 lg:px-24">

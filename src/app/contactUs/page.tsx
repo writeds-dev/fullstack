@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import Image from 'next/image';
 import {
   Mail,
   MapPin,
@@ -93,14 +94,15 @@ export default function ContactPage() {
           </div>
 
           {/* Socials (optional) */}
-          <div className="mt-12 w-full max-w-md sm:max-w-lg md:max-w-full rounded-2xl overflow-hidden shadow-2xl mx-auto">
-            <img
+          <div className="mt-12 w-full max-w-md sm:max-w-lg md:max-w-full rounded-2xl overflow-hidden shadow-2xl mx-auto relative h-[300px]">
+            <Image
               src="/About/map.png"
               alt="Location map of Tabla"
-              className="w-full h-auto object-cover transition-transform duration-300 hover:scale-105"
-              loading="lazy"
+              fill
+              className="object-cover transition-transform duration-300 hover:scale-105 rounded-2xl"
+              priority={false}
             />
-            <div className="flex gap-6 mt-12 text-pink-300">
+            <div className="flex gap-6 mt-12 text-pink-300 absolute bottom-6 left-6">
               <Facebook className="w-6 h-6 cursor-pointer hover:text-pink-100" />
               <Twitter className="w-6 h-6 cursor-pointer hover:text-pink-100" />
               <Instagram className="w-6 h-6 cursor-pointer hover:text-pink-100" />

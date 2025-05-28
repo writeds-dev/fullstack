@@ -68,7 +68,7 @@ export default function HeroBanner() {
           </div>
 
           {/* Right Content - Franchise Form */}
-          <div className="w-full max-w-lg rounded-xl shadow-xl p-6 sm:p-8 bg-black bg-opacity-70 mx-auto lg:mx-0">
+          <div className="w-full max-w-lg rounded-xl shadow-xl p-3 sm:p-8  bg-opacity-70 mx-auto lg:mx-0">
             <FranchiseForm />
           </div>
         </div>

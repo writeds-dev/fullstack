@@ -1,8 +1,8 @@
-"use client"
+"use client";
 
 import { useRouter } from "next/navigation";
-import Image from 'next/image';
-import { Mail } from 'lucide-react';
+import Image from "next/image";
+import { Mail } from "lucide-react";
 
 import {
   FaUtensils,
@@ -11,44 +11,44 @@ import {
   FaStoreAlt,
   FaHandsHelping,
   FaChartLine,
-} from 'react-icons/fa';
+} from "react-icons/fa";
 
 const features = [
   {
-    icon: <FaUtensils className="text-red-500 text-3xl mb-4" />, 
-    title: 'Chef-Independent Operations',
-    desc: 'Simplified, standardized recipes ensure consistent quality without relying on a head chef.',
+    icon: <FaUtensils className="text-red-500 text-3xl mb-4" />,
+    title: "Chef-Independent Operations",
+    desc: "Simplified, standardized recipes ensure consistent quality without relying on a head chef.",
     image: "/Mission/chef3.webp",
   },
-  { 
+  {
     icon: <FaPepperHot className="text-red-500 text-3xl mb-4" />,
-    title: 'Authentic Indian Cuisine',
-    desc: 'A menu crafted with genuine Indian spices and flavors, offering a true taste of India.',
+    title: "Authentic Indian Cuisine",
+    desc: "A menu crafted with genuine Indian spices and flavors, offering a true taste of India.",
     image: "/Mission/Paneer.webp",
   },
   {
     icon: <FaStar className="text-red-500 text-3xl mb-4" />,
-    title: 'Established Brand',
-    desc: 'A trusted name in Indian cuisine with a track record of successful locations.',
+    title: "Established Brand",
+    desc: "A trusted name in Indian cuisine with a track record of successful locations.",
     image: "/Mission/build.webp",
   },
   {
     icon: <FaStoreAlt className="text-red-500 text-3xl mb-4" />,
-    title: 'Diverse Ownership Models',
-    desc: 'Choose between full-service Fine Dining or Fast Casual to match your market and vision.',
-    image: "/Mission/fine.webp"
+    title: "Diverse Ownership Models",
+    desc: "Choose between full-service Fine Dining or Fast Casual to match your market and vision.",
+    image: "/Mission/fine.webp",
   },
   {
     icon: <FaHandsHelping className="text-red-500 text-3xl mb-4" />,
-    title: 'Comprehensive Support System',
-    desc: 'Assistance in training, operations, marketing, and management for your success.',
+    title: "Comprehensive Support System",
+    desc: "Assistance in training, operations, marketing, and management for your success.",
     image: "/Investment/support.webp",
   },
   {
     icon: <FaChartLine className="text-red-500 text-3xl mb-4" />,
-    title: 'Proven Business Model',
-    desc: 'A track record of successful restaurants across multiple locations in Orlando and Texas.',
-    image:"/About/map.webp",
+    title: "Proven Business Model",
+    desc: "A track record of successful restaurants across multiple locations in Orlando and Texas.",
+    image: "/About/map.webp",
   },
 ];
 
@@ -56,7 +56,7 @@ export default function Home() {
   const router = useRouter();
 
   const goToForm = () => {
-    router.push("/contactUs");  
+    router.push("/contactUs");
   };
 
   return (
@@ -81,8 +81,13 @@ export default function Home() {
             </h1>
 
             <p className="text-white text-2xl md:text-xl font-medium mt-8 max-w-2xl leading-relaxed tracking-wide">
-              Have a question about our menu, reservations, franchise or events? Our team at Tabla is happy to assist. Call us, message us, or stop by — we&apos;re always here to help you enjoy the best dining experience.{" "}
-              <span className="text-yellow-400 font-semibold underline">proven success</span>!
+              Have a question about our menu, reservations, franchise or events? Our
+              team at Tabla is happy to assist. Call us, message us, or stop by — we&apos;re
+              always here to help you enjoy the best dining experience.{" "}
+              <span className="text-yellow-400 font-semibold underline">
+                proven success
+              </span>
+              !
             </p>
 
             <div className="mt-8">
@@ -141,9 +146,11 @@ export default function Home() {
           </div>
 
           <p className="mt-8 text-lg sm:text-xl md:text-2xl text-gray-700 font-medium max-w-3xl mx-auto leading-relaxed">
-            Join a legacy of excellence where <span className="text-black font-semibold">flavor</span>,
+            Join a legacy of excellence where{" "}
+            <span className="text-black font-semibold">flavor</span>,
             <span className="text-black font-semibold"> culture</span>, and
-            <span className="text-black font-semibold"> innovation</span> come together to deliver a world-class franchise experience.
+            <span className="text-black font-semibold"> innovation</span> come together
+            to deliver a world-class franchise experience.
           </p>
           <div className="absolute top-12 left-10 w-6 h-6 bg-red-100 rounded-full blur-xl"></div>
           <div className="absolute bottom-16 right-12 w-10 h-10 bg-yellow-100 rounded-full blur-2xl opacity-70"></div>
@@ -160,18 +167,19 @@ export default function Home() {
               "
             >
               <div className="relative h-52 overflow-hidden">
-                <img
+                <Image
                   src={item.image}
                   alt={item.title}
-                  className="
-                    w-full h-full object-cover object-center bg-black
-                    group-hover:scale-105 transition-transform duration-500
-                  "
+                  fill
+                  className="object-cover object-center bg-black group-hover:scale-105 transition-transform duration-500"
+                  priority={false}
                 />
-                <div className="
+                <div
+                  className="
                   absolute inset-0 bg-gradient-to-t from-black/40 to-transparent
                   opacity-0 group-hover:opacity-100 transition duration-300
-                " />
+                "
+                />
               </div>
 
               <div className="p-6 flex-1 flex flex-col justify-between">
@@ -186,10 +194,12 @@ export default function Home() {
       {/* E2 Visa Section */}
       <section className="relative overflow-hidden py-28 px-6 md:px-20 bg-gray-900 text-gray-100">
         <div className="absolute inset-0 z-0">
-          <img
-            src="shared/watercolor.png"
+          <Image
+            src="/shared/watercolor.png"
             alt="Background"
-            className="w-full h-full object-cover brightness-50"
+            fill
+            className="object-cover brightness-50"
+            priority={false}
           />
           <div className="absolute inset-0 bg-black opacity-50" />
         </div>
@@ -197,8 +207,7 @@ export default function Home() {
         <div className="relative z-10 max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 items-center gap-16">
           <div className="bg-gray-800 bg-opacity-80 rounded-3xl p-12 shadow-2xl space-y-8">
             <h2 className="text-5xl font-extrabold leading-tight">
-              Franchise with{" "}
-              <span className="text-red-600">Tabla</span>
+              Franchise with <span className="text-red-600">Tabla</span>
               <br />
               &amp; Unlock Your{" "}
               <span className="text-yellow-400 underline decoration-yellow-400 decoration-2">
@@ -209,8 +218,9 @@ export default function Home() {
             <p className="text-lg leading-relaxed text-gray-300 max-w-lg">
               Invest in more than a restaurant — invest in your future. Tabla offers
               a powerful platform for qualified investors to pursue the{" "}
-              <span className="text-red-600 font-semibold">E2 Visa</span>, helping you
-              and your family build a life in the U.S. through a proven business model.
+              <span className="text-red-600 font-semibold">E2 Visa</span>, helping
+              you and your family build a life in the U.S. through a proven business
+              model.
             </p>
 
             <button
@@ -233,10 +243,13 @@ export default function Home() {
           </div>
 
           <div className="relative rounded-3xl overflow-hidden shadow-2xl border border-gray-700">
-            <img
-              src="shared/flight.jpg"
+            <Image
+              src="/shared/flight.jpg"
               alt="Tabla Franchise Opportunity"
-              className="w-full h-[450px] object-cover rounded-3xl"
+              width={800}
+              height={450}
+              className="rounded-3xl object-cover"
+              priority={false}
             />
           </div>
         </div>
@@ -252,13 +265,20 @@ export default function Home() {
             Take the Leap with <span className="text-yellow-400 drop-shadow-lg">Tabla</span>
           </h2>
           <p className="text-lg md:text-xl text-gray-300 mb-10 max-w-3xl mx-auto leading-relaxed">
-            Partner with a brand that&apos;s redefining dining across America. Join our journey and bring Tabla&apos;s signature experience to your city.
+            Partner with a brand that&apos;s redefining dining across America. Join our
+            journey and bring Tabla&apos;s signature experience to your city.
           </p>
           <button
             onClick={goToForm}
             className="inline-flex items-center gap-3 bg-[#7D0C0C] text-white hover:bg-red-800 font-bold text-base md:text-lg py-4 px-10 rounded-full shadow-2xl hover:scale-105 transition-all duration-300"
           >
-            <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
+            <svg
+              className="w-5 h-5"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={2}
+              viewBox="0 0 24 24"
+            >
               <path strokeLinecap="round" strokeLinejoin="round" d="M16 12H8m8 0l-4-4m4 4l-4 4" />
             </svg>
             Become a Franchise Partner

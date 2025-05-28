@@ -2,6 +2,7 @@
 
 import React from "react";
 
+
 export default function AboutSection() {
   return (
     <section className="max-w-[1200px] mx-auto px-6 py-16 font-serif">

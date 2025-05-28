@@ -1,6 +1,7 @@
 'use client';
 
 import { useRouter } from "next/navigation";
+import Image from "next/image";
 import { useEffect, useState } from 'react';
 import {
   Home,
@@ -45,7 +46,7 @@ const inclusions = [
     title: 'Furniture, Fixtures, and Equipment',
     subtitle: 'Office and Store Setup',
     description: 'Furniture and equipment needed to fully furnish the space.',
-    img: 'Investment/lake.webp',
+    img: '/Investment/lake.webp',
   },
   {
     icon: <Package />,
@@ -160,10 +161,12 @@ export default function FranchiseDetails() {
     <div className="font-sans text-gray-800">
       <section className="relative text-white py-32 px-6 md:px-20 overflow-hidden bg-black">
         <div className="absolute inset-0 bg-black opacity-30">
-          <img
+          <Image
             src="/shared/aboutus03.webp"
             alt="Tabla Franchise"
-            className="w-full h-full object-cover object-center opacity-60"
+            fill
+            className="object-cover object-center opacity-60"
+            priority
           />
           <div className="absolute inset-0" />
           <div className="absolute inset-0 bg-pattern opacity-10" />
@@ -239,10 +242,12 @@ export default function FranchiseDetails() {
 
           <div className="flex flex-col md:flex-row items-center gap-16 md:odd:flex-row-reverse">
             <div className="w-full md:w-1/2 rounded-3xl shadow-lg overflow-hidden border border-yellow-300 cursor-pointer hover:scale-105 transform transition duration-300">
-              <img
+              <Image
                 src="/Investment/fastcasual.jpg"
                 alt="Fast Casual"
-                className="w-full h-[360px] object-cover"
+                width={800}
+                height={360}
+                className="w-full h-[360px] object-cover rounded-3xl"
               />
             </div>
 
@@ -266,10 +271,12 @@ export default function FranchiseDetails() {
 
           <div className="flex flex-col md:flex-row items-center gap-16 md:odd:flex-row">
             <div className="w-full md:w-1/2 rounded-3xl shadow-lg overflow-hidden border border-red-400 cursor-pointer hover:scale-105 transform transition duration-300">
-              <img
+              <Image
                 src="/Investment/finedine.webp"
                 alt="Fine Dining"
-                className="w-full h-[360px] object-cover"
+                width={800}
+                height={360}
+                className="w-full h-[360px] object-cover rounded-3xl"
               />
             </div>
 
@@ -297,7 +304,7 @@ export default function FranchiseDetails() {
       <section
         className="py-24 px-6 md:px-20 bg-white relative overflow-hidden"
         style={{
-          backgroundImage: "url('/shared/palm.png')",
+          backgroundImage: "url('/shared/palm.webp')",
           backgroundRepeat: 'no-repeat',
           backgroundPosition: 'top right',
           backgroundSize: 'contain',
@@ -354,15 +361,15 @@ export default function FranchiseDetails() {
           return (
             <div
               key={idx}
-              className={`flex flex-col md:flex-row items-center bg-[#1f2735] rounded-xl border border-gray-700 shadow-md p-6 ${
-                isEven ? "" : "md:flex-row-reverse"
-              }`}
+              className={`flex flex-col md:flex-row items-center bg-[#1f2735] rounded-xl border border-gray-700 shadow-md p-6 ${isEven ? "" : "md:flex-row-reverse"}`}
             >
               <div className="w-full md:w-[300px] rounded-lg overflow-hidden border-4 border-white mb-6 md:mb-0">
                 {item.img ? (
-                  <img
+                  <Image
                     src={item.img}
                     alt={item.title}
+                    width={480}
+                    height={270}
                     className="w-full h-48 md:h-full object-cover rounded-lg"
                     style={{ aspectRatio: "16/9" }}
                   />
@@ -380,13 +387,9 @@ export default function FranchiseDetails() {
 
               <div className={`flex-1 max-w-md ${isEven ? "text-left" : "text-right"}`}>
                 <h3 className="text-white text-2xl font-semibold mb-2">{item.title}</h3>
-                {item.subtitle && (
-                  <h4 className="text-[#f3704b] font-semibold mb-3">{item.subtitle}</h4>
-                )}
+                {item.subtitle && <h4 className="text-[#f3704b] font-semibold mb-3">{item.subtitle}</h4>}
                 {item.description && (
-                  <p className="text-gray-400 text-sm md:text-base leading-relaxed">
-                    {item.description}
-                  </p>
+                  <p className="text-gray-400 text-sm md:text-base leading-relaxed">{item.description}</p>
                 )}
               </div>
             </div>
@@ -397,10 +400,11 @@ export default function FranchiseDetails() {
       {/* Call To Action */}
       <section className="relative bg-black text-white py-12 overflow-hidden">
         <div className="absolute inset-0">
-          <img
-            src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?auto=format&fit=crop&w=1400&q=80"
+          <Image
+            src="/Investment/tabla.webp"
             alt="Tabla Ambience"
-            className="w-full h-full object-cover opacity-30"
+            fill
+            className="object-cover opacity-30"
           />
           <div className="absolute inset-0 bg-[#892430]/80 mix-blend-multiply" />
         </div>

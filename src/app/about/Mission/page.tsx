@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 
 const focusItems = [
@@ -99,11 +100,13 @@ export default function FranchisePage() {
                 "image-4.webp",
                 "image-2.webp",
               ].map((img, i) => (
-                <img
+                <Image
                   key={i}
-                  src={`https://www.tablafranchise.com/_next/image?url=%2Fshared%2F${img}&w=256&q=75`}
-                  className="h-8 object-contain grayscale hover:grayscale-0 transition"
+                  src={`/shared/${img}`}
                   alt={`Logo ${i + 1}`}
+                  width={128}
+                  height={32}
+                  className="object-contain grayscale hover:grayscale-0 transition"
                 />
               ))}
             </div>
@@ -112,11 +115,14 @@ export default function FranchisePage() {
           {/* Right Images */}
           <div className="flex-1 max-w-xl flex flex-col gap-6">
             {["/Mission/01.webp", "/Mission/02.webp"].map((src, i) => (
-              <img
+              <Image
                 key={i}
                 src={src}
                 alt={`Restaurant ${i + 1}`}
+                width={600}
+                height={256}
                 className="rounded-xl shadow-lg object-cover w-full h-52 md:h-64"
+                priority={false}
               />
             ))}
           </div>
@@ -126,7 +132,13 @@ export default function FranchisePage() {
       {/* Focus Section */}
       <section className="relative py-24 px-6 md:px-20 bg-[#F9FAFB] rounded-3xl shadow-md overflow-hidden">
         <div className="absolute top-0 right-0 w-1/2 max-w-md opacity-50 pointer-events-none z-0">
-          <img src="/shared/leafe.png" alt="Leaf" className="w-full h-auto" />
+          <Image
+            src="/shared/leafe.png"
+            alt="Leaf"
+            width={400}
+            height={400}
+            className="w-full h-auto"
+          />
         </div>
 
         <div className="relative z-10">
@@ -146,16 +158,17 @@ export default function FranchisePage() {
               <div
                 key={idx}
                 className="relative bg-white border border-gray-300 rounded-3xl shadow-lg hover:shadow-2xl transition-transform duration-300 cursor-pointer"
-                // Removed inline style to prevent colored bg override
               >
                 <div className="absolute -top-6 left-6 bg-[#FACC15] text-[#1F2937] w-14 h-14 flex items-center justify-center text-2xl font-extrabold rounded-full shadow-md ring-2 ring-white z-10">
                   {item.icon}
                 </div>
 
                 <div className="h-48 overflow-hidden rounded-t-3xl">
-                  <img
+                  <Image
                     src={item.image}
                     alt={item.title}
+                    width={400}
+                    height={192}
                     className="w-full h-full object-cover"
                   />
                 </div>
@@ -196,10 +209,13 @@ export default function FranchisePage() {
           </h2>
 
           <div className="w-full overflow-hidden cursor-pointer transition-transform duration-500">
-            <img
+            <Image
               src="/Mission/values.webp"
               alt="Core values illustration"
+              width={1200}
+              height={675}
               className="w-full h-auto object-cover rounded-md"
+              priority
             />
           </div>
         </div>
@@ -236,7 +252,10 @@ export default function FranchisePage() {
             </div>
           </div>
 
-          <div className="rounded-xl overflow-hidden border border-gray-200 shadow-md relative" style={{ paddingBottom: "56.25%" }}>
+          <div
+            className="rounded-xl overflow-hidden border border-gray-200 shadow-md relative"
+            style={{ paddingBottom: "56.25%" }}
+          >
             <iframe
               src="https://player.vimeo.com/video/951267091?h=a3aa651a1a&autoplay=1&muted=1&loop=1&title=0&byline=0&portrait=0"
               className="absolute top-0 left-0 w-full h-full"
