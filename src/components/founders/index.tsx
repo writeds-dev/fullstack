@@ -83,16 +83,6 @@ export default function Founders() {
                     around the U.S., supporting the success and growth of franchisees
                     through work alongside them.
                   </p>
-                  {/* Decorative arrow image */}
-                  <div className="flex justify-center mt-4">
-                    <img
-                      className="w-42 h-auto"
-                      src="Contact/border.png"
-                      alt=""
-                      aria-hidden="true"
-                      role="presentation"
-                    />
-                  </div>
                 </aside>
               </div>
             </div>

@@ -191,7 +191,7 @@ export default function TablaFranchisePage() {
           name: 'Anshu Jain',
           role: 'Founder & CEO',
           title: 'grow the Tabla franchise with bold vision',
-          image: 'shared/AnshuJain.jpg',
+          image: 'shared/AnshuJain.webp',
           bio: `Anshu Jain has been learning, innovating, and leading for over 25 years. 
             As a co-founder of Stealth Management Group, Anshu owns and manages multiple hotels and businesses all over the country.
             Envisioning a nationwide presence for Tabla, Nora began working with franchise development companies and regulators in 2023 to register as a nationwide franchisor.`,
@@ -199,7 +199,7 @@ export default function TablaFranchisePage() {
           name: 'Nora Jain',
           role: 'Co-Founder & President',
           title: 'shape the future of Tabla’s identity',
-          image: 'shared/NoraJain.jpg',
+          image: 'shared/NoraJain.webp',
           bio: `Nora Jain is the Co-Founder and COO of Gourmet Chefs, LLC and Tabla Franchise LLC., 
             and the visionary behind the Tabla Restaurant Brand. With a master's degree in Structural Engineering 
             from Arizona State University, Nora combines her technical expertise with a deep passion for the culinary arts.`,
@@ -285,7 +285,7 @@ export default function TablaFranchisePage() {
   </div>
   <div className="w-full max-w-7xl mx-auto overflow-hidden shadow-xl border-t border-b border-blue-200 relative z-10">
     <img
-      src="/About/1.png"
+      src="/Investment/journey.png"
       alt="Company timeline"
       className="w-full max-h-[600px] object-contain mx-auto"
       loading="lazy"

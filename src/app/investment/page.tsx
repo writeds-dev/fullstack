@@ -61,7 +61,7 @@ const inclusions = [
     subtitle: 'Launch Campaign',
     description:
       'Targeted local and social media campaigns to create hype and drive traffic on opening day.',
-    img: '/Investment/open.webp',
+    img: '/Investment/post.webp',
   },
   {
     icon: <DollarSign />,
