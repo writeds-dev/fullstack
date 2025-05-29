@@ -423,7 +423,7 @@ export default function FranchiseDetails() {
           </p>
           <button
             onClick={goToForm}
-            className="bg-white text-[#892430] px-8 py-3 rounded-full font-semibold hover:bg-yellow-100 transition hover:scale-105"
+            className="bg-white cursor-pointer text-[#892430] px-8 py-3 rounded-full font-semibold hover:bg-yellow-100 transition hover:scale-105"
           >
             Contact Now
           </button>

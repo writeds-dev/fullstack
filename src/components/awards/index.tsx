@@ -29,7 +29,7 @@ export default function Awards() {
         {/* Mobile Image - centered and responsive */}
         <div className="block md:hidden w-full max-w-xs rounded-lg shadow-xl overflow-hidden mx-auto">
           <Image
-            src="/Investment/journey.png"
+            src="/About/journey2.jpg"
             alt="Franchise timeline mobile"
             width={400}
             height={400}

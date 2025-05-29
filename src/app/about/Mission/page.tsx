@@ -222,7 +222,7 @@ export default function FranchisePage() {
           <div
             className="space-y-6 relative p-12 rounded-xl"
             style={{
-              backgroundImage: "url('/Mission/chose.png')",
+              backgroundImage: "url('/Mission/chose.webp')",
               backgroundRepeat: "no-repeat",
               backgroundPosition: "left center",
               backgroundSize: "cover",

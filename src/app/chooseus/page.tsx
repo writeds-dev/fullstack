@@ -104,7 +104,7 @@ export default function Home() {
           <div className="relative flex justify-center items-center">
             <div className="relative w-72 h-72 md:w-96 md:h-96 overflow-hidden shadow-2xl border-[6px] border-white/10">
               <Image
-                src="/shared/chooseus.jpeg"
+                src="/shared/chooseus.webp"
                 alt="Restaurant Interior"
                 fill
                 className="object-cover object-center"
@@ -114,7 +114,7 @@ export default function Home() {
 
             <div className="absolute -top-6 -right-6 w-24 h-24 overflow-hidden border-4 border-white shadow-xl">
               <Image
-                src="/shared/winter01.jpeg"
+                src="/shared/winter01.webp"
                 alt="Food 1"
                 fill
                 className="object-cover object-center"
@@ -123,7 +123,7 @@ export default function Home() {
 
             <div className="absolute -bottom-6 -left-6 w-20 h-20 overflow-hidden border-4 border-white shadow-xl">
               <Image
-                src="/shared/winter02.jpeg"
+                src="/shared/winter02.webp"
                 alt="Food 2"
                 fill
                 className="object-cover object-center"
@@ -195,7 +195,7 @@ export default function Home() {
       <section className="relative overflow-hidden py-28 px-6 md:px-20 bg-gray-900 text-gray-100">
         <div className="absolute inset-0 z-0">
           <Image
-            src="/shared/watercolor.png"
+            src="/shared/watercolor.webp"
             alt="Background"
             fill
             className="object-cover brightness-50"

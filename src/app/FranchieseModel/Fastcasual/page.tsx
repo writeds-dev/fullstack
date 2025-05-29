@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import React, { useState } from "react";
+import { useState } from "react";
 import { Mail } from "lucide-react";
 
 const faqs = [
@@ -317,13 +317,13 @@ export default function TablaFranchisePage() {
       {/* Special Foods Section */}
       <section
         className="flex flex-col md:flex-row items-center justify-center gap-10 px-6 md:px-20 py-20 relative overflow-hidden bg-no-repeat bg-center bg-cover"
-        style={{ backgroundImage: "url('/shared/green2.png')", opacity: 0.4 }}
+        style={{ backgroundImage: "url('/shared/green2.webp')", opacity: 0.4 }}
       >
         <div className="relative w-72 h-72 md:w-[400px] md:h-[400px] flex items-center justify-center">
           <div className="absolute top-0 left-1/2 -translate-x-1/2 w-72 h-36 md:w-[400px] md:h-[200px] bg-[#7D0C0C] rounded-t-full"></div>
           <div className="relative z-10 w-72 h-72 md:w-[400px] md:h-[400px] rounded-full border border-orange-300 overflow-hidden">
             <Image
-              src="/shared/chickenburger.png"
+              src="/shared/chickenburger.webp"
               alt="Chicken burger"
               className="object-cover w-full h-full p-10"
               priority
@@ -332,13 +332,13 @@ export default function TablaFranchisePage() {
             />
           </div>
           <div className="absolute -left-10 top-1/3 w-28 h-28">
-            <Image src="/shared/pepper.png" alt="Orange slice" width={112} height={112} />
+            <Image src="/shared/pepper.webp" alt="Orange slice" width={112} height={112} />
           </div>
           <div className="absolute bottom-14 -left-14 w-20 h-20">
-            <Image src="/shared/pepper.png" alt="Basil leaf" width={80} height={80} />
+            <Image src="/shared/pepper.webp" alt="Basil leaf" width={80} height={80} />
           </div>
           <div className="absolute top-10 right-10 w-12 h-12">
-            <Image src="/shared/pepper.png" alt="Green pepper" width={48} height={48} />
+            <Image src="/shared/pepper.webp" alt="Green pepper" width={48} height={48} />
           </div>
         </div>
 
@@ -467,13 +467,13 @@ export default function TablaFranchisePage() {
             />
           </div>
           <div className="absolute -left-10 top-1/3 w-28 h-28">
-            <Image src="/shared/pepper.png" alt="Orange slice" width={112} height={112} />
+            <Image src="/shared/pepper.webp" alt="Orange slice" width={112} height={112} />
           </div>
           <div className="absolute bottom-14 -left-14 w-20 h-20">
-            <Image src="/shared/2pizza.png" alt="Basil leaf" width={80} height={80} />
+            <Image src="/shared/2pizza.webp" alt="Basil leaf" width={80} height={80} />
           </div>
           <div className="absolute top-10 right-10 w-12 h-12">
-            <Image src="/shared/2pizza.png" alt="Green pepper" width={48} height={48} />
+            <Image src="/shared/2pizza.webp" alt="Green pepper" width={48} height={48} />
           </div>
         </div>
 
@@ -494,7 +494,7 @@ export default function TablaFranchisePage() {
           <div
             className="space-y-6 relative p-12 rounded-xl"
             style={{
-              backgroundImage: "url('/Mission/chose.png')",
+              backgroundImage: "url('/Mission/chose.webp')",
               backgroundRepeat: "no-repeat",
               backgroundPosition: "left center",
               backgroundSize: "cover",

@@ -287,15 +287,7 @@ export default function TablaFranchisePage() {
       {/* Our Journey & Milestones */}
       <section className="w-full bg-white py-10 relative overflow-x-hidden">
         <div
-          className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-20 relative z-10"
-          style={{
-            backgroundImage: "url('/About/geo.png')",
-            backgroundRepeat: "no-repeat",
-            backgroundPosition: "center top",
-            backgroundSize: "contain",
-            pointerEvents: "none",
-          }}
-        >
+          className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-20 relative z-10">
           <h2 className="text-3xl sm:text-4xl font-extrabold text-center text-black mb-6">
             Our Journey & Milestones
           </h2>

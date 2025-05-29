@@ -34,7 +34,7 @@ export default function Founders() {
             <Image
               width={600}
               height={600}
-              src="/shared/AnshuJain.jpg"
+              src="/shared/AnshuJain.webp"
               alt="Portrait of Anshu Jain"
               className="object-cover w-full h-full"
               priority
@@ -116,7 +116,7 @@ export default function Founders() {
             <Image
               width={600}
               height={600}
-              src="/shared/NoraJain.jpg"
+              src="/shared/NoraJain.webp"
               alt="Portrait of Nora Jain"
               className="object-cover w-full h-full"
               priority

@@ -26,7 +26,7 @@ export default function About() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 relative">
         <div className="absolute -top-10 right-0 transform -translate-x-1/2 pointer-events-none select-none">
           <Image
-            src="/shared/grass.png"
+            src="/shared/grass.webp"
             alt="Grass decoration"
             width={80}
             height={42}
