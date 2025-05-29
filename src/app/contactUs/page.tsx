@@ -96,7 +96,7 @@ export default function ContactPage() {
           {/* Socials (optional) */}
           <div className="mt-12 w-full max-w-md sm:max-w-lg md:max-w-full rounded-2xl overflow-hidden shadow-2xl mx-auto relative h-[300px]">
             <Image
-              src="/About/map.png"
+              src="/About/map.webp"
               alt="Location map of Tabla"
               fill
               className="object-cover transition-transform duration-300 hover:scale-105 rounded-2xl"

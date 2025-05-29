@@ -53,9 +53,9 @@ export default function TablaFranchisePage() {
   const router = useRouter();
   const [activeIndex, setActiveIndex] = useState<number | null>(0);
 
- const goToForm = () => {
-  router.push("/contactUs");
-};
+  const goToForm = () => {
+    router.push("/contactUs");
+  };
 
   return (
     <main className="min-h-screen bg-gray-200 text-gray-900 font-sans">
@@ -114,10 +114,13 @@ export default function TablaFranchisePage() {
                     zIndex: images.length - idx,
                   }}
                 >
-                  <img
+                  <Image
                     src={src}
                     alt={`property-${idx}`}
-                    className="w-full h-full object-cover transition-transform duration-300 ease-in-out"
+                    fill
+                    className="object-cover transition-transform duration-300 ease-in-out"
+                    sizes="176px"
+                    priority={idx < 2}
                   />
                 </div>
               );
@@ -138,11 +141,16 @@ export default function TablaFranchisePage() {
 
         <div className="flex flex-col md:flex-row justify-between gap-8 flex-1 px-4 md:px-16 w-full">
           <div className="flex flex-col items-center text-center flex-1 mx-auto md:max-w-none h-full justify-center">
-            <img
-              src="/shared/tablafact.webp"
-              alt="Chef preparing food"
-              className="w-full max-w-[400px] h-auto object-cover rounded-[20px] mb-6"
-            />
+            <div className="relative w-full max-w-[400px] h-auto rounded-[20px] mb-6 overflow-hidden">
+              <Image
+                src="/shared/tablafact.webp"
+                alt="Chef preparing food"
+                width={400}
+                height={300}
+                className="object-cover rounded-[20px]"
+                priority
+              />
+            </div>
             <h2 className="text-2xl sm:text-3xl font-normal mb-5 relative inline-block px-4 py-2 rounded-lg bg-gradient-to-r from-[#7D0C0C] via-[#B63131] to-[#7D0C0C] text-white shadow-lg">
               Efficient Model
             </h2>
@@ -152,8 +160,15 @@ export default function TablaFranchisePage() {
           </div>
 
           <div className="relative flex-1 flex justify-center items-center rounded-[20px] overflow-hidden mx-auto md:mx-0 h-full max-w-[700px]">
-            <div className="mt-30">
-              <img src="/FastCasual/leaf.webp" alt="" />
+            <div className="mt-30 relative w-full h-auto">
+              <Image
+                src="/FastCasual/leaf.webp"
+                alt="Leaf decoration"
+                width={700}
+                height={400}
+                priority
+                className="object-contain"
+              />
             </div>
             <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-center text-white px-4">
               <span className="block font-[Brush_Script_MT,cursive] text-2xl font-semibold">Tabla</span>
@@ -165,11 +180,16 @@ export default function TablaFranchisePage() {
           </div>
 
           <div className="flex flex-col items-center text-center flex-1 mx-auto h-full justify-center">
-            <img
-              src="/shared/tbc.webp"
-              alt="Chef preparing food"
-              className="w-full max-w-[400px] h-auto object-cover rounded-[20px] mb-6"
-            />
+            <div className="relative w-full max-w-[400px] h-auto rounded-[20px] mb-6 overflow-hidden">
+              <Image
+                src="/shared/tbc.webp"
+                alt="Chef preparing food"
+                width={400}
+                height={300}
+                className="object-cover rounded-[20px]"
+                priority
+              />
+            </div>
             <h2 className="text-2xl sm:text-3xl font-normal mb-5 relative inline-block px-4 py-2 rounded-lg bg-gradient-to-r from-[#7D0C0C] via-[#B63131] to-[#7D0C0C] text-white shadow-lg">
               Fresh & Flavorful
             </h2>
@@ -185,11 +205,16 @@ export default function TablaFranchisePage() {
             <p className="max-w-[380px] leading-relaxed px-4 sm:px-0 mx-auto mb-8 text-gray-400 ">
               A menu that celebrates flavors from across India and beyond.
             </p>
-            <img
-              src="/FastCasual/fresh.webp"
-              alt="Friends eating"
-              className="w-full max-w-[400px] h-auto object-cover rounded-[20px]"
-            />
+            <div className="relative w-full max-w-[400px] h-auto rounded-[20px] overflow-hidden mx-auto">
+              <Image
+                src="/FastCasual/fresh.webp"
+                alt="Friends eating"
+                width={400}
+                height={300}
+                className="object-cover rounded-[20px]"
+                priority
+              />
+            </div>
           </div>
         </div>
       </section>

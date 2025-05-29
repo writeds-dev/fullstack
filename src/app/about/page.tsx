@@ -28,7 +28,7 @@ export default function TablaFranchisePage() {
       <section className="relative bg-gradient-to-br from-[#0e0e0e] via-[#1a1a1a] to-[#111] text-white py-16 sm:py-20 md:py-24 lg:py-28 xl:py-32 overflow-hidden shadow-2xl">
         <div className="absolute inset-0">
           <Image
-            src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?auto=format&fit=crop&w=1400&q=80"
+            src="/About/orlando.webp"
             alt="Tabla Ambience"
             className="w-full h-full object-cover opacity-10"
             fill

@@ -30,7 +30,7 @@ const focusItems = [
   {
     title: "A Memorable Experience",
     desc: "Food and ambiance - every experience at Tabla is memorable.",
-    image: "/Investment/02.webp",
+    image: "/Mission/memory.webp",
     bg: "#14213D",
     icon: "🎉",
     label: "Ambience",
@@ -46,99 +46,94 @@ export default function FranchisePage() {
   return (
     <div className="max-w-7xl mx-auto space-y-24 font-sans bg-gradient-to-b from-gray-50 to-gray-100">
       {/* Hero Section */}
-      <section
-        className="relative overflow-hidden py-20 px-6 md:py-20 md:px-10 bg-gray-600 shadow-lg text-gray-200 w-full min-h-screen flex items-center"
-        style={{
-          backgroundImage: "url('/FineDine/Crousel/01.webp')",
-          backgroundRepeat: "no-repeat",
-          backgroundPosition: "center",
-          backgroundSize: "cover",
-          backgroundBlendMode: "multiply",
-        }}
-      >
-        {/* Dark blurred background blobs */}
-        <div className="absolute -top-20 -left-20 w-72 h-72 bg-gray-700 rounded-full opacity-40 blur-3xl pointer-events-none" />
-        <div className="absolute top-40 right-10 w-64 h-64 bg-gray-600 rounded-full opacity-30 blur-2xl pointer-events-none" />
-        <div className="absolute bottom-10 left-1/2 -translate-x-1/2 w-96 h-96 bg-gray-700 rounded-full opacity-20 blur-3xl pointer-events-none" />
+     <section
+  className="relative overflow-hidden py-16 px-6 md:py-24 md:px-12 bg-gray-700 shadow-lg text-gray-200 w-full min-h-screen flex items-center"
+  style={{
+    backgroundImage: "url('/FineDine/Crousel/01.webp')",
+    backgroundRepeat: "no-repeat",
+    backgroundPosition: "center",
+    backgroundSize: "cover",
+    backgroundBlendMode: "multiply",
+  }}
+>
+  {/* Dark blurred background blobs */}
+  <div className="absolute -top-20 -left-20 w-72 h-72 bg-gray-800 rounded-full opacity-40 blur-3xl pointer-events-none" />
+  <div className="absolute top-40 right-10 w-64 h-64 bg-gray-700 rounded-full opacity-30 blur-2xl pointer-events-none" />
+  <div className="absolute bottom-10 left-1/2 -translate-x-1/2 w-96 h-96 bg-gray-800 rounded-full opacity-20 blur-3xl pointer-events-none" />
 
-        {/* Content Container */}
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center gap-20 relative z-10 w-full">
-          {/* Left Text Content */}
-          <div className="flex-1 max-w-md space-y-6">
-            <h2 className="text-4xl md:text-5xl font-extrabold leading-tight text-white">
-              Bring the{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-800 via-red-800 to-red-500 underline decoration-yellow-400 decoration-4">
-                Tabla Experience
-              </span>{" "}
-              – to Your City
-            </h2>
+  {/* Content Container */}
+  <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center gap-12 relative z-10 w-full">
+    {/* Left Text Content */}
+    <div className="flex-1 max-w-md space-y-6 text-center md:text-left">
+      <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold leading-tight text-white">
+        Bring the{" "}
+        <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-800 via-red-800 to-red-500 underline decoration-yellow-400 decoration-4">
+          Tabla Experience
+        </span>{" "}
+        – to Your City
+      </h2>
 
-            <p className="text-gray-300 max-w-sm">
-              Join a prosperous fine dining brand with a reputable system, support,
-              and a menu that has guests returning. Check out franchise opportunities
-              today.
-            </p>
+      <p className="text-gray-300 max-w-md mx-auto md:mx-0">
+        Join a prosperous fine dining brand with a reputable system, support,
+        and a menu that has guests returning. Check out franchise opportunities
+        today.
+      </p>
 
-            <div className="flex items-center gap-4">
-              <button
-                onClick={goToForm}
-                className="bg-[#7D0C0C] text-white px-8 py-3 cursor-pointer rounded-full text-lg font-semibold hover:bg-red-600 transition flex items-center gap-2 shadow-md"
-              >
-                Join Us <span>&rarr;</span>
-              </button>
-            </div>
+      <div className="flex justify-center md:justify-start items-center gap-4">
+        <button
+          onClick={goToForm}
+          className="bg-[#7D0C0C] text-white px-8 py-3 rounded-full text-lg font-semibold hover:bg-red-600 transition-shadow shadow-md flex items-center gap-2"
+        >
+          Join Us <span>&rarr;</span>
+        </button>
+      </div>
 
-            <hr className="border-gray-700" />
+      <hr className="border-gray-700 my-6" />
 
-            <p className="text-sm text-gray-400">Recognized and Awarded by</p>
+      <p className="text-sm text-gray-400 mb-2">Recognized and Awarded by</p>
 
-            <div className="flex items-center gap-8 flex-wrap">
-              {[
-                "image-4.webp",
-                "image-3.webp",
-                "image-2.webp",
-                "image-4.webp",
-                "image-2.webp",
-              ].map((img, i) => (
-                <Image
-                  key={i}
-                  src={`/shared/${img}`}
-                  alt={`Logo ${i + 1}`}
-                  width={128}
-                  height={32}
-                  className="object-contain grayscale hover:grayscale-0 transition"
-                />
-              ))}
-            </div>
-          </div>
+      <div className="flex flex-wrap justify-center md:justify-start items-center gap-6">
+  {[
+    "image-4.webp",
+    "image-3.webp",
+    "image-2.webp",
+    "image-4.webp",
+    "image-2.webp",
+  ].map((img, i) => (
+    <Image
+      key={i}
+      src={`/shared/${img}`}
+      alt={`Logo ${i + 1}`}
+      width={40}
+      height={20}
+      className="object-contain grayscale hover:grayscale-0 transition"
+    />
+  ))}
+</div>
 
-          {/* Right Images */}
-          <div className="flex-1 max-w-xl flex flex-col gap-6">
-            {["/Mission/01.webp", "/Mission/02.webp"].map((src, i) => (
-              <Image
-                key={i}
-                src={src}
-                alt={`Restaurant ${i + 1}`}
-                width={600}
-                height={256}
-                className="rounded-xl shadow-lg object-cover w-full h-52 md:h-64"
-                priority={false}
-              />
-            ))}
-          </div>
-        </div>
-      </section>
+    </div>
+
+    {/* Right Images */}
+    <div className="flex-1 max-w-xl flex flex-col gap-6 w-full">
+      {["/Mission/01.webp", "/Mission/02.webp"].map((src, i) => (
+        <Image
+          key={i}
+          src={src}
+          alt={`Restaurant ${i + 1}`}
+          width={600}
+          height={256}
+          className="rounded-xl shadow-lg object-cover w-full h-52 sm:h-56 md:h-64"
+          priority={false}
+        />
+      ))}
+    </div>
+  </div>
+</section>
+
 
       {/* Focus Section */}
       <section className="relative py-24 px-6 md:px-20 bg-[#F9FAFB] rounded-3xl shadow-md overflow-hidden">
         <div className="absolute top-0 right-0 w-1/2 max-w-md opacity-50 pointer-events-none z-0">
-          <Image
-            src="/shared/leafe.png"
-            alt="Leaf"
-            width={400}
-            height={400}
-            className="w-full h-auto"
-          />
         </div>
 
         <div className="relative z-10">
