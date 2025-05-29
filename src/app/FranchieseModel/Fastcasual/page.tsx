@@ -159,25 +159,26 @@ export default function TablaFranchisePage() {
             </p>
           </div>
 
-          <div className="relative flex-1 flex justify-center items-center rounded-[20px] overflow-hidden mx-auto md:mx-0 h-full max-w-[700px]">
-            <div className="mt-30 relative w-full h-auto">
+           <div className="flex flex-col items-center text-center flex-1 mx-auto h-full justify-center">
+            <h2 className="text-2xl sm:text-3xl font-normal mb-5 relative inline-block px-4 py-2 rounded-lg bg-gradient-to-r from-[#7D0C0C] via-[#B63131] to-[#7D0C0C] text-white shadow-lg">
+              Live Cooking
+            </h2>
+            <p className="max-w-[380px] leading-relaxed px-4 sm:px-0 mx-auto mb-8 text-gray-400 ">
+            Live Cooking Experience in the Fast Casual
+            </p>
+            <div className="relative w-full max-w-[400px] h-auto rounded-[20px] overflow-hidden mx-auto">
               <Image
-                src="/FastCasual/leaf.webp"
-                alt="Leaf decoration"
-                width={700}
-                height={400}
+                src="/FastCasual/live.webp"
+                alt="Friends eating"
+                width={400}
+                height={300}
+                className="object-cover rounded-[20px]"
                 priority
-                className="object-contain"
               />
             </div>
-            <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-center text-white px-4">
-              <span className="block font-[Brush_Script_MT,cursive] text-2xl font-semibold">Tabla</span>
-              <h1 className="text-[32px] sm:text-[54px] font-extrabold text-yellow-400 leading-tight mt-1">
-                Live <br /> Cooking
-              </h1>
-              <p className="font-[Brush_Script_MT,cursive] text-yellow-400 text-lg sm:text-xl mt-1">Experience</p>
-            </div>
           </div>
+
+          
 
           <div className="flex flex-col items-center text-center flex-1 mx-auto h-full justify-center">
             <div className="relative w-full max-w-[400px] h-auto rounded-[20px] mb-6 overflow-hidden">
@@ -520,18 +521,20 @@ export default function TablaFranchisePage() {
           </div>
 
           {/* Video Section */}
-          <div className="rounded-xl overflow-hidden border border-gray-200 shadow-md">
-            <div className="relative w-full" style={{ paddingBottom: "56.25%" }}>
-              <iframe
-                src="https://player.vimeo.com/video/951267091?h=a3aa651a1a&autoplay=1&muted=1&loop=1&title=0&byline=0&portrait=0"
-                className="absolute top-0 left-0 w-full h-full"
-                frameBorder="0"
-                allow="autoplay; fullscreen; picture-in-picture"
-                allowFullScreen
-                title="Tabla Franchise Video"
-              />
-            </div>
-          </div>
+         <div className="rounded-xl overflow-hidden border border-gray-200 shadow-md">
+  <div className="relative w-full" style={{ paddingBottom: "56.25%" }}>
+    <iframe
+      src="https://www.youtube.com/embed/V3cKLFpBamI?si=DHfK0ilNCgI0nXji"
+      className="absolute top-0 left-0 w-full h-full"
+      frameBorder="0"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      allowFullScreen
+      title="Tabla Franchise Video"
+      referrerPolicy="strict-origin-when-cross-origin"
+    />
+  </div>
+</div>
+
         </div>
       </section>
 

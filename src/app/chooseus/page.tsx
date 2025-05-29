@@ -74,7 +74,7 @@ export default function Home() {
         </div>
 
         {/* Main Content */}
-        <div className="relative z-10 max-w-7xl w-full px-6 md:px-12 grid grid-cols-1 md:grid-cols-2 items-center gap-16 py-24">
+        <div className="relative z-10 max-w-7xl  w-full px-6 md:px-12 grid grid-cols-1 md:grid-cols-2 items-center gap-16 py-24">
           <div>
             <h1 className="text-4xl md:text-5xl font-extrabold text-white leading-tight">
               We&apos;re Here to Help <br />
@@ -101,7 +101,7 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="relative flex justify-center items-center">
+          <div className="relative flex justify-center hidden sm:block items-center">
             <div className="relative w-72 h-72 md:w-96 md:h-96 overflow-hidden shadow-2xl border-[6px] border-white/10">
               <Image
                 src="/shared/chooseus.webp"

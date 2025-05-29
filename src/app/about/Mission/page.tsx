@@ -44,12 +44,12 @@ export default function FranchisePage() {
   };
 
   return (
-    <div className="max-w-7xl mx-auto space-y-24 font-sans bg-gradient-to-b from-gray-50 to-gray-100">
+    <div className="max-w-full mx-auto space-y-24 font-sans bg-gradient-to-b from-gray-50 to-gray-100">
       {/* Hero Section */}
      <section
-  className="relative overflow-hidden py-16 px-6 md:py-24 md:px-12 bg-gray-700 shadow-lg text-gray-200 w-full min-h-screen flex items-center"
+  className="relative overflow-hidden py-16 px-6  w-full md:py-24 md:px-12 bg-gray-700 shadow-lg text-gray-200 w-full min-h-screen flex items-center"
   style={{
-    backgroundImage: "url('/FineDine/Crousel/01.webp')",
+    backgroundImage: "url('/FineDine/Tabla.webp')",
     backgroundRepeat: "no-repeat",
     backgroundPosition: "center",
     backgroundSize: "cover",
@@ -62,7 +62,7 @@ export default function FranchisePage() {
   <div className="absolute bottom-10 left-1/2 -translate-x-1/2 w-96 h-96 bg-gray-800 rounded-full opacity-20 blur-3xl pointer-events-none" />
 
   {/* Content Container */}
-  <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center gap-12 relative z-10 w-full">
+  <div className="max-w-7xl  mx-auto flex flex-col md:flex-row items-center gap-12 relative z-10 w-full">
     {/* Left Text Content */}
     <div className="flex-1 max-w-md space-y-6 text-center md:text-left">
       <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold leading-tight text-white">
@@ -92,7 +92,7 @@ export default function FranchisePage() {
 
       <p className="text-sm text-gray-400 mb-2">Recognized and Awarded by</p>
 
-      <div className="flex flex-wrap justify-center md:justify-start items-center gap-6">
+      <div className="flex  flex-wrap  justify-center md:justify-start items-center gap-6">
   {[
     "image-4.webp",
     "image-3.webp",
@@ -104,9 +104,9 @@ export default function FranchisePage() {
       key={i}
       src={`/shared/${img}`}
       alt={`Logo ${i + 1}`}
-      width={40}
+      width={60}
       height={20}
-      className="object-contain grayscale hover:grayscale-0 transition"
+      className="object-contain grayscale  hover:grayscale-0 transition"
     />
   ))}
 </div>

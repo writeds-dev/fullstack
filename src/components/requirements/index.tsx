@@ -82,7 +82,6 @@ export default function FinancialSteps() {
   return (
     <section className="relative py-10 bg-black overflow-hidden">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row md:space-x-8 space-y-10 md:space-y-0">
-        {/* Left - Steps */}
         <div className="md:w-1/2">
           <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white mb-8 leading-snug">
             Financial <span className="text-[#9F0712]">Requirements</span>
@@ -123,14 +122,14 @@ export default function FinancialSteps() {
             <div className="mt-4 text-gray-900 font-semibold text-lg text-center">
               Franchise
             </div>
-            <div className="flex items-center justify-center space-x-4 md:text-xl font-bold sm:text-sm text-gray-500 mt-1">
+            <div className="flex items-center justify-center space-x-4 text-md md:text-2xl   text-gray-500 mt-1">
               <span>Fast Casual</span>
               <span>|</span>
               <span>Fine Dining</span>
             </div>
 
             {/* Call to Action Button */}
-            <div className="mt-12 text-center px-4 sm:px-0">
+            <div className="mt-10 text-center px-4 sm:px-0">
               <a
                 href="#apply-now"
                 className="inline-block bg-red-700 hover:bg-red-800 hover:text-white text-white px-8 py-3 rounded-full text-base font-semibold shadow-lg transition-transform transform hover:scale-105"

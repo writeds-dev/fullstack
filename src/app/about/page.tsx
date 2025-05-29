@@ -25,7 +25,7 @@ export default function TablaFranchisePage() {
   return (
     <main className="bg-white text-black overflow-x-hidden">
       {/* Hero Section */}
-      <section className="relative bg-gradient-to-br from-[#0e0e0e] via-[#1a1a1a] to-[#111] text-white py-16 sm:py-20 md:py-24 lg:py-28 xl:py-32 overflow-hidden shadow-2xl">
+      <section className="relative bg-gradient-to-br from-[#0e0e0e] via-[#1a1a1a] min-h-[600px] max-w-full lg:min-h-[1000px] to-[#111] text-white py-16 sm:py-20 md:py-24 lg:py-28 xl:py-32 overflow-hidden shadow-2xl">
         <div className="absolute inset-0">
           <Image
             src="/About/orlando.webp"
@@ -54,7 +54,7 @@ export default function TablaFranchisePage() {
             </p>
             <a
               href="#founders"
-              className="inline-flex items-center gap-3 bg-[#7D0C0C] hover:bg-red-700 text-white px-4 py-2 sm:px-5 sm:py-3 rounded-full font-semibold transition-shadow shadow-lg text-sm sm:text-base"
+              className="inline-flex items-center gap-3 bg-[#7D0C0C] hover:bg-red-700 text-white px-4 py-2 sm:px-5 sm:py-3 rounded-full font-semibold transition-shadow shadow-lg text-lg sm:text-base"
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -295,16 +295,19 @@ export default function TablaFranchisePage() {
             Explore the story behind Tabla’s rise and commitment to authentic flavors.
           </p>
         </div>
-        <div className="w-full max-w-7xl mx-auto overflow-hidden shadow-xl border-t border-b border-blue-200 relative z-10">
-          <Image
-            src="/Investment/journey.png"
-            alt="Company timeline"
-            className="w-full max-h-[600px] object-contain mx-auto"
-            width={1400}
-            height={600}
-            priority={false}
-          />
-        </div>
+       <div
+               className="hidden md:block relative w-full overflow-hidden"
+               style={{ aspectRatio: "5 / 1" }}
+             >
+               <Image
+                 src="/Investment/journey.png"
+                 alt="Franchise timeline desktop"
+                 fill
+                 className="object-contain"
+                 priority
+                 sizes="100vw"
+               />
+             </div>
       </section>
 
       {/* Our Vision Section */}

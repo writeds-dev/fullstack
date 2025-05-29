@@ -6,7 +6,6 @@ export default function Awards() {
       id="awards"
       className="relative py-20 overflow-hidden bg-white bg-fixed w-full"
     >
-      {/* Heading container centered and limited width */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Heading with underline accent */}
         <h2 className="text-4xl md:text-5xl font-extrabold text-center text-gray-900 mb-16 leading-tight max-w-4xl mx-auto relative px-4">

@@ -5,9 +5,9 @@ export default function WhyChoose() {
   return (
     <section
       id="about"
-      className="relative py-20 bg-black via-black to-gray-900 overflow-hidden"
+      className="relative py-20 xl:min-h-[1000px] bg-black via-black to-gray-900 overflow-hidden"
     >
-      <div className="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 md:grid-cols-2 gap-16 items-center relative z-10">
+      <div className="max-w-7xl  mx-auto  px-6 md:px-12 grid grid-cols-1 md:grid-cols-2 gap-16 items-center relative z-10">
         {/* Left Image Section */}
         <div className="relative flex justify-center md:justify-start">
           <div className="relative  overflow-hidden shadow-2xl ring-4 ring-[#9F0712] ring-opacity-70">

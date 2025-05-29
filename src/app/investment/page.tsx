@@ -147,7 +147,7 @@ export default function FranchiseDetails() {
 
   return (
     <div className="font-sans text-gray-800 overflow-x-hidden">
- <section className="relative bg-black text-white py-10  px-4 sm:px-5 md:px-16 lg:px-24 xl:px-32  xl:py-20 lg:text-12xl overflow-hidden min-h-[600px] md:min-h-[700px] lg:min-h-[800px] xl:min-h-[1000px] max-w-full">
+ <section className="relative bg-black text-white py-10  px-4 sm:px-5 md:px-16 lg:px-24 xl:px-32  xl:py-20 lg:text-12xl overflow-hidden min-h-[600px] md:min-h-[500px] lg:min-h-[800px] xl:min-h-[1000px] max-w-full">
   <div className="absolute inset-0 bg-black opacity-30">
     <Image
       src="/shared/aboutus03.webp"

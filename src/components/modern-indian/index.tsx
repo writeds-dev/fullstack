@@ -90,11 +90,21 @@ export default function ModernIndian() {
                 className="mx-auto"
               />
             </div>
-            <div className="bg-white rounded-lg shadow-md p-8 w-full max-w-xs">
-              <h3 className="font-semibold text-[#035131] text-xl mb-5 border-b-2 border-black pb-2">
+            <div
+              className="
+                bg-white bg-opacity-60 backdrop-blur-md
+                rounded-[30px] shadow-2xl
+                p-10 md:p-12
+                w-full max-w-xs
+                border border-gray-200
+                transition-transform duration-300 ease-in-out
+                hover:scale-[1.05] hover:shadow-3xl
+              "
+            >
+              <h3 className="font-semibold text-[#035131] text-2xl mb-6 border-b-4 border-black pb-3">
                 Our Focus
               </h3>
-              <ul className="list-disc list-outside space-y-4 text-gray-700 text-base pl-5">
+              <ul className="list-disc list-outside space-y-4 text-gray-800 text-lg pl-6">
                 <li>Authentic & Fresh</li>
                 <li>Consistent & Reliable</li>
                 <li>Value for Money</li>
@@ -105,7 +115,7 @@ export default function ModernIndian() {
 
           {/* Center Image */}
           <div className="flex justify-center flex-shrink-0">
-            <div className="w-[280px] h-[280px] rounded-xl shadow-lg overflow-hidden">
+            <div className="w-[280px] h-[280px] rounded-[30px] shadow-2xl overflow-hidden">
               <Image
                 src="/Contact/customer.webp"
                 alt="Fine Dine"
@@ -128,11 +138,21 @@ export default function ModernIndian() {
                 className="mx-auto"
               />
             </div>
-            <div className="bg-white rounded-lg shadow-md p-8 w-full max-w-xs">
-              <h3 className="font-semibold text-[#035131] text-xl mb-5 border-b-2 border-black pb-2">
+            <div
+              className="
+                bg-white bg-opacity-60 backdrop-blur-md
+                rounded-[30px] shadow-2xl
+                p-10 md:p-12
+                w-full max-w-xs
+                border border-gray-200
+                transition-transform duration-300 ease-in-out
+                hover:scale-[1.05] hover:shadow-3xl
+              "
+            >
+              <h3 className="font-semibold text-[#035131] text-2xl mb-6 border-b-4 border-black pb-3">
                 Core Values
               </h3>
-              <ul className="grid grid-cols-2 gap-x-8 gap-y-2 text-gray-700 text-base list-disc list-outside">
+              <ul className="grid grid-cols-2 gap-x-8 gap-y-2 text-gray-800 text-lg list-disc list-outside pl-6">
                 {[
                   "Guest Friendly",
                   "Integrity",
@@ -156,7 +176,7 @@ export default function ModernIndian() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12 max-w-5xl mx-auto items-center">
           {/* Left Image */}
           <div className="flex justify-center flex-shrink-0">
-            <div className="w-[280px] h-[280px] rounded-xl shadow-lg overflow-hidden">
+            <div className="w-[280px] h-[280px] rounded-[30px] shadow-2xl overflow-hidden">
               <Image
                 src="/Contact/plate.webp"
                 alt="Fine Dine Image"
@@ -179,7 +199,17 @@ export default function ModernIndian() {
                 className="mx-auto"
               />
             </div>
-            <div className="bg-white rounded-lg shadow-md p-8 w-full">
+            <div
+              className="
+                bg-white bg-opacity-60 backdrop-blur-md
+                rounded-[30px] shadow-2xl
+                p-10
+                w-full
+                border border-gray-200
+                transition-transform duration-300 ease-in-out
+                hover:scale-[1.05] hover:shadow-3xl
+              "
+            >
               <h3 className="font-bold text-[#035131] text-2xl mb-5 border-b-4 border-black pb-3">
                 Mission
               </h3>
@@ -192,7 +222,7 @@ export default function ModernIndian() {
 
           {/* Right Image */}
           <div className="flex justify-center flex-shrink-0">
-            <div className="w-[280px] h-[280px] rounded-xl shadow-lg overflow-hidden">
+            <div className="w-[280px] h-[280px] rounded-[30px] shadow-2xl overflow-hidden">
               <Image
                 src="/Contact/lemon.webp"
                 alt="Fine Dine"

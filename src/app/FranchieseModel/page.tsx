@@ -87,7 +87,7 @@ export default function FineDiningPage() {
       >
         <div className="absolute inset-0 bg-black/60" />
         <div className="relative z-10 h-full container mx-auto px-4 sm:px-8 md:px-16 grid md:grid-cols-12 items-center gap-16">
-          <div className="md:col-span-6 space-y-6">
+          <div className="md:col-span-6 backdrop-blur-sm p-5 space-y-6">
             <h1
               className="mx-auto max-w-3xl text-center md:text-left text-5xl font-extrabold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 via-yellow-500 to-yellow-600 drop-shadow-lg"
               style={{ fontFamily: "'Playfair Display', serif" }}
@@ -149,15 +149,16 @@ export default function FineDiningPage() {
       </section>
 
       <section
-        className="relative text-gray-900 py-24 px-6 md:px-20 overflow-hidden bg-cover bg-center"
-        style={{ backgroundImage: "url('/shared/leafe.webp')" }}
+        className="relative text-gray-900 py-24 px-6 md:px-20 bg-black overflow-hidden bg-cover bg-center"
+        style={{ backgroundImage: "url('/shared/leafe.webp')",
+         }}
         aria-label="Our True Beliefs"
       >
         <div className="relative max-w-7xl mx-auto grid md:grid-cols-2 items-center gap-16 z-10">
           <div className="space-y-10 flex flex-col">
             <h2 className="text-5xl font-serif font-semibold text-white leading-tight">
               What Tabla Franchise{' '}
-              <span className="italic bg-white p-3 text-[#7D0C0C] mt-2"> Believes in...</span>
+              <span className="italic bg-white p-3 text-[#7D0C0C] mt-3"> Believes in...</span>
             </h2>
           </div>
           <div className="grid gap-6">
@@ -259,7 +260,7 @@ export default function FineDiningPage() {
         className="relative bg-cover bg-center bg-no-repeat py-24 px-6 md:px-16"
         style={{
           backgroundImage:
-            "url('https://images.unsplash.com/photo-1723744910476-19987e2bc32c?w=600&auto=format&fit=crop&q=60')",
+            "url('/FineDine/cocktail.webp')",
         }}
         aria-label="Call to action section"
       >
