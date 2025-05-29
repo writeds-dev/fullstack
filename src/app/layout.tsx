@@ -3,7 +3,7 @@ import "@/app/globals.scss";
 import Layout from "@/components/shared/layout";
 import PixelScripts from "@/components/pixelScripts";
 import { PostHogProvider } from "@/components/PostHogProvider";
-import Image from "next/image";
+import Script from "next/script";
 import { Poppins } from "next/font/google";
 
 const poppins = Poppins({
@@ -40,7 +40,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           content="Own a Tabla Indian Restaurant Franchise in USA. Explore the best food franchise opportunities with a proven brand. Buy a franchise & start your success today!"
         />
         <meta property="og:image" content="/default-og-image.jpg" />
-        {/* <meta property="og:url" content="https://winterpark.tablacuisine.com/" /> */}
 
         {/* Twitter Card Meta Tags */}
         <meta name="twitter:card" content="summary_large_image" />
@@ -59,25 +58,26 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
         <link rel="canonical" href="https://www.tablafranchise.com" />
 
-        {/* Meta Pixel Base Code */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              !function(f,b,e,v,n,t,s)
-              {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-              n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-              if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-              n.queue=[];t=b.createElement(e);t.async=!0;
-              t.src=v;s=b.getElementsByTagName(e)[0];
-              s.parentNode.insertBefore(t,s)}(window, document,'script',
-              'https://connect.facebook.net/en_US/fbevents.js');
-              fbq('init', '1381085842889541');
-              fbq('track', 'PageView');
-            `,
-          }}
-        />
+        {/* Meta Pixel Base Code - Using next/script */}
+        <Script id="fb-pixel-base" strategy="afterInteractive">
+          {`
+            !function(f,b,e,v,n,t,s)
+            {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+            n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+            if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+            n.queue=[];t=b.createElement(e);t.async=!0;
+            t.src=v;s=b.getElementsByTagName(e)[0];
+            s.parentNode.insertBefore(t,s)}(window, document,'script',
+            'https://connect.facebook.net/en_US/fbevents.js');
+            fbq('init', '1381085842889541');
+            fbq('track', 'PageView');
+          `}
+        </Script>
+
+        {/* Meta Pixel NoScript Fallback */}
         <noscript>
-          <Image
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
             height={1}
             width={1}
             style={{ display: "none" }}
@@ -86,20 +86,24 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           />
         </noscript>
 
-        {/* Google Analytics */}
-        <script async src="https://www.googletagmanager.com/gtag/js?id=G-3WH3RV9Q65"></script>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              window.dataLayer = window.dataLayer || [];
-              function gtag(){dataLayer.push(arguments);}
-              gtag('js', new Date());
-              gtag('config', 'G-3WH3RV9Q65');
-            `,
-          }}
+        {/* Google Analytics - Using next/script */}
+        <Script
+          strategy="afterInteractive"
+          src="https://www.googletagmanager.com/gtag/js?id=G-3WH3RV9Q65"
         />
+        <Script id="google-analytics" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-3WH3RV9Q65');
+          `}
+        </Script>
       </head>
-      <body className="font-sans" style={{ fontFamily: "var(--font-poppins), sans-serif" }}>
+      <body
+        className="font-sans"
+        style={{ fontFamily: "var(--font-poppins), sans-serif" }}
+      >
         <PixelScripts />
         <PostHogProvider>
           <Layout>{children}</Layout>
