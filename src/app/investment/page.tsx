@@ -239,7 +239,7 @@ export default function FranchiseDetails() {
       {/* Image Container */}
       <div className="w-full md:w-1/2 rounded-2xl overflow-hidden shadow-xl border border-yellow-300 transition-transform duration-300 hover:scale-105">
         <Image
-          src="/Investment/fastcasual.jpg"
+          src="/Investment/fastcasual.webp"
           alt="Fast Casual"
           width={800}
           height={450}
