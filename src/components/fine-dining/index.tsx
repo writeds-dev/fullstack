@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-
+import Image from "next/image";
 
 export default function AboutSection() {
   return (
@@ -20,22 +20,31 @@ export default function AboutSection() {
       {/* Main Content */}
       <div className="flex flex-col md:flex-row gap-8">
         {/* Left Big Image */}
-        <div className="flex-shrink-0 rounded-xl overflow-hidden md:w-[360px]">
-          <img
+        <div className="flex-shrink-0 rounded-xl overflow-hidden md:w-[360px] relative h-[360px]">
+          <Image
             src="/FineDine/Crousel/03.webp"
             alt="fine dine"
-            className="w-full h-full object-cover"
+            fill
+            className="object-cover rounded-xl"
+            priority
           />
         </div>
 
         {/* Right Content */}
         <div className="flex flex-col flex-grow gap-6">
           <div className="relative bg-[#AAC138] rounded-xl p-8 text-white flex flex-col justify-between overflow-hidden">
-            <img
-              src="/FineDine/Knife.webp"
-              alt="Knife background"
+            <div
               className="absolute top-1/2 right-4 w-48 h-48 opacity-80 -translate-y-1/2 pointer-events-none select-none"
-            />
+              style={{ position: 'absolute' }}
+            >
+              <Image
+                src="/FineDine/Knife.webp"
+                alt="Knife background"
+                fill
+                className="object-contain"
+                priority
+              />
+            </div>
 
             {/* Content */}
             <h2 className="relative text-xl mb-4">
@@ -61,21 +70,15 @@ export default function AboutSection() {
 
           {/* Small Images */}
           <div className="flex gap-4">
-            <img
-              src="/FineDine/05.webp"
-              alt="Chopping vegetables"
-              className="w-1/3 rounded-xl object-cover"
-            />
-            <img
-              src="/FineDine/03.webp"
-              alt="Chef plating food"
-              className="w-1/3 rounded-xl object-cover"
-            />
-            <img
-              src="/FineDine/04.webp"
-              alt="Plated dish"
-              className="w-1/3 rounded-xl object-cover"
-            />
+            {[
+              { src: "/FineDine/05.webp", alt: "Chopping vegetables" },
+              { src: "/FineDine/03.webp", alt: "Chef plating food" },
+              { src: "/FineDine/04.webp", alt: "Plated dish" },
+            ].map(({ src, alt }) => (
+              <div key={src} className="w-1/3 relative h-[200px] rounded-xl overflow-hidden">
+                <Image src={src} alt={alt} fill className="object-cover" />
+              </div>
+            ))}
           </div>
         </div>
       </div>

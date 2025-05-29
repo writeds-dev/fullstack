@@ -24,12 +24,8 @@ const nextConfig: NextConfig = {
         protocol: 'https',
         hostname: 'api.tablacuisine.com',
       },
-      {
-        protocol: 'https',
-        hostname: 'img.freepik.com', 
-      },
     ],
-    domains: ['images.unsplash.com', 'plus.unsplash.com'],
+   
   },
   async rewrites() {
     return [

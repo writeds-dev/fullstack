@@ -49,7 +49,7 @@ export default function HeroBanner() {
               </a>
             </p>
 
-            <h2 className="mt-14 text-2xl sm:text-3xl md:text-4xl leading-tight font-extrabold font-poppins tracking-wide uppercase text-white border-b-4 border-black-400 pb-3">
+            <h2 className="mt-14 text-2xl sm:text-3xl md:text-3xl leading-tight font-extrabold font-poppins tracking-wide uppercase text-white border-b-4 border-black-400 pb-3">
               Recognized and Awarded by
             </h2>
 
