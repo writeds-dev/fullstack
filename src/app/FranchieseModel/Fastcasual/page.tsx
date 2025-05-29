@@ -222,9 +222,7 @@ export default function TablaFranchisePage() {
       {/* Fast Casual Features Section */}
       <section
         aria-labelledby="fast-casual-heading"
-        className="px-4 sm:px-6 lg:px-20 py-16 sm:py-20 bg-center bg-no-repeat bg-contain"
-        style={{ backgroundImage: "url('/shared/gold-border.png')" }}
-      >
+        className="px-4 sm:px-6 lg:px-20 py-16 sm:py-20 bg-center bg-no-repeat bg-contain">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 bg-white/80 backdrop-blur-md rounded-3xl p-6 sm:p-10 shadow-2xl">
           <aside
             className="lg:sticky top-20 h-fit bg-gradient-to-br from-white to-[#F0FDF9] text-[#134E4A] rounded-3xl p-6 shadow-xl border border-[#D1F0E9] flex flex-col gap-6 w-full max-w-md"
@@ -294,7 +292,7 @@ export default function TablaFranchisePage() {
                   loading="lazy"
                   sizes="(max-width: 640px) 100vw, 600px"
                   placeholder="blur"
-                  blurDataURL="/shared/blur-placeholder.png"
+                  blurDataURL="/shared/place.jpg"
                 />
                 <div className="p-4 sm:p-6">
                   <h3 className="relative text-xl font-extrabold text-[#7D0C0C] mb-1 tracking-tight">
@@ -397,7 +395,7 @@ export default function TablaFranchisePage() {
 
         <button
           aria-label="Scroll to top"
-          className="fixed bottom-4 right-4 w-10 h-10 bg-orange-500 text-white rounded-md flex items-center justify-center hover:bg-orange-600 transition"
+          className="fixed bottom-4 right-4 w-10 h-10 bg-red-500 text-white rounded-md flex items-center justify-center hover:bg-orange-600 transition"
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
         >
           ↑
@@ -459,7 +457,7 @@ export default function TablaFranchisePage() {
           <div className="relative z-10 w-72 h-72 md:w-[400px] md:h-[400px] rounded-full border border-orange-300 overflow-hidden">
             <Image
               src="/FastCasual/okok.webp"
-              alt="Crab and seafood"
+              alt="fast casaual"
               className="object-cover w-full h-full p-1"
               priority
               width={300}
