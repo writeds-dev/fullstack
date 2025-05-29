@@ -147,7 +147,7 @@ export default function FranchiseDetails() {
 
   return (
     <div className="font-sans text-gray-800 overflow-x-hidden">
-    <section className="relative bg-black text-white py-10 px-4 sm:px-5 md:px-16 lg:px-24 xl:px-32 overflow-hidden min-h-[500px] md:min-h-[700px] max-w-full">
+ <section className="relative bg-black text-white py-10  px-4 sm:px-5 md:px-16 lg:px-24 xl:px-32  xl:py-20 lg:text-12xl overflow-hidden min-h-[600px] md:min-h-[700px] lg:min-h-[800px] xl:min-h-[1000px] max-w-full">
   <div className="absolute inset-0 bg-black opacity-30">
     <Image
       src="/shared/aboutus03.webp"
@@ -200,28 +200,29 @@ export default function FranchiseDetails() {
     </div>
 
     {/* Card with rotating heading */}
-   <div className="relative group perspective-1000 max-w-xs hidden sm:block sm:max-w-sm mx-auto md:mx-0 w-full px-4 sm:px-0">
-  <div
-    className="
-      bg-white text-[#892430]
-      rounded-2xl shadow-xl
-      border border-orange-200
-      backdrop-blur-sm cursor-pointer
-      text-center
-      p-6 sm:p-8
-      relative
-      md:absolute md:-bottom-12 md:left-1/2 md:-translate-x-1/2
-      w-full sm:w-72
-    "
-    style={{ transformStyle: 'preserve-3d' }}
-  >
-    <h4 className="font-bold text-lg sm:text-xl mb-2">{headings[index].title}</h4>
-    <p className="text-sm sm:text-base opacity-80">{headings[index].subtitle}</p>
-  </div>
-</div>
+    <div className="relative group perspective-1000 max-w-xs hidden sm:block sm:max-w-sm mx-auto md:mx-0 w-full px-4 sm:px-0">
+      <div
+        className="
+          bg-white text-[#892430]
+          rounded-2xl shadow-xl
+          border border-orange-200
+          backdrop-blur-sm cursor-pointer
+          text-center
+          p-6 sm:p-8
+          relative
+          md:absolute md:-bottom-12 md:left-1/2 md:-translate-x-1/2
+          w-full sm:w-72
+        "
+        style={{ transformStyle: 'preserve-3d' }}
+      >
+        <h4 className="font-bold text-lg sm:text-xl mb-2">{headings[index].title}</h4>
+        <p className="text-sm sm:text-base opacity-80">{headings[index].subtitle}</p>
+      </div>
+    </div>
 
   </div>
 </section>
+
 
 
       {/* Investment Breakdown */}
@@ -404,7 +405,7 @@ export default function FranchiseDetails() {
 
 
       {/* Call To Action */}
-      <section className="relative bg-black text-white py-12 overflow-hidden px-4 sm:px-8 md:px-16 max-w-3xl mx-auto text-center max-w-full px-2">
+      <section className="relative bg-black text-white md:min-h-[400px] md:pt-20 py-12 overflow-hidden px-4 sm:px-8 md:px-16 max-w-3xl mx-auto text-center max-w-full px-2">
         <div className="absolute inset-0">
           <Image
             src="/Investment/tabla.webp"
