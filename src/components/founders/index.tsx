@@ -107,18 +107,6 @@ export default function Founders() {
                   University, Nora combines her technical expertise with a deep passion
                   for the culinary arts.
                 </p>
-                <div className="flex justify-center mt-4">
-                  <div className="relative w-[168px] h-[20px]">
-                    <Image
-                      src="/Contact/border.png"
-                      alt=""
-                      aria-hidden="true"
-                      role="presentation"
-                      fill
-                      style={{ objectFit: "contain" }}
-                    />
-                  </div>
-                </div>
               </aside>
             </div>
           </div>
