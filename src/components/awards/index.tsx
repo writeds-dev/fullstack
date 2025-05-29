@@ -5,11 +5,6 @@ export default function Awards() {
     <section
       id="awards"
       className="relative py-20 overflow-hidden bg-white bg-fixed"
-      style={{
-        backgroundImage: "url('/shared/subtle-texture.png')",
-        backgroundRepeat: "repeat",
-        backgroundSize: "auto",
-      }}
     >
       <div className="container mx-auto max-w-7xl px-4 sm:px-6">
         {/* Heading with underline accent */}

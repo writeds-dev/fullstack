@@ -7,17 +7,6 @@ export default function WhyChoose() {
       id="about"
       className="relative py-20 bg-black via-black to-gray-900 overflow-hidden"
     >
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 pointer-events-none select-none z-0">
-        <Image
-          src="/shared/lines.webp"
-          alt=""
-          width={150}
-          height={150}
-          className="opacity-15"
-          priority
-        />
-      </div>
-
       <div className="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 md:grid-cols-2 gap-16 items-center relative z-10">
         {/* Left Image Section */}
         <div className="relative flex justify-center md:justify-start">

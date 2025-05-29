@@ -71,9 +71,9 @@ export default function AboutSection() {
           {/* Small Images */}
           <div className="flex gap-4">
             {[
-              { src: "/FineDine/05.webp", alt: "Chopping vegetables" },
-              { src: "/FineDine/03.webp", alt: "Chef plating food" },
-              { src: "/FineDine/04.webp", alt: "Plated dish" },
+              { src: "/FineDine/05.webp", alt: "fine dine dish1" },
+              { src: "/FineDine/03.webp", alt: "fine dine dish2" },
+              { src: "/FineDine/04.webp", alt: "fine dine dish3" },
             ].map(({ src, alt }) => (
               <div key={src} className="w-1/3 relative h-[200px] rounded-xl overflow-hidden">
                 <Image src={src} alt={alt} fill className="object-cover" />

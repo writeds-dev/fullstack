@@ -39,27 +39,6 @@ export default function Join() {
 
   return (
     <div id="join-us" className="why-choose bg-red-800 relative py-8">
-      <Image
-        width={200}
-        height={200}
-        src="/shared/spoon.webp"
-        className="orange-img orange-three"
-        alt=""
-      />
-      <Image
-        width={300}
-        height={300}
-        src="/shared/onion.webp"
-        className="orange-img orange-four"
-        alt=""
-      />
-      <Image
-        width={100}
-        height={100}
-        src="/shared/green-leaf.webp"
-        className="orange-img orange-two"
-        alt=""
-      />
       <div className="max-w-6xl mx-auto p-8 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
         <div className="relative w-full max-w-3xl mx-auto">
           <Image

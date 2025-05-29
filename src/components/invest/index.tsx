@@ -5,15 +5,7 @@ import Image from "next/image";
 export default function Invest() {
   return (
     <div className="invest relative py-12 bg-green-900 overflow-hidden">
-     
-      <Image
-        width={250}
-        height={250}
-        src="/shared/onion.webp"
-        alt="Decorative onion"
-        className="onion-img absolute top-4 left-4 opacity-50 pointer-events-none select-none"
-      />
-
+    
       <div className="max-w-6xl mx-auto px-6 md:px-8 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
         {/* Left Section */}
         <div className="space-y-6">

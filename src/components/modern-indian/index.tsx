@@ -10,7 +10,7 @@ export default function ModernIndian() {
       <section className="relative flex flex-col md:flex-row items-center justify-center gap-10 px-6 md:px-20 py-20 max-w-[1200px] mx-auto overflow-hidden">
         <div
           className="absolute inset-0 bg-center bg-no-repeat bg-cover pointer-events-none z-1 opacity-30"
-          style={{ backgroundImage: "url('/shared/green2.png')" }}
+          style={{ backgroundImage: "url('/shared/green2.webp')" }}
         >
           <div className="absolute inset-0 bg-white/20"></div>
         </div>

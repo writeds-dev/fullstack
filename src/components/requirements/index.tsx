@@ -59,7 +59,7 @@ const steps = [
   },
   {
     iconBg: "bg-red-400",
-    icon: SunIcon, // same icon but different background, if intentional
+    icon: SunIcon,
     title: "Initial Franchise Fees",
     description: "$36K for Fast Casual\n$45K for Fine Dining",
   },
