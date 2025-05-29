@@ -81,14 +81,14 @@ const steps = [
 export default function FinancialSteps() {
   return (
     <section className="relative py-10 bg-black overflow-hidden">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row md:space-x-8">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row md:space-x-8 space-y-10 md:space-y-0">
         {/* Left - Steps */}
         <div className="md:w-1/2">
           <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white mb-8 leading-snug">
             Financial <span className="text-[#9F0712]">Requirements</span>
           </h1>
 
-          <div className="space-y-6">
+          <div className="space-y-8">
             {steps.map(({ iconBg, icon, title, description }, i) => (
               <div key={i} className="flex items-start space-x-4">
                 <div
@@ -97,8 +97,8 @@ export default function FinancialSteps() {
                   {icon}
                 </div>
                 <div>
-                  <h3 className="font-semibold text-lg text-gray-300">{title}</h3>
-                  <p className="text-gray-500 whitespace-pre-line mt-1 text-sm">
+                  <h3 className="font-semibold text-lg sm:text-xl text-gray-300">{title}</h3>
+                  <p className="text-gray-400 whitespace-pre-line mt-1 text-sm sm:text-base leading-relaxed">
                     {description}
                   </p>
                 </div>
@@ -108,8 +108,8 @@ export default function FinancialSteps() {
         </div>
 
         {/* Right - Card */}
-        <div className="md:w-1/2 mt-8 md:mt-0 relative flex justify-center px-2 sm:px-0">
-          <div className="bg-white rounded-2xl shadow-xl p-4 max-w-sm w-full mx-auto relative financial-card">
+        <div className="md:w-1/2 mt-8 md:mt-0 flex justify-center px-2 sm:px-0">
+          <div className="bg-white rounded-2xl shadow-xl p-6 max-w-sm w-full mx-auto relative financial-card">
             <div className="rounded-xl overflow-hidden h-48">
               <Image
                 src="/Contact/tree.webp"
@@ -120,16 +120,13 @@ export default function FinancialSteps() {
                 priority
               />
             </div>
-            <div className="mt-3 text-gray-900 font-semibold text-base text-center">
+            <div className="mt-4 text-gray-900 font-semibold text-lg text-center">
               Franchise
             </div>
-            <div className="flex items-center justify-center space-x-3 text-xs text-gray-500 mt-1">
+            <div className="flex items-center justify-center space-x-4 md:text-xl font-bold sm:text-sm text-gray-500 mt-1">
               <span>Fast Casual</span>
               <span>|</span>
               <span>Fine Dining</span>
-            </div>
-            <div className="flex justify-center space-x-4 mt-4 text-gray-400">
-              {/* Icons here if needed */}
             </div>
 
             {/* Call to Action Button */}

@@ -20,8 +20,8 @@ export default async function Home() {
       <About />
       <WhyChoose />
       <Invest />
-      <ModernIndian />
       <FineDining />
+      <ModernIndian />
       <Awards />
       <Steps />
       <Join />
