@@ -10,29 +10,12 @@ interface Marker {
   label: string;
 }
 
-interface StateOverlay {
-  id: number;
-  top: string;
-  left: string;
-  width: string;
-  height: string;
-}
-
 export default function Join() {
   const markers: Marker[] = [
     { id: 1, top: "65%", left: "45%", label: "Location 1: FORT WORTH" },
     { id: 2, top: "45%", left: "62%", label: "Location 2: Schaumberg" },
     { id: 5, top: "70%", left: "78%", label: "Location 5: WinterPark, Ovideo, LakeNona, Orlando Cafe" },
   ];
-
-  const stateOverlays: StateOverlay[] = [
-    { id: 1, top: "37%", left: "53%", width: "8%", height: "20%" }, 
-    { id: 2, top: "75%", left: "63%", width: "15%", height: "18%" }, 
-    { id: 3, top: "82%", left: "42%", width: "12%", height: "18%" }, 
-    { id: 4, top: "30%", left: "80%", width: "8%", height: "15%" },  
-    { id: 5, top: "15%", left: "91%", width: "6%", height: "12%" }, 
-  ];
-
   const [hovered, setHovered] = useState<number | null>(null);
 
   return (
@@ -52,8 +35,6 @@ export default function Join() {
             className="w-full h-auto rounded-lg shadow-lg"
             priority
           />
-
-          {/* Markers */}
           {markers.map(({ id, top, left, label }) => (
             <button
               key={id}

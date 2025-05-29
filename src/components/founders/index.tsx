@@ -32,7 +32,6 @@ export default function Founders() {
           aria-labelledby="founder-anshu-name"
           className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center"
         >
-          {/* Image with overlay */}
           <figure className="relative rounded-lg overflow-hidden shadow-lg max-w-lg mx-auto md:mx-0 w-full">
             <Image
               width={600}
@@ -79,11 +78,11 @@ export default function Founders() {
               aria-label="About Anshu Jain&apos;s business growth"
             >
               <p className={`${paragraphClasses} italic`}>
-                “What started as a single restaurant in 2008 has grown into a franchise
+                What started as a single restaurant in 2008 has grown into a franchise
                 in his able hands. Anshu leads the national roll-out of Tabla today,
                 attempting to extend the richness of Indian flavors to communities
                 around the U.S., supporting the success and growth of franchisees
-                through work alongside them.”
+                through work alongside them.
               </p>
             </aside>
           </div>
@@ -99,9 +98,9 @@ export default function Founders() {
             <p
               id="founder-nora-name"
               className={paragraphClasses}
-              aria-label="About Nora Jain's role and background"
+              aria-label="About Nora Jain&apos;s role and background"
             >
-              <strong>Nora Jain</strong> is the Co-Founder and COO of Gourmet Chefs, LLC and Tabla Franchise LLC., and the visionary behind the Tabla Restaurant Brand. With a Master's degree in Structural Engineering from Arizona State University, Nora combines her technical expertise with a deep passion for the culinary arts.
+              <strong>Nora Jain</strong> is the Co-Founder and COO of Gourmet Chefs, LLC and Tabla Franchise LLC., and the visionary behind the Tabla Restaurant Brand. With a Master&apos;s degree in Structural Engineering from Arizona State University, Nora combines her technical expertise with a deep passion for the culinary arts.
             </p>
           </div>
 
