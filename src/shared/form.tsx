@@ -167,7 +167,7 @@ export default function Form() {
 
   return (
     <div
-      className="form-area min text-black py-10 mt-20 px-5"
+      className="form-area min text-black"
       style={{ maxWidth: "100%", overflowX: "hidden" }}
     >
       <LocalizationProvider dateAdapter={AdapterDayjs}>
@@ -188,11 +188,12 @@ export default function Form() {
             color: "black",
           }}
         >
+          <div>
           <h2
             style={{
               color: "#9B1B1B",
               fontWeight: "700",
-              fontSize: "18px",
+              fontSize: "25px",
               textTransform: "uppercase",
               textAlign: "center",
               letterSpacing: "0.08em",
@@ -210,6 +211,7 @@ export default function Form() {
               borderRadius: 1,
             }}
           ></div>
+          </div>
 
           {/* Responsive two-column grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
