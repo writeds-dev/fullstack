@@ -21,31 +21,32 @@ export default function AboutSection() {
       <div className="flex flex-col md:flex-row gap-8">
         {/* Left Big Image */}
         <div className="flex-shrink-0 rounded-xl overflow-hidden md:w-[360px] relative h-[360px]">
-          <Image
-            src="/FineDine/Crousel/03.webp"
-            alt="fine dine"
-            fill
-            className="object-cover rounded-xl"
-            priority
-          />
-        </div>
+  <Image
+    src="/FineDine/Crousel/03.webp"
+    alt="fine dine"
+    width={360}
+    height={360}
+    className="object-cover rounded-xl"
+    priority
+  />
+</div>
 
-        {/* Right Content */}
-        <div className="flex flex-col flex-grow gap-6">
-          <div className="relative bg-[#AAC138] rounded-xl p-8 text-white flex flex-col justify-between overflow-hidden">
-            <div
-              className="absolute top-1/2 right-4 w-48 h-48 opacity-80 -translate-y-1/2 pointer-events-none select-none"
-              style={{ position: 'absolute' }}
-            >
-              <Image
-                src="/FineDine/Knife.webp"
-                alt="Knife background"
-                fill
-                className="object-contain"
-                priority
-              />
-            </div>
-
+{/* Right Content */}
+<div className="flex flex-col flex-grow gap-6">
+  <div className="relative bg-[#AAC138] rounded-xl p-8 text-white flex flex-col justify-between overflow-hidden">
+    <div
+      className="absolute top-1/2 right-4 opacity-80 -translate-y-1/2 pointer-events-none select-none"
+      style={{ width: 192, height: 192, position: 'absolute' }}
+    >
+      <Image
+        src="/FineDine/Knife.webp"
+        alt="Knife background"
+        width={192}
+        height={192}
+        className="object-contain"
+        priority
+      />
+    </div>
             {/* Content */}
             <h2 className="relative text-xl mb-4">
               As a part of our pre-opening support, we provide onboarding and training to prepare you to open.

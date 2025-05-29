@@ -4,20 +4,7 @@ import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { useEffect, useState } from 'react';
 import {
-  Home,
-  Sofa,
-  Package,
-  PartyPopper,
-  DollarSign,
-  Flag,
-  Monitor,
-  UserCheck,
-  FileText,
-  Star,
-  Wine,
-  Megaphone,
-  MapPin,
-  Cpu,
+  Home, Sofa, Package, PartyPopper, DollarSign, Flag, Monitor, UserCheck, FileText, Star, Wine, Megaphone, MapPin, Cpu,
 } from 'lucide-react';
 
 function InfoItem({ icon, label, value }: { icon: React.ReactNode; label: string; value: string }) {
@@ -142,6 +129,7 @@ const headings = [
   { title: 'Lead the Table', subtitle: 'Franchise with Tabla' },
 ];
 
+
 export default function FranchiseDetails() {
   const [index, setIndex] = useState(0);
   const router = useRouter();
@@ -158,8 +146,8 @@ export default function FranchiseDetails() {
   }, []);
 
   return (
-    <div className="font-sans text-gray-800">
-      <section className="relative text-white py-32 px-6 md:px-20 overflow-hidden bg-black">
+    <div className="font-sans text-gray-800 overflow-x-hidden"> {/* Prevent horizontal scroll */}
+      <section className="relative text-white py-20 px-4 sm:px-8 md:px-16 lg:px-20 overflow-hidden bg-black min-h-[500px] md:min-h-[700px] max-w-full">
         <div className="absolute inset-0 bg-black opacity-30">
           <Image
             src="/shared/aboutus03.webp"
@@ -167,42 +155,39 @@ export default function FranchiseDetails() {
             fill
             className="object-cover object-center opacity-60"
             priority
+            sizes="(max-width: 768px) 100vw, 50vw"
           />
           <div className="absolute inset-0" />
           <div className="absolute inset-0 bg-pattern opacity-10" />
         </div>
-        <div className="relative z-10 max-w-7xl mx-auto grid md:grid-cols-2 items-center gap-16">
-          <div className="space-y-8 text-center md:text-left">
-            <h1 className="text-4xl lg:text-5xl font-extrabold font-serif leading-tight drop-shadow-[0_2px_8px_rgba(0,0,0,0.5)]">
+        <div className="relative z-10 max-w-7xl mx-auto grid md:grid-cols-2 items-center gap-10 md:gap-16 max-w-full px-2">
+          <div className="space-y-6 md:space-y-8 text-center md:text-left">
+            <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold font-serif leading-tight drop-shadow-lg">
               <span
                 className="
                   bg-gradient-to-r from-yellow-400 via-yellow-300 to-yellow-600
                   bg-clip-text text-transparent
-                  font-bold p-2
+                  font-bold px-1 sm:px-2
                   drop-shadow-md
                   tracking-wide
                   select-none
-                  text-lg md:text-5xl
                   font-sans
                 "
               >
                 Tabla Franchise
               </span>
-
               <br />
               A Chance to be a Part of Tabla’s Legacy!
             </h1>
-            <p className="text-lg leading-relaxed opacity-95 font-light drop-shadow-[0_1px_3px_rgba(0,0,0,0.3)]">
+            <p className="text-sm sm:text-base leading-relaxed opacity-95 font-light drop-shadow-sm max-w-full sm:max-w-md mx-auto md:mx-0">
               Join a brand that blends tradition, innovation, and community. Choose your option - A cozy Fast Casual place or an elegant Fine Dining experience.
             </p>
             <button
               onClick={goToForm}
-              className="relative inline-flex items-center justify-center px-12 py-4 text-lg font-bold text-[#892430] bg-white rounded-full shadow-lg cursor-pointer overflow-hidden group transition-all duration-300
+              className="relative inline-flex items-center justify-center px-6 sm:px-12 py-2.5 sm:py-4 text-sm sm:text-lg font-bold text-[#892430] bg-white rounded-full shadow-lg cursor-pointer overflow-hidden group transition-all duration-300
                 hover:text-white hover:bg-gradient-to-r hover:from-[#b54e3c] hover:to-[#892430]"
             >
-              <span
-                className="absolute inset-0 bg-gradient-to-r from-[#b54e3c] to-[#892430] opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-full"
-              />
+              <span className="absolute inset-0 bg-gradient-to-r from-[#b54e3c] to-[#892430] opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-full" />
               <span className="relative z-10">Contact Now</span>
               <span
                 className="absolute rounded-full bg-white opacity-20 w-0 h-0 group-hover:w-40 group-hover:h-40 transition-all duration-500 ease-out"
@@ -210,54 +195,62 @@ export default function FranchiseDetails() {
               />
             </button>
           </div>
-          <div className="relative group perspective-1000">
-            <div
-              className="
-                absolute -bottom-10 left-1/2
-                transform -translate-x-1/2
-                bg-white text-[#892430]
-                w-72 p-5
-                rounded-2xl shadow-xl
-                border border-orange-200
-                backdrop-blur-sm cursor-pointer
-                text-center
-              "
-              style={{ transformStyle: 'preserve-3d' }}
-            >
-              <h4 className="font-bold text-2xl mb-1">{headings[index].title}</h4>
-              <p className="text-sm opacity-80">{headings[index].subtitle}</p>
-            </div>
-          </div>
+         <div className="relative group perspective-1000 max-w-sm mx-auto md:mx-0 max-w-full">
+  <div
+    className="
+      bg-white text-[#892430]
+      rounded-2xl shadow-xl
+      border border-orange-200
+      backdrop-blur-sm cursor-pointer
+      text-center
+      p-5
+      max-w-full
+      relative
+      md:absolute md:-bottom-10 md:left-1/2 md:transform md:-translate-x-1/2
+
+      /* Width */
+      w-full sm:w-72
+    "
+    style={{ transformStyle: 'preserve-3d' }}
+  >
+    <h4 className="font-bold text-lg sm:text-xl mb-1">{headings[index].title}</h4>
+    <p className="text-sm sm:text-base opacity-80">{headings[index].subtitle}</p>
+  </div>
+</div>
+
         </div>
       </section>
 
       {/* Investment Breakdown */}
-      <section className="py-20 px-6 md:px-20 bg-gradient-to-br from-orange-50 to-orange-100">
-        <h2 className="text-5xl font-extrabold mb-20 text-center text-gray-900">
+      <section className="py-16 px-4 sm:px-6 md:px-16 lg:px-20 bg-gradient-to-br from-orange-50 to-orange-100 max-w-full overflow-hidden">
+        <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold mb-14 text-center text-gray-900 max-w-3xl mx-auto">
           Investment Breakdown
         </h2>
 
-        <div className="max-w-6xl mx-auto space-y-24 relative">
-          <div className="hidden md:block absolute top-16 bottom-0 left-1/2 w-1 bg-gradient-to-b from-yellow-400 to-orange-500 rounded-full translate-x-[-50%]" />
+        <div className="max-w-6xl mx-auto space-y-20 relative max-w-full">
+          <div className="hidden md:block absolute top-16 bottom-0 left-1/2 w-1 bg-gradient-to-b from-yellow-400 to-orange-500 rounded-full -translate-x-1/2" />
 
-          <div className="flex flex-col md:flex-row items-center gap-16 md:odd:flex-row-reverse">
-            <div className="w-full md:w-1/2 rounded-3xl shadow-lg overflow-hidden border border-yellow-300 cursor-pointer hover:scale-105 transform transition duration-300">
+          {/* Fast Casual */}
+          <div className="flex flex-col md:flex-row items-center gap-10 md:odd:flex-row-reverse max-w-full">
+            <div className="w-full md:w-1/2 rounded-3xl shadow-lg overflow-hidden border border-yellow-300 cursor-pointer hover:scale-105 transform transition duration-300 max-w-full">
               <Image
                 src="/Investment/fastcasual.jpg"
                 alt="Fast Casual"
                 width={800}
                 height={360}
-                className="w-full h-[360px] object-cover rounded-3xl"
+                className="w-full h-auto object-cover rounded-3xl"
+                priority
+                sizes="(max-width: 768px) 100vw, 50vw"
               />
             </div>
 
-            <div className="relative w-full md:w-1/2 bg-white rounded-3xl shadow-xl p-10 border border-yellow-300">
-              <div className="absolute -left-12 top-10 bg-gradient-to-tr from-yellow-400 to-orange-500 w-20 h-20 rounded-full flex items-center justify-center text-4xl text-white shadow-lg ring-4 ring-white">
+            <div className="relative w-full md:w-1/2 bg-white rounded-3xl shadow-xl p-8 md:p-10 border border-yellow-300 max-w-lg">
+              <div className="absolute -left-10 top-10 bg-gradient-to-tr from-yellow-400 to-orange-500 w-16 h-16 rounded-full flex items-center justify-center text-3xl text-white shadow-lg ring-4 ring-white">
                 <Home />
               </div>
 
-              <h3 className="text-3xl font-extrabold text-gray-900 mb-6">Fast Casual Restaurant</h3>
-              <div className="space-y-5 text-gray-700 text-base">
+              <h3 className="text-2xl md:text-3xl font-extrabold text-gray-900 mb-4">Fast Casual Restaurant</h3>
+              <div className="space-y-4 text-gray-700 text-base">
                 <InfoItem icon={<DollarSign />} label="Startup Investment" value="$185,000 to $400,000" />
                 <InfoItem icon={<FileText />} label="Franchise Fee" value="$36,000" />
                 <InfoItem
@@ -269,24 +262,27 @@ export default function FranchiseDetails() {
             </div>
           </div>
 
-          <div className="flex flex-col md:flex-row items-center gap-16 md:odd:flex-row">
-            <div className="w-full md:w-1/2 rounded-3xl shadow-lg overflow-hidden border border-red-400 cursor-pointer hover:scale-105 transform transition duration-300">
+          {/* Fine Dining */}
+          <div className="flex flex-col md:flex-row items-center gap-10 md:odd:flex-row max-w-full">
+            <div className="w-full md:w-1/2 rounded-3xl shadow-lg overflow-hidden border border-red-400 cursor-pointer hover:scale-105 transform transition duration-300 max-w-full">
               <Image
                 src="/Investment/finedine.webp"
                 alt="Fine Dining"
                 width={800}
                 height={360}
-                className="w-full h-[360px] object-cover rounded-3xl"
+                className="w-full h-auto object-cover rounded-3xl"
+                priority={false}
+                sizes="(max-width: 768px) 100vw, 50vw"
               />
             </div>
 
-            <div className="relative w-full md:w-1/2 bg-white rounded-3xl shadow-xl p-10 border border-red-400">
-              <div className="absolute -right-12 top-10 bg-gradient-to-tr from-red-400 to-yellow-400 w-20 h-20 rounded-full flex items-center justify-center text-4xl text-white shadow-lg ring-4 ring-white">
+            <div className="relative w-full md:w-1/2 bg-white rounded-3xl shadow-xl p-8 md:p-10 border border-red-400 max-w-lg">
+              <div className="absolute -right-10 top-10 bg-gradient-to-tr from-red-400 to-yellow-400 w-16 h-16 rounded-full flex items-center justify-center text-3xl text-white shadow-lg ring-4 ring-white">
                 <Wine />
               </div>
 
-              <h3 className="text-3xl font-extrabold text-gray-900 mb-6">Fine Dining Restaurant</h3>
-              <div className="space-y-5 text-gray-700 text-base">
+              <h3 className="text-2xl md:text-3xl font-extrabold text-gray-900 mb-4">Fine Dining Restaurant</h3>
+              <div className="space-y-4 text-gray-700 text-base">
                 <InfoItem icon={<DollarSign />} label="Startup Investment" value="$324,000 to $691,000" />
                 <InfoItem icon={<FileText />} label="Franchise Fee" value="$45,000" />
                 <InfoItem
@@ -302,7 +298,7 @@ export default function FranchiseDetails() {
 
       {/* Ongoing Investment Structure */}
       <section
-        className="py-24 px-6 md:px-20 bg-white relative overflow-hidden"
+        className="py-20 px-4 sm:px-8 md:px-16 lg:px-20 bg-white relative overflow-hidden max-w-full"
         style={{
           backgroundImage: "url('/shared/palm.webp')",
           backgroundRepeat: 'no-repeat',
@@ -310,28 +306,31 @@ export default function FranchiseDetails() {
           backgroundSize: 'contain',
         }}
       >
-        <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-center relative z-10">
+        <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-10 md:gap-16 items-center relative z-10 max-w-full px-2">
           <div className="max-w-xl mx-auto text-center md:text-left">
             <h2
-              className="text-5xl font-extrabold mb-6 leading-tight
+              className="text-3xl sm:text-4xl md:text-5xl font-extrabold mb-6 leading-tight
                 bg-gradient-to-r from-[#b54e3c] via-[#892430] to-[#b54e3c]
                 bg-clip-text text-transparent
                 drop-shadow-lg"
             >
               Ongoing Investment
             </h2>
-            <p className="text-black text-lg max-w-md mx-auto md:mx-0 leading-relaxed">
+            <p className="text-black text-base sm:text-lg max-w-md mx-auto md:mx-0 leading-relaxed">
               Our ongoing investment model is designed to support your success from day one. You’ll benefit from industry-leading tools, marketing support, and hands-on guidance.
             </p>
 
-            <div className="flex gap-4 mt-6">
-              <button onClick={goToForm} className="bg-[#7D0C0C] cursor-pointer text-white font-semibold py-3 px-6 rounded-xl shadow-lg transition hover:scale-105 hover:bg-[#a51111] duration-300">
+            <div className="flex gap-4 mt-6 justify-center md:justify-start">
+              <button
+                onClick={goToForm}
+                className="bg-[#7D0C0C] cursor-pointer text-white font-semibold py-3 px-6 rounded-xl shadow-lg transition hover:scale-105 hover:bg-[#a51111] duration-300"
+              >
                 Join Tabla Franchise
               </button>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-full">
             {cards.map((card, i) => (
               <div
                 key={i}
@@ -348,9 +347,9 @@ export default function FranchiseDetails() {
       </section>
 
       {/* Investment Inclusions */}
-      <section className="bg-[#0f121a] py-20 px-6 md:px-20 overflow-hidden max-w-7xl mx-auto space-y-12">
+      <section className="bg-[#0f121a] py-16 px-4 sm:px-8 md:px-16 max-w-7xl mx-auto space-y-12 overflow-hidden max-w-full px-2">
         <div className="text-left mb-16 max-w-4xl mx-auto">
-          <h2 className="text-4xl md:text-5xl font-bold text-white">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white">
             Your Initial Startup Investment: What’s Included?
           </h2>
         </div>
@@ -361,9 +360,11 @@ export default function FranchiseDetails() {
           return (
             <div
               key={idx}
-              className={`flex flex-col md:flex-row items-center bg-[#1f2735] rounded-xl border border-gray-700 shadow-md p-6 ${isEven ? "" : "md:flex-row-reverse"}`}
+              className={`flex flex-col md:flex-row items-center bg-[#1f2735] rounded-xl border border-gray-700 shadow-md p-6 ${
+                isEven ? '' : 'md:flex-row-reverse'
+              }`}
             >
-              <div className="w-full md:w-[300px] rounded-lg overflow-hidden border-4 border-white mb-6 md:mb-0">
+              <div className="w-full md:w-[300px] rounded-lg overflow-hidden border-4 border-white mb-6 md:mb-0 max-w-full">
                 {item.img ? (
                   <Image
                     src={item.img}
@@ -371,7 +372,9 @@ export default function FranchiseDetails() {
                     width={480}
                     height={270}
                     className="w-full h-48 md:h-full object-cover rounded-lg"
-                    style={{ aspectRatio: "16/9" }}
+                    style={{ aspectRatio: '16/9' }}
+                    sizes="(max-width: 768px) 100vw, 480px"
+                    priority={idx < 2} // Prioritize first 2 images
                   />
                 ) : (
                   <div className="flex items-center justify-center w-full h-48 md:h-full text-white text-6xl drop-shadow-lg bg-gradient-to-br from-[#b54e3c] to-[#892430] rounded-lg">
@@ -385,7 +388,7 @@ export default function FranchiseDetails() {
                 <div className="absolute bg-[#f3704b] w-4 h-4 rounded-full left-1/2 -translate-x-1/2"></div>
               </div>
 
-              <div className={`flex-1 max-w-md ${isEven ? "text-left" : "text-right"}`}>
+              <div className={`flex-1 max-w-md ${isEven ? 'text-left' : 'text-right'}`}>
                 <h3 className="text-white text-2xl font-semibold mb-2">{item.title}</h3>
                 {item.subtitle && <h4 className="text-[#f3704b] font-semibold mb-3">{item.subtitle}</h4>}
                 {item.description && (
@@ -398,19 +401,21 @@ export default function FranchiseDetails() {
       </section>
 
       {/* Call To Action */}
-      <section className="relative bg-black text-white py-12 overflow-hidden">
+      <section className="relative bg-black text-white py-12 overflow-hidden px-4 sm:px-8 md:px-16 max-w-3xl mx-auto text-center max-w-full px-2">
         <div className="absolute inset-0">
           <Image
             src="/Investment/tabla.webp"
             alt="Tabla Ambience"
             fill
             className="object-cover opacity-30"
+            sizes="100vw"
+            priority
           />
           <div className="absolute inset-0 bg-[#892430]/80 mix-blend-multiply" />
         </div>
 
-        <div className="relative z-10 text-center px-6 md:px-16 max-w-3xl mx-auto">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4 leading-snug">
+        <div className="relative z-10">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4 leading-snug">
             Join a brand that values authenticity and unforgettable guest experiences.
           </h2>
           <p className="text-lg opacity-90 mb-6">
