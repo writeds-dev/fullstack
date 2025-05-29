@@ -146,56 +146,61 @@ export default function FranchiseDetails() {
   }, []);
 
   return (
-    <div className="font-sans text-gray-800 overflow-x-hidden"> {/* Prevent horizontal scroll */}
-      <section className="relative text-white py-20 px-4 sm:px-8 md:px-16 lg:px-20 overflow-hidden bg-black min-h-[500px] md:min-h-[700px] max-w-full">
-        <div className="absolute inset-0 bg-black opacity-30">
-          <Image
-            src="/shared/aboutus03.webp"
-            alt="Tabla Franchise"
-            fill
-            className="object-cover object-center opacity-60"
-            priority
-            sizes="(max-width: 768px) 100vw, 50vw"
-          />
-          <div className="absolute inset-0" />
-          <div className="absolute inset-0 bg-pattern opacity-10" />
-        </div>
-        <div className="relative z-10 max-w-7xl mx-auto grid md:grid-cols-2 items-center gap-10 md:gap-16 max-w-full px-2">
-          <div className="space-y-6 md:space-y-8 text-center md:text-left">
-            <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold font-serif leading-tight drop-shadow-lg">
-              <span
-                className="
-                  bg-gradient-to-r from-yellow-400 via-yellow-300 to-yellow-600
-                  bg-clip-text text-transparent
-                  font-bold px-1 sm:px-2
-                  drop-shadow-md
-                  tracking-wide
-                  select-none
-                  font-sans
-                "
-              >
-                Tabla Franchise
-              </span>
-              <br />
-              A Chance to be a Part of Tabla’s Legacy!
-            </h1>
-            <p className="text-sm sm:text-base leading-relaxed opacity-95 font-light drop-shadow-sm max-w-full sm:max-w-md mx-auto md:mx-0">
-              Join a brand that blends tradition, innovation, and community. Choose your option - A cozy Fast Casual place or an elegant Fine Dining experience.
-            </p>
-            <button
-              onClick={goToForm}
-              className="relative inline-flex items-center justify-center px-6 sm:px-12 py-2.5 sm:py-4 text-sm sm:text-lg font-bold text-[#892430] bg-white rounded-full shadow-lg cursor-pointer overflow-hidden group transition-all duration-300
-                hover:text-white hover:bg-gradient-to-r hover:from-[#b54e3c] hover:to-[#892430]"
-            >
-              <span className="absolute inset-0 bg-gradient-to-r from-[#b54e3c] to-[#892430] opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-full" />
-              <span className="relative z-10">Contact Now</span>
-              <span
-                className="absolute rounded-full bg-white opacity-20 w-0 h-0 group-hover:w-40 group-hover:h-40 transition-all duration-500 ease-out"
-                style={{ top: "50%", left: "50%", transform: "translate(-50%, -50%)" }}
-              />
-            </button>
-          </div>
-         <div className="relative group perspective-1000 max-w-sm mx-auto md:mx-0 max-w-full">
+    <div className="font-sans text-gray-800 overflow-x-hidden">
+    <section className="relative bg-black text-white py-10 px-4 sm:px-5 md:px-16 lg:px-24 xl:px-32 overflow-hidden min-h-[500px] md:min-h-[700px] max-w-full">
+  <div className="absolute inset-0 bg-black opacity-30">
+    <Image
+      src="/shared/aboutus03.webp"
+      alt="Tabla Franchise"
+      fill
+      className="object-cover object-center opacity-60"
+      priority
+      sizes="(max-width: 768px) 100vw, 50vw"
+    />
+    <div className="absolute inset-0" />
+    <div className="absolute inset-0 bg-pattern opacity-10" />
+  </div>
+
+  <div className="relative z-10 max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 items-center gap-12 md:gap-20 px-4 sm:px-0">
+    
+    {/* Text Content */}
+    <div className="space-y-6 md:space-y-8 text-left sm:mt-5 md:mt-25 px-4 sm:px-0">
+      <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-4xl font-extrabold font-serif leading-tight drop-shadow-lg">
+        <span
+          className="
+            bg-gradient-to-r from-yellow-400 via-yellow-300 to-yellow-600
+            bg-clip-text text-transparent
+            font-bold px-2 sm:px-2
+            drop-shadow-md
+            tracking-wide
+            select-none
+            font-sans
+          "
+        >
+          Tabla Franchise
+        </span>
+        <br />
+        A Chance to be a Part of Tabla’s Legacy!
+      </h1>
+      <p className="text-base sm:text-lg md:text-xl leading-relaxed opacity-95 font-light drop-shadow-sm max-w-full sm:max-w-md md:max-w-full">
+        Join a brand that blends tradition, innovation, and community. Choose your option - A cozy Fast Casual place or an elegant Fine Dining experience.
+      </p>
+      <button
+        onClick={goToForm}
+        className="relative inline-flex items-center justify-center px-8 sm:px-12 py-3 sm:py-4 text-base sm:text-lg font-bold text-[#892430] bg-white rounded-full shadow-lg cursor-pointer overflow-hidden group transition-all duration-300
+          hover:text-white hover:bg-gradient-to-r hover:from-[#b54e3c] hover:to-[#892430]"
+      >
+        <span className="absolute inset-0 bg-gradient-to-r from-[#b54e3c] to-[#892430] opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-full" />
+        <span className="relative z-10">Contact Now</span>
+        <span
+          className="absolute rounded-full bg-white opacity-20 w-0 h-0 group-hover:w-44 group-hover:h-44 transition-all duration-500 ease-out"
+          style={{ top: "50%", left: "50%", transform: "translate(-50%, -50%)" }}
+        />
+      </button>
+    </div>
+
+    {/* Card with rotating heading */}
+   <div className="relative group perspective-1000 max-w-xs hidden sm:block sm:max-w-sm mx-auto md:mx-0 w-full px-4 sm:px-0">
   <div
     className="
       bg-white text-[#892430]
@@ -203,202 +208,200 @@ export default function FranchiseDetails() {
       border border-orange-200
       backdrop-blur-sm cursor-pointer
       text-center
-      p-5
-      max-w-full
+      p-6 sm:p-8
       relative
-      md:absolute md:-bottom-10 md:left-1/2 md:transform md:-translate-x-1/2
-
-      /* Width */
+      md:absolute md:-bottom-12 md:left-1/2 md:-translate-x-1/2
       w-full sm:w-72
     "
     style={{ transformStyle: 'preserve-3d' }}
   >
-    <h4 className="font-bold text-lg sm:text-xl mb-1">{headings[index].title}</h4>
+    <h4 className="font-bold text-lg sm:text-xl mb-2">{headings[index].title}</h4>
     <p className="text-sm sm:text-base opacity-80">{headings[index].subtitle}</p>
   </div>
 </div>
 
-        </div>
-      </section>
+  </div>
+</section>
+
 
       {/* Investment Breakdown */}
-      <section className="py-16 px-4 sm:px-6 md:px-16 lg:px-20 bg-gradient-to-br from-orange-50 to-orange-100 max-w-full overflow-hidden">
-        <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold mb-14 text-center text-gray-900 max-w-3xl mx-auto">
-          Investment Breakdown
-        </h2>
+      <section className="py-20 px-6 sm:px-12 md:px-20 lg:px-28 xl:px-36 bg-gradient-to-br from-orange-50 to-orange-100 max-w-full overflow-hidden">
+  <h2 className="text-4xl font-extrabold mb-16 text-center text-gray-900 max-w-4xl mx-auto tracking-tight">
+    Investment Breakdown
+  </h2>
 
-        <div className="max-w-6xl mx-auto space-y-20 relative max-w-full">
-          <div className="hidden md:block absolute top-16 bottom-0 left-1/2 w-1 bg-gradient-to-b from-yellow-400 to-orange-500 rounded-full -translate-x-1/2" />
+  <div className="max-w-7xl mx-auto space-y-24 relative">
+    {/* Vertical Line for large screens */}
+    <div className="hidden md:block absolute top-20 bottom-0 left-1/2 w-1 bg-gradient-to-b from-yellow-400 to-orange-500 rounded-full -translate-x-1/2" />
 
-          {/* Fast Casual */}
-          <div className="flex flex-col md:flex-row items-center gap-10 md:odd:flex-row-reverse max-w-full">
-            <div className="w-full md:w-1/2 rounded-3xl shadow-lg overflow-hidden border border-yellow-300 cursor-pointer hover:scale-105 transform transition duration-300 max-w-full">
-              <Image
-                src="/Investment/fastcasual.jpg"
-                alt="Fast Casual"
-                width={800}
-                height={360}
-                className="w-full h-auto object-cover rounded-3xl"
-                priority
-                sizes="(max-width: 768px) 100vw, 50vw"
-              />
-            </div>
+    {/* Fast Casual */}
+    <div className="flex flex-col md:flex-row items-center gap-12 md:odd:flex-row-reverse max-w-full">
+      {/* Image Container */}
+      <div className="w-full md:w-1/2 rounded-2xl overflow-hidden shadow-xl border border-yellow-300 transition-transform duration-300 hover:scale-105">
+        <Image
+          src="/Investment/fastcasual.jpg"
+          alt="Fast Casual"
+          width={800}
+          height={450}
+          className="w-full h-auto object-cover rounded-2xl filter saturate-110"
+          priority
+          sizes="(max-width: 768px) 100vw, 50vw"
+        />
+      </div>
 
-            <div className="relative w-full md:w-1/2 bg-white rounded-3xl shadow-xl p-8 md:p-10 border border-yellow-300 max-w-lg">
-              <div className="absolute -left-10 top-10 bg-gradient-to-tr from-yellow-400 to-orange-500 w-16 h-16 rounded-full flex items-center justify-center text-3xl text-white shadow-lg ring-4 ring-white">
-                <Home />
-              </div>
-
-              <h3 className="text-2xl md:text-3xl font-extrabold text-gray-900 mb-4">Fast Casual Restaurant</h3>
-              <div className="space-y-4 text-gray-700 text-base">
-                <InfoItem icon={<DollarSign />} label="Startup Investment" value="$185,000 to $400,000" />
-                <InfoItem icon={<FileText />} label="Franchise Fee" value="$36,000" />
-                <InfoItem
-                  icon={<Star />}
-                  label="Description"
-                  value="Ideal for entrepreneurs looking for a streamlined and profitable model with lower startup costs."
-                />
-              </div>
-            </div>
-          </div>
-
-          {/* Fine Dining */}
-          <div className="flex flex-col md:flex-row items-center gap-10 md:odd:flex-row max-w-full">
-            <div className="w-full md:w-1/2 rounded-3xl shadow-lg overflow-hidden border border-red-400 cursor-pointer hover:scale-105 transform transition duration-300 max-w-full">
-              <Image
-                src="/Investment/finedine.webp"
-                alt="Fine Dining"
-                width={800}
-                height={360}
-                className="w-full h-auto object-cover rounded-3xl"
-                priority={false}
-                sizes="(max-width: 768px) 100vw, 50vw"
-              />
-            </div>
-
-            <div className="relative w-full md:w-1/2 bg-white rounded-3xl shadow-xl p-8 md:p-10 border border-red-400 max-w-lg">
-              <div className="absolute -right-10 top-10 bg-gradient-to-tr from-red-400 to-yellow-400 w-16 h-16 rounded-full flex items-center justify-center text-3xl text-white shadow-lg ring-4 ring-white">
-                <Wine />
-              </div>
-
-              <h3 className="text-2xl md:text-3xl font-extrabold text-gray-900 mb-4">Fine Dining Restaurant</h3>
-              <div className="space-y-4 text-gray-700 text-base">
-                <InfoItem icon={<DollarSign />} label="Startup Investment" value="$324,000 to $691,000" />
-                <InfoItem icon={<FileText />} label="Franchise Fee" value="$45,000" />
-                <InfoItem
-                  icon={<Star />}
-                  label="Description"
-                  value="Perfect for owners seeking to provide a premium dining experience with higher revenue potential."
-                />
-              </div>
-            </div>
-          </div>
+      {/* Content Card */}
+      <div className="relative w-full md:w-1/2 bg-white rounded-3xl shadow-lg p-10 border border-yellow-300 max-w-lg">
+        <div className="absolute -left-12 top-12 bg-gradient-to-tr from-yellow-400 to-orange-500 w-20 h-20 rounded-full flex items-center justify-center text-4xl text-white shadow-lg ring-4 ring-white">
+          <Home />
         </div>
-      </section>
+
+        <h3 className="text-3xl font-extrabold text-gray-900 mb-6">Fast Casual Restaurant</h3>
+        <div className="space-y-6 text-gray-700 text-lg">
+          <InfoItem icon={<DollarSign />} label="Startup Investment" value="$185,000 to $400,000" />
+          <InfoItem icon={<FileText />} label="Franchise Fee" value="$36,000" />
+          <InfoItem
+            icon={<Star />}
+            label="Description"
+            value="Ideal for entrepreneurs looking for a streamlined and profitable model with lower startup costs."
+          />
+        </div>
+      </div>
+    </div>
+
+    {/* Fine Dining */}
+    <div className="flex flex-col md:flex-row items-center gap-12 max-w-full">
+      {/* Image Container */}
+      <div className="w-full md:w-1/2 rounded-2xl overflow-hidden shadow-xl border border-red-400 transition-transform duration-300 hover:scale-105">
+        <Image
+          src="/Investment/finedine.webp"
+          alt="Fine Dining"
+          width={800}
+          height={450}
+          className="w-full h-auto object-cover rounded-2xl filter saturate-110"
+          priority={false}
+          sizes="(max-width: 768px) 100vw, 50vw"
+        />
+      </div>
+
+      {/* Content Card */}
+      <div className="relative w-full md:w-1/2 bg-white rounded-3xl shadow-lg p-10 border border-red-400 max-w-lg">
+        <div className="absolute -right-12 top-12 bg-gradient-to-tr from-red-400 to-yellow-400 w-20 h-20 rounded-full flex items-center justify-center text-4xl text-white shadow-lg ring-4 ring-white">
+          <Wine />
+        </div>
+
+        <h3 className="text-3xl font-extrabold text-gray-900 mb-6">Fine Dining Restaurant</h3>
+        <div className="space-y-6 text-gray-700 text-lg">
+          <InfoItem icon={<DollarSign />} label="Startup Investment" value="$324,000 to $691,000" />
+          <InfoItem icon={<FileText />} label="Franchise Fee" value="$45,000" />
+          <InfoItem
+            icon={<Star />}
+            label="Description"
+            value="Perfect for owners seeking to provide a premium dining experience with higher revenue potential."
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 
       {/* Ongoing Investment Structure */}
-      <section
-        className="py-20 px-4 sm:px-8 md:px-16 lg:px-20 bg-white relative overflow-hidden max-w-full"
-        style={{
-          backgroundImage: "url('/shared/palm.webp')",
-          backgroundRepeat: 'no-repeat',
-          backgroundPosition: 'top right',
-          backgroundSize: 'contain',
-        }}
+   <section
+  className="py-20 px-4 sm:px-8 md:px-16 lg:px-20 bg-white relative overflow-hidden max-w-full"
+>
+  <div
+    className="hidden md:block absolute top-0 left-0 w-1/5 h-full bg-no-repeat bg-top bg-contain"
+  />
+
+  <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-10 md:gap-16 items-start relative z-10 max-w-full px-2">
+    <div className="max-w-xl mx-auto text-left">
+      <h2
+        className="text-3xl sm:text-4xl md:text-5xl font-extrabold mb-6 leading-tight
+          bg-gradient-to-r from-[#b54e3c] via-[#892430] to-[#b54e3c]
+          bg-clip-text text-transparent
+          drop-shadow-lg"
       >
-        <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-10 md:gap-16 items-center relative z-10 max-w-full px-2">
-          <div className="max-w-xl mx-auto text-center md:text-left">
-            <h2
-              className="text-3xl sm:text-4xl md:text-5xl font-extrabold mb-6 leading-tight
-                bg-gradient-to-r from-[#b54e3c] via-[#892430] to-[#b54e3c]
-                bg-clip-text text-transparent
-                drop-shadow-lg"
-            >
-              Ongoing Investment
-            </h2>
-            <p className="text-black text-base sm:text-lg max-w-md mx-auto md:mx-0 leading-relaxed">
-              Our ongoing investment model is designed to support your success from day one. You’ll benefit from industry-leading tools, marketing support, and hands-on guidance.
-            </p>
+        Ongoing Investment
+      </h2>
+      <p className="text-black text-base sm:text-lg max-w-md mx-auto md:mx-0 leading-relaxed">
+        Our ongoing investment model is designed to support your success from day one. You’ll benefit from industry-leading tools, marketing support, and hands-on guidance.
+      </p>
 
-            <div className="flex gap-4 mt-6 justify-center md:justify-start">
-              <button
-                onClick={goToForm}
-                className="bg-[#7D0C0C] cursor-pointer text-white font-semibold py-3 px-6 rounded-xl shadow-lg transition hover:scale-105 hover:bg-[#a51111] duration-300"
-              >
-                Join Tabla Franchise
-              </button>
-            </div>
-          </div>
+      <div className="flex gap-4 mt-6 justify-start">
+        <button
+          onClick={goToForm}
+          className="bg-[#7D0C0C] cursor-pointer text-white font-semibold py-3 px-6 rounded-xl shadow-lg transition hover:scale-105 hover:bg-[#a51111] duration-300"
+        >
+          Join Tabla Franchise
+        </button>
+      </div>
+    </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-full">
-            {cards.map((card, i) => (
-              <div
-                key={i}
-                className="bg-white shadow-lg rounded-2xl p-6 transform transition duration-300 hover:shadow-2xl hover:scale-105 hover:-translate-y-1"
-              >
-                <div className="text-3xl mb-2">{card.icon}</div>
-                <h4 className="font-semibold text-gray-800 mb-1">{card.title}</h4>
-                <p className="text-sm text-gray-600 font-medium mb-1">{card.subtitle}</p>
-                <p className="text-sm text-gray-500">{card.desc}</p>
-              </div>
-            ))}
-          </div>
+    <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-full">
+      {cards.map((card, i) => (
+        <div
+          key={i}
+          className="bg-white shadow-lg rounded-2xl p-6 transform transition duration-300 hover:shadow-2xl hover:scale-105 hover:-translate-y-1 text-left flex flex-col"
+        >
+          <div className="text-3xl mb-2">{card.icon}</div>
+          <h4 className="font-semibold text-gray-800 mb-1">{card.title}</h4>
+          <p className="text-sm text-gray-600 font-medium mb-1">{card.subtitle}</p>
+          <p className="text-sm text-gray-500">{card.desc}</p>
         </div>
-      </section>
+      ))}
+    </div>
+  </div>
+</section>
 
       {/* Investment Inclusions */}
-      <section className="bg-[#0f121a] py-16 px-4 sm:px-8 md:px-16 max-w-7xl mx-auto space-y-12 overflow-hidden max-w-full px-2">
-        <div className="text-left mb-16 max-w-4xl mx-auto">
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white">
-            Your Initial Startup Investment: What’s Included?
-          </h2>
-        </div>
+    <section className="bg-[#0f121a] py-20 w-full md:px-30 space-y-12 overflow-hidden">
+  <div className="text-left mb-12 max-w-none px-0">
+    <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white">
+      Your Initial Startup Investment: What’s Included?
+    </h2>
+  </div>
 
-        {inclusions.map((item, idx) => {
-          const isEven = idx % 2 === 0;
+  {inclusions.map((item, idx) => (
+    <div
+      key={idx}
+      className="flex flex-col md:flex-row-reverse items-center bg-[#1f2735] rounded-xl border border-gray-700 shadow-md p-5 md:p-6 w-full"
+    >
+      <div className="w-full md:w-[320px] rounded-lg overflow-hidden border-4 border-white mb-4 md:mb-0 flex-shrink-0">
+        {item.img ? (
+          <Image
+            src={item.img}
+            alt={item.title}
+            width={480}
+            height={270}
+            className="w-full h-40 md:h-full object-cover rounded-lg"
+            style={{ aspectRatio: '16/9' }}
+            sizes="(max-width: 768px) 100vw, 480px"
+            priority={idx < 2}
+          />
+        ) : (
+          <div className="flex items-center justify-center w-full h-40 md:h-full text-white text-5xl drop-shadow-lg bg-gradient-to-br from-[#b54e3c] to-[#892430] rounded-lg">
+            {item.icon}
+          </div>
+        )}
+      </div>
 
-          return (
-            <div
-              key={idx}
-              className={`flex flex-col md:flex-row items-center bg-[#1f2735] rounded-xl border border-gray-700 shadow-md p-6 ${
-                isEven ? '' : 'md:flex-row-reverse'
-              }`}
-            >
-              <div className="w-full md:w-[300px] rounded-lg overflow-hidden border-4 border-white mb-6 md:mb-0 max-w-full">
-                {item.img ? (
-                  <Image
-                    src={item.img}
-                    alt={item.title}
-                    width={480}
-                    height={270}
-                    className="w-full h-48 md:h-full object-cover rounded-lg"
-                    style={{ aspectRatio: '16/9' }}
-                    sizes="(max-width: 768px) 100vw, 480px"
-                    priority={idx < 2} // Prioritize first 2 images
-                  />
-                ) : (
-                  <div className="flex items-center justify-center w-full h-48 md:h-full text-white text-6xl drop-shadow-lg bg-gradient-to-br from-[#b54e3c] to-[#892430] rounded-lg">
-                    {item.icon}
-                  </div>
-                )}
-              </div>
+      <div className="hidden md:flex relative justify-center items-center w-8 mx-6">
+        <div className="border-l border-gray-700 h-24"></div>
+        <div className="absolute bg-[#f3704b] w-3 h-3 rounded-full left-1/2 -translate-x-1/2"></div>
+      </div>
 
-              <div className="hidden md:flex relative justify-center items-center w-10 mx-6">
-                <div className="border-l border-gray-700 h-32"></div>
-                <div className="absolute bg-[#f3704b] w-4 h-4 rounded-full left-1/2 -translate-x-1/2"></div>
-              </div>
+      <div className="flex-1 max-w-none px-2 sm:px-6 text-left">
+        <h3 className="text-white text-2xl font-semibold mb-1">{item.title}</h3>
+        {item.subtitle && <h4 className="text-[#f3704b] font-semibold mb-2">{item.subtitle}</h4>}
+        {item.description && (
+          <p className="text-gray-400 text-sm md:text-base leading-relaxed">{item.description}</p>
+        )}
+      </div>
+    </div>
+  ))}
+</section>
 
-              <div className={`flex-1 max-w-md ${isEven ? 'text-left' : 'text-right'}`}>
-                <h3 className="text-white text-2xl font-semibold mb-2">{item.title}</h3>
-                {item.subtitle && <h4 className="text-[#f3704b] font-semibold mb-3">{item.subtitle}</h4>}
-                {item.description && (
-                  <p className="text-gray-400 text-sm md:text-base leading-relaxed">{item.description}</p>
-                )}
-              </div>
-            </div>
-          );
-        })}
-      </section>
+
 
       {/* Call To Action */}
       <section className="relative bg-black text-white py-12 overflow-hidden px-4 sm:px-8 md:px-16 max-w-3xl mx-auto text-center max-w-full px-2">
