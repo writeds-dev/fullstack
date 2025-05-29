@@ -23,7 +23,7 @@ export default function About() {
   return (
     <section className="relative pt-12 pb-16 bg-gray-50">
       {/* Decorative grass image */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 relative">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 relative">
         <div className="absolute -top-10 right-0 transform -translate-x-1/2 pointer-events-none select-none">
           <Image
             src="/shared/grass.webp"

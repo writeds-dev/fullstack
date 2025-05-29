@@ -25,23 +25,23 @@ export default function HeroBanner() {
         </div>
 
         {/* Content Grid */}
-        <div className="banner-content-area grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 max-w-7xl w-full px-6 sm:px-8 md:px-12 relative z-10 items-center">
+        <div className="banner-content-area grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-16 max-w-6xl w-full px-4 sm:px-4 md:px-6 relative z-10 items-center mt-30 mb-10">
           {/* Left Content */}
-          <div className="hero-content bg-black/20 backdrop-blur-sm border border-white/10 rounded-lg p-6 sm:p-8 md:p-10 max-w-full mt-10 sm:mt-14 md:mt-20">
-            <span className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-widest uppercase font-poppins block">
+          <div className="hero-content bg-black/20 backdrop-blur-sm border border-white/10 rounded-lg p-6 sm:p-8 md:p-10 w-full max-w-lg">
+            <h1 className="text-3xl md:text-4xl font-extrabold tracking-widest uppercase font-poppins block">
               Modern{" "}
-              <span className="text-[#7D0C0C] underline-white">Indian</span>
-            </span>
-
-            <h1 className="text-white text-xl sm:text-2xl md:text-3xl mt-4 mb-6 font-extrabold leading-snug font-poppins tracking-wide">
-              Restaurant Franchise
+              <span className="text-[#a9c439] underline-white">Indian</span>
             </h1>
 
-            <p className="mt-6 text-base sm:text-lg leading-7 font-light font-inter tracking-wide text-gray-300 max-w-md">
+            <h2 className="text-white text-2xl md:text-3xl mt-2 mb-5 font-bold leading-snug font-poppins tracking-wide">
+              Restaurant Franchise
+            </h2>
+
+            <p className="mt-4 text-base sm:text-lg leading-7 font-light font-inter tracking-wide text-gray-300 max-w-md">
               For Franchise information,
             </p>
 
-            <p className="mt-4 sm:mt-6 text-sm sm:text-base font-semibold tracking-wide bg-black text-white p-3 sm:p-4 rounded-lg inline-block shadow-lg max-w-max">
+            <p className="mt-2 text-sm sm:text-base font-semibold tracking-wide bg-black text-white p-3 sm:p-4 rounded-lg inline-block shadow-lg max-w-max">
               Contact Us:{" "}
               <a
                 href="tel:689-698-9212"
@@ -51,16 +51,16 @@ export default function HeroBanner() {
               </a>
             </p>
 
-            <h2 className="mt-14 text-2xl sm:text-3xl md:text-2xl leading-tight font-extrabold font-poppins tracking-wide uppercase text-white border-b-4 border-black-400 pb-3 max-w-max">
+            <h2 className="mt-8 text-xl leading-tight font-extrabold font-poppins tracking-wide uppercase text-white border-b-4 border-black-400 pb-3 max-w-max">
               Recognized and Awarded by
             </h2>
 
-            <div className="flex flex-wrap justify-center sm:justify-start items-center gap-6 sm:gap-8 px-4 sm:px-8 rounded-lg mt-5 shadow-lg bg-black py-4 max-w-md">
+            <div className="flex flex-wrap justify-center sm:justify-center items-center gap-6 px-4  rounded-lg mt-5 shadow-lg bg-black py-4 max-w-md">
               {[1, 2, 3, 4, 5, 6].map((num) => (
                 <Image
                   key={num}
-                  width={42}
-                  height={42}
+                  width={80}
+                  height={50}
                   src={`/shared/image-${num}.webp`}
                   alt={`award ${num}`}
                   className="transition-transform duration-300 hover:scale-110"
@@ -70,7 +70,7 @@ export default function HeroBanner() {
           </div>
 
           {/* Right Content - Franchise Form */}
-          <div className="w-full max-w-lg rounded-xl shadow-xl p-6 sm:p-8 bg-black/70 mx-auto lg:mx-0">
+          <div className="form-banner w-full max-w-lg rounded-xl shadow-xl p-6 sm:p-8 bg-black/70 mx-auto lg:mx-0">
             <FranchiseForm />
           </div>
         </div>
