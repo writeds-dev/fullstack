@@ -3,7 +3,7 @@ import Image from "next/image";
 export default function Steps() {
     return (
         <>
-            <div className="own-tabla bg-green-900 relative min-h-screen overflow-hidden">
+            <div className="own-tabla bg-green-900 relative  overflow-hidden">
                 <Image
                     width={1920}
                     height={400} src="/shared/steps-bg.webp" alt="Chef2" className="bg-image" />

@@ -80,7 +80,7 @@ const steps = [
 
 export default function FinancialSteps() {
   return (
-    <section className="relative py-10 bg-black min-h-screen overflow-hidden">
+    <section className="relative py-10 bg-black overflow-hidden">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row md:space-x-8 space-y-10 md:space-y-0">
         <div className="md:w-1/2">
           <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white mb-8 leading-snug">

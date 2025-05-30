@@ -21,7 +21,7 @@ export default function Join() {
   return (
     <section
       id="join-us"
-      className="bg-red-800 py-8 min-h-screen"
+      className="bg-red-800 py-8"
       aria-label="Join Us and Growth Locations"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">

@@ -28,7 +28,7 @@ export default function About() {
       {/* Decorative grass image */}
       <div className="max-w-6xl mx-auto px-4 sm:px-6 relative">
         <div
-          className="absolute -top-10 right-0 transform -translate-x-1/2 pointer-events-none select-none"
+          className="absolute -top-10  transform -translate-x-1/2 pointer-events-none select-none"
           aria-hidden="true"
         >
           <Image

@@ -310,53 +310,63 @@ export default function FranchiseDetails() {
       </section>
 
       {/* Ongoing Investment Structure */}
-      <section
-        className="py-20 px-4 sm:px-8 md:px-16 lg:px-20 bg-white relative overflow-hidden max-w-full"
+     <section
+  className="py-20 px-4 sm:px-8 md:px-16 lg:px-20 bg-white relative overflow-hidden max-w-full"
+>
+  {/* Image element aligned to left */}
+  <div className="hidden md:block absolute top-0 left-0 w-1/5 h-full flex items-center">
+    <Image
+      src="/Investment/3d.png"
+      alt="Investment graphic"
+      width={300}   // adjust size as needed
+      height={600}  // match section height or desired height
+      className="object-contain"
+      priority
+    />
+  </div>
+
+  <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-10 md:gap-16 items-start relative z-10 max-w-full px-2">
+    {/* Your content here */}
+    <div className="max-w-xl mx-auto text-left">
+      <h2
+        className="text-3xl sm:text-4xl md:text-5xl my-2 ml-5 font-extrabold mb-6 leading-tight
+          bg-gradient-to-r from-[#b54e3c] via-[#892430] to-[#b54e3c]
+          bg-clip-text text-transparent
+          drop-shadow-lg"
       >
+        Ongoing Investment
+      </h2>
+      <p className="text-black text-base sm:text-lg max-w-md mx-auto md:mx-0 leading-relaxed">
+        Our ongoing investment model is designed to support your success from day one. You’ll benefit from industry-leading tools, marketing support, and hands-on guidance.
+      </p>
+
+      <div className="flex gap-4 mt-6 justify-start">
+        <button
+          onClick={goToForm}
+          className="bg-[#7D0C0C] cursor-pointer text-white font-semibold py-3 px-6 rounded-xl shadow-lg transition hover:scale-105 hover:bg-[#a51111] duration-300"
+        >
+          Join Tabla Franchise
+        </button>
+      </div>
+    </div>
+
+    <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-full">
+      {cards.map((card, i) => (
         <div
-          className="hidden md:block absolute top-0 left-0 w-1/5 h-full bg-no-repeat bg-top bg-contain"
-        />
-
-        <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-10 md:gap-16 items-start relative z-10 max-w-full px-2">
-          <div className="max-w-xl mx-auto text-left">
-            <h2
-              className="text-3xl sm:text-4xl md:text-5xl font-extrabold mb-6 leading-tight
-                bg-gradient-to-r from-[#b54e3c] via-[#892430] to-[#b54e3c]
-                bg-clip-text text-transparent
-                drop-shadow-lg"
-            >
-              Ongoing Investment
-            </h2>
-            <p className="text-black text-base sm:text-lg max-w-md mx-auto md:mx-0 leading-relaxed">
-              Our ongoing investment model is designed to support your success from day one. You’ll benefit from industry-leading tools, marketing support, and hands-on guidance.
-            </p>
-
-            <div className="flex gap-4 mt-6 justify-start">
-              <button
-                onClick={goToForm}
-                className="bg-[#7D0C0C] cursor-pointer text-white font-semibold py-3 px-6 rounded-xl shadow-lg transition hover:scale-105 hover:bg-[#a51111] duration-300"
-              >
-                Join Tabla Franchise
-              </button>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-full">
-            {cards.map((card, i) => (
-              <div
-                key={i}
-                className="bg-white shadow-lg rounded-2xl p-6 transform transition duration-300 hover:shadow-2xl hover:scale-105 hover:-translate-y-1 text-left flex flex-col"
-              >
-                {/* Decorative icon */}
-                <div className="text-3xl mb-2" aria-hidden="true">{card.icon}</div>
-                <h4 className="font-semibold text-gray-800 mb-1">{card.title}</h4>
-                <p className="text-sm text-gray-600 font-medium mb-1">{card.subtitle}</p>
-                <p className="text-sm text-gray-500">{card.desc}</p>
-              </div>
-            ))}
-          </div>
+          key={i}
+          className="bg-white shadow-lg rounded-2xl p-6 transform transition duration-300 hover:shadow-2xl hover:scale-105 hover:-translate-y-1 text-left flex flex-col"
+        >
+          {/* Decorative icon */}
+          <div className="text-3xl mb-2" aria-hidden="true">{card.icon}</div>
+          <h4 className="font-semibold text-gray-800 mb-1">{card.title}</h4>
+          <p className="text-sm text-gray-600 font-medium mb-1">{card.subtitle}</p>
+          <p className="text-sm text-gray-500">{card.desc}</p>
         </div>
-      </section>
+      ))}
+    </div>
+  </div>
+</section>
+
 
       {/* Investment Inclusions */}
       <section className="bg-[#0f121a] py-20 w-full md:px-30 space-y-12 overflow-hidden">
