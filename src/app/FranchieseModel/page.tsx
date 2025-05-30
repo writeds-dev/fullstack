@@ -160,6 +160,7 @@ export default function FineDiningPage() {
               id={`${pkg.title}-title`}
               className="text-xl font-bold text-[#7D0C0C] leading-snug"
             >
+<<<<<<< HEAD
               {pkg.title}
             </h3>
             <p
@@ -167,6 +168,34 @@ export default function FineDiningPage() {
               className="text-gray-700 text-sm leading-relaxed"
             >
               {pkg.description}
+=======
+              Tabla Fine-Dining Premium Indian Restaurant Experience
+            </h1>
+            <p className="text-lg text-gray-200 max-w-xl">
+              Searching for somewhere special that will provide you with fantastic Indian food at the same time? Tabla Fine Dining is where rich authentic flavor meets a stunning modern atmosphere.
+            </p>
+            <Link href="/contactUs" legacyBehavior>
+              <a
+                className="inline-flex bg-[#7D0C0C] hover:bg-[#600808] text-white px-6 py-3 rounded-full font-semibold shadow-lg transition cursor-pointer items-center gap-2"
+                aria-label="Contact Us"
+              >
+                <Mail size={20} aria-hidden="true" />
+                Contact Us
+              </a>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-white text-gray-900 py-24 px-6 md:px-20" aria-label="Packages to experience fine dining">
+        <div className="max-w-7xl mx-auto">
+          <div className="flex flex-col md:flex-row items-start md:items-end justify-between mb-12 gap-4 md:gap-0">
+            <h2 className="text-4xl sm:text-5xl font-bold tracking-tight">
+              Must <em className="italic text-[#7D0C0C]">experience</em> FineDine
+            </h2>
+            <p className="text-gray-600 mt-4 md:mt-0 max-w-md text-lg">
+              Indulge in our carefully crafted packages to immerse you in the most captivating and transformative food adventures.
+>>>>>>> 813e54f2dc58e6bb5f122787e106de848febf7a1
             </p>
           </div>
         </div>
@@ -175,6 +204,7 @@ export default function FineDiningPage() {
   </div>
 </section>
 
+<<<<<<< HEAD
 
  {/* { tabla beife } */}
    <section
@@ -235,6 +265,73 @@ export default function FineDiningPage() {
         >
           <div className="text-3xl bg-white text-black rounded-full w-10 h-10 flex items-center justify-center shadow">
             {item.icon}
+=======
+      <section
+        className="relative text-gray-900 py-24 px-6 md:px-20 bg-black overflow-hidden bg-cover bg-center"
+        style={{ backgroundImage: "url('/shared/leafe.webp')" }}
+        aria-label="Our True Beliefs"
+      >
+        <div className="relative max-w-7xl mx-auto grid md:grid-cols-2 items-center gap-16 z-10">
+          <div className="space-y-10 flex flex-col">
+            <h2 className="text-5xl font-semibold text-white leading-tight">
+              What Tabla Franchise{' '}
+              <span className="italic bg-white p-3 text-[#7D0C0C] mt-3"> Believes in...</span>
+            </h2>
+          </div>
+          <div className="grid gap-6">
+            {[
+              {
+                title: "Start Strong with Expert Support ",
+                icon: "🙎‍♂️",
+                desc: "We don’t just hand the keys to a new food business and wish you luck. We walk with you every step of the way, from hands-on initial training to personal onsite support.",
+                highlight: true,
+              },
+              {
+                title: "A Premium Brand for Guests to Trust ",
+                icon: "👤",
+                desc: "We are not simply a restaurant name — we are a name that people recognize and relate to for quality, elegance, and superior experience in modern Indian dining.",
+                highlight: false,
+              },
+              {
+                title: "A Culinary Journey Like No Other ",
+                icon: "🌿",
+                desc: "From Thai and Indian classics to globally inspired fusion dishes, our menu covers a wide spectrum of styles and flavor profiles that incline our guests to return time and again.",
+                highlight: true,
+              },
+              {
+                title: "Create Moments that Matter ",
+                icon: "✈️",
+                desc: "As a franchisee, you aren't just serving food — you are helping create memorable moments that will last a lifetime. ",
+                highlight: false,
+              },
+              {
+                title: "A Proven Path Plan for Growth",
+                icon: "⭐",
+                desc: "With successful locations full of customers and a strong record of profitability Tabla has proven that the brand works — and you would be part of a new concept.",
+                highlight: true,
+              },
+            ].map((item) => (
+              <div
+                key={item.title}
+                className={`flex items-start gap-4 p-6 rounded-3xl transition-all duration-300 ${
+                  item.highlight ? "bg-[#7D0C0C] text-white shadow-xl" : "bg-white border border-gray-300"
+                }`}
+              >
+                <div
+                  className="text-2xl w-10 h-10 flex items-center justify-center rounded-full bg-gray-200 text-black"
+                  aria-label={`Icon for ${item.title}`}
+                  aria-hidden="false"
+                  role="img"
+                >
+                  {item.icon}
+                </div>
+                <div>
+                  <h3 className="text-lg font-semibold">{item.title}</h3>
+                  <p className="text-sm mt-1 opacity-90">{item.desc}</p>
+                </div>
+              </div>
+            ))}
+>>>>>>> 813e54f2dc58e6bb5f122787e106de848febf7a1
           </div>
           <h3 className="text-lg font-semibold text-white">{item.title}</h3>
           <p className="text-sm text-gray-300">{item.desc}</p>

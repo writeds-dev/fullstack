@@ -5,39 +5,39 @@ export default function WhyChoose() {
   return (
     <section
       id="about"
-      className="relative py-20 xl:min-h-[1000px] bg-black via-black to-gray-900 overflow-hidden"
+      className="relative py-16 bg-red-800 via-black to-gray-900 overflow-hidden"
     >
-      <div className="max-w-7xl  mx-auto  px-6 md:px-12 grid grid-cols-1 md:grid-cols-2 gap-16 items-center relative z-10">
+      <div className="max-w-6xl  mx-auto  px-4 sm:px-6 grid grid-cols-1 md:grid-cols-2 gap-16 items-center relative z-10">
         {/* Left Image Section */}
-        <div className="relative flex justify-center md:justify-start">
-          <div className="relative  overflow-hidden shadow-2xl ring-4 ring-[#9F0712] ring-opacity-70">
+        <div className="relative flex justify-center md:justify-start h-full rounded-lg">
+          <div className="relative h-full rounded-lg">
             <Image
               src="/Contact/tabla.webp"
               alt="Restaurant"
               width={400}
-              height={400}
-              className="object-cover w-full h-full"
+              height={600}
+              className="object-cover w-full h-full rounded-lg"
               priority
               draggable={false}
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />
+            {/* <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" /> */}
           </div>
         </div>
 
         {/* Right Text Content */}
         <div className="space-y-8 text-white">
-          <span className="text-2xl md:text-3xl font-semibold text-[#9E0B0F] tracking-widest uppercase drop-shadow-md">
+          <span className="font-semibold tracking-widest uppercase drop-shadow-md">
             Why Choose Us?
           </span>
 
-          <h2 className="text-4xl md:text-5xl font-extrabold leading-tight drop-shadow-lg">
+          <h2 className="text-4xl xl:text-5xl font-extrabold leading-tight drop-shadow-lg">
             Why Become a{" "}
-            <span className="text-[#9E0B0F] underline decoration-yellow-400 decoration-4">
+            <span className="text-white underline decoration-yellow-400 decoration-4">
               Franchise?
             </span>
           </h2>
 
-          <h3 className="text-xl md:text-2xl font-semibold tracking-wide drop-shadow-md">
+          <h3 className="text-xl font-semibold tracking-wide drop-shadow-md">
             According to the &quot;open for opportunity&quot; market research on franchised business:
           </h3>
 
@@ -51,10 +51,10 @@ export default function WhyChoose() {
                 key={i}
                 className="flex items-start gap-4"
               >
-                <div className="flex-shrink-0 w-10 h-10 bg-[#9E0B0F] rounded-full flex items-center justify-center shadow-lg">
-                  <FaCheck size={18} className="text-yellow-400" />
+                <div className="flex-shrink-0 w-8 h-8 bg-white rounded-full flex items-center justify-center shadow-lg">
+                  <FaCheck size={16} className="text-yellow-600" />
                 </div>
-                <p className="text-lg md:text-xl leading-relaxed drop-shadow-md">{text}</p>
+                <p className="text-lg md:text-lg leading-relaxed drop-shadow-md">{text}</p>
               </li>
             ))}
           </ul>

@@ -5,26 +5,29 @@ import Image from "next/image";
 
 export default function Founders() {
   const paragraphClasses =
-    "text-base sm:text-lg md:text-xl leading-relaxed tracking-wide font-serif text-gray-800";
+    "text-base text-lg leading-relaxed tracking-wide text-gray-800";
 
   return (
     <section
       id="founders"
-      className="bg-gray-50 py-16"
+      className="bg-gray-50 py-12"
       aria-labelledby="founders-heading"
       role="region"
     >
-      <div className="max-w-7xl mx-auto px-6 lg:px-12 space-y-20">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-20">
+       
+        {/* Heading with underline accent */}
+        <div className="relative mb-14">
         <h2
-          id="founders-heading"
-          className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-gray-900 mb-8 relative inline-block tracking-wide"
+          id="awards-heading"
+          className="text-4xl xl:text-5xl text-red-800 font-extrabold text-center pb-4 leading-tight relative"
         >
-          Meet Our Founders
-          <span
-            className="block w-32 h-1 rounded-full mt-4 bg-gradient-to-r from-orange-500 via-yellow-400 to-orange-500 shadow-md"
-            aria-hidden="true"
-          />
+          Meet Our{" "}
+          <span className="text-black relative z-10">Founders</span>
+          
         </h2>
+          <span className="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-24 h-1 bg-red-700 rounded-full mt-4" aria-hidden="true" />
+          </div>
 
         {/* Founder 1 */}
         <article
@@ -33,8 +36,8 @@ export default function Founders() {
         >
           <figure className="relative rounded-lg overflow-hidden shadow-lg max-w-lg mx-auto md:mx-0 w-full">
             <Image
-              width={600}
-              height={600}
+              width={500}
+              height={400}
               src="/shared/AnshuJain.webp"
               alt="Portrait of Anshu Jain, CEO and Founder of Tabla"
               className="object-cover w-full h-full"
@@ -67,7 +70,7 @@ export default function Founders() {
             </p>
 
             <aside
-              className="relative text-base sm:text-lg leading-relaxed tracking-wide p-5 border-l-4 border-[#7D0C0C] pl-5 italic bg-yellow-50 rounded-md shadow-sm pb-8"
+              className="relative text-lg leading-relaxed tracking-wide p-5 border-l-4 border-[#7D0C0C] pl-5 italic bg-yellow-50 rounded-md shadow-sm pb-8"
               aria-label="Business growth statement about Anshu Jain"
               tabIndex={0}
               role="complementary"
@@ -85,7 +88,7 @@ export default function Founders() {
         {/* Founder 2 */}
         <article
           aria-labelledby="founder-nora-name"
-          className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center"
+          className="grid grid-cols-1 md:grid-cols-2 gap-10 items-center"
         >
           {/* Text Content */}
           <div className="order-2 md:order-1 max-w-xl mx-auto md:mx-0 px-2 sm:px-0">
@@ -104,11 +107,11 @@ export default function Founders() {
           {/* Image with overlay */}
           <figure className="relative rounded-lg overflow-hidden shadow-lg max-w-lg mx-auto md:mx-0 w-full order-1 md:order-2">
             <Image
-              width={600}
-              height={600}
+              width={500}
+              height={400}
               src="/shared/NoraJain.webp"
               alt="Portrait of Nora Jain, Co-Founder and President of Tabla"
-              className="object-cover w-full h-full"
+              className="object-cover w-full"
               priority
             />
             <figcaption

@@ -162,32 +162,42 @@ export default function FranchiseDetails() {
     <div className="absolute inset-0 bg-pattern opacity-10" />
   </div>
 
-  {/* Content Grid */}
-  <div className="relative z-10 max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 items-center gap-12 lg:gap-20">
-    {/* Left Column - Text */}
-    <div className="space-y-6 md:space-y-8 px-0 sm:px-2">
-      <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-5xl font-extrabold leading-snug sm:leading-tight bg-gradient-to-r from-yellow-400 via-yellow-300 to-yellow-600 bg-clip-text text-transparent drop-shadow-md">
-        Tabla Franchise
-        <br />
-        A Chance to Be a Part of Tabla’s Legacy!
-      </h1>
-
-      <p className="text-base sm:text-lg md:text-xl leading-relaxed text-gray-200 max-w-2xl">
-        Join a brand that blends tradition, innovation, and community. Choose your option — a cozy Fast Casual place or an elegant Fine Dining experience.
-      </p>
-
-      <button
-        onClick={goToForm}
-        className="relative inline-flex items-center justify-center px-6 sm:px-10 py-3 sm:py-4 text-sm sm:text-base lg:text-lg font-semibold text-[#892430] bg-white rounded-full shadow-md transition-all duration-300 group hover:text-white hover:bg-gradient-to-r hover:from-[#b54e3c] hover:to-[#892430]"
-      >
-        <span className="absolute inset-0 bg-gradient-to-r from-[#b54e3c] to-[#892430] opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-full" />
-        <span className="relative z-10">Contact Now</span>
-        <span
-          className="absolute rounded-full bg-white opacity-20 w-0 h-0 group-hover:w-44 group-hover:h-44 transition-all duration-500 ease-out"
-          style={{ top: "50%", left: "50%", transform: "translate(-50%, -50%)" }}
-        />
-      </button>
-    </div>
+        <div className="relative z-10 max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 items-center gap-12 md:gap-20 px-4 sm:px-0">
+          {/* Text Content */}
+          <div className="space-y-6 md:space-y-8 text-left sm:mt-5 md:mt-25 px-4 sm:px-0">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-4xl font-extrabold font-serif leading-tight drop-shadow-lg">
+              <span
+                className="
+                  bg-gradient-to-r from-yellow-400 via-yellow-300 to-yellow-600
+                  bg-clip-text text-transparent
+                  font-bold px-2 sm:px-2
+                  drop-shadow-md
+                  tracking-wide
+                  select-none
+                  font-sans
+                "
+              >
+                Tabla Franchise
+              </span>
+              <br />
+              A Chance to be a Part of Tabla’s Legacy!
+            </h1>
+            <p className="text-base sm:text-lg md:text-xl leading-relaxed opacity-95 font-light drop-shadow-sm max-w-full sm:max-w-md md:max-w-full">
+              Join a brand that blends tradition, innovation, and community. Choose your option - A cozy Fast Casual place or an elegant Fine Dining experience.
+            </p>
+            <button
+              onClick={goToForm}
+              className="relative inline-flex items-center justify-center px-8 sm:px-12 py-3 sm:py-4 text-base sm:text-lg font-bold text-[#892430] bg-white rounded-full shadow-lg cursor-pointer overflow-hidden group transition-all duration-300
+                hover:text-white hover:bg-gradient-to-r hover:from-[#b54e3c] hover:to-[#892430]"
+            >
+              <span className="absolute inset-0 bg-gradient-to-r from-[#b54e3c] to-[#892430] opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-full" />
+              <span className="relative z-10">Contact Now</span>
+              <span
+                className="absolute rounded-full bg-white opacity-20 w-0 h-0 group-hover:w-44 group-hover:h-44 transition-all duration-500 ease-out"
+                style={{ top: "50%", left: "50%", transform: "translate(-50%, -50%)" }}
+              />
+            </button>
+          </div>
 
     {/* Right Column - Card */}
     <div className="relative hidden sm:block w-full">

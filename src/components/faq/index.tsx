@@ -6,13 +6,13 @@ import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 
 export default function Faq() {
   return (
-    <section id="faq" className="faq-area bg-white py-20">
+    <section id="faq" className="faq-area bg-white py-12">
       <div className="max-w-7xl mx-auto px-6 md:px-12">
         {/* Header */}
         <h2 className="text-4xl font-extrabold text-center text-gray-900 mb-4">
-          <span className="text-red-600">Frequently Asked</span> Questions
+          <span className="text-red-800">Frequently Asked</span> Questions
         </h2>
-        <div className="w-24 h-1 bg-red-600 mx-auto mb-16 rounded-full shadow-md"></div>
+        <div className="w-24 h-1 bg-red-800 mx-auto mb-16 rounded-full shadow-md"></div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-16 items-start">
           {/* Responsive Video */}
@@ -28,7 +28,7 @@ export default function Faq() {
           </div>
 
           {/* Accordion FAQ List */}
-          <div className="space-y-6">
+          <div className="space-y-0">
             {[
               {
                 question: "Can I own more than one restaurant?",

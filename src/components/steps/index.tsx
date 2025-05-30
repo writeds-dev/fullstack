@@ -3,15 +3,15 @@ import Image from "next/image";
 export default function Steps() {
     return (
         <>
-            <div className="own-tabla bg-green-900 relative  overflow-hidden">
+            <div className="own-tabla bg-green-900 relative overflow-hidden pb-8 pt-12">
                 <Image
                     width={1920}
                     height={400} src="/shared/steps-bg.webp" alt="Chef2" className="bg-image" />
-                <div className="max-w-6xl mx-auto text-white rounded-lg py-10 px-6 relative">
+                <div className="max-w-6xl mx-auto   px-4 sm:px-6 text-white rounded-lg relative">
                     <div className="grid grid-cols-12 gap-6 items-center">
                         {/* Left Section - Steps  */}
                         <div className="md:col-span-7 col-span-12 pb-8">
-                            <h2 className="text-5xl font-bold mb-10">Steps to <span className="text-orange-600">own a Tabla</span></h2>
+                            <h2 className="text-4xl xl:text-5xl font-bold mb-10">Steps to <span className="text-orange-600">own a Tabla</span></h2>
                             <div className="mt-6 space-y-4 own-tabla-area">
                                 {/* Step 1  */}
                                 <div className="flex items-start space-x-4 own-tabla-items">

@@ -25,10 +25,8 @@ export default function About() {
       className="relative pt-12 pb-16 bg-gray-50"
       aria-labelledby="key-features-heading"
     >
-      {/* Decorative grass image */}
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 relative">
         <div
-          className="absolute -top-10  transform -translate-x-1/2 pointer-events-none select-none"
+          className="grass-img"
           aria-hidden="true"
         >
           <Image
@@ -40,10 +38,12 @@ export default function About() {
             role="presentation"
           />
         </div>
+      {/* Decorative grass image */}
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 relative">
 
         <h2
           id="key-features-heading"
-          className="text-center text-4xl font-extrabold text-gray-900 mb-12"
+          className="text-center text-4xl xl:text-5xl font-extrabold text-gray-900 mb-12"
         >
           <span className="text-red-800">Key</span> Features
         </h2>

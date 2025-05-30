@@ -262,7 +262,7 @@ export default function TablaFranchisePage() {
                 I’m here to {founder.title}
               </h2>
 
-              <blockquote className="relative bg-white border-l-8 border-red-600 rounded-xl p-6 shadow-lg italic text-gray-800 font-serif text-base sm:text-lg leading-relaxed before:absolute before:top-3 before:left-6 before:text-6xl before:text-red-100 before:opacity-30 before:select-none before:pointer-events-none before:content-['“']">
+              <blockquote className="relative bg-white border-l-8 border-red-600 rounded-xl p-6 shadow-lg italic text-gray-800 text-base sm:text-lg leading-relaxed before:absolute before:top-3 before:left-6 before:text-6xl before:text-red-100 before:opacity-30 before:select-none before:pointer-events-none before:content-['“']">
                 {founder.bio}
               </blockquote>
 
@@ -327,7 +327,7 @@ export default function TablaFranchisePage() {
               </svg>
             </div>
 
-            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold font-serif text-gray-900">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold text-gray-900">
               Our Vision
             </h2>
             <div className="h-1 w-20 sm:w-24 md:w-28 bg-gradient-to-r from-[#F4D58D] via-[#f0c254] to-[#cba02e] rounded-full" />

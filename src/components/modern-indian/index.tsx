@@ -5,18 +5,18 @@ import { Check } from "lucide-react";
 
 export default function ModernIndian() {
   return (
-    <div
-      className="bg-gradient-to-b from-[#F3F3F4] to-white pt-10 pb-20 overflow-x-hidden font-sans"
+    <section
+      className="modern-indian-area bg-gradient-to-b from-[#F3F3F4] to-white pb-12 overflow-x-hidden font-sans"
       role="main"
       aria-label="Fast Casual Franchise and Commitment to Excellence"
     >
       {/* Top Section */}
-      <section
-        className="relative flex flex-col md:flex-row items-center justify-center gap-10 px-6 md:px-20 py-20 max-w-[1200px] mx-auto overflow-hidden"
+      <div
+        className="relative max-w-6xl mx-auto   px-4 sm:px-6 flex flex-col md:flex-row items-center justify-center gap-10 py-12 overflow-hidden"
         aria-labelledby="fastcasual-heading"
       >
         <div
-          className="absolute inset-0 bg-center bg-no-repeat bg-cover pointer-events-none z-1 opacity-30"
+          className="max-w-6xl mx-auto absolute inset-0 bg-center bg-no-repeat bg-cover pointer-events-none z-1 opacity-30"
           style={{ backgroundImage: "url('/shared/green2.webp')" }}
           aria-hidden="true"
         >
@@ -50,11 +50,11 @@ export default function ModernIndian() {
         <div className="w-full max-w-[600px]" tabIndex={-1}>
           <h1
             id="fastcasual-heading"
-            className="text-4xl md:text-5xl font-extrabold mb-6 text-black leading-tight"
+            className="text-4xl xl:text-5xl text-center text-red-800 font-extrabold mb-6 leading-tight"
           >
-            Fast Casual <span className="text-[#9E0B0F]">Franchise</span>
+            Fast Casual <span className=" text-black">Franchise</span>
           </h1>
-          <p className="text-gray-700 text-lg md:text-xl mb-8 leading-relaxed">
+          <p className="text-gray-700 text-lg md:text-xl text-center mb-8 leading-relaxed">
             Leading Indian Restaurant & Catering Brand Since 2008. As a part of
             our pre-opening support, we provide onboarding and training to
             prepare you to open.
@@ -78,34 +78,35 @@ export default function ModernIndian() {
             ))}
           </ul>
         </div>
-      </section>
+      </div>
 
       {/* Commitment Section */}
-      <section
-        className="relative max-w-7xl mx-auto px-6 py-20"
+      <div
+        className="relative max-w-6xl mx-auto px-4 sm:px-6 py-12"
         aria-labelledby="commitment-heading"
       >
-        {/* Heading */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <h2
-            id="commitment-heading"
-            className="text-4xl md:text-5xl font-extrabold text-gray-900 tracking-tight"
-          >
-            Our Commitment to{" "}
-            <span className="text-[#9E0B0F] underline decoration-yellow-400 decoration-4">
-              Excellence
-            </span>
+
+         <div className="max-w-6xl mx-auto px-4 sm:px-6 relative mb-10">
+        {/* Heading with underline accent */}
+        <h2
+          id="awards-heading"
+          className="text-4xl xl:text-5xl text-red-800 font-extrabold text-center pb-4 leading-tight relative"
+        >
+          Our Commitment to{" "}
+          <span className="text-black relative z-10">Excellence</span>
           </h2>
-        </div>
+          <span className="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-24 h-1 bg-red-700 rounded-full mt-4" aria-hidden="true" />
+        
+      </div>
 
         {/* Three Columns */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 max-w-5xl mx-auto mb-20 items-center">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-10 mb-20 items-center">
           {/* Focus */}
-          <section
-            className="flex flex-col items-center text-center space-y-6"
+          <div
+            className="flex flex-col items-center"
             aria-labelledby="focus-heading"
           >
-            <div className="w-16 h-16">
+            <div className="w-16 h-16 mb-5">
               <Image
                 src="https://www.tablafranchise.com/shared/focus.svg"
                 alt=""
@@ -117,29 +118,23 @@ export default function ModernIndian() {
             </div>
             <div
               className="
-                bg-white bg-opacity-60 backdrop-blur-md
-                rounded-[30px] shadow-2xl
-                p-10 md:p-12
-                w-full max-w-xs
-                border border-gray-200
-                transition-transform duration-300 ease-in-out
-                hover:scale-[1.05] hover:shadow-3xl
+                      bg-white   rounded-lg shadow-xl   p-6   w-full  transition-transform duration-300 ease-in-out   hover:scale-[1.05] hover:shadow-xl      
               "
             >
               <h3
                 id="focus-heading"
-                className="font-semibold text-[#035131] text-2xl mb-6 border-b-4 border-black pb-3"
+                className="font-semibold text-red-800 text-2xl mb-6 border-b-4 border-red-800 pb-3"
               >
                 Our Focus
               </h3>
               <ul className="list-disc list-outside space-y-4 text-gray-800 text-lg pl-6">
-                <li>Authentic & Fresh</li>
-                <li>Consistent & Reliable</li>
-                <li>Value for Money</li>
-                <li>Memorable Experience</li>
+                <li className="mb-2">Authentic & Fresh</li>
+                <li className="mb-2">Consistent & Reliable</li>
+                <li className="mb-2">Value for Money</li>
+                <li className="mb-2">Memorable Experience</li>
               </ul>
             </div>
-          </section>
+          </div>
 
           {/* Center Image */}
           <div
@@ -159,11 +154,11 @@ export default function ModernIndian() {
           </div>
 
           {/* Core Values */}
-          <section
-            className="flex flex-col items-center text-center space-y-6"
+          <div
+            className="flex flex-col items-center"
             aria-labelledby="core-values-heading"
           >
-            <div className="w-16 h-16">
+            <div className="w-16 h-16 mb-5">
               <Image
                 src="https://www.tablafranchise.com/shared/values.svg"
                 alt=""
@@ -175,18 +170,12 @@ export default function ModernIndian() {
             </div>
             <div
               className="
-                bg-white bg-opacity-60 backdrop-blur-md
-                rounded-[30px] shadow-2xl
-                p-10 md:p-12
-                w-full max-w-xs
-                border border-gray-200
-                transition-transform duration-300 ease-in-out
-                hover:scale-[1.05] hover:shadow-3xl
+                      bg-white   rounded-lg shadow-xl   p-6   w-full  transition-transform duration-300 ease-in-out   hover:scale-[1.05] hover:shadow-xl      
               "
             >
               <h3
                 id="core-values-heading"
-                className="font-semibold text-[#035131] text-2xl mb-6 border-b-4 border-black pb-3"
+                className="font-semibold text-red-800 text-2xl mb-6 border-b-4 border-red-800 pb-3"
               >
                 Core Values
               </h3>
@@ -207,14 +196,14 @@ export default function ModernIndian() {
                 ))}
               </ul>
             </div>
-          </section>
+          </div>
         </div>
 
         {/* Bottom Row */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 max-w-5xl mx-auto items-center">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-10 mb-5 items-center">
           {/* Left Image */}
-          <div className="flex justify-center flex-shrink-0" aria-label="Fine Dine plate image">
-            <div className="w-[280px] h-[280px] rounded-[30px] shadow-2xl overflow-hidden">
+          <div className="flex justify-center items-center" aria-label="Fine Dine plate image">
+            <div className="w-full h-[280px] rounded-lg shadow-xl overflow-hidden">
               <Image
                 src="/Contact/plate.webp"
                 alt="Fine dining plate with Indian cuisine"
@@ -227,11 +216,11 @@ export default function ModernIndian() {
           </div>
 
           {/* Mission */}
-          <section
-            className="flex flex-col items-center text-center space-y-6 max-w-xs mx-auto"
+          <div
+            className="flex flex-col items-center max-w-xs mx-auto"
             aria-labelledby="mission-heading"
           >
-            <div className="w-16 h-16">
+            <div className="w-16 h-16 mb-5">
               <Image
                 src="https://www.tablafranchise.com/shared/mission.svg"
                 alt=""
@@ -243,31 +232,25 @@ export default function ModernIndian() {
             </div>
             <div
               className="
-                bg-white bg-opacity-60 backdrop-blur-md
-                rounded-[30px] shadow-2xl
-                p-10
-                w-full
-                border border-gray-200
-                transition-transform duration-300 ease-in-out
-                hover:scale-[1.05] hover:shadow-3xl
+                   bg-white   rounded-lg shadow-xl   p-6   w-full  transition-transform duration-300 ease-in-out   hover:scale-[1.05] hover:shadow-xl         
               "
             >
               <h3
                 id="mission-heading"
-                className="font-bold text-[#035131] text-2xl mb-5 border-b-4 border-black pb-3"
+                className="font-semibold text-red-800 text-2xl mb-6 border-b-4 border-red-800 pb-3"
               >
                 Mission
               </h3>
-              <p className="text-gray-700 text-base leading-relaxed">
+              <p className="text-lg leading-relaxed">
                 Elevating Indian & South Asian Cuisines and creating convenient access
                 in local communities.
               </p>
             </div>
-          </section>
+          </div>
 
           {/* Right Image */}
           <div className="flex justify-center flex-shrink-0" aria-label="Fine Dine lemon image">
-            <div className="w-[280px] h-[280px] rounded-[30px] shadow-2xl overflow-hidden">
+            <div className="w-full h-[280px] rounded-lg shadow-xl overflow-hidden">
               <Image
                 src="/Contact/lemon.webp"
                 alt="Fine dining lemon garnish"
@@ -279,13 +262,14 @@ export default function ModernIndian() {
             </div>
           </div>
         </div>
-      </section>
+      </div>
 
       {/* Vision Section */}
-      <section
-        className="max-w-3xl mx-auto bg-yellow-50 border-l-8 border-yellow-400 p-8 rounded-md shadow-md mt-20"
+      <div
+        className="vision-area max-w-6xl mx-auto px-4 sm:px-6"
         aria-labelledby="vision-heading"
       >
+        <div className=" bg-yellow-50 border-l-8 border-yellow-400 p-5 rounded-md shadow-md">
         <h2
           id="vision-heading"
           className="flex items-center text-2xl font-bold text-yellow-800 mb-4 gap-3"
@@ -313,7 +297,8 @@ export default function ModernIndian() {
           provide a profitable enterprise for our franchises where they can
           maximize their ROI.
         </p>
-      </section>
-    </div>
+        </div>
+      </div>
+    </section>
   );
 }
