@@ -110,7 +110,7 @@ export default function FineDiningPage() {
         </div>
       </section>
 
-      <section className="bg-white text-gray-900 py-24 px-6 md:px-20">
+      <section className="bg-white text-gray-900 py-24 px-6 md:px-20" aria-label="Packages to experience fine dining">
         <div className="max-w-7xl mx-auto">
           <div className="flex flex-col md:flex-row items-start md:items-end justify-between mb-12 gap-4 md:gap-0">
             <h2 className="text-4xl sm:text-5xl font-bold tracking-tight">
@@ -125,6 +125,10 @@ export default function FineDiningPage() {
               <div
                 key={pkg.title}
                 className="relative overflow-hidden rounded-2xl shadow-lg group cursor-pointer bg-white hover:shadow-2xl transition-shadow duration-300"
+                tabIndex={0}
+                role="group"
+                aria-labelledby={`${pkg.title}-title`}
+                aria-describedby={`${pkg.title}-desc`}
               >
                 <Image
                   src={pkg.image}
@@ -136,10 +140,10 @@ export default function FineDiningPage() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent opacity-90 group-hover:opacity-100 transition-opacity duration-300" />
                 <div className="absolute bottom-4 left-4 right-4">
-                  <h3 className="text-2xl font-bold text-white drop-shadow-lg">{pkg.title}</h3>
+                  <h3 id={`${pkg.title}-title`} className="text-2xl font-bold text-white drop-shadow-lg">{pkg.title}</h3>
                 </div>
                 <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                  <p className="text-md text-white bg-black/60 p-4 rounded-xl">{pkg.description}</p>
+                  <p id={`${pkg.title}-desc`} className="text-md text-white bg-black/60 p-4 rounded-xl">{pkg.description}</p>
                 </div>
                 <div className="absolute inset-0 border-2 border-transparent group-hover:border-[#7D0C0C] group-hover:shadow-[0_0_15px_2px_#7D0C0C] rounded-2xl transition-all duration-300" />
               </div>
@@ -150,8 +154,7 @@ export default function FineDiningPage() {
 
       <section
         className="relative text-gray-900 py-24 px-6 md:px-20 bg-black overflow-hidden bg-cover bg-center"
-        style={{ backgroundImage: "url('/shared/leafe.webp')",
-         }}
+        style={{ backgroundImage: "url('/shared/leafe.webp')" }}
         aria-label="Our True Beliefs"
       >
         <div className="relative max-w-7xl mx-auto grid md:grid-cols-2 items-center gap-16 z-10">
@@ -203,6 +206,8 @@ export default function FineDiningPage() {
                 <div
                   className="text-2xl w-10 h-10 flex items-center justify-center rounded-full bg-gray-200 text-black"
                   aria-label={`Icon for ${item.title}`}
+                  aria-hidden="false"
+                  role="img"
                 >
                   {item.icon}
                 </div>
@@ -239,11 +244,19 @@ export default function FineDiningPage() {
               <div
                 key={item.title}
                 className="group relative overflow-hidden p-6 rounded-3xl border border-gray-200 bg-white shadow-md transition-all duration-300 hover:shadow-2xl hover:-translate-y-1"
+                role="region"
+                aria-labelledby={`${item.title.replace(/\s+/g, '-')}-label`}
               >
-                <div className="mb-5 flex items-center justify-center w-16 h-16 rounded-full bg-[#B04F4F]/10 text-[#B04F4F] text-3xl transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6">
+                <div
+                  className="mb-5 flex items-center justify-center w-16 h-16 rounded-full bg-[#B04F4F]/10 text-[#B04F4F] text-3xl transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6"
+                  aria-hidden="true"
+                >
                   {item.icon}
                 </div>
-                <h4 className="text-xl font-semibold text-gray-800 mb-2 transition-colors duration-300 group-hover:text-[#B04F4F]">
+                <h4
+                  id={`${item.title.replace(/\s+/g, '-')}-label`}
+                  className="text-xl font-semibold text-gray-800 mb-2 transition-colors duration-300 group-hover:text-[#B04F4F]"
+                >
                   {item.title}
                 </h4>
                 <p className="text-gray-600 text-sm leading-relaxed transition-colors duration-300 group-hover:text-gray-700">
@@ -278,6 +291,7 @@ export default function FineDiningPage() {
               <a
                 className="w-full flex items-center justify-center gap-2 bg-red-700 hover:bg-red-800 text-white py-3 rounded-lg font-medium shadow-md transition cursor-pointer"
                 role="button"
+                tabIndex={0}
               >
                 Contact Us
                 <svg
@@ -306,6 +320,7 @@ export default function FineDiningPage() {
                   muted
                   controls
                   playsInline
+                  aria-describedby="video-caption"
                 />
               </div>
 
@@ -317,6 +332,7 @@ export default function FineDiningPage() {
                   <a
                     className="w-full flex items-center justify-center gap-2 bg-red-700 hover:bg-red-800 text-white py-3 rounded-lg font-medium shadow-md transition cursor-pointer"
                     role="button"
+                    tabIndex={0}
                   >
                     Contact Us
                     <svg
@@ -345,6 +361,9 @@ export default function FineDiningPage() {
                 >
                   <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
                 </svg>
+              </div>
+              <div id="video-caption" className="sr-only">
+                Video showing an overview of the Tabla Franchise.
               </div>
             </div>
           </div>

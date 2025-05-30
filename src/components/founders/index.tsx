@@ -1,5 +1,6 @@
 "use client";
 
+import React from "react";
 import Image from "next/image";
 
 export default function Founders() {
@@ -20,9 +21,7 @@ export default function Founders() {
         >
           Meet Our Founders
           <span
-            className="block w-32 h-1 rounded-full mt-4
-             bg-gradient-to-r from-orange-500 via-yellow-400 to-orange-500
-             shadow-md"
+            className="block w-32 h-1 rounded-full mt-4 bg-gradient-to-r from-orange-500 via-yellow-400 to-orange-500 shadow-md"
             aria-hidden="true"
           />
         </h2>
@@ -37,18 +36,12 @@ export default function Founders() {
               width={600}
               height={600}
               src="/shared/AnshuJain.webp"
-              alt="Portrait of Anshu Jain"
+              alt="Portrait of Anshu Jain, CEO and Founder of Tabla"
               className="object-cover w-full h-full"
               priority
             />
             <figcaption
-              className="
-                absolute bottom-0 left-0 w-full
-                bg-gradient-to-t from-black/90 via-black/60 to-transparent
-                backdrop-blur-sm
-                px-6 sm:px-8 py-5 sm:py-6
-                rounded-b-lg
-                "
+              className="absolute bottom-0 left-0 w-full bg-gradient-to-t from-black/90 via-black/60 to-transparent backdrop-blur-sm px-6 sm:px-8 py-5 sm:py-6 rounded-b-lg"
             >
               <h3
                 id="founder-anshu-name"
@@ -65,24 +58,25 @@ export default function Founders() {
           {/* Text Content */}
           <div className="max-w-xl mx-auto md:mx-0 px-2 sm:px-0">
             <p className={`${paragraphClasses} mb-6`}>
-              <strong>Anshu Jain,</strong> who graduated from Ohio State University&apos;s esteemed
-              Fisher College of Business, is an entrepreneur with more than 25
-              years of experience in the hospitality industry. Anshu Jain co-founded
-              both Stealth Management Group and Tabla by uniquely blending strong
-              business acumen along with a very passionate love for authentic Indian
+              <strong>Anshu Jain,</strong> who graduated from Ohio State
+              University&apos;s Fisher College of Business, is an entrepreneur
+              with over 25 years of hospitality industry experience. He
+              co-founded Stealth Management Group and Tabla by combining strong
+              business acumen with a passionate love for authentic Indian
               cuisine.
             </p>
 
             <aside
               className="relative text-base sm:text-lg leading-relaxed tracking-wide p-5 border-l-4 border-[#7D0C0C] pl-5 italic bg-yellow-50 rounded-md shadow-sm pb-8"
-              aria-label="About Anshu Jain&apos;s business growth"
+              aria-label="Business growth statement about Anshu Jain"
+              tabIndex={0}
+              role="complementary"
             >
               <p className={`${paragraphClasses} italic`}>
-                What started as a single restaurant in 2008 has grown into a franchise
-                in his able hands. Anshu leads the national roll-out of Tabla today,
-                attempting to extend the richness of Indian flavors to communities
-                around the U.S., supporting the success and growth of franchisees
-                through work alongside them.
+                What started as a single restaurant in 2008 has grown into a
+                franchise. Anshu leads Tabla&apos;s national rollout, bringing
+                Indian flavors to communities nationwide and supporting
+                franchisee success.
               </p>
             </aside>
           </div>
@@ -98,9 +92,12 @@ export default function Founders() {
             <p
               id="founder-nora-name"
               className={paragraphClasses}
-              aria-label="About Nora Jain&apos;s role and background"
+              aria-label="Information about Nora Jain's role and background"
             >
-              <strong>Nora Jain</strong> is the Co-Founder and COO of Gourmet Chefs, LLC and Tabla Franchise LLC., and the visionary behind the Tabla Restaurant Brand. With a Master&apos;s degree in Structural Engineering from Arizona State University, Nora combines her technical expertise with a deep passion for the culinary arts.
+              <strong>Nora Jain</strong> is Co-Founder and COO of Gourmet Chefs,
+              LLC and Tabla Franchise LLC. With a Master&apos;s in Structural
+              Engineering from Arizona State University, she blends technical
+              expertise with culinary passion.
             </p>
           </div>
 
@@ -110,18 +107,12 @@ export default function Founders() {
               width={600}
               height={600}
               src="/shared/NoraJain.webp"
-              alt="Portrait of Nora Jain"
+              alt="Portrait of Nora Jain, Co-Founder and President of Tabla"
               className="object-cover w-full h-full"
               priority
             />
             <figcaption
-              className="
-                absolute bottom-0 left-0 w-full
-                bg-gradient-to-t from-black/90 via-black/60 to-transparent
-                backdrop-blur-sm
-                px-6 sm:px-8 py-5 sm:py-6
-                rounded-b-lg
-                "
+              className="absolute bottom-0 left-0 w-full bg-gradient-to-t from-black/90 via-black/60 to-transparent backdrop-blur-sm px-6 sm:px-8 py-5 sm:py-6 rounded-b-lg"
             >
               <h3 className="text-white text-2xl sm:text-3xl font-semibold">
                 Nora Jain

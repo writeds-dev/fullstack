@@ -46,99 +46,119 @@ export default function FranchisePage() {
   return (
     <div className="max-w-full mx-auto space-y-24 font-sans bg-gradient-to-b from-gray-50 to-gray-100">
       {/* Hero Section */}
-     <section
-  className="relative overflow-hidden py-16 px-6  w-full md:py-24 md:px-12 bg-gray-700 shadow-lg text-gray-200 w-full min-h-screen flex items-center"
-  style={{
-    backgroundImage: "url('/FineDine/Tabla.webp')",
-    backgroundRepeat: "no-repeat",
-    backgroundPosition: "center",
-    backgroundSize: "cover",
-    backgroundBlendMode: "multiply",
-  }}
->
-  {/* Dark blurred background blobs */}
-  <div className="absolute -top-20 -left-20 w-72 h-72 bg-gray-800 rounded-full opacity-40 blur-3xl pointer-events-none" />
-  <div className="absolute top-40 right-10 w-64 h-64 bg-gray-700 rounded-full opacity-30 blur-2xl pointer-events-none" />
-  <div className="absolute bottom-10 left-1/2 -translate-x-1/2 w-96 h-96 bg-gray-800 rounded-full opacity-20 blur-3xl pointer-events-none" />
-
-  {/* Content Container */}
-  <div className="max-w-7xl  mx-auto flex flex-col md:flex-row items-center gap-12 relative z-10 w-full">
-    {/* Left Text Content */}
-    <div className="flex-1 max-w-md space-y-6 text-center md:text-left">
-      <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold leading-tight text-white">
-        Bring the{" "}
-        <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-800 via-red-800 to-red-500 underline decoration-yellow-400 decoration-4">
-          Tabla Experience
-        </span>{" "}
-        – to Your City
-      </h2>
-
-      <p className="text-gray-300 max-w-md mx-auto md:mx-0">
-        Join a prosperous fine dining brand with a reputable system, support,
-        and a menu that has guests returning. Check out franchise opportunities
-        today.
-      </p>
-
-      <div className="flex justify-center md:justify-start items-center gap-4">
-        <button
-          onClick={goToForm}
-          className="bg-[#7D0C0C] text-white px-8 py-3 rounded-full text-lg font-semibold hover:bg-red-600 transition-shadow shadow-md flex items-center gap-2"
-        >
-          Join Us <span>&rarr;</span>
-        </button>
-      </div>
-
-      <hr className="border-gray-700 my-6" />
-
-      <p className="text-sm text-gray-400 mb-2">Recognized and Awarded by</p>
-
-      <div className="flex  flex-wrap  justify-center md:justify-start items-center gap-6">
-  {[
-    "image-4.webp",
-    "image-3.webp",
-    "image-2.webp",
-    "image-4.webp",
-    "image-2.webp",
-  ].map((img, i) => (
-    <Image
-      key={i}
-      src={`/shared/${img}`}
-      alt={`Logo ${i + 1}`}
-      width={60}
-      height={20}
-      className="object-contain grayscale  hover:grayscale-0 transition"
-    />
-  ))}
-</div>
-
-    </div>
-
-    {/* Right Images */}
-    <div className="flex-1 max-w-xl flex flex-col gap-6 w-full">
-      {["/Mission/01.webp", "/Mission/02.webp"].map((src, i) => (
-        <Image
-          key={i}
-          src={src}
-          alt={`Restaurant ${i + 1}`}
-          width={600}
-          height={256}
-          className="rounded-xl shadow-lg object-cover w-full h-52 sm:h-56 md:h-64"
-          priority={false}
+      <section
+        className="relative overflow-hidden py-16 px-6 w-full md:py-24 md:px-12 bg-gray-700 shadow-lg text-gray-200 min-h-screen flex items-center"
+        style={{
+          backgroundImage: "url('/FineDine/Tabla.webp')",
+          backgroundRepeat: "no-repeat",
+          backgroundPosition: "center",
+          backgroundSize: "cover",
+          backgroundBlendMode: "multiply",
+        }}
+        aria-label="Hero section showcasing the Tabla experience and invitation to join franchise"
+        role="region"
+      >
+        {/* Dark blurred background blobs */}
+        <div
+          className="absolute -top-20 -left-20 w-72 h-72 bg-gray-800 rounded-full opacity-40 blur-3xl pointer-events-none"
+          aria-hidden="true"
         />
-      ))}
-    </div>
-  </div>
-</section>
+        <div
+          className="absolute top-40 right-10 w-64 h-64 bg-gray-700 rounded-full opacity-30 blur-2xl pointer-events-none"
+          aria-hidden="true"
+        />
+        <div
+          className="absolute bottom-10 left-1/2 -translate-x-1/2 w-96 h-96 bg-gray-800 rounded-full opacity-20 blur-3xl pointer-events-none"
+          aria-hidden="true"
+        />
 
+        {/* Content Container */}
+        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center gap-12 relative z-10 w-full">
+          {/* Left Text Content */}
+          <div className="flex-1 max-w-md space-y-6 text-center md:text-left">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold leading-tight text-white">
+              Bring the{" "}
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-800 via-red-800 to-red-500 underline decoration-yellow-400 decoration-4">
+                Tabla Experience
+              </span>{" "}
+              – to Your City
+            </h2>
+
+            <p className="text-gray-300 max-w-md mx-auto md:mx-0">
+              Join a prosperous fine dining brand with a reputable system, support,
+              and a menu that has guests returning. Check out franchise opportunities
+              today.
+            </p>
+
+            <div className="flex justify-center md:justify-start items-center gap-4">
+              <button
+                onClick={goToForm}
+                type="button"
+                className="bg-[#7D0C0C] text-white px-8 py-3 rounded-full text-lg font-semibold hover:bg-red-600 transition-shadow shadow-md flex items-center gap-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-400"
+                aria-label="Join Tabla franchise"
+              >
+                Join Us <span aria-hidden="true">&rarr;</span>
+              </button>
+            </div>
+
+            <hr className="border-gray-700 my-6" />
+
+            <p className="text-sm text-gray-400 mb-2">Recognized and Awarded by</p>
+
+            <div
+              className="flex flex-wrap justify-center md:justify-start items-center gap-6"
+              aria-label="Awards and recognitions logos"
+              role="list"
+            >
+              {[
+                "image-4.webp",
+                "image-3.webp",
+                "image-2.webp",
+                "image-4.webp",
+                "image-2.webp",
+              ].map((img, i) => (
+                <Image
+                  key={i}
+                  src={`/shared/${img}`}
+                  alt={`Award or recognition logo number ${i + 1}`}
+                  width={60}
+                  height={20}
+                  className="object-contain grayscale hover:grayscale-0 transition"
+                  role="listitem"
+                />
+              ))}
+            </div>
+          </div>
+
+          {/* Right Images */}
+          <div className="flex-1 max-w-xl flex flex-col gap-6 w-full">
+            {["/Mission/01.webp", "/Mission/02.webp"].map((src, i) => (
+              <Image
+                key={i}
+                src={src}
+                alt={`Restaurant interior photo ${i + 1}`}
+                width={600}
+                height={256}
+                className="rounded-xl shadow-lg object-cover w-full h-52 sm:h-56 md:h-64"
+                priority={false}
+              />
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* Focus Section */}
-      <section className="relative py-24 px-6 md:px-20 bg-[#F9FAFB] rounded-3xl shadow-md overflow-hidden">
-        <div className="absolute top-0 right-0 w-1/2 max-w-md opacity-50 pointer-events-none z-0">
-        </div>
-
+      <section
+        className="relative py-24 px-6 md:px-20 bg-[#F9FAFB] rounded-3xl shadow-md overflow-hidden"
+        aria-labelledby="focus-section-title"
+        role="region"
+      >
         <div className="relative z-10">
           <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-6xl font-extrabold text-gray-900 mb-6 tracking-tight leading-tight">
+            <h2
+              id="focus-section-title"
+              className="text-4xl md:text-6xl font-extrabold text-gray-900 mb-6 tracking-tight leading-tight"
+            >
               Our{" "}
               <span className="text-[#7D0C0C]">Focus</span>
             </h2>
@@ -148,13 +168,24 @@ export default function FranchisePage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 max-w-7xl mx-auto">
+          <div
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 max-w-7xl mx-auto"
+            role="list"
+            aria-label="Core focus priorities"
+          >
             {focusItems.map((item, idx) => (
-              <div
+              <article
                 key={idx}
-                className="relative bg-white border border-gray-300 rounded-3xl shadow-lg hover:shadow-2xl transition-transform duration-300 cursor-pointer"
+                className="relative bg-white border border-gray-300 rounded-3xl shadow-lg hover:shadow-2xl transition-transform duration-300 cursor-pointer focus-within:ring-4 focus-within:ring-red-500"
+                tabIndex={0}
+                role="listitem"
+                aria-labelledby={`focus-title-${idx}`}
+                aria-describedby={`focus-desc-${idx}`}
               >
-                <div className="absolute -top-6 left-6 bg-[#FACC15] text-[#1F2937] w-14 h-14 flex items-center justify-center text-2xl font-extrabold rounded-full shadow-md ring-2 ring-white z-10">
+                <div
+                  className="absolute -top-6 left-6 bg-[#FACC15] text-[#1F2937] w-14 h-14 flex items-center justify-center text-2xl font-extrabold rounded-full shadow-md ring-2 ring-white z-10"
+                  aria-hidden="true"
+                >
                   {item.icon}
                 </div>
 
@@ -169,17 +200,28 @@ export default function FranchisePage() {
                 </div>
 
                 <div className="p-6 pt-12">
-                  <p className="text-xs uppercase tracking-widest text-black font-extrabold mb-3 bg-red-100 inline-block px-5 py-4 rounded-full shadow-sm">
+                  <p
+                    className="text-xs uppercase tracking-widest text-black font-extrabold mb-3 bg-red-100 inline-block px-5 py-4 rounded-full shadow-sm"
+                    id={`focus-label-${idx}`}
+                  >
                     {item.label}
                   </p>
 
-                  <h3 className="text-2xl font-semibold mb-4 leading-snug bg-gradient-to-r from-red-700 via-red-500 to-pink-600 bg-clip-text text-transparent drop-shadow-md">
+                  <h3
+                    id={`focus-title-${idx}`}
+                    className="text-2xl font-semibold mb-4 leading-snug bg-gradient-to-r from-red-700 via-red-500 to-pink-600 bg-clip-text text-transparent drop-shadow-md"
+                  >
                     {item.title}
                   </h3>
 
-                  <p className="text-sm text-gray-700 leading-relaxed">{item.desc}</p>
+                  <p
+                    id={`focus-desc-${idx}`}
+                    className="text-sm text-gray-700 leading-relaxed"
+                  >
+                    {item.desc}
+                  </p>
                 </div>
-              </div>
+              </article>
             ))}
           </div>
         </div>
@@ -197,6 +239,8 @@ export default function FranchisePage() {
           opacity: 1,
           backgroundBlendMode: "multiply",
         }}
+        aria-label="Our core values illustration"
+        role="region"
       >
         <div className="max-w-7xl mx-auto px-6 text-center relative z-10">
           <h2 className="text-5xl md:text-6xl font-extrabold mb-8 tracking-tight leading-tight text-gray-900">
@@ -206,7 +250,7 @@ export default function FranchisePage() {
           <div className="w-full overflow-hidden cursor-pointer transition-transform duration-500">
             <Image
               src="/Mission/values.webp"
-              alt="Core values illustration"
+              alt="Illustration representing core values"
               width={1200}
               height={675}
               className="w-full h-auto object-cover rounded-md"
@@ -217,7 +261,11 @@ export default function FranchisePage() {
       </section>
 
       {/* CTA Section */}
-      <section className="relative bg-white text-black py-16 px-6 md:px-20 rounded-3xl shadow-lg border border-gray-200">
+      <section
+        className="relative bg-white text-black py-16 px-6 md:px-20 rounded-3xl shadow-lg border border-gray-200"
+        aria-label="Call to action to join the Tabla franchise"
+        role="region"
+      >
         <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-14 items-center">
           <div
             className="space-y-6 relative p-12 rounded-xl"
@@ -228,7 +276,10 @@ export default function FranchisePage() {
               backgroundSize: "cover",
             }}
           >
-            <div className="absolute inset-0 bg-white/80 rounded-xl pointer-events-none" />
+            <div
+              className="absolute inset-0 bg-white/80 rounded-xl pointer-events-none"
+              aria-hidden="true"
+            />
 
             <div className="relative z-10 max-w-md">
               <h2 className="text-3xl md:text-4xl font-bold leading-tight text-[#7D0C0C]">
@@ -240,7 +291,9 @@ export default function FranchisePage() {
               </p>
               <button
                 onClick={goToForm}
-                className="mt-6 bg-[#7D0C0C] text-white px-8 py-3 cursor-pointer rounded-full font-semibold hover:bg-[#5c0808] transition shadow-md"
+                type="button"
+                className="mt-6 bg-[#7D0C0C] text-white px-8 py-3 cursor-pointer rounded-full font-semibold hover:bg-[#5c0808] transition shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600"
+                aria-label="Become a partner in Tabla franchise"
               >
                 Become a Partner
               </button>
@@ -250,6 +303,7 @@ export default function FranchisePage() {
           <div
             className="rounded-xl overflow-hidden border border-gray-200 shadow-md relative"
             style={{ paddingBottom: "56.25%" }}
+            aria-label="Tabla franchise promotional video"
           >
             <iframe
               src="https://player.vimeo.com/video/951267091?h=a3aa651a1a&autoplay=1&muted=1&loop=1&title=0&byline=0&portrait=0"
@@ -258,7 +312,11 @@ export default function FranchisePage() {
               allow="autoplay; fullscreen; picture-in-picture"
               allowFullScreen
               title="Tabla Franchise Video"
+              aria-describedby="video-description"
             />
+            <p id="video-description" className="sr-only">
+              Promotional video about joining the Tabla franchise, autoplaying muted in loop.
+            </p>
           </div>
         </div>
       </section>

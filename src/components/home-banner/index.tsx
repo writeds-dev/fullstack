@@ -6,29 +6,42 @@ export default function HeroBanner() {
   return (
     <>
       {/* Hero Section */}
-      <div id="apply-now"></div>
+      <div id="apply-now" tabIndex={-1} aria-label="Apply Now Section"></div>
       <section
         id="home"
         className="hero-area relative min-h-[100vh] flex items-center justify-center text-white overflow-x-hidden"
+        aria-labelledby="hero-heading"
+        role="region"
       >
         {/* Background Image & Overlay */}
-        <div className="hero-bgimg absolute inset-0 -z-20">
+        <div className="hero-bgimg absolute inset-0 -z-20" aria-hidden="true">
           <Image
             className="object-cover"
             src={"/About/bg.webp"}
             fill
             priority
-            alt={"Banner Image"}
+            alt=""
             sizes="100vw"
+            aria-hidden="true"
           />
-          <div className="absolute inset-0 bg-black bg-opacity-90 -z-10"></div>
+          <div className="absolute inset-0 bg-black bg-opacity-90 -z-10" />
         </div>
 
         {/* Content Grid */}
-        <div className="banner-content-area grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-16 max-w-6xl w-full px-4 sm:px-4 md:px-6 relative z-10 items-center mt-30 mb-10">
+        <div
+          className="banner-content-area grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-16 max-w-6xl w-full px-4 sm:px-4 md:px-6 relative z-10 items-center mt-30 mb-10"
+          role="group"
+          aria-label="Hero Banner Content"
+        >
           {/* Left Content */}
-          <div className="hero-content bg-black/20 backdrop-blur-sm border border-white/10 rounded-lg p-6 sm:p-8 md:p-10 w-full max-w-lg">
-            <h1 className="text-3xl md:text-4xl font-extrabold tracking-widest uppercase font-poppins block">
+          <div
+            className="hero-content bg-black/20 backdrop-blur-sm border border-white/10 rounded-lg p-6 sm:p-8 md:p-10 w-full max-w-lg"
+            tabIndex={-1}
+          >
+            <h1
+              id="hero-heading"
+              className="text-3xl md:text-4xl font-extrabold tracking-widest uppercase font-poppins block"
+            >
               Modern{" "}
               <span className="text-[#a9c439] underline-white">Indian</span>
             </h1>
@@ -46,6 +59,7 @@ export default function HeroBanner() {
               <a
                 href="tel:689-698-9212"
                 className="text-white text-lg md:text-xl underline transition-colors duration-300 font-semibold"
+                aria-label="Call 689-698-9212"
               >
                 689-698-9212
               </a>
@@ -55,22 +69,30 @@ export default function HeroBanner() {
               Recognized and Awarded by
             </h2>
 
-            <div className="flex flex-wrap justify-center sm:justify-center items-center gap-6 px-4  rounded-lg mt-5 shadow-lg bg-black py-4 max-w-md">
+            <div
+              className="flex flex-wrap justify-center sm:justify-center items-center gap-6 px-4 rounded-lg mt-5 shadow-lg bg-black py-4 max-w-md"
+              role="list"
+              aria-label="Awards and recognitions"
+            >
               {[1, 2, 3, 4, 5, 6].map((num) => (
-                <Image
-                  key={num}
-                  width={80}
-                  height={50}
-                  src={`/shared/image-${num}.webp`}
-                  alt={`award ${num}`}
-                  className="transition-transform duration-300 hover:scale-110"
-                />
+                <div key={num} role="listitem">
+                  <Image
+                    width={80}
+                    height={50}
+                    src={`/shared/image-${num}.webp`}
+                    alt={`Award ${num}`}
+                    className="transition-transform duration-300 hover:scale-110"
+                  />
+                </div>
               ))}
             </div>
           </div>
 
           {/* Right Content - Franchise Form */}
-          <div className="form-banner w-full max-w-lg rounded-xl shadow-xl p-6 sm:p-8 bg-black/70 mx-auto lg:mx-0">
+          <div
+            className="form-banner w-full max-w-lg rounded-xl shadow-xl p-6 sm:p-8 bg-black/70 mx-auto lg:mx-0"
+            tabIndex={-1}
+          >
             <FranchiseForm />
           </div>
         </div>
