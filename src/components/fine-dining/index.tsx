@@ -53,7 +53,7 @@ export default function AboutSection() {
                 aria-hidden="true"
               >
                 <Image
-                  src="/FineDine/Knife.webp"
+                  src="/FineDine/knife.webp"
                   alt=""
                   width={192}
                   height={192}

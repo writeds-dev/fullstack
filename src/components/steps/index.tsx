@@ -20,7 +20,7 @@ export default function Steps() {
                                         1</div>
                                     <div className="content-tabla">
                                         <h3 className="font-semibold text-xl">Chat</h3>
-                                        <p className="text-gray-300 text-md">Chat with us on a phone call.
+                                        <p className="text-gray-300 text-md">Chat with us.
                                         </p>
                                     </div>
                                 </div>
