@@ -164,7 +164,7 @@ export default function FranchiseDetails() {
         <div className="relative z-10 max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 items-center gap-12 md:gap-20 px-4 sm:px-0">
           {/* Text Content */}
           <div className="space-y-6 md:space-y-8 text-left sm:mt-5 md:mt-25 px-4 sm:px-0">
-            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-4xl font-extrabold font-serif leading-tight drop-shadow-lg">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-4xl font-extrabold leading-tight drop-shadow-lg">
               <span
                 className="
                   bg-gradient-to-r from-yellow-400 via-yellow-300 to-yellow-600

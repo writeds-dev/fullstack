@@ -6,20 +6,20 @@ import Image from "next/image";
 export default function AboutSection() {
   return (
     <section
-      className="bg-black py-16 xl:min-h-[900px] font-serif"
+      className="bg-gray-100 py-12"
       aria-labelledby="about-heading"
     >
-      <div className="max-w-[1200px] mx-auto px-6">
+      <div className="max-w-6xl mx-auto  px-4 sm:px-6">
         {/* Heading */}
-        <div className="text-center max-w-3xl mx-auto mb-12">
+        <div className="text-center mb-12">
           <h2
             id="about-heading"
-            className="text-4xl md:text-6xl font-extrabold leading-tight mb-6 text-white tracking-tight max-w-4xl mx-auto"
+            className="text-4xl xl:text-5xl font-extrabold text-red-800 leading-tight mb-1  tracking-tight"
           >
-            Fine Dining <span className="text-[#9E0B0F]">Franchise</span>
+            Fine Dining <span className="text-black">Franchise</span>
           </h2>
 
-          <p className="text-white text-lg md:text-xl max-w-xl mx-auto text-center font-light tracking-wide leading-relaxed">
+          <p className="text-lg md:text-2xl text-center tracking-wide leading-relaxed">
             Leading Indian Restaurant & Catering Brand Since 2008
           </p>
         </div>
@@ -44,7 +44,7 @@ export default function AboutSection() {
           {/* Right Content */}
           <div className="flex flex-col flex-grow gap-6">
             <section
-              className="relative bg-[#AAC138] rounded-xl p-8 text-white flex flex-col justify-between overflow-hidden"
+              className="relative bg-green-900 rounded-xl p-8 text-white flex flex-col justify-between overflow-hidden"
               aria-labelledby="training-support-heading"
             >
               <div
@@ -65,7 +65,7 @@ export default function AboutSection() {
               {/* Content */}
               <h3
                 id="training-support-heading"
-                className="relative text-xl mb-4"
+                className="relative text-xl mb-5 text-center"
               >
                 As a part of our pre-opening support, we provide onboarding and training to prepare you to open.
               </h3>
@@ -76,7 +76,7 @@ export default function AboutSection() {
                     className="mt-1 inline-block w-5 h-5 bg-orange-500 rounded-full flex-shrink-0"
                     aria-hidden="true"
                   />
-                  <p className="text-gray-900 text-base font-medium">
+                  <p className="text-gray-900 text-lg">
                     Join us for <strong>3 weeks</strong> of initial training
                   </p>
                 </li>
@@ -85,7 +85,7 @@ export default function AboutSection() {
                     className="mt-1 inline-block w-5 h-5 bg-orange-500 rounded-full flex-shrink-0"
                     aria-hidden="true"
                   />
-                  <p className="text-gray-900 text-base font-medium">
+                  <p className="text-gray-900 text-lg">
                     Then, onsite support in your <strong>Tabla</strong> as you get ready to open your restaurant
                   </p>
                 </li>

@@ -613,6 +613,29 @@ form{
   max-width: 100%;
   margin-top: 3rem;
 }
+.grass-img{
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  left: auto;
+  right: 0;
+}
+
+.css-1808mag-MuiPaper-root-MuiAccordion-root{
+  box-shadow: none;
+    border-top: none;
+}
+.css-1808mag-MuiPaper-root-MuiAccordion-root:first-of-type{
+  border-top: 1px solid #ebe6e7;
+}
+.css-1808mag-MuiPaper-root-MuiAccordion-root.Mui-expanded{
+      box-shadow: none;
+    margin-bottom: 0 !important;
+    margin-top: 0 !important;
+}
+.css-1808mag-MuiPaper-root-MuiAccordion-root {
+    box-shadow: none !important;
+}
 
 @media(max-width: 1024px){
   .bread-outer{

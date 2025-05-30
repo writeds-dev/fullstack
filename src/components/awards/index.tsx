@@ -4,19 +4,20 @@ export default function Awards() {
   return (
     <section
       id="awards"
-      className="relative py-20 overflow-hidden bg-white bg-fixed w-full"
+      className="relative pb-12 overflow-hidden bg-white bg-fixed w-full"
       aria-labelledby="awards-heading"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 relative mb-10">
         {/* Heading with underline accent */}
         <h2
           id="awards-heading"
-          className="text-4xl md:text-5xl font-extrabold text-center text-gray-900 mb-16 leading-tight max-w-4xl mx-auto relative px-4"
+          className="text-4xl xl:text-5xl text-red-800 font-extrabold text-center pb-4 leading-tight relative"
         >
           Growth &{" "}
-          <span className="text-red-900 relative z-10">Awards</span>
+          <span className="text-black relative z-10">Awards</span>
+          </h2>
           <span className="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-24 h-1 bg-red-700 rounded-full mt-4" aria-hidden="true" />
-        </h2>
+        
       </div>
 
       {/* Desktop Image full viewport width */}

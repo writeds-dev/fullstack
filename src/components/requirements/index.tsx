@@ -52,7 +52,7 @@ const SupportIcon = (
 
 const steps = [
   {
-    iconBg: "bg-yellow-400",
+    iconBg: "bg-yellow-500",
     icon: SunIcon,
     title: "Startup Investment",
     description: "$185K to $400K for Fast Casual\n$324K to $629K for Fine Dining",
@@ -64,13 +64,13 @@ const steps = [
     description: "$36K for Fast Casual\n$45K for Fine Dining",
   },
   {
-    iconBg: "bg-blue-700",
+    iconBg: "bg-lime-600",
     icon: ShieldIcon,
     title: "Brand Development Fund",
     description: "Contributing 2% of Gross Sales",
   },
   {
-    iconBg: "bg-blue-700",
+    iconBg: "bg-teal-700",
     icon: SupportIcon,
     title: "Ongoing Royalty",
     description:
@@ -80,11 +80,11 @@ const steps = [
 
 export default function FinancialSteps() {
   return (
-    <section className="relative py-10 bg-black min-h-screen overflow-hidden">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row md:space-x-8 space-y-10 md:space-y-0">
+    <section className="relative py-12 overflow-hidden">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row md:space-x-8 space-y-10 md:space-y-0">
         <div className="md:w-1/2">
-          <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white mb-8 leading-snug">
-            Financial <span className="text-[#9F0712]">Requirements</span>
+          <h1 className="text-4xl xl:text-5xl font-extrabold text-red-800 mb-8 leading-snug">
+            Financial <span className="text-black">Requirements</span>
           </h1>
 
           <div className="space-y-8">
@@ -96,8 +96,8 @@ export default function FinancialSteps() {
                   {icon}
                 </div>
                 <div>
-                  <h3 className="font-semibold text-lg sm:text-xl text-gray-300">{title}</h3>
-                  <p className="text-gray-400 whitespace-pre-line mt-1 text-sm sm:text-base leading-relaxed">
+                  <h3 className="font-semibold text-xl">{title}</h3>
+                  <p className="whitespace-pre-line mt-1 text-md leading-relaxed">
                     {description}
                   </p>
                 </div>
@@ -108,34 +108,35 @@ export default function FinancialSteps() {
 
         {/* Right - Card */}
         <div className="md:w-1/2 mt-8 md:mt-0 flex justify-center px-2 sm:px-0">
-          <div className="bg-white rounded-2xl shadow-xl p-6 max-w-sm w-full mx-auto relative financial-card">
-            <div className="rounded-xl overflow-hidden h-48">
+          <div className="bg-green-900 rounded-xl shadow-lg w-full relative financial-card text-white">
+            <div className="rounded-t-xl overflow-hidden">
               <Image
                 src="/Contact/tree.webp"
                 alt="Tree"
                 width={320}
                 height={192}
-                className="object-cover w-full h-full"
+                className="object-cover w-full h-auto"
                 priority
               />
             </div>
-            <div className="mt-4 text-gray-900 font-semibold text-lg text-center">
+            <div className="p-6">
+            <div className="mt-4 font-normal text-lg text-center">
               Franchise
             </div>
-            <div className="flex items-center justify-center space-x-4 text-md md:text-2xl   text-gray-500 mt-1">
+            <div className="flex items-center font-semibold justify-center space-x-4 text-md md:text-3xl mt-1">
               <span>Fast Casual</span>
               <span>|</span>
               <span>Fine Dining</span>
             </div>
-
             {/* Call to Action Button */}
-            <div className="mt-10 text-center px-4 sm:px-0">
+            <div className="mt-6 text-center px-4 sm:px-0">
               <a
                 href="#apply-now"
-                className="inline-block bg-red-700 hover:bg-red-800 hover:text-white text-white px-8 py-3 rounded-full text-base font-semibold shadow-lg transition-transform transform hover:scale-105"
+                className="inline-block bg-orange-600 hover:bg-orange-700 hover:text-white text-white px-8 py-3 rounded-full text-base font-semibold shadow-lg transition-transform transform hover:scale-105"
               >
                 Get Started Today
               </a>
+            </div>
             </div>
           </div>
         </div>

@@ -33,7 +33,7 @@ export default async function Home() {
         <a
           href="https://www.tablacuisine.com/"
           target="_blank"
-          className="text-center tracking-[.1em] uppercase text-[14px] bg-red-800 hover:bg-red-900 px-5 py-3 text-white inline-block"
+          className="text-center tracking-[.1em] uppercase text-[14px] bg-red-950 px-5 py-3 text-white inline-block"
         >
           Visit Tablacuisine
         </a>

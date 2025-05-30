@@ -114,7 +114,7 @@ export default function FineDiningPage() {
         <div className="max-w-7xl mx-auto">
           <div className="flex flex-col md:flex-row items-start md:items-end justify-between mb-12 gap-4 md:gap-0">
             <h2 className="text-4xl sm:text-5xl font-bold tracking-tight">
-              Must <em className="italic font-serif text-[#7D0C0C]">experience</em> FineDine
+              Must <em className="italic text-[#7D0C0C]">experience</em> FineDine
             </h2>
             <p className="text-gray-600 mt-4 md:mt-0 max-w-md text-lg">
               Indulge in our carefully crafted packages to immerse you in the most captivating and transformative food adventures.
@@ -159,7 +159,7 @@ export default function FineDiningPage() {
       >
         <div className="relative max-w-7xl mx-auto grid md:grid-cols-2 items-center gap-16 z-10">
           <div className="space-y-10 flex flex-col">
-            <h2 className="text-5xl font-serif font-semibold text-white leading-tight">
+            <h2 className="text-5xl font-semibold text-white leading-tight">
               What Tabla Franchise{' '}
               <span className="italic bg-white p-3 text-[#7D0C0C] mt-3"> Believes in...</span>
             </h2>
