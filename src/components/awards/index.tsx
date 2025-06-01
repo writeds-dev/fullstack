@@ -9,6 +9,7 @@ export default function Awards() {
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 relative mb-10">
         {/* Heading with underline accent */}
+
         <h2
           id="awards-heading"
           className="text-4xl xl:text-5xl text-red-800 font-extrabold text-center pb-4 leading-tight relative"
@@ -21,12 +22,13 @@ export default function Awards() {
       </div>
 
       {/* Desktop Image full viewport width */}
+
       <div
         className="hidden md:block relative w-full overflow-hidden"
         style={{ aspectRatio: "5 / 1" }}
       >
         <Image
-          src="/Investment/journey.png"
+          src="/About/journey2.jpg"
           alt="Timeline showing the growth and awards of the franchise."
           fill
           className="object-contain"
@@ -36,6 +38,7 @@ export default function Awards() {
       </div>
 
       {/* Mobile Image full viewport width but max width limit */}
+      
       <div
         className="block md:hidden relative w-full max-w-full overflow-hidden"
         style={{ aspectRatio: "1 / 1", maxWidth: "600px", margin: "0 auto" }}
