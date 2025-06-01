@@ -99,6 +99,23 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             gtag('config', 'G-3WH3RV9Q65');
           `}
         </Script>
+
+        <Script id="tawk-to-chatbot" strategy="afterInteractive">
+          {`
+    var Tawk_API = Tawk_API || {}, Tawk_LoadStart = new Date();
+    (function() {
+      var s1 = document.createElement("script"), s0 = document.getElementsByTagName("script")[0];
+      s1.async = true;
+      s1.src = 'https://embed.tawk.to/682f8d5c669d85190ea028a5/1irss0csv';
+      s1.charset = 'UTF-8';
+      s1.setAttribute('crossorigin', '*');
+      s0.parentNode.insertBefore(s1, s0);
+    })();
+  `}
+        </Script>
+
+
+
       </head>
       <body
         className="font-sans"
