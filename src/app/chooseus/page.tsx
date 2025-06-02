@@ -84,16 +84,13 @@ export default function Home() {
         {/* Main Content */}
         <div className="relative z-10 max-w-7xl w-full px-6 md:px-12 grid grid-cols-1 md:grid-cols-2 items-center gap-16 py-24">
           <div>
-            <h1 className="text-4xl md:text-5xl font-extrabold text-white leading-tight">
+            <h1 className="text-4xl md:text-5xl font-extrabold text-white leading-tight max-w-3xl mx-auto text-center relative">
               We&apos;re Here to Help
-              <br />
+              <span className="block w-24 h-1 bg-white rounded-full mt-3 mx-auto shadow-lg"></span>
             </h1>
-
-            <p className="text-white text-2xl md:text-xl font-medium mt-8 max-w-2xl leading-relaxed tracking-wide">
-              Have a question about our menu, reservations, franchise or events? Our
-              team at Tabla is happy to assist. Call us, message us, or stop by — we&apos;re
-              always here to help you enjoy the best dining experience.{" "}
-              <span className="text-yellow-400 font-semibold underline">
+            <p className="text-white text-lg md:text-xl font-medium mt-8 max-w-3xl mx-auto leading-relaxed tracking-wide">
+              Have a question about our menu, reservations, franchise, or events? Our team at Tabla is happy to assist. Call us, message us, or stop by — we&apos;re always here to help you enjoy the best dining experience.{" "}
+              <span className="text-yellow-400 font-semibold underline decoration-wavy decoration-yellow-400">
                 proven success
               </span>
               !
@@ -112,32 +109,38 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="relative flex justify-center hidden sm:block items-center" aria-hidden="true">
-            <div className="relative w-72 h-72 md:w-96 md:h-96 overflow-hidden shadow-2xl border-[6px] border-white/10">
+          <div
+            className="relative flex justify-center items-center sm:flex"
+            aria-hidden="true"
+          >
+            {/* Main Image - always visible */}
+            <div className="relative w-72 h-72 md:w-96 md:h-96 overflow-hidden shadow-2xl border-[6px] border-white/10 rounded-3xl">
               <Image
                 src="/shared/chooseus.webp"
                 alt="Restaurant interior"
                 fill
-                className="object-cover object-center"
+                className="object-cover object-center rounded-3xl"
                 priority
               />
             </div>
 
-            <div className="absolute -top-6 -right-6 w-24 h-24 overflow-hidden border-4 border-white shadow-xl">
+            {/* Top Right Smaller Image - hidden on mobile */}
+            <div className="hidden sm:absolute -top-8 -right-8 w-28 h-28 overflow-hidden border-4 border-white shadow-xl rounded-2xl">
               <Image
                 src="/shared/winter01.webp"
                 alt="Dish with spices and garnish"
                 fill
-                className="object-cover object-center"
+                className="object-cover object-center rounded-2xl"
               />
             </div>
 
-            <div className="absolute -bottom-6 -left-6 w-20 h-20 overflow-hidden border-4 border-white shadow-xl">
+            {/* Bottom Left Smaller Image - hidden on mobile */}
+            <div className="hidden sm:absolute -bottom-8 -left-8 w-24 h-24 overflow-hidden border-4 border-white shadow-xl rounded-2xl">
               <Image
                 src="/shared/winter02.webp"
                 alt="Plated Indian dish"
                 fill
-                className="object-cover object-center"
+                className="object-cover object-center rounded-2xl"
               />
             </div>
           </div>
@@ -146,91 +149,88 @@ export default function Home() {
 
       {/* Why Choose Tabla */}
       <section
-        className="py-20 px-6 bg-gradient-to-b from-white to-gray-50"
+        className="py-20 px-6 bg-gradient-to-b from-white to-gray-100"
         aria-labelledby="why-choose-tabla-heading"
         role="region"
       >
-        <div className="relative text-center py-20 px-4 bg-white">
-          <div
-            className="absolute inset-0 bg-gradient-to-br from-red-50 via-white to-yellow-50 opacity-60 blur-2xl -z-10"
-            aria-hidden="true"
-          ></div>
-
-          <div className="inline-block relative">
-            <h2
-              id="why-choose-tabla-heading"
-              className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-gray-900 tracking-tight leading-snug"
-            >
-              Experience the <span className="text-[#7D0C0C]">Tabla</span> Advantage
-            </h2>
-            <div className="absolute left-1/2 -bottom-3 transform -translate-x-1/2 w-36 h-1.5 bg-red-500 rounded-full shadow-lg" aria-hidden="true" />
-          </div>
-
-          <p className="mt-8 text-lg sm:text-xl md:text-2xl text-gray-700 font-medium max-w-3xl mx-auto leading-relaxed">
+        <div className="text-center max-w-4xl mx-auto mb-16 relative">
+          <h2
+            id="why-choose-tabla-heading"
+            className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-gray-900 tracking-tight leading-snug relative inline-block"
+          >
+            Experience the <span className="text-[#7D0C0C]">Tabla</span> Advantage
+            <span
+              className="absolute left-1/2 -bottom-3 w-40 h-1.5 bg-gradient-to-r from-red-500 via-yellow-400 to-red-500 rounded-full shadow-lg transform -translate-x-1/2"
+              aria-hidden="true"
+            />
+          </h2>
+          <p className="mt-8 text-lg sm:text-xl md:text-2xl text-gray-700 font-semibold max-w-3xl mx-auto leading-relaxed">
             Join a legacy of excellence where{" "}
-            <span className="text-black font-semibold">flavor</span>,
-            <span className="text-black font-semibold"> culture</span>, and
-            <span className="text-black font-semibold"> innovation</span> come together
-            to deliver a world-class franchise experience.
+            <span className="text-black font-bold">flavor</span>,{" "}
+            <span className="text-black font-bold">culture</span>, and{" "}
+            <span className="text-black font-bold">innovation</span> unite to deliver
+            an unmatched franchise experience.
           </p>
-          <div
-            className="absolute top-12 left-10 w-6 h-6 bg-red-100 rounded-full blur-xl"
-            aria-hidden="true"
-          ></div>
-          <div
-            className="absolute bottom-16 right-12 w-10 h-10 bg-yellow-100 rounded-full blur-2xl opacity-70"
-            aria-hidden="true"
-          ></div>
         </div>
+
         <div
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 items-start gap-10 max-w-7xl mx-auto"
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 max-w-7xl mx-auto"
           role="list"
           aria-label="Tabla features"
         >
           {features.map((item, i) => (
             <article
               key={i}
-              className="
-                bg-white rounded-2xl overflow-hidden shadow-lg
-                hover:shadow-2xl transform hover:-translate-y-2
-                transition duration-300 group border border-gray-200
-                flex flex-col h-full
-              "
               tabIndex={0}
               role="listitem"
               aria-labelledby={`feature-title-${i}`}
               aria-describedby={`feature-desc-${i}`}
+              className="bg-white rounded-3xl shadow-lg hover:shadow-2xl transition-shadow duration-300 cursor-pointer flex flex-col overflow-hidden group"
             >
-              <div className="relative h-52 overflow-hidden">
+              <div className="relative h-56">
                 <Image
                   src={item.image}
                   alt={item.title}
                   fill
-                  className="object-cover object-center bg-black group-hover:scale-105 transition-transform duration-500"
+                  className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
                   priority={false}
                 />
                 <div
-                  className="
-                  absolute inset-0 bg-gradient-to-t from-black/40 to-transparent
-                  opacity-0 group-hover:opacity-100 transition duration-300
-                "
                   aria-hidden="true"
+                  className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent opacity-0 group-hover:opacity-60 transition-opacity duration-300 rounded-t-3xl"
                 />
               </div>
-
-              <div className="p-6 flex-1 flex flex-col justify-between">
+              <div className="p-6 flex flex-col flex-1">
                 <h3
                   id={`feature-title-${i}`}
-                  className="text-xl font-bold text-gray-800 mb-2"
+                  className="text-2xl font-extrabold text-gray-900 mb-3"
                 >
                   {item.title}
                 </h3>
                 <p
                   id={`feature-desc-${i}`}
-                  className="text-sm text-gray-600 leading-relaxed"
+                  className="text-gray-700 text-base flex-grow leading-relaxed"
                 >
                   {item.desc}
                 </p>
+                <button
+                  onClick={goToForm}
+                  className="mt-6 self-start inline-flex items-center gap-2 font-semibold text-[#7D0C0C] hover:text-red-600 transition-colors"
+                  aria-label={`Learn more about ${item.title}`}
+                >
+                  Learn More
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    className="w-5 h-5"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    strokeWidth={2}
+                    aria-hidden="true"
+                  >
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+                  </svg>
+                </button>
               </div>
             </article>
           ))}

@@ -148,84 +148,94 @@ export default function FranchisePage() {
       </section>
 
       {/* Focus Section */}
-      <section
-        className="relative py-24 px-6 md:px-20 bg-[#F9FAFB] rounded-3xl shadow-md overflow-hidden"
-        aria-labelledby="focus-section-title"
-        role="region"
-      >
-        <div className="relative z-10">
-          <div className="text-center mb-16">
-            <h2
-              id="focus-section-title"
-              className="text-4xl md:text-6xl font-extrabold text-gray-900 mb-6 tracking-tight leading-tight"
-            >
-              Our{" "}
-              <span className="text-[#7D0C0C]">Focus</span>
-            </h2>
+     <section
+  className="relative py-24 px-6 md:px-20 bg-[#F9FAFB] rounded-3xl shadow-xl overflow-hidden"
+  aria-labelledby="focus-section-title"
+  role="region"
+>
+  <div className="relative z-10 max-w-7xl mx-auto">
+    <div className="text-center mb-20">
+     <h2
+  id="focus-section-title"
+  className="relative text-4xl md:text-6xl font-extrabold text-gray-900 mb-12 tracking-tight leading-tight text-center max-w-4xl mx-auto"
+>
+  Our <span className="text-[#7D0C0C]">Focus</span>
+  <span
+    aria-hidden="true"
+    className="block w-32 h-1 bg-[#7D0C0C] rounded-full mx-auto mt-4 shadow-md"
+  />
+</h2>
 
-            <p className="text-lg text-gray-800 max-w-2xl mx-auto">
-              Core priorities that shape every guest&apos;s experience.
+
+      <p className="text-lg text-gray-800 max-w-3xl mx-auto leading-relaxed">
+        Core priorities that shape every guest&apos;s experience.
+      </p>
+    </div>
+
+    <div
+      className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12"
+      role="list"
+      aria-label="Core focus priorities"
+    >
+      {focusItems.map((item, idx) => (
+        <article
+          key={idx}
+          tabIndex={0}
+          role="listitem"
+          aria-labelledby={`focus-title-${idx}`}
+          aria-describedby={`focus-desc-${idx}`}
+          className="relative rounded-3xl bg-white shadow-lg border border-gray-200 overflow-hidden cursor-pointer focus:outline-none focus:ring-4 focus:ring-[#7D0C0C] transition duration-300 hover:shadow-2xl hover:scale-[1.04]"
+        >
+          {/* Icon Circle */}
+          <div
+            className="absolute -top-8 left-8 bg-gradient-to-tr from-[#7D0C0C] to-[#B23232] text-white w-16 h-16 flex items-center justify-center text-3xl rounded-full shadow-lg ring-4 ring-white transition-transform duration-300 group-hover:scale-110"
+            aria-hidden="true"
+          >
+            {item.icon}
+          </div>
+
+          {/* Image with gradient overlay */}
+          <div className="relative h-48 overflow-hidden rounded-t-3xl">
+            <Image
+              src={item.image}
+              alt={item.title}
+              width={400}
+              height={192}
+              className="w-full h-full object-cover transition-transform duration-500 ease-in-out hover:scale-105"
+              priority={false}
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent pointer-events-none" />
+          </div>
+
+          {/* Text Content */}
+          <div className="pt-16 px-6 pb-8 text-center">
+            <p
+              id={`focus-label-${idx}`}
+              className="inline-block bg-red-100 text-[#7D0C0C] text-xs font-bold uppercase tracking-widest px-6 py-2 rounded-full mb-3 shadow-sm select-none"
+            >
+              {item.label}
+            </p>
+
+            <h3
+              id={`focus-title-${idx}`}
+              className="text-2xl font-extrabold text-gray-900 mb-3 leading-snug"
+            >
+              {item.title}
+            </h3>
+
+            <p
+              id={`focus-desc-${idx}`}
+              className="text-gray-700 text-sm leading-relaxed tracking-wide"
+            >
+              {item.desc}
             </p>
           </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
 
-          <div
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 max-w-7xl mx-auto"
-            role="list"
-            aria-label="Core focus priorities"
-          >
-            {focusItems.map((item, idx) => (
-              <article
-                key={idx}
-                className="relative bg-white border border-gray-300 rounded-3xl shadow-lg hover:shadow-2xl transition-transform duration-300 cursor-pointer focus-within:ring-4 focus-within:ring-red-500"
-                tabIndex={0}
-                role="listitem"
-                aria-labelledby={`focus-title-${idx}`}
-                aria-describedby={`focus-desc-${idx}`}
-              >
-                <div
-                  className="absolute -top-6 left-6 bg-[#FACC15] text-[#1F2937] w-14 h-14 flex items-center justify-center text-2xl font-extrabold rounded-full shadow-md ring-2 ring-white z-10"
-                  aria-hidden="true"
-                >
-                  {item.icon}
-                </div>
-
-                <div className="h-48 overflow-hidden rounded-t-3xl">
-                  <Image
-                    src={item.image}
-                    alt={item.title}
-                    width={400}
-                    height={192}
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-
-                <div className="p-6 pt-12">
-                  <p
-                    className="text-xs uppercase tracking-widest text-black font-extrabold mb-3 bg-red-100 inline-block px-5 py-4 rounded-full shadow-sm"
-                    id={`focus-label-${idx}`}
-                  >
-                    {item.label}
-                  </p>
-
-                  <h3
-                    id={`focus-title-${idx}`}
-                    className="text-2xl font-semibold mb-4 leading-snug bg-gradient-to-r from-red-700 via-red-500 to-pink-600 bg-clip-text text-transparent drop-shadow-md"
-                  >
-                    {item.title}
-                  </h3>
-
-                  <p
-                    id={`focus-desc-${idx}`}
-                    className="text-sm text-gray-700 leading-relaxed"
-                  >
-                    {item.desc}
-                  </p>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
 
       {/* Core Values Section */}
       <section

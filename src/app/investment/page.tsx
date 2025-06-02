@@ -373,14 +373,16 @@ export default function FranchiseDetails() {
   <div className="max-w-5xl mx-auto text-center">
     <div className="text-center max-w-4xl mx-auto">
   <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-[#f3704b] via-[#ff9068] to-[#f3704b] leading-tight mb-4">
-    What’s Included in Your Initial Startup Investment?
-  </h2>
+  What&apos;s Included in Your Initial Startup Investment?
+</h2>
+
   <div className="w-16 h-1 mx-auto bg-gradient-to-r from-[#f3704b] to-[#ff9068] rounded-full" />
 </div>
 
     <p className="text-gray-400 text-base sm:text-lg mt-4 max-w-2xl mx-auto">
-      Here’s a detailed breakdown of the essential components you'll receive when you invest in a Tabla Franchise.
-    </p>
+  Here&apos;s a detailed breakdown of the essential components you&apos;ll receive when you invest in a Tabla Franchise.
+</p>
+
   </div>
 
   <div className="relative max-w-6xl mx-auto space-y-14">

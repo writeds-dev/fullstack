@@ -38,6 +38,36 @@ const faqs = [
   },
 ];
 
+interface Feature {
+  title: string;
+  description: string;
+  icon: string;
+}
+
+const features: Feature[] = [
+  {
+    title: "Fresh & Flavorful",
+    description: "Chef-driven menu with a modern twist on traditional recipes.",
+    icon: "/shared/fresh.webp",
+  },
+  {
+    title: "Diverse Influences",
+    description: "A menu that celebrates flavors from across India and beyond.",
+    icon: "/shared/diverse.webp",
+  },
+  {
+    title: "Live Cooking Experience",
+    description: "Guests enjoy watching their meals prepared in a vibrant, open kitchen.",
+    icon: "/FastCasual/live.webp",
+  },
+  {
+    title: "Efficient Model",
+    description:
+      "Streamlined operations with lower startup costs and high profitability potential.",
+    icon: "/shared/model.webp",
+  },
+];
+
 const images = [
   "/FastCasual/01.webp",
   "/FastCasual/02.webp",
@@ -51,7 +81,7 @@ const images = [
 
 export default function TablaFranchisePage() {
   const router = useRouter();
-  const [activeIndex, setActiveIndex] = useState<number | null>(0);
+  const [activeIndex, setActiveIndex] = useState<number | null>(null);
 
   const goToForm = () => {
     router.push("/contactUs");
@@ -62,14 +92,11 @@ export default function TablaFranchisePage() {
       {/* Hero Section */}
       <div
         className="relative min-h-screen bg-cover bg-center flex flex-col items-center justify-center px-6 py-24"
-        style={{
-          backgroundImage: "url('/FastCasual/10.webp')",
-        }}
+        style={{ backgroundImage: "url('/FastCasual/10.webp')" }}
       >
         <div className="absolute inset-0 bg-black/60 backdrop-blur-sm"></div>
         <div className="absolute inset-0 bg-blue-900/30 mix-blend-overlay pointer-events-none"></div>
 
-        {/* Content container */}
         <div className="relative z-10 max-w-4xl mx-auto text-center text-white px-6 md:px-0">
           <h1
             className="text-5xl font-extrabold leading-tight bg-clip-text text-transparent"
@@ -101,10 +128,9 @@ export default function TablaFranchisePage() {
             Contact Us
           </button>
 
-          {/* Images */}
           <div className="mt-20 justify-center space-x-[-50px] hidden md:flex">
             {images.map((src, idx) => {
-              const rotationDegrees = [-10, -5, 5, 0, 5, -5, 10];
+              const rotationDegrees = [-10, -5, 5, 0, 5, -5, 10, -7];
               return (
                 <div
                   key={idx}
@@ -128,6 +154,254 @@ export default function TablaFranchisePage() {
           </div>
         </div>
       </div>
+
+      {/* Why Choose Tabla Section */}
+      <section
+        className="bg-black px-6 md:px-20 py-24"
+        aria-labelledby="why-choose-tabla"
+      >
+        <h2
+  id="why-choose-tabla"
+  className="relative text-5xl sm:text-6xl font-extrabold text-white text-center mb-16 tracking-wide max-w-4xl mx-auto drop-shadow-lg"
+>
+  Why Choose Tabla Fast Casual?
+  <span
+    aria-hidden="true"
+    className="absolute bottom-0 left-1/2 -translate-x-1/2 w-20 h-1 bg-white rounded-full"
+  />
+</h2>
+
+        <div className="grid gap-12 max-w-7xl mx-auto sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          {features.map((item, idx) => (
+            <article
+              key={idx}
+              tabIndex={0}
+              aria-label={item.title}
+              className="relative rounded-3xl shadow-2xl cursor-pointer overflow-hidden bg-gradient-to-br from-[#ff4a4a] to-[#7D0C0C] group transform transition-transform duration-300 hover:scale-[1.05] focus:outline-none focus:ring-4 focus:ring-red-700 focus:ring-offset-2"
+            >
+              <div
+                className="w-full h-72 bg-center bg-cover transition-transform duration-500 group-hover:scale-110"
+                style={{ backgroundImage: `url(${item.icon})` }}
+                aria-hidden="true"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/40 to-transparent group-hover:from-black/50 group-hover:via-black/30 transition-colors duration-300" />
+              <div className="absolute bottom-0 w-full bg-black/70 p-8 rounded-b-3xl text-center">
+                <h3 className="text-white text-xl md:text-2xl font-bold uppercase tracking-wider mb-3">
+                  {item.title}
+                </h3>
+                <p className="text-gray-300 text-sm md:text-base leading-relaxed">
+                  {item.description}
+                </p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* Fast Casual Section */}
+      <section
+        aria-labelledby="fast-casual-heading"
+        className="px-4 sm:px-6 lg:px-20 py-16 sm:py-20 bg-center bg-no-repeat bg-contain"
+      >
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 bg-white/80 backdrop-blur-md rounded-3xl p-6 sm:p-10 shadow-2xl">
+          <aside
+            className="lg:sticky top-20 h-fit bg-gradient-to-br from-white to-[#F0FDF9] text-[#134E4A] rounded-3xl p-6 shadow-xl border border-[#D1F0E9] flex flex-col gap-6 w-full max-w-md"
+            aria-label="Fast casual dining description"
+          >
+            <div className="flex items-center gap-6">
+  <div
+    className="flex items-center justify-center bg-[#2B7B77] text-white p-4 rounded-full shadow-lg text-2xl sm:text-3xl"
+    aria-hidden="true"
+  >
+    🌿
+  </div>
+  <div>
+    <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#134E4A]">
+      Fast Casual Dining
+    </h2>
+    <p className="text-sm sm:text-base text-[#35736E] font-semibold mt-1 uppercase tracking-wider">
+      You Can Expect
+    </p>
+  </div>
+</div>
+
+
+            <p className="max-w-xl mx-auto sm:mx-0 text-gray-700 text-base sm:text-lg leading-relaxed font-medium tracking-wide">
+  Savor handcrafted meals made fast — a perfect blend of comfort, speed, and quality for your daily rhythm.
+</p>
+
+           <button
+  onClick={goToForm}
+  type="button"
+  aria-label="Discover fast casual dining"
+  className="mt-5 w-full max-w-xs mx-auto sm:mx-0 py-3 px-8 rounded-2xl bg-[#7D0C0C] text-white font-semibold text-lg shadow-lg transition-transform duration-300 ease-in-out hover:scale-105 hover:shadow-xl active:scale-95 focus:outline-none focus:ring-4 focus:ring-red-700 focus:ring-offset-2"
+>
+  Discover Fast Casual
+</button>
+
+          </aside>
+
+          <div
+            className="flex flex-col gap-6"
+            aria-label="Fast casual dining features"
+          >
+            {[
+              {
+                title: "Fast Casual Dining",
+                description: "Quick service with a sit-down atmosphere.",
+                img: "/shared/FastCasual.webp",
+              },
+              {
+                title: "Focused Menu",
+                description: "Simple, high-quality dishes centered on Indian cuisine.",
+                img: "/FastCasual/menuu.webp",
+              },
+              {
+                title: "Pre-Order Trays",
+                description: "Ideal for offices, parties, and group events.",
+                img: "/shared/lunch.webp",
+              },
+            ].map((item, index) => (
+              <article
+                key={index}
+                className="rounded-3xl overflow-hidden shadow-lg bg-white transition-all hover:shadow-xl"
+                tabIndex={0}
+                aria-label={item.title}
+              >
+                <Image
+                  src={item.img}
+                  alt={item.title}
+                  width={600}
+                  height={400}
+                  className="w-full h-56 sm:h-60 object-cover"
+                  loading="lazy"
+                  sizes="(max-width: 640px) 100vw, 600px"
+                  placeholder="blur"
+                  blurDataURL="/shared/blur-placeholder.webp"
+                />
+                <div className="p-4 sm:p-6">
+                  <h3 className="text-xl font-extrabold text-[#7D0C0C] mb-1 tracking-tight">{item.title}</h3>
+                  <p className="text-gray-600 text-sm sm:text-base leading-relaxed">{item.description}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Special Food Section */}
+      <section className="bg-[#FAF5F0] py-16 px-6 md:px-20 flex flex-col md:flex-row items-center justify-center gap-12 md:gap-24 max-w-7xl mx-auto">
+        <div className="relative w-64 h-64 sm:w-80 sm:h-80 md:w-96 md:h-96 flex-shrink-0 shadow-lg rounded-full bg-[#8B1919] flex items-center justify-center overflow-visible relative">
+          <div className="absolute inset-0 rounded-full border border-[#F7B538] opacity-40"></div>
+          <Image
+            src="/Shared/chickenburger.webp"
+            alt="Delicious burger"
+            fill
+            className="object-contain relative z-10"
+            sizes="(max-width: 768px) 16rem, 24rem"
+            priority
+          />
+          <div className="absolute top-10 left-[-30px] w-10 h-10 rotate-12">
+            <Image src="/shared/pepper.webp" alt="Chili pepper" fill className="object-contain" />
+          </div>
+          <div className="absolute bottom-12 right-[-30px] w-10 h-10 -rotate-6">
+            <Image src="/shared/pepper.webp" alt="Chili pepper" fill className="object-contain" />
+          </div>
+        </div>
+
+        <div className="max-w-xl text-center md:text-left">
+         <h2 className="text-4xl sm:text-5xl font-extrabold text-black mb-8 leading-snug relative max-w-3xl mx-auto text-center sm:text-left">
+  Fast Casual, Tabla Style
+  <span className="block w-20 h-1 bg-[#7D0C0C] rounded-full mt-3"></span>
+</h2>
+
+         <p className="text-gray-700 mb-12 leading-relaxed max-w-lg mx-auto md:mx-0 text-center md:text-left text-lg tracking-wide">
+  We combine the speed of fast food with the flavor of fine Indian cuisine — perfect for your lunch break, family dinner, or a quick bite on the go.
+</p>
+
+
+          <div className="flex flex-col sm:flex-row gap-12 justify-center md:justify-start mb-10 text-gray-700">
+            <div className="flex items-start gap-4 max-w-xs mx-auto md:mx-0">
+              <div className="max-w-xs">
+  <h4 className="font-extrabold text-gray-900 text-xl tracking-tight mb-2">
+    Easy Pickup & Delivery
+  </h4>
+  <p className="text-gray-600 text-sm leading-relaxed">
+    Enjoy our delicious food served promptly by our friendly, attentive staff.
+  </p>
+</div>
+
+            </div>
+            <div className="flex items-start gap-4 max-w-xs mx-auto md:mx-0">
+              <div>
+                <h4 className="font-semibold text-black text-lg">Modern Dine-In Spaces</h4>
+                <p className="text-sm mt-1">Served our food in the dine-in spaces</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Menu Section */}
+      <section className="bg-[#FAF5F0] py-16 px-6 md:px-20 flex flex-col-reverse md:flex-row items-center justify-between gap-12 md:gap-24 max-w-7xl mx-auto">
+        <div className="max-w-xl text-center md:text-left">
+         <h2 className="text-4xl sm:text-5xl font-extrabold text-black mb-8 leading-snug relative max-w-3xl mx-auto text-center sm:text-left">
+  What’s on the Menu?
+  <span className="block w-24 h-1 bg-[#7D0C0C] rounded-full mt-3"></span>
+</h2>
+
+          <p className="text-gray-700 mb-12 leading-relaxed max-w-lg mx-auto md:mx-0 text-center md:text-left text-lg tracking-wide">
+  From sizzling Chicken Tikka Kebab to hearty Jeera Rice, Tabla serves Indian classics with a modern twist — fast, fresh, and packed with flavor.
+</p>
+
+
+          <div className="flex flex-col sm:flex-row gap-12 justify-center md:justify-start mb-10 text-gray-700">
+            <div className="flex items-start gap-4 max-w-xs mx-auto md:mx-0">
+              <div>
+                <h4 className="font-extrabold text-gray-900 text-lg mb-1 tracking-tight">
+  Build Your Own Bowl
+</h4>
+<p className="text-gray-600 text-sm leading-relaxed">
+  Chicken Tikka
+</p>
+
+              </div>
+            </div>
+            <div className="flex items-start gap-4 max-w-xs mx-auto md:mx-0">
+              <div>
+               <h4 className="font-extrabold text-gray-900 text-lg mb-1 tracking-tight">
+  Vegan & Gluten-Free Options
+</h4>
+<p className="text-gray-600 text-sm leading-relaxed">
+  Gajar Halwa
+</p>
+
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="relative w-64 h-64 sm:w-80 sm:h-80 md:w-96 md:h-96 flex-shrink-0 shadow-lg rounded-full bg-[#7A1717] flex items-center justify-center overflow-visible relative">
+          <div className="absolute inset-0 rounded-full border border-[#F7B538] opacity-40"></div>
+          <Image
+            src="/FastCasual/okok.webp"
+            alt="Delicious pizza"
+            fill
+            className="object-contain relative z-10"
+            sizes="(max-width: 768px) 16rem, 24rem"
+            priority
+          />
+          <div className="absolute top-6 left-[-25px] w-10 h-10 rotate-12">
+            <Image src="/shared/pepper.webp" alt="Chili pepper" fill className="object-contain" />
+          </div>
+          <div className="absolute top-10 right-[-15px] w-8 h-8 rotate-6">
+            <Image src="/shared/2pizza.webp" alt="Pepperoni" fill className="object-contain" />
+          </div>
+          <div className="absolute bottom-8 right-[-20px] w-10 h-10 rotate-12">
+            <Image src="/shared/pepper.webp" alt="Spices" fill className="object-contain" />
+          </div>
+        </div>
+      </section>
 
       {/* FAQ Section */}
       <section

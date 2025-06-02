@@ -1,10 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useFormik } from "formik";
 import * as Yup from "yup";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import Link from "next/link";
+
 import {
   TextField,
   Button,
@@ -15,16 +16,23 @@ import {
   FormLabel,
 } from "@mui/material";
 import SnackbarAlert from "@/shared/alert";
+import Image from "next/image";
 
-// React Icons
 import { FaFacebook, FaInstagram, FaTwitter, FaYoutube } from "react-icons/fa";
 import { Phone, Mail, MapPin } from "lucide-react";
 
 export default function ContactForm() {
   const router = useRouter();
   const pathname = usePathname();
-  const searchParams = useSearchParams();
-  const currentUrl = `${pathname}?${searchParams?.toString()}`;
+
+  // Store the search params string safely in client only
+  const [searchParamsString, setSearchParamsString] = useState("");
+
+  useEffect(() => {
+    setSearchParamsString(window.location.search || "");
+  }, []);
+
+  const currentUrl = `${pathname}${searchParamsString}`;
 
   const [showSnackbar, setShowSnackbar] = useState(false);
   const [isSubmitForm, setSubmitForm] = useState(false);
@@ -46,7 +54,7 @@ export default function ContactForm() {
       franchiseType: Yup.string().required("Please select a type"),
       message: Yup.string().required("Message is required"),
     }),
-    onSubmit: async (values, form) => {
+    onSubmit: async (values) => {
       try {
         setSubmitForm(true);
 
@@ -77,14 +85,17 @@ export default function ContactForm() {
           body: JSON.stringify({ ...data, type: "CONTACT-US" }),
         });
 
-        const goatTokenRes = await fetch("https://api.goatcampaign.com/v1/access-token", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            tenantId: "63cd8baecbab01ef459c147c",
-            secretKey: "89e25562-49ff-43e6-960e-e41fab71b8ba",
-          }),
-        });
+        const goatTokenRes = await fetch(
+          "https://api.goatcampaign.com/v1/access-token",
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              tenantId: "63cd8baecbab01ef459c147c",
+              secretKey: "89e25562-49ff-43e6-960e-e41fab71b8ba",
+            }),
+          }
+        );
 
         const tokenData = await goatTokenRes.json();
         const token = tokenData?.data?.tenantToken;
@@ -128,7 +139,7 @@ export default function ContactForm() {
         ]);
 
         setShowSnackbar(true);
-        form.resetForm();
+        formik.resetForm();
         router.push("/thankyou");
       } catch (error) {
         console.error("Form submission failed:", error);
@@ -161,24 +172,47 @@ export default function ContactForm() {
             </ul>
           </div>
           <div className="mt-8">
-            <img
+            <Image
               src="/About/map.webp"
               alt="Map"
               className="w-full object-contain"
+              width={600}
+              height={400}
+              priority
             />
             <div className="mt-6">
               <h3 className="text-lg font-semibold text-white mb-3">Follow Us</h3>
               <div className="flex space-x-4">
-                <Link href="https://www.instagram.com/tablacuisine/" target="_blank" className="text-pink-400 hover:text-pink-600">
+                <Link
+                  href="https://www.instagram.com/tablacuisine/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-pink-400 hover:text-pink-600"
+                >
                   <FaInstagram size={24} />
                 </Link>
-                <Link href="https://www.facebook.com/Tablacuisine" target="_blank" className="text-blue-300 hover:text-blue-500">
+                <Link
+                  href="https://www.facebook.com/Tablacuisine"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-blue-300 hover:text-blue-500"
+                >
                   <FaFacebook size={24} />
                 </Link>
-                <Link href="https://x.com/tablacuisine" target="_blank" className="text-blue-400 hover:text-blue-600">
+                <Link
+                  href="https://x.com/tablacuisine"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-blue-400 hover:text-blue-600"
+                >
                   <FaTwitter size={24} />
                 </Link>
-                <Link href="https://www.youtube.com/@Tablacuisine" target="_blank" className="text-red-500 hover:text-red-700">
+                <Link
+                  href="https://www.youtube.com/@Tablacuisine"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-red-500 hover:text-red-700"
+                >
                   <FaYoutube size={24} />
                 </Link>
               </div>
@@ -190,11 +224,12 @@ export default function ContactForm() {
         <form
           onSubmit={formik.handleSubmit}
           className="p-8 sm:p-10 bg-white flex flex-col gap-6"
+          noValidate
         >
           <div>
             <h2 className="text-2xl font-bold text-gray-900">Get in Touch</h2>
             <p className="text-sm text-gray-500 mt-1">
-              Questions? Proposals? We'd love to hear from you. Send us a message.
+              Questions? Proposals? We&apos;d love to hear from you. Send us a message.
             </p>
           </div>
 
@@ -243,8 +278,18 @@ export default function ContactForm() {
               onChange={formik.handleChange}
               value={formik.values.franchiseType}
             >
-              <FormControlLabel className="text-black" value="Franchise" control={<Radio />} label="Franchise" />
-              <FormControlLabel className="text-black" value="Partnership" control={<Radio />} label="Partnership" />
+              <FormControlLabel
+                className="text-black"
+                value="Franchise"
+                control={<Radio />}
+                label="Franchise"
+              />
+              <FormControlLabel
+                className="text-black"
+                value="Partnership"
+                control={<Radio />}
+                label="Partnership"
+              />
             </RadioGroup>
             {formik.touched.franchiseType && formik.errors.franchiseType && (
               <p className="text-sm text-red-600 mt-1">{formik.errors.franchiseType}</p>
@@ -279,6 +324,7 @@ export default function ContactForm() {
               },
             }}
             endIcon={<span>➤</span>}
+            aria-label="Send contact message"
           >
             Send Message
           </Button>
