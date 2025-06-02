@@ -139,7 +139,8 @@ export default function TablaFranchisePage() {
       </section>
 
       {/* Our Story Section */}
-    <section className="relative py-20 sm:py-24 bg-[#f9f6f2] overflow-hidden">
+
+    <section className="relative py-16 sm:py-20 md:py-24 bg-[#f9f6f2] overflow-hidden">
   {/* Subtle textured background */}
   <div
     className="absolute inset-0 pointer-events-none opacity-5 bg-[url('https://www.transparenttextures.com/patterns/asfalt-light.png')]"
@@ -148,12 +149,12 @@ export default function TablaFranchisePage() {
 
   <div className="relative max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 flex flex-col md:flex-row items-center gap-12 md:gap-20">
     {/* Text Content */}
-    <div className="flex-1 bg-white rounded-3xl shadow-lg p-8 sm:p-12 md:p-16 border border-[#f1d8c0] max-w-full min-w-0">
-      <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold mb-6 sm:mb-8 border-l-8 border-[#7D0C0C] pl-6 sm:pl-8 text-[#7D0C0C] drop-shadow-md">
+    <div className="flex-1 bg-white rounded-3xl shadow-lg p-6 sm:p-10 md:p-16 border border-[#f1d8c0] max-w-full min-w-0">
+      <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold mb-4 sm:mb-6 border-l-8 border-[#7D0C0C] pl-4 sm:pl-6 text-[#7D0C0C] drop-shadow-md">
         Our Story
       </h2>
 
-      <div className="text-gray-700 text-base sm:text-lg md:text-xl space-y-6 sm:space-y-8 leading-relaxed tracking-wide">
+      <div className="text-gray-700 text-sm sm:text-base md:text-lg space-y-5 sm:space-y-6 leading-relaxed tracking-wide">
         <p>
           We started Tabla in 2008 with a vision to bring authentic and high-quality Indian food to our hometown, Orlando.
         </p>
@@ -162,23 +163,23 @@ export default function TablaFranchisePage() {
         </p>
       </div>
 
-      <blockquote className="mt-10 sm:mt-12 bg-[#ffe6d1] border-l-8 border-[#d35400] p-6 sm:p-8 rounded-xl shadow-md italic text-[#b94800] text-base sm:text-lg md:text-xl font-semibold relative select-text">
+      <blockquote className="mt-8 sm:mt-10 bg-[#ffe6d1] border-l-8 border-[#d35400] p-5 sm:p-7 rounded-xl shadow-md italic text-[#b94800] text-sm sm:text-base md:text-lg font-semibold relative select-text">
         <svg
-          className="absolute top-4 sm:top-6 left-4 sm:left-6 w-8 sm:w-10 h-8 sm:h-10 text-[#d35400] opacity-70"
+          className="absolute top-3 sm:top-4 left-3 sm:left-4 w-7 sm:w-9 h-7 sm:h-9 text-[#d35400] opacity-70"
           fill="currentColor"
           viewBox="0 0 24 24"
           aria-hidden="true"
         >
           <path d="M7.17 6A5.994 5.994 0 0 0 2 12c0 3.31 2.69 6 6 6v-2a4 4 0 0 1 0-8h1V6H7.17zm10 0A5.994 5.994 0 0 0 12 12c0 3.31 2.69 6 6 6v-2a4 4 0 0 1 0-8h1V6h-1.83z" />
         </svg>
-        <p className="pl-10 sm:pl-14 relative z-10">
+        <p className="pl-9 sm:pl-12 relative z-10">
           “The passion and drive to take <span className="font-bold text-[#b94800]">Tabla</span> to the next step—closer to the dream of becoming a franchise and evolving as a company. What started as a way to serve a city is now a mission to serve the nation.”
         </p>
       </blockquote>
     </div>
 
     {/* Video Content */}
-    <div className="flex-1 max-w-lg w-full relative rounded-3xl shadow-2xl overflow-hidden transform transition-transform duration-300 ease-in-out hover:scale-[1.04]">
+    <div className="flex-1 max-w-full sm:max-w-lg w-full relative rounded-3xl shadow-2xl overflow-hidden transform transition-transform duration-300 ease-in-out hover:scale-[1.04]">
       <iframe
         title="Tabla Story Video"
         src="https://player.vimeo.com/video/951267091?h=a3aa651a1a&autoplay=1&muted=1"
@@ -193,94 +194,98 @@ export default function TablaFranchisePage() {
 </section>
 
 
+
       {/* Founders Section */}
       <section
-        id="founders"
-        className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-20 py-16 sm:py-20 md:py-24 lg:py-28 space-y-12 bg-gray-50 text-gray-900"
+  id="founders"
+  className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-20 py-16 sm:py-20 md:py-24 lg:py-28 space-y-12 bg-gray-50 text-gray-900"
+>
+  {[
+    {
+      name: "Anshu Jain",
+      role: "Founder & CEO",
+      title: "grow the Tabla franchise with bold vision",
+      image: "shared/AnshuJain.webp",
+      bio: `Anshu Jain has been learning, innovating, and leading for over 25 years. 
+          As a co-founder of Stealth Management Group, Anshu owns and manages multiple hotels and businesses all over the country.
+          Envisioning a nationwide presence for Tabla, Nora began working with franchise development companies and regulators in 2023 to register as a nationwide franchisor.`,
+    },
+    {
+      name: "Nora Jain",
+      role: "Co-Founder & President",
+      title: "shape the future of Tabla’s identity",
+      image: "shared/NoraJain.webp",
+      bio: `Nora Jain is the Co-Founder and COO of Gourmet Chefs, LLC and Tabla Franchise LLC., 
+          and the visionary behind the Tabla Restaurant Brand. With a master's degree in Structural Engineering 
+          from Arizona State University, Nora combines her technical expertise with a deep passion for the culinary arts.`,
+    },
+  ].map((founder, i) => (
+    <div
+      key={founder.name}
+      className={`grid grid-cols-1 md:grid-cols-12 gap-8 items-center max-w-full min-w-0 ${
+        i % 2 === 0 ? "md:grid-flow-row-dense" : ""
+      }`}
+    >
+      {/* Image */}
+      <div
+        className={`relative col-span-5 rounded-3xl shadow-lg mx-5  overflow-hidden group max-w-full min-w-0
+          mx-auto md:mx-0 flex justify-center
+          ${i % 2 === 0 ? "md:col-start-8" : "md:col-start-1"}
+        `}
+        style={{ maxWidth: "400px" }}
       >
-        {[
-          {
-            name: "Anshu Jain",
-            role: "Founder & CEO",
-            title: "grow the Tabla franchise with bold vision",
-            image: "shared/AnshuJain.webp",
-            bio: `Anshu Jain has been learning, innovating, and leading for over 25 years. 
-                As a co-founder of Stealth Management Group, Anshu owns and manages multiple hotels and businesses all over the country.
-                Envisioning a nationwide presence for Tabla, Nora began working with franchise development companies and regulators in 2023 to register as a nationwide franchisor.`,
-          },
-          {
-            name: "Nora Jain",
-            role: "Co-Founder & President",
-            title: "shape the future of Tabla’s identity",
-            image: "shared/NoraJain.webp",
-            bio: `Nora Jain is the Co-Founder and COO of Gourmet Chefs, LLC and Tabla Franchise LLC., 
-                and the visionary behind the Tabla Restaurant Brand. With a master's degree in Structural Engineering 
-                from Arizona State University, Nora combines her technical expertise with a deep passion for the culinary arts.`,
-          },
-        ].map((founder, i) => (
-          <div
-            key={founder.name}
-            className={`grid grid-cols-1 md:grid-cols-12 gap-8 items-center max-w-full min-w-0 ${
-              i % 2 === 0 ? "md:grid-flow-row-dense" : ""
-            }`}
+        <Image
+          src={`/${founder.image}`}
+          alt={founder.name}
+          className="w-full h-auto  object-cover rounded-3xl transition-transform duration-500 group-hover:scale-105"
+          width={700}
+          height={700}
+          priority={false}
+          sizes="(max-width: 768px) 90vw, 400px"
+        />
+        <div className="absolute bottom-5 left-5 bg-white bg-opacity-90 backdrop-blur-sm rounded-3xl p-4 max-w-[80%] shadow-md">
+          <h4 className="text-gray-900 font-extrabold text-lg truncate">{founder.name}</h4>
+          <p className="text-red-700 font-semibold uppercase text-sm tracking-wide truncate">{founder.role}</p>
+        </div>
+      </div>
+
+      {/* Text */}
+      <div
+        className={`col-span-7 space-y-6 max-w-full min-w-0 ${
+          i % 2 === 0 ? "md:text-left" : "md:text-right"
+        }`}
+      >
+        <span className="inline-block bg-[#7D0C0C] text-white px-5 py-2 rounded-full text-sm font-semibold uppercase tracking-wider shadow-md select-none">
+          Founder Insight
+        </span>
+
+        <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold leading-tight">
+          I’m{" "}
+          <span className="underline decoration-red-600">{founder.name}</span>, and
+          I’m here to {founder.title}
+        </h2>
+
+        <blockquote className="relative bg-white border-l-8 border-red-600 rounded-xl p-6 shadow-lg italic text-gray-800 text-base sm:text-lg leading-relaxed before:absolute before:top-3 before:left-6 before:text-6xl before:text-red-100 before:opacity-30 before:select-none before:pointer-events-none before:content-['“']">
+          {founder.bio}
+        </blockquote>
+
+        <button className="group mt-6 inline-flex items-center gap-3 bg-red-600 hover:bg-red-700 text-white px-6 py-3 rounded-full text-base font-semibold shadow-lg transition-transform duration-300">
+          Learn More
+          <svg
+            className="w-5 h-5 group-hover:translate-x-1 transition-transform duration-300"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
           >
-            {/* Image */}
-            <div
-              className={`relative col-span-5 rounded-3xl shadow-lg overflow-hidden group max-w-full min-w-0 ${
-                i % 2 === 0 ? "md:col-start-8" : "md:col-start-1"
-              }`}
-            >
-              <Image
-                src={`/${founder.image}`}
-                alt={founder.name}
-                className="w-full h-full object-cover rounded-3xl transition-transform duration-500 group-hover:scale-105"
-                width={700}
-                height={700}
-                priority={false}
-              />
-              <div className="absolute bottom-5 left-5 bg-white bg-opacity-90 backdrop-blur-sm rounded-3xl p-4 max-w-[80%] shadow-md">
-                <h4 className="text-gray-900 font-extrabold text-lg truncate">{founder.name}</h4>
-                <p className="text-red-700 font-semibold uppercase text-sm tracking-wide truncate">{founder.role}</p>
-              </div>
-            </div>
-
-            {/* Text */}
-            <div
-              className={`col-span-7 space-y-6 max-w-full min-w-0 ${
-                i % 2 === 0 ? "md:text-left" : "md:text-right"
-              }`}
-            >
-              <span className="inline-block bg-[#7D0C0C] text-white px-5 py-2 rounded-full text-sm font-semibold uppercase tracking-wider shadow-md select-none">
-  Founder Insight
-</span>
-
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold leading-tight">
-                I’m{" "}
-                <span className="underline decoration-red-600">{founder.name}</span>, and
-                I’m here to {founder.title}
-              </h2>
-
-              <blockquote className="relative bg-white border-l-8 border-red-600 rounded-xl p-6 shadow-lg italic text-gray-800 text-base sm:text-lg leading-relaxed before:absolute before:top-3 before:left-6 before:text-6xl before:text-red-100 before:opacity-30 before:select-none before:pointer-events-none before:content-['“']">
-                {founder.bio}
-              </blockquote>
-
-              <button className="group mt-6 inline-flex items-center gap-3 bg-red-600 hover:bg-red-700 text-white px-6 py-3 rounded-full text-base font-semibold shadow-lg transition-transform duration-300">
-                Learn More
-                <svg
-                  className="w-5 h-5 group-hover:translate-x-1 transition-transform duration-300"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
-                >
-                  <path d="M5 12h14M12 5l7 7-7 7" />
-                </svg>
-              </button>
-            </div>
-          </div>
-        ))}
-      </section>
+            <path d="M5 12h14M12 5l7 7-7 7" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  ))}
+</section>
 
       {/* Our Journey & Milestones */}
       <section className="w-full bg-white py-10 relative overflow-x-hidden">

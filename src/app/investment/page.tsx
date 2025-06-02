@@ -147,7 +147,11 @@ export default function FranchiseDetails() {
 
   return (
     <div className="font-sans text-gray-800  overflow-x-hidden">
-      <section className="relative bg-black h-screen text-white py-16 sm:py-20 md:py-28  px-4 sm:px-6 md:px-12 lg:px-30 xl:px-28 overflow-hidden w-full">
+  <section
+  className="relative bg-black min-h-screen text-white py-16 sm:py-20 md:py-28 px-4 sm:px-6 md:px-12 lg:px-20 xl:px-28 overflow-hidden w-full"
+  aria-label="Tabla Franchise section"
+  role="region"
+>
   {/* Background Image & Overlays */}
   <div className="absolute inset-0 z-0">
     <Image
@@ -162,47 +166,54 @@ export default function FranchiseDetails() {
     <div className="absolute inset-0 bg-pattern opacity-10" />
   </div>
 
-        <div className="relative z-10 max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 items-center gap-12 md:gap-20 px-4 sm:px-0">
-          {/* Text Content */}
-          <div className="space-y-6 md:space-y-8 text-left sm:mt-5 md:mt-25 px-4 sm:px-0">
-            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-4xl font-extrabold font-serif leading-tight drop-shadow-lg">
-              <span
-                className="
-                  bg-gradient-to-r from-yellow-400 via-yellow-300 to-yellow-600
-                  bg-clip-text text-transparent
-                  font-bold px-2 sm:px-2
-                  drop-shadow-md
-                  tracking-wide
-                  select-none
-                  font-sans
-                "
-              >
-                Tabla Franchise
-              </span>
-              <br />
-              A Chance to be a Part of Tabla’s Legacy!
-            </h1>
-            <p className="text-base sm:text-lg md:text-xl leading-relaxed opacity-95 font-light drop-shadow-sm max-w-full sm:max-w-md md:max-w-full">
-              Join a brand that blends tradition, innovation, and community. Choose your option - A cozy Fast Casual place or an elegant Fine Dining experience.
-            </p>
-            <button
-              onClick={goToForm}
-              className="relative inline-flex items-center justify-center px-8 sm:px-12 py-3 sm:py-4 text-base sm:text-lg font-bold text-[#892430] bg-white rounded-full shadow-lg cursor-pointer overflow-hidden group transition-all duration-300
-                hover:text-white hover:bg-gradient-to-r hover:from-[#b54e3c] hover:to-[#892430]"
-            >
-              <span className="absolute inset-0 bg-gradient-to-r from-[#b54e3c] to-[#892430] opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-full" />
-              <span className="relative z-10">Contact Now</span>
-              <span
-                className="absolute rounded-full bg-white opacity-20 w-0 h-0 group-hover:w-44 group-hover:h-44 transition-all duration-500 ease-out"
-                style={{ top: "50%", left: "50%", transform: "translate(-50%, -50%)" }}
-              />
-            </button>
-          </div>
+  <div className="relative z-10 max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 items-center gap-12 md:gap-20 px-4 sm:px-0">
+    {/* Text Content */}
+    <div className="space-y-6 md:space-y-8 py-10 text-center md:text-left px-2 sm:px-0">
+     <h1
+  className="
+    text-3xl sm:text-4xl 
+    md:text-3xl lg:text-4xl xl:text-5xl
+    font-extrabold font-serif leading-tight drop-shadow-lg
+    max-w-full
+  "
+>
+  <span
+    className="
+      bg-gradient-to-r from-yellow-400 via-yellow-300 to-yellow-600
+      bg-clip-text text-transparent
+      font-bold tracking-wide select-none font-sans
+    "
+  >
+    Tabla Franchise
+  </span>
+  <br />
+  A Chance to be a Part of Tabla&apos;s Legacy!
+</h1>
+
+      <p className="text-base sm:text-lg md:text-lg leading-relaxed opacity-95 font-light drop-shadow-sm max-w-full sm:max-w-lg md:max-w-xl mx-auto md:mx-0">
+        Join a brand that blends tradition, innovation, and community. Choose your option – a cozy Fast Casual place or an elegant Fine Dining experience.
+      </p>
+      <button
+        onClick={goToForm}
+        className="relative inline-flex items-center justify-center px-8 sm:px-12 py-3 sm:py-4 text-base sm:text-lg font-bold text-[#892430] bg-white rounded-full shadow-lg cursor-pointer overflow-hidden group transition-all duration-300
+          hover:text-white hover:bg-gradient-to-r hover:from-[#b54e3c] hover:to-[#892430]"
+        aria-label="Contact Now"
+      >
+        <span className="absolute inset-0 bg-gradient-to-r from-[#b54e3c] to-[#892430] opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-full" />
+        <span className="relative z-10">Contact Now</span>
+        <span
+          className="absolute rounded-full bg-white opacity-20 w-0 h-0 group-hover:w-44 group-hover:h-44 transition-all duration-500 ease-out"
+          style={{ top: "50%", left: "50%", transform: "translate(-50%, -50%)" }}
+          aria-hidden="true"
+        />
+      </button>
+    </div>
 
     {/* Right Column - Card */}
-    <div className="relative hidden sm:block w-full">
+    <div className="relative hidden sm:flex justify-center w-full">
       <div
-        className="bg-white text-[#892430] rounded-2xl shadow-2xl border border-orange-200 backdrop-blur-md text-center p-6 sm:p-8 w-full sm:w-80 mx-auto md:absolute md:-bottom-10 md:left-1/2 md:-translate-x-1/2"
+        className="bg-white text-[#892430] rounded-2xl shadow-2xl border border-orange-200 backdrop-blur-md text-center p-6 sm:p-8 w-full max-w-xs md:absolute md:-bottom-10 md:left-1/2 md:-translate-x-1/2"
+        role="complementary"
       >
         <h4 className="font-bold text-lg sm:text-xl mb-2">{headings[index].title}</h4>
         <p className="text-sm sm:text-base text-gray-700">{headings[index].subtitle}</p>
