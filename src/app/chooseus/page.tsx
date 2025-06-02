@@ -82,7 +82,7 @@ export default function Home() {
         </div>
 
         {/* Main Content */}
-        <div className="relative z-10 max-w-7xl w-full px-6 md:px-12 grid grid-cols-1 md:grid-cols-2 items-center gap-16 py-24">
+        <div className="relative z-10 max-w-7xl w-full px-1  md:px-12 grid grid-cols-1 md:grid-cols-2 items-center gap-16 py-24">
           <div>
             <h1 className="text-4xl md:text-5xl font-extrabold text-white leading-tight max-w-3xl mx-auto text-center relative">
               We&apos;re Here to Help
@@ -239,80 +239,83 @@ export default function Home() {
 
       {/* E2 Visa Section */}
       <section
-        className="relative overflow-hidden py-28 px-6 md:px-20 bg-gray-900 text-gray-100"
-        aria-label="E2 Visa Franchise opportunity"
-        role="region"
+  className="relative overflow-hidden py-20 px-6 sm:py-24 sm:px-10 md:px-20 bg-gray-900 text-gray-100"
+  aria-label="E2 Visa Franchise opportunity"
+  role="region"
+>
+  <div className="absolute inset-0 z-0">
+    <Image
+      src="/shared/watercolor.webp"
+      alt=""
+      aria-hidden="true"
+      fill
+      className="object-cover brightness-50"
+      priority={false}
+    />
+    <div className="absolute inset-0 bg-black opacity-50" aria-hidden="true" />
+  </div>
+
+  <div className="relative z-10 max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 items-center gap-10 md:gap-16">
+    <div className="bg-gray-800 bg-opacity-80 rounded-3xl p-8 sm:p-10 md:p-12 shadow-2xl space-y-6 sm:space-y-8">
+      <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold leading-tight">
+        Franchise with{" "}
+        <span className="text-red-600">Tabla</span>
+        <br />
+        &amp; Unlock Your{" "}
+        <span
+          className="text-yellow-400 underline decoration-yellow-400 decoration-2 cursor-pointer focus:outline-none focus:ring-2 focus:ring-yellow-400 rounded"
+          tabIndex={0}
+        >
+          E2 Visa
+        </span>{" "}
+        Path
+      </h2>
+      <p className="text-base sm:text-lg md:text-xl leading-relaxed text-gray-300 max-w-full sm:max-w-lg">
+        Invest in more than a restaurant — invest in your future. Tabla offers
+        a powerful platform for qualified investors to pursue the{" "}
+        <span className="text-red-600 font-semibold">E2 Visa</span>, helping
+        you and your family build a life in the U.S. through a proven business
+        model.
+      </p>
+
+      <button
+        onClick={goToForm}
+        type="button"
+        className="inline-flex items-center gap-3 bg-red-700 hover:bg-red-800 text-white px-8 sm:px-10 py-3 sm:py-4 rounded-full text-base sm:text-lg font-semibold shadow-lg transition-transform duration-300 hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600"
+        aria-label="Explore Tabla franchise and E2 Visa opportunity"
       >
-        <div className="absolute inset-0 z-0">
-          <Image
-            src="/shared/watercolor.webp"
-            alt=""
-            aria-hidden="true"
-            fill
-            className="object-cover brightness-50"
-            priority={false}
-          />
-          <div className="absolute inset-0 bg-black opacity-50" aria-hidden="true" />
-        </div>
+        Explore Franchise
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          className="h-5 w-5 sm:h-6 sm:w-6"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          strokeWidth={2}
+          aria-hidden="true"
+        >
+          <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+        </svg>
+      </button>
+    </div>
 
-        <div className="relative z-10 max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 items-center gap-16">
-          <div className="bg-gray-800 bg-opacity-80 rounded-3xl p-12 shadow-2xl space-y-8">
-            <h2 className="text-5xl font-extrabold leading-tight">
-              Franchise with <span className="text-red-600">Tabla</span>
-              <br />
-              &amp; Unlock Your{" "}
-              <span
-                className="text-yellow-400 underline decoration-yellow-400 decoration-2"
-                tabIndex={0}
-              >
-                E2 Visa
-              </span>{" "}
-              Path
-            </h2>
-            <p className="text-lg leading-relaxed text-gray-300 max-w-lg">
-              Invest in more than a restaurant — invest in your future. Tabla offers
-              a powerful platform for qualified investors to pursue the{" "}
-              <span className="text-red-600 font-semibold">E2 Visa</span>, helping
-              you and your family build a life in the U.S. through a proven business
-              model.
-            </p>
+    <div
+      className="relative rounded-3xl overflow-hidden shadow-2xl border border-gray-700 max-w-full w-full sm:w-[450px] md:w-full mx-auto"
+      aria-label="Tabla franchise opportunity image"
+    >
+      <Image
+        src="/shared/flight.webp"
+        alt="Tabla Franchise Opportunity"
+        width={800}
+        height={450}
+        className="rounded-3xl object-cover"
+        priority={false}
+        sizes="(max-width: 640px) 100vw, (max-width: 768px) 80vw, 800px"
+      />
+    </div>
+  </div>
+</section>
 
-            <button
-              onClick={goToForm}
-              type="button"
-              className="inline-flex items-center gap-3 bg-red-700 hover:bg-red-800 text-white px-10 py-4 rounded-full text-lg font-semibold shadow-lg transition-transform duration-300 hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600"
-              aria-label="Explore Tabla franchise and E2 Visa opportunity"
-            >
-              Explore Franchise
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                className="h-6 w-6"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                strokeWidth={2}
-                aria-hidden="true"
-              >
-                <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
-              </svg>
-            </button>
-          </div>
-
-          <div
-            className="relative rounded-3xl overflow-hidden shadow-2xl border border-gray-700"
-            aria-label="Tabla franchise opportunity image"
-          >
-            <Image
-              src="/shared/flight.webp"
-              alt="Tabla Franchise Opportunity"
-              width={800}
-              height={450}
-              className="rounded-3xl object-cover"
-              priority={false}
-            />
-          </div>
-        </div>
-      </section>
 
       {/* Final CTA */}
       <section

@@ -150,8 +150,8 @@ export default function ContactForm() {
   });
 
   return (
-    <div className="bg-[#f2f5fc] py-16 px-6 sm:px-10">
-      <div className="max-w-6xl mt-10 mx-auto grid grid-cols-1 md:grid-cols-2 bg-white rounded-3xl overflow-hidden shadow-lg">
+    <div className="bg-[#f2f5fc] py-5 md:py-20 px-6 sm:px-10">
+      <div className="max-w-6xl mt-10  mx-auto grid grid-cols-1 md:grid-cols-2 bg-white rounded-3xl overflow-hidden shadow-lg">
         {/* Left Panel */}
         <div className="bg-[#7D0C0C] text-white p-8 flex flex-col justify-between">
           <div>

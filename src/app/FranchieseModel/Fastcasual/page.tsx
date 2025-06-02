@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Mail } from "lucide-react";
+import Link from "next/link";
 
 const faqs = [
   {
@@ -161,15 +162,15 @@ export default function TablaFranchisePage() {
         aria-labelledby="why-choose-tabla"
       >
         <h2
-  id="why-choose-tabla"
-  className="relative text-5xl sm:text-6xl font-extrabold text-white text-center mb-16 tracking-wide max-w-4xl mx-auto drop-shadow-lg"
->
-  Why Choose Tabla Fast Casual?
-  <span
-    aria-hidden="true"
-    className="absolute bottom-0 left-1/2 -translate-x-1/2 w-20 h-1 bg-white rounded-full"
-  />
-</h2>
+          id="why-choose-tabla"
+          className="relative text-4xl sm:text-5xl md:text-6xl font-extrabold text-white text-center mb-16 tracking-wide max-w-4xl mx-auto drop-shadow-lg"
+        >
+          Why Choose Tabla Fast Casual?
+          <span
+            aria-hidden="true"
+            className="absolute bottom-0 left-1/2 -translate-x-1/2 w-20 h-1 bg-white rounded-full"
+          />
+        </h2>
 
         <div className="grid gap-12 max-w-7xl mx-auto sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {features.map((item, idx) => (
@@ -177,22 +178,33 @@ export default function TablaFranchisePage() {
               key={idx}
               tabIndex={0}
               aria-label={item.title}
-              className="relative rounded-3xl shadow-2xl cursor-pointer overflow-hidden bg-gradient-to-br from-[#ff4a4a] to-[#7D0C0C] group transform transition-transform duration-300 hover:scale-[1.05] focus:outline-none focus:ring-4 focus:ring-red-700 focus:ring-offset-2"
+              className="backdrop-blur-sm bg-white/10 border border-white/20 rounded-3xl shadow-lg cursor-pointer focus:outline-none focus:ring-4 focus:ring-red-600 focus:ring-offset-2 transition-transform duration-300 hover:scale-[1.05] hover:shadow-2xl flex flex-col p-10"
             >
-              <div
-                className="w-full h-72 bg-center bg-cover transition-transform duration-500 group-hover:scale-110"
-                style={{ backgroundImage: `url(${item.icon})` }}
-                aria-hidden="true"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/40 to-transparent group-hover:from-black/50 group-hover:via-black/30 transition-colors duration-300" />
-              <div className="absolute bottom-0 w-full bg-black/70 p-8 rounded-b-3xl text-center">
-                <h3 className="text-white text-xl md:text-2xl font-bold uppercase tracking-wider mb-3">
-                  {item.title}
-                </h3>
-                <p className="text-gray-300 text-sm md:text-base leading-relaxed">
-                  {item.description}
-                </p>
+              <div className="flex justify-center mb-8 text-white text-7xl">
+                {typeof item.icon === "string" ? (
+                  <img
+                    src={item.icon}
+                    alt={`${item.title} icon`}
+                    className="w-52 h-52 object-contain"
+                    aria-hidden="true"
+                  />
+                ) : (
+                  <div>{item.icon}</div>
+                )}
               </div>
+              <h3 className="text-white text-2xl font-extrabold uppercase tracking-wider mb-5 text-center">
+                {item.title}
+              </h3>
+              <p className="text-gray-300 text-center text-base leading-relaxed flex-grow">
+                {item.description}
+              </p>
+              <button
+                onClick={goToForm}
+                className="mt-8 mx-auto bg-gradient-to-r from-red-600 to-red-800 hover:from-red-700 hover:to-red-900 text-white px-8 py-3 rounded-full font-semibold shadow-lg transition-colors"
+                aria-label={`Learn more about ${item.title}`}
+              >
+                Learn More
+              </button>
             </article>
           ))}
         </div>
@@ -209,36 +221,34 @@ export default function TablaFranchisePage() {
             aria-label="Fast casual dining description"
           >
             <div className="flex items-center gap-6">
-  <div
-    className="flex items-center justify-center bg-[#2B7B77] text-white p-4 rounded-full shadow-lg text-2xl sm:text-3xl"
-    aria-hidden="true"
-  >
-    🌿
-  </div>
-  <div>
-    <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#134E4A]">
-      Fast Casual Dining
-    </h2>
-    <p className="text-sm sm:text-base text-[#35736E] font-semibold mt-1 uppercase tracking-wider">
-      You Can Expect
-    </p>
-  </div>
-</div>
-
+              <div
+                className="flex items-center justify-center bg-[#2B7B77] text-white p-4 rounded-full shadow-lg text-2xl sm:text-3xl"
+                aria-hidden="true"
+              >
+                🌿
+              </div>
+              <div>
+                <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#134E4A]">
+                  Fast Casual Dining
+                </h2>
+                <p className="text-sm sm:text-base text-[#35736E] font-semibold mt-1 uppercase tracking-wider">
+                  You Can Expect
+                </p>
+              </div>
+            </div>
 
             <p className="max-w-xl mx-auto sm:mx-0 text-gray-700 text-base sm:text-lg leading-relaxed font-medium tracking-wide">
-  Savor handcrafted meals made fast — a perfect blend of comfort, speed, and quality for your daily rhythm.
-</p>
+              Savor handcrafted meals made fast — a perfect blend of comfort, speed, and quality for your daily rhythm.
+            </p>
 
-           <button
-  onClick={goToForm}
-  type="button"
-  aria-label="Discover fast casual dining"
-  className="mt-5 w-full max-w-xs mx-auto sm:mx-0 py-3 px-8 rounded-2xl bg-[#7D0C0C] text-white font-semibold text-lg shadow-lg transition-transform duration-300 ease-in-out hover:scale-105 hover:shadow-xl active:scale-95 focus:outline-none focus:ring-4 focus:ring-red-700 focus:ring-offset-2"
->
-  Discover Fast Casual
-</button>
-
+            <button
+              onClick={goToForm}
+              type="button"
+              aria-label="Discover fast casual dining"
+              className="mt-5 w-full max-w-xs mx-auto sm:mx-0 py-3 px-8 rounded-2xl bg-[#7D0C0C] text-white font-semibold text-lg shadow-lg transition-transform duration-300 ease-in-out hover:scale-105 hover:shadow-xl active:scale-95 focus:outline-none focus:ring-4 focus:ring-red-700 focus:ring-offset-2"
+            >
+              Discover Fast Casual
+            </button>
           </aside>
 
           <div
@@ -291,7 +301,7 @@ export default function TablaFranchisePage() {
 
       {/* Special Food Section */}
       <section className="bg-[#FAF5F0] py-16 px-6 md:px-20 flex flex-col md:flex-row items-center justify-center gap-12 md:gap-24 max-w-7xl mx-auto">
-        <div className="relative w-64 h-64 sm:w-80 sm:h-80 md:w-96 md:h-96 flex-shrink-0 shadow-lg rounded-full bg-[#8B1919] flex items-center justify-center overflow-visible relative">
+        <div className="relative w-64 h-64 sm:w-80 sm:h-80 md:w-96 md:h-96 flex-shrink-0 shadow-lg rounded-full bg-[#8B1919] flex items-center justify-center overflow-visible">
           <div className="absolute inset-0 rounded-full border border-[#F7B538] opacity-40"></div>
           <Image
             src="/Shared/chickenburger.webp"
@@ -310,27 +320,25 @@ export default function TablaFranchisePage() {
         </div>
 
         <div className="max-w-xl text-center md:text-left">
-         <h2 className="text-4xl sm:text-5xl font-extrabold text-black mb-8 leading-snug relative max-w-3xl mx-auto text-center sm:text-left">
-  Fast Casual, Tabla Style
-  <span className="block w-20 h-1 bg-[#7D0C0C] rounded-full mt-3"></span>
-</h2>
+          <h2 className="text-4xl sm:text-5xl font-extrabold text-black mb-8 leading-snug relative max-w-3xl mx-auto text-center sm:text-left">
+            Fast Casual, Tabla Style
+            <span className="block w-20 h-1 bg-[#7D0C0C] rounded-full mt-3"></span>
+          </h2>
 
-         <p className="text-gray-700 mb-12 leading-relaxed max-w-lg mx-auto md:mx-0 text-center md:text-left text-lg tracking-wide">
-  We combine the speed of fast food with the flavor of fine Indian cuisine — perfect for your lunch break, family dinner, or a quick bite on the go.
-</p>
-
+          <p className="text-gray-700 mb-12 leading-relaxed max-w-lg mx-auto md:mx-0 text-center md:text-left text-lg tracking-wide">
+            We combine the speed of fast food with the flavor of fine Indian cuisine — perfect for your lunch break, family dinner, or a quick bite on the go.
+          </p>
 
           <div className="flex flex-col sm:flex-row gap-12 justify-center md:justify-start mb-10 text-gray-700">
             <div className="flex items-start gap-4 max-w-xs mx-auto md:mx-0">
               <div className="max-w-xs">
-  <h4 className="font-extrabold text-gray-900 text-xl tracking-tight mb-2">
-    Easy Pickup & Delivery
-  </h4>
-  <p className="text-gray-600 text-sm leading-relaxed">
-    Enjoy our delicious food served promptly by our friendly, attentive staff.
-  </p>
-</div>
-
+                <h4 className="font-extrabold text-gray-900 text-xl tracking-tight mb-2">
+                  Easy Pickup & Delivery
+                </h4>
+                <p className="text-gray-600 text-sm leading-relaxed">
+                  Enjoy our delicious food served promptly by our friendly, attentive staff.
+                </p>
+              </div>
             </div>
             <div className="flex items-start gap-4 max-w-xs mx-auto md:mx-0">
               <div>
@@ -345,43 +353,40 @@ export default function TablaFranchisePage() {
       {/* Menu Section */}
       <section className="bg-[#FAF5F0] py-16 px-6 md:px-20 flex flex-col-reverse md:flex-row items-center justify-between gap-12 md:gap-24 max-w-7xl mx-auto">
         <div className="max-w-xl text-center md:text-left">
-         <h2 className="text-4xl sm:text-5xl font-extrabold text-black mb-8 leading-snug relative max-w-3xl mx-auto text-center sm:text-left">
-  What’s on the Menu?
-  <span className="block w-24 h-1 bg-[#7D0C0C] rounded-full mt-3"></span>
-</h2>
+          <h2 className="text-4xl sm:text-5xl font-extrabold text-black mb-8 leading-snug relative max-w-3xl mx-auto text-center sm:text-left">
+            What’s on the Menu?
+            <span className="block w-24 h-1 bg-[#7D0C0C] rounded-full mt-3"></span>
+          </h2>
 
           <p className="text-gray-700 mb-12 leading-relaxed max-w-lg mx-auto md:mx-0 text-center md:text-left text-lg tracking-wide">
-  From sizzling Chicken Tikka Kebab to hearty Jeera Rice, Tabla serves Indian classics with a modern twist — fast, fresh, and packed with flavor.
-</p>
-
+            From sizzling Chicken Tikka Kebab to hearty Jeera Rice, Tabla serves Indian classics with a modern twist — fast, fresh, and packed with flavor.
+          </p>
 
           <div className="flex flex-col sm:flex-row gap-12 justify-center md:justify-start mb-10 text-gray-700">
             <div className="flex items-start gap-4 max-w-xs mx-auto md:mx-0">
               <div>
                 <h4 className="font-extrabold text-gray-900 text-lg mb-1 tracking-tight">
-  Build Your Own Bowl
-</h4>
-<p className="text-gray-600 text-sm leading-relaxed">
-  Chicken Tikka
-</p>
-
+                  Build Your Own Bowl
+                </h4>
+                <p className="text-gray-600 text-sm leading-relaxed">
+                  Chicken Tikka
+                </p>
               </div>
             </div>
             <div className="flex items-start gap-4 max-w-xs mx-auto md:mx-0">
               <div>
-               <h4 className="font-extrabold text-gray-900 text-lg mb-1 tracking-tight">
-  Vegan & Gluten-Free Options
-</h4>
-<p className="text-gray-600 text-sm leading-relaxed">
-  Gajar Halwa
-</p>
-
+                <h4 className="font-extrabold text-gray-900 text-lg mb-1 tracking-tight">
+                  Vegan & Gluten-Free Options
+                </h4>
+                <p className="text-gray-600 text-sm leading-relaxed">
+                  Gajar Halwa
+                </p>
               </div>
             </div>
           </div>
         </div>
 
-        <div className="relative w-64 h-64 sm:w-80 sm:h-80 md:w-96 md:h-96 flex-shrink-0 shadow-lg rounded-full bg-[#7A1717] flex items-center justify-center overflow-visible relative">
+        <div className="relative w-64 h-64 sm:w-80 sm:h-80 md:w-96 md:h-96 flex-shrink-0 shadow-lg rounded-full bg-[#7A1717] flex items-center justify-center overflow-visible">
           <div className="absolute inset-0 rounded-full border border-[#F7B538] opacity-40"></div>
           <Image
             src="/FastCasual/okok.webp"
@@ -403,7 +408,109 @@ export default function TablaFranchisePage() {
         </div>
       </section>
 
-      {/* FAQ Section */}
+      {/* Franchise Video Call to Action Section */}
+      <section
+        className="relative bg-cover bg-center bg-no-repeat py-24 px-6 sm:px-10 md:px-16 xl:px-24"
+        style={{ backgroundImage: "url('/FineDine/cocktail.webp')" }}
+        aria-label="Call to Action - Franchise Video"
+      >
+        {/* Overlay */}
+        <div className="absolute inset-0 bg-[#5f0f0f]/80 backdrop-blur-sm" aria-hidden="true" />
+
+        {/* Content */}
+        <div className="relative max-w-7xl mx-auto grid md:grid-cols-2 items-center gap-14 z-10">
+          {/* Left Text */}
+          <div className="space-y-6 text-white">
+            <h2 className="text-4xl sm:text-5xl font-extrabold leading-tight drop-shadow-md">
+              Grab Your <span className="text-yellow-400">Opportunity</span>
+            </h2>
+            <p className="text-base sm:text-lg text-gray-200 max-w-xl">
+              Bring the joy of fine dining to your area and create a legacy of unforgettable experiences.
+            </p>
+            <Link href="/contactUs" legacyBehavior>
+              <a
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-yellow-500 hover:bg-yellow-600 text-black font-semibold rounded-full shadow-md transition-transform duration-300 hover:scale-105"
+                role="button"
+                tabIndex={0}
+              >
+                Contact Us
+                <svg
+                  className="w-5 h-5"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth={2}
+                  viewBox="0 0 24 24"
+                  xmlns="http://www.w3.org/2000/svg"
+                  aria-hidden="true"
+                >
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+              </a>
+            </Link>
+          </div>
+
+          {/* Right Video Card */}
+          <div className="relative flex justify-center">
+            <div className="bg-white rounded-xl shadow-2xl ring-4 overflow-hidden w-full max-w-md">
+              <div className="aspect-video">
+                <iframe
+                  width="100%"
+                  height="100%"
+                  src="https://www.youtube.com/embed/V3cKLFpBamI?si=ff-XDlYfZuHOGbzF"
+                  title="YouTube video player"
+                  frameBorder="0"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  referrerPolicy="strict-origin-when-cross-origin"
+                  allowFullScreen
+                  className="w-full h-full"
+                ></iframe>
+              </div>
+              <div className="p-6 text-center">
+                <h3 className="text-2xl font-semibold text-gray-800 mb-2">Tabla Franchise</h3>
+                <Link href="/contactUs" legacyBehavior>
+                  <a
+                    className="inline-flex items-center justify-center gap-2 px-6 py-2.5 bg-[#7D0C0C] hover:bg-[#5c0a0a] text-white font-medium rounded-full transition-transform duration-300 hover:scale-105"
+                    role="button"
+                    tabIndex={0}
+                  >
+                    Contact Us
+                    <svg
+                      className="w-5 h-5"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth={2}
+                      viewBox="0 0 24 24"
+                      xmlns="http://www.w3.org/2000/svg"
+                      aria-hidden="true"
+                    >
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+                    </svg>
+                  </a>
+                </Link>
+              </div>
+
+              {/* Confirmation Tick (Optional) */}
+              <div className="absolute bottom-4 right-4 bg-green-500 rounded-full p-2 shadow-md">
+                <svg
+                  className="w-5 h-5 text-white"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth={2.5}
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+              </div>
+
+              <div id="video-caption" className="sr-only">
+                Video showing an overview of the Tabla Franchise opportunity.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+       {/* FAQ Section */}
       <section
         className="max-w-4xl mx-auto p-6 bg-gray-50 rounded-lg mt-16"
         aria-label="Frequently Asked Questions"
@@ -455,6 +562,7 @@ export default function TablaFranchisePage() {
           ))}
         </div>
       </section>
+
     </main>
   );
 }
