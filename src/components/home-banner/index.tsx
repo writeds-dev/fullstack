@@ -65,12 +65,12 @@ export default function HeroBanner() {
               </a>
             </p>
 
-            <h2 className="mt-8 text-xl leading-tight font-extrabold font-poppins tracking-wide uppercase text-white border-b-4 border-black-400 pb-3 max-w-max">
+            <h2 className="mt-8 text-xl leading-tight font-extrabold font-poppins tracking-wide uppercase text-white border-b-4 border-black-400 pb-3 max-w-max mob-none">
               Recognized and Awarded by
             </h2>
 
             <div
-              className="flex flex-wrap justify-center sm:justify-center items-center gap-6 px-4 rounded-lg mt-5 shadow-lg bg-black py-4 max-w-md"
+              className="flex flex-wrap justify-center sm:justify-center items-center gap-6 px-4 rounded-lg mt-5 shadow-lg bg-black py-4 max-w-md  mob-none"
               role="list"
               aria-label="Awards and recognitions"
             >
@@ -90,7 +90,7 @@ export default function HeroBanner() {
 
           {/* Right Content - Franchise Form */}
           <div
-            className="form-banner w-full max-w-lg rounded-xl shadow-xl p-6 sm:p-8 bg-black/70 mx-auto lg:mx-0"
+            className="form-banner w-full h-full bg-white flex items-center justify-center rounded-xl shadow-xl"
             tabIndex={-1}
           >
             <FranchiseForm />

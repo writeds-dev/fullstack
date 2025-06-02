@@ -34,7 +34,7 @@ export default function Founders() {
           aria-labelledby="founder-anshu-name"
           className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center"
         >
-          <figure className="relative rounded-lg overflow-hidden shadow-lg max-w-lg mx-auto md:mx-0 w-full">
+          <figure className="relative rounded-lg overflow-hidden shadow-lg  mx-auto md:mx-0 w-full img-order">
             <Image
               width={500}
               height={400}
@@ -59,7 +59,7 @@ export default function Founders() {
           </figure>
 
           {/* Text Content */}
-          <div className="max-w-xl mx-auto md:mx-0 px-2 sm:px-0">
+          <div className="mx-auto md:mx-0 px-2 sm:px-0 content-order">
             <p className={`${paragraphClasses} mb-6`}>
               <strong>Anshu Jain,</strong> who graduated from Ohio State
               University&apos;s Fisher College of Business, is an entrepreneur
@@ -91,7 +91,7 @@ export default function Founders() {
           className="grid grid-cols-1 md:grid-cols-2 gap-10 items-center"
         >
           {/* Text Content */}
-          <div className="order-2 md:order-1 max-w-xl mx-auto md:mx-0 px-2 sm:px-0">
+          <div className="content-order mx-auto md:mx-0 px-2 sm:px-0">
             <p
               id="founder-nora-name"
               className={paragraphClasses}
@@ -105,7 +105,7 @@ export default function Founders() {
           </div>
 
           {/* Image with overlay */}
-          <figure className="relative rounded-lg overflow-hidden shadow-lg max-w-lg mx-auto md:mx-0 w-full order-1 md:order-2">
+          <figure className="relative rounded-lg overflow-hidden shadow-lg  mx-auto md:mx-0 w-full img-order">
             <Image
               width={500}
               height={400}

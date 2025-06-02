@@ -80,14 +80,14 @@ const steps = [
 
 export default function FinancialSteps() {
   return (
-    <section className="relative py-12 overflow-hidden">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row md:space-x-8 space-y-10 md:space-y-0">
+    <section id="requirements" className="relative py-12 overflow-hidden">
+      <div className="req-outer max-w-6xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row md:space-x-8 space-y-10 md:space-y-0">
         <div className="md:w-1/2">
           <h1 className="text-4xl xl:text-5xl font-extrabold text-red-800 mb-8 leading-snug">
             Financial <span className="text-black">Requirements</span>
           </h1>
 
-          <div className="space-y-8">
+          <div className="space-y-8 req-list">
             {steps.map(({ iconBg, icon, title, description }, i) => (
               <div key={i} className="flex items-start space-x-4">
                 <div

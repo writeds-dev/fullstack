@@ -5,7 +5,7 @@ import Image from "next/image";
 
 export default function AboutSection() {
   return (
-    <section
+    <section id="dining-area"
       className="bg-gray-100 py-12"
       aria-labelledby="about-heading"
     >
@@ -28,7 +28,7 @@ export default function AboutSection() {
         <div className="flex flex-col md:flex-row gap-8">
           {/* Left Big Image */}
           <div
-            className="flex-shrink-0 rounded-xl overflow-hidden md:w-[360px] w-full relative"
+            className="image-order flex-shrink-0 rounded-xl overflow-hidden md:w-[360px] w-full relative dining-img-outer"
             style={{ aspectRatio: "1 / 1" }}
           >
             <Image
@@ -42,7 +42,7 @@ export default function AboutSection() {
           </div>
 
           {/* Right Content */}
-          <div className="flex flex-col flex-grow gap-6">
+          <div className="flex flex-col flex-grow gap-6 content-order">
             <section
               className="relative bg-green-900 rounded-xl p-8 text-white flex flex-col justify-between overflow-hidden"
               aria-labelledby="training-support-heading"
