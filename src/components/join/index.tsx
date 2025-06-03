@@ -26,7 +26,7 @@ export default function Join() {
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
         {/* Map with Markers */}
-        <div className="relative w-full max-w-full mx-auto">
+        <div className="relative w-full max-w-full mx-auto img-order">
           <Image
             width={600}
             height={200}
@@ -64,14 +64,14 @@ export default function Join() {
         </div>
 
         {/* Info Section */}
-        <div className="space-y-6 text-center md:text-left z-10 px-4 sm:px-0">
+        <div className="space-y-6 text-center md:text-left z-10 px-4 sm:px-0 content-order">
           <h2 className="text-4xl xl:text-5xl font-extrabold text-white leading-tight">
             We&apos;re Growing Quickly
           </h2>
           <h3 className="text-3xl sm:text-4xl font-extrabold text-white leading-tight">
             Ready to <span className="text-lime-500">Join Us?</span>
           </h3>
-          <p className="text-lg sm:text-xl text-white font-normal max-w-lg mx-auto md:mx-0 leading-relaxed">
+          <p className="text-lg sm:text-xl text-white font-normal mx-auto md:mx-0 leading-relaxed">
             Fabulous opportunities available! We are aggressively expanding into the USA.
           </p>
 

@@ -9,7 +9,7 @@ export default function WhyChoose() {
     >
       <div className="max-w-6xl  mx-auto  px-4 sm:px-6 grid grid-cols-1 md:grid-cols-2 gap-16 items-center relative z-10">
         {/* Left Image Section */}
-        <div className="relative flex justify-center md:justify-start h-full rounded-lg">
+        <div className="relative flex justify-center h-full rounded-lg img-order">
           <div className="relative h-full rounded-lg">
             <Image
               src="/Contact/tabla.webp"
@@ -25,7 +25,7 @@ export default function WhyChoose() {
         </div>
 
         {/* Right Text Content */}
-        <div className="space-y-8 text-white">
+        <div className="space-y-8 text-white content-order">
           <span className="font-semibold tracking-widest uppercase drop-shadow-md">
             Why Choose Us?
           </span>

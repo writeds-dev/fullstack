@@ -12,7 +12,7 @@ export default function ModernIndian() {
     >
       {/* Top Section */}
       <div
-        className="relative max-w-6xl mx-auto   px-4 sm:px-6 flex flex-col md:flex-row items-center justify-center gap-10 py-12 overflow-hidden"
+        className="fast-casual relative max-w-6xl mx-auto   px-4 sm:px-6 flex flex-col md:flex-row items-center justify-center gap-10 py-12 overflow-hidden"
         aria-labelledby="fastcasual-heading"
       >
         <div
@@ -24,7 +24,7 @@ export default function ModernIndian() {
         </div>
 
         <div
-          className="relative flex-shrink-0 w-full max-w-[400px] md:max-w-[400px] rounded-[20px] overflow-hidden shadow-lg bg-[url('/FastCasual/leaf.png')] bg-no-repeat bg-right-bottom bg-[length:150px]"
+          className="img-order relative flex-shrink-0 w-full max-w-[400px] md:max-w-[400px] rounded-[20px] overflow-hidden shadow-lg bg-[url('/FastCasual/leaf.png')] bg-no-repeat bg-right-bottom bg-[length:150px]"
           tabIndex={-1}
           aria-label="Images of Fast Casual Franchise dishes"
         >
@@ -47,7 +47,7 @@ export default function ModernIndian() {
         </div>
 
         {/* Right Text Content */}
-        <div className="w-full max-w-[600px]" tabIndex={-1}>
+        <div className="content-order w-full max-w-[600px]" tabIndex={-1}>
           <h1
             id="fastcasual-heading"
             className="text-4xl xl:text-5xl text-center text-red-800 font-extrabold mb-6 leading-tight"
@@ -82,7 +82,7 @@ export default function ModernIndian() {
 
       {/* Commitment Section */}
       <div
-        className="relative max-w-6xl mx-auto px-4 sm:px-6 py-12"
+        className="commitment-area relative max-w-6xl mx-auto px-4 sm:px-6 py-12"
         aria-labelledby="commitment-heading"
       >
 
@@ -141,13 +141,13 @@ export default function ModernIndian() {
             className="flex justify-center flex-shrink-0"
             aria-label="Fine Dine customer image"
           >
-            <div className="w-[280px] h-[280px] rounded-[30px] shadow-2xl overflow-hidden">
+            <div className="max-w-[600px] min-w-[280px] h-[280px] rounded-[30px] shadow-2xl overflow-hidden">
               <Image
                 src="/Contact/customer.webp"
                 alt="Fine dining customer enjoying a meal"
                 width={280}
                 height={280}
-                className="object-cover w-full h-full"
+                className="object-cover w-full h-full comm-img"
                 priority
               />
             </div>
@@ -203,13 +203,13 @@ export default function ModernIndian() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-10 mb-5 items-center">
           {/* Left Image */}
           <div className="flex justify-center items-center" aria-label="Fine Dine plate image">
-            <div className="w-full h-[280px] rounded-lg shadow-xl overflow-hidden">
+            <div className="max-w-[600px] min-w-[280px] h-[280px] rounded-[30px] shadow-2xl overflow-hidden">
               <Image
                 src="/Contact/plate.webp"
                 alt="Fine dining plate with Indian cuisine"
                 width={280}
                 height={280}
-                className="object-cover w-full h-full"
+                className="object-cover w-full h-full comm-img"
                 priority
               />
             </div>
@@ -217,7 +217,7 @@ export default function ModernIndian() {
 
           {/* Mission */}
           <div
-            className="flex flex-col items-center max-w-xs mx-auto"
+            className="flex flex-col items-center mx-auto"
             aria-labelledby="mission-heading"
           >
             <div className="w-16 h-16 mb-5">
@@ -250,13 +250,13 @@ export default function ModernIndian() {
 
           {/* Right Image */}
           <div className="flex justify-center flex-shrink-0" aria-label="Fine Dine lemon image">
-            <div className="w-full h-[280px] rounded-lg shadow-xl overflow-hidden">
+            <div className="max-w-[600px] min-w-[280px] h-[280px] rounded-[30px] shadow-2xl overflow-hidden">
               <Image
                 src="/Contact/lemon.webp"
                 alt="Fine dining lemon garnish"
                 width={280}
                 height={280}
-                className="object-cover w-full h-full"
+                className="object-cover w-full h-full comm-img"
                 priority
               />
             </div>

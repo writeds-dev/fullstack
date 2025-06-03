@@ -31,7 +31,6 @@ export default function Form() {
   const searchParams = useSearchParams();
   const currentUrl = `${pathname}?${searchParams?.toString()}`;
 
-
   const formik = useFormik({
     initialValues: {
       name: "",
@@ -79,16 +78,17 @@ export default function Form() {
           },
           subFields: {
             address: values.location,
-            restaurantManagementExperience: values.restaurantManagementExperience,
+            restaurantManagementExperience:
+              values.restaurantManagementExperience,
             fundsAvailable: values.fundsAvailable,
-            url: currentUrl
+            url: currentUrl,
           },
         };
 
-        await axios.post(
-          "https://api.tablacuisine.com/api/website/query",
-          { ...data, type: "FRANCHISE-SIGNUP" }
-        );
+        await axios.post("https://api.tablacuisine.com/api/website/query", {
+          ...data,
+          type: "FRANCHISE-SIGNUP",
+        });
 
         const goatResponse = await axios.post(
           "https://api.goatcampaign.com/v1/access-token",
@@ -167,7 +167,7 @@ export default function Form() {
 
   return (
     <div
-      className="form-area min text-black"
+      className="form-area min text-black h-full"
       style={{ maxWidth: "100%", overflowX: "hidden" }}
     >
       <LocalizationProvider dateAdapter={AdapterDayjs}>
@@ -178,8 +178,9 @@ export default function Form() {
             display: "flex",
             flexDirection: "column",
             gap: 2,
-            maxWidth: 430,
+            // maxWidth: 430,
             width: "100%",
+            height: "100%",
             mx: "auto",
             p: 3,
             borderRadius: 3,
@@ -189,28 +190,28 @@ export default function Form() {
           }}
         >
           <div>
-          <h2
-            style={{
-              color: "#9B1B1B",
-              fontWeight: "700",
-              fontSize: "25px",
-              textTransform: "uppercase",
-              textAlign: "center",
-              letterSpacing: "0.08em",
-              marginBottom: 12,
-            }}
-          >
-            Take the first step
-          </h2>
-          <div
-            style={{
-              width: 60,
-              height: 3,
-              backgroundColor: "#9B1B1B",
-              margin: "0 auto 20px auto",
-              borderRadius: 1,
-            }}
-          ></div>
+            <h2
+              style={{
+                color: "#9B1B1B",
+                fontWeight: "700",
+                fontSize: "25px",
+                textTransform: "uppercase",
+                textAlign: "center",
+                letterSpacing: "0.08em",
+                marginBottom: 12,
+              }}
+            >
+              Take the first step
+            </h2>
+            <div
+              style={{
+                width: 60,
+                height: 3,
+                backgroundColor: "#9B1B1B",
+                margin: "0 auto 20px auto",
+                borderRadius: 1,
+              }}
+            ></div>
           </div>
 
           {/* Responsive two-column grid */}
@@ -276,7 +277,9 @@ export default function Form() {
             </FormControl>
 
             <FormControl fullWidth size="small">
-              <InputLabel id="funds-label">Funds available for investment</InputLabel>
+              <InputLabel id="funds-label">
+                Funds available for investment
+              </InputLabel>
               <Select
                 labelId="funds-label"
                 id="funds-select"

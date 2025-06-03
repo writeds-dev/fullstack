@@ -335,12 +335,14 @@ p {
 }
 
 @media (max-width: 991px) {
+
   .banner-content-area {
     flex-direction: column !important;
     display: flex !important;
     .form-banner{
       padding: 0;
-      background-color: #fff;
+             background-color: transparent !important;
+        box-shadow: none !important;
     }
 }
 form{
@@ -393,6 +395,40 @@ form{
       justify-content: center;
     }
   }
+  
+  #about .md\:grid-cols-2, .invest .md\:grid-cols-2, .commitment-area .md\:grid-cols-3, .own-tabla .grid-cols-12, #join-us .md\:grid-cols-2, #founders .md\:grid-cols-2, #faq .md\:grid-cols-2, footer  .md\:grid-cols-3 {
+        grid-template-columns: repeat(1, minmax(0, 1fr));
+    }
+    .invest, #join-us .content-order {
+      text-align: center;
+    }
+    .img-order{
+      order: 2;
+              max-width: 100%;
+    }
+    .content-order{
+      order: 1;
+              max-width: 100%;
+    }
+    #dining-area .flex-col, .fast-casual, #requirements .req-outer {
+    flex-direction: column;
+}
+ #requirements .req-outer{
+  gap: 30px !important;
+ }
+
+    .dining-img-outer{
+      width: 100%;
+    }
+.commitment-area .bg-white.rounded-lg.shadow-xl {
+    max-width: 600px;
+}
+#requirements .md\:w-1\/2{
+width: 100%;
+}
+.mob-none{
+  display: none;
+}
 }
 
 @media (max-width: 767px) {
@@ -419,9 +455,9 @@ form{
   //   margin-bottom: 1.5rem;
   // }
 
-  .relative.mb-10 {
-    margin-bottom: 0;
-  }
+  // .relative.mb-10 {
+  //   margin-bottom: 0;
+  // }
   #founders {
     .second {
       order: 2;
@@ -453,8 +489,15 @@ form{
     }
 
   }
-  .video-area iframe {
-    height: auto;
+  // .video-area iframe {
+  //   height: auto;
+  // }
+}
+
+@media(max-width: 639px){
+  .banner-content-area .form-banner{
+    background-color: #fff !important;
+    display: block;
   }
 }
 

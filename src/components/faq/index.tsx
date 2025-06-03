@@ -14,9 +14,9 @@ export default function Faq() {
         </h2>
         <div className="w-24 h-1 bg-red-800 mx-auto mb-16 rounded-full shadow-md"></div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-16 items-start">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
           {/* Responsive Video */}
-          <div className="video-area aspect-[16/9] w-full rounded-xl overflow-hidden shadow-xl border border-gray-200">
+          <div className="img-order video-area aspect-[16/9] w-full rounded-xl overflow-hidden shadow-xl border border-gray-200">
             <iframe
               title="vimeo-player"
               src="https://player.vimeo.com/video/951267091?h=a3aa651a1a"
@@ -28,7 +28,7 @@ export default function Faq() {
           </div>
 
           {/* Accordion FAQ List */}
-          <div className="space-y-0">
+          <div className="space-y-0 content-order">
             {[
               {
                 question: "Can I own more than one restaurant?",
