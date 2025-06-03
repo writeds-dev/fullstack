@@ -220,7 +220,7 @@ export default function Header() {
         <nav className="lg:hidden bg-white shadow-md rounded-b-lg max-w-5xl mx-auto px-6 py-4" aria-label="Mobile Navigation">
           <ul className="flex flex-col space-y-4">
             <li>
-              <Link href="/investment" className="block font-bold text-black" onClick={handleLinkClick}>
+              <Link href="/franchise-investment" className="block font-bold text-black" onClick={handleLinkClick}>
                 Investments
               </Link>
             </li>
