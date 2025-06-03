@@ -29,7 +29,7 @@ export default function ModernIndian() {
           aria-label="Images of Fast Casual Franchise dishes"
         >
           <Image
-            src="/FastCasual/05.webp"
+            src="/FastCasual/fastcasual-1.webp"
             alt="Fast casual dish showing Indian fusion cuisine"
             width={400}
             height={400}
@@ -37,7 +37,7 @@ export default function ModernIndian() {
             priority
           />
           <Image
-            src="/FastCasual/04.webp"
+            src="/FastCasual/fastcasual-2.webp"
             alt="Additional fast casual dish presentation"
             width={200}
             height={200}
@@ -241,7 +241,7 @@ export default function ModernIndian() {
               >
                 Mission
               </h3>
-              <p className="text-lg leading-relaxed">
+              <p className="text-lg leading-relaxed text-black">
                 Elevating Indian & South Asian Cuisines and creating convenient access
                 in local communities.
               </p>

@@ -19,7 +19,7 @@ export default function AboutSection() {
             Fine Dining <span className="text-black">Franchise</span>
           </h2>
 
-          <p className="text-lg md:text-2xl text-center tracking-wide leading-relaxed">
+          <p className="text-lg md:text-2xl text-center text-black tracking-wide leading-relaxed">
             Leading Indian Restaurant & Catering Brand Since 2008
           </p>
         </div>
@@ -32,7 +32,7 @@ export default function AboutSection() {
             style={{ aspectRatio: "1 / 1" }}
           >
             <Image
-              src="/FineDine/Crousel/03.webp"
+              src="/FineDine/Crousel/0.2.webp"
               alt="Interior of Tabla fine dining restaurant showing elegant setting"
               fill
               className="object-cover rounded-xl"
@@ -95,9 +95,9 @@ export default function AboutSection() {
             {/* Small Images */}
             <div className="flex gap-4" role="list">
               {[
-                { src: "/FineDine/05.webp", alt: "Plated fine dining dish with garnish" },
-                { src: "/FineDine/03.webp", alt: "Elegant fine dining entree with sauce" },
-                { src: "/FineDine/04.webp", alt: "Close-up of colorful Indian cuisine dish" },
+                { src: "/FineDine/Home-1.webp", alt: "Plated fine dining dish with garnish" },
+                { src: "/FineDine/Home-2.webp", alt: "Elegant fine dining entree with sauce" },
+                { src: "/FineDine/Home-3.webp", alt: "Close-up of colorful Indian cuisine dish" },
               ].map(({ src, alt }) => (
                 <div
                   key={src}

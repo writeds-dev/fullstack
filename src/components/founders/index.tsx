@@ -38,7 +38,7 @@ export default function Founders() {
             <Image
               width={500}
               height={400}
-              src="/shared/AnshuJain.webp"
+              src="/shared/Anshujain.png"
               alt="Portrait of Anshu Jain, CEO and Founder of Tabla"
               className="object-cover w-full h-full"
               priority
@@ -109,7 +109,7 @@ export default function Founders() {
             <Image
               width={500}
               height={400}
-              src="/shared/NoraJain.webp"
+              src="/shared/Norajain.png"
               alt="Portrait of Nora Jain, Co-Founder and President of Tabla"
               className="object-cover w-full"
               priority

@@ -30,7 +30,7 @@ export default function Join() {
           <Image
             width={600}
             height={200}
-            src="/About/map.webp"
+            src="/About/map.png"
             alt="Restaurant locations map"
             className="w-full h-auto rounded-lg"
             priority

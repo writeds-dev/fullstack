@@ -1,10 +1,22 @@
-'use client';
+"use client";
 
+import React, { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ChevronDown } from 'lucide-react';
+import { ChevronDown, Menu, X } from 'lucide-react';
 
 export default function Header() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [franchiseOpen, setFranchiseOpen] = useState(false);
+  const [aboutOpen, setAboutOpen] = useState(false);
+
+  // This function will be used to close the menu when a link is clicked
+  const handleLinkClick = () => {
+    setMenuOpen(false);
+    setFranchiseOpen(false);
+    setAboutOpen(false);
+  };
+
   return (
     <header className="header-area rounded-b-lg tracking-wide z-50 md:absolute relative top-0 inset-x-0 max-w-5xl mx-auto bg-white shadow-md">
       <div className="flex flex-wrap items-center justify-center gap-4 px-4 py-3 relative header-inner">
@@ -19,16 +31,17 @@ export default function Header() {
           />
         </Link>
 
-        <a
-          href="https://www.tablacuisine.com/"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="cursor-pointer lg:hidden text-center uppercase rounded text-[12px] bg-red-800 px-3 py-3 text-white inline-block"
+        {/* Hamburger Menu Button on right (mobile only) */}
+        <button
+          className="lg:hidden ml-auto text-gray-900 p-2 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#7D0C0C]"
+          aria-label="Toggle menu"
+          onClick={() => setMenuOpen(!menuOpen)}
+          type="button"
         >
-          Visit Tablacuisine
-        </a>
+          {menuOpen ? <X size={24} /> : <Menu size={24} />}
+        </button>
 
-        {/* Menu Section */}
+        {/* Desktop and larger screens menu */}
         <div
           id="collapseMenu"
           className="w-full lg:block max-lg:hidden max-lg:w-1/2 max-lg:min-w-[300px] max-lg:top-0 max-lg:left-0 max-lg:p-6 max-lg:h-full max-lg:shadow-md max-lg:overflow-auto z-50 block"
@@ -38,8 +51,9 @@ export default function Header() {
             <ul className="lg:flex lg:gap-x-8 max-lg:space-y-2 relative">
               <li className="max-lg:border-b max-lg:py-3">
                 <Link
-                  href="/investment"
+                  href="/franchise-investment"
                   className="header-text cursor-pointer font-bold block nav-link relative group text-black"
+                  onClick={handleLinkClick} // Added handleLinkClick here
                 >
                   Investments
                   <span className="absolute left-0 bottom-0 w-0 group-hover:w-full h-[2px] bg-[#7D0C0C] transition-all duration-300" />
@@ -70,24 +84,26 @@ export default function Header() {
                 >
                   <li>
                     <Link
-                      href="/FranchieseModel"
+                      href="/franchiese-model/fine-dining-franchise"
                       className="
                         block px-4 py-2 text-sm text-gray-700 font-semibold
                         rounded-t-xl
                         transition-colors duration-150
                       "
+                      onClick={handleLinkClick} // Added handleLinkClick here
                     >
                       Fine Dine
                     </Link>
                   </li>
                   <li>
                     <Link
-                      href="/FranchieseModel/Fastcasual"
+                      href="/franchiese-model/fast-casual-franchise "
                       className="
                         block px-4 py-2 text-sm text-gray-700 font-semibold
                         rounded-b-xl
                         transition-colors duration-150
                       "
+                      onClick={handleLinkClick} // Added handleLinkClick here
                     >
                       Fast Casual
                     </Link>
@@ -99,6 +115,7 @@ export default function Header() {
                 <Link
                   href="/blogs"
                   className="header-text cursor-pointer font-bold block nav-link relative group text-black"
+                  onClick={handleLinkClick} // Added handleLinkClick here
                 >
                   Blog
                   <span className="absolute left-0 bottom-0 w-0 group-hover:w-full h-[2px] bg-[#7D0C0C] transition-all duration-300" />
@@ -146,24 +163,26 @@ export default function Header() {
                 >
                   <li>
                     <Link
-                      href="/about"
+                      href="/about-us"
                       className="
                         block px-4 py-2 text-sm text-gray-700 font-semibold
                         rounded-t-xl
                         transition-colors duration-150
                       "
+                      onClick={handleLinkClick} // Added handleLinkClick here
                     >
                       About Tabla
                     </Link>
                   </li>
                   <li>
                     <Link
-                      href="/about/Mission"
+                      href="/about-us/Mission"
                       className="
                         block px-4 py-2 text-sm text-gray-700 font-semibold
                         rounded-b-xl
                         transition-colors duration-150
                       "
+                      onClick={handleLinkClick} // Added handleLinkClick here
                     >
                       Our Mission
                     </Link>
@@ -173,8 +192,9 @@ export default function Header() {
 
               <li className="max-lg:border-b max-lg:py-3">
                 <Link
-                  href="/chooseus"
+                  href="/why-choose-us"
                   className="header-text cursor-pointer font-bold block nav-link relative group text-black"
+                  onClick={handleLinkClick} // Added handleLinkClick here
                 >
                   Why Choose Us
                   <span className="absolute left-0 bottom-0 w-0 group-hover:w-full h-[2px] bg-[#7D0C0C] transition-all duration-300" />
@@ -184,6 +204,7 @@ export default function Header() {
                 <Link
                   href="/contactUs"
                   className="header-text cursor-pointer font-bold block nav-link relative group text-black"
+                  onClick={handleLinkClick} // Added handleLinkClick here
                 >
                   Contact
                   <span className="absolute left-0 bottom-0 w-0 group-hover:w-full h-[2px] bg-[#7D0C0C] transition-all duration-300" />
@@ -193,6 +214,89 @@ export default function Header() {
           </div>
         </div>
       </div>
+
+      {/* Mobile menu dropdown */}
+      {menuOpen && (
+        <nav className="lg:hidden bg-white shadow-md rounded-b-lg max-w-5xl mx-auto px-6 py-4" aria-label="Mobile Navigation">
+          <ul className="flex flex-col space-y-4">
+            <li>
+              <Link href="/investment" className="block font-bold text-black" onClick={handleLinkClick}>
+                Investments
+              </Link>
+            </li>
+
+            <li>
+              <button
+                onClick={() => setFranchiseOpen(!franchiseOpen)}
+                className="flex items-center justify-between w-full font-bold text-black"
+                aria-expanded={franchiseOpen}
+                aria-controls="franchise-menu"
+              >
+                Franchise Model
+                <ChevronDown className={`w-4 h-4 transition-transform ${franchiseOpen ? 'rotate-180' : ''}`} />
+              </button>
+              {franchiseOpen && (
+                <ul id="franchise-menu" className="pl-4 mt-2 space-y-2 border-l border-gray-200">
+                  <li>
+                    <Link href="/franchiese-model/fine-dining-franchise" className="block text-gray-700" onClick={handleLinkClick}>
+                      Fine Dine
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/franchiese-model/fast-casual-franchise " className="block text-gray-700" onClick={handleLinkClick}>
+                      Fast Casual
+                    </Link>
+                  </li>
+                </ul>
+              )}
+            </li>
+
+            <li>
+              <Link href="/blogs" className="block font-bold text-black" onClick={handleLinkClick}>
+                Blog
+              </Link>
+            </li>
+
+            <li>
+              <button
+                onClick={() => setAboutOpen(!aboutOpen)}
+                className="flex items-center justify-between w-full font-bold text-black"
+                aria-expanded={aboutOpen}
+                aria-controls="about-menu"
+              >
+                About
+                <ChevronDown className={`w-4 h-4 transition-transform ${aboutOpen ? 'rotate-180' : ''}`} />
+              </button>
+              {aboutOpen && (
+                <ul id="about-menu" className="pl-4 mt-2 space-y-2 border-l border-gray-200">
+                  <li>
+                    <Link href="/about-us" className="block text-gray-700" onClick={handleLinkClick}>
+                      About Tabla
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/about-us/Mission" className="block text-gray-700" onClick={handleLinkClick}>
+                      Our Mission
+                    </Link>
+                  </li>
+                </ul>
+              )}
+            </li>
+
+            <li>
+              <Link href="/why-choose-us" className="block font-bold text-black" onClick={handleLinkClick}>
+                Why Choose Us
+              </Link>
+            </li>
+
+            <li>
+              <Link href="/contactUs" className="block font-bold text-black" onClick={handleLinkClick}>
+                Contact
+              </Link>
+            </li>
+          </ul>
+        </nav>
+      )}
     </header>
   );
 }

@@ -4,17 +4,17 @@ import React from "react";
 const SunIcon = (
   <svg
     xmlns="http://www.w3.org/2000/svg"
-    className="w-6 h-6 text-white"
+    className="w-7 h-7 text-white"
     fill="none"
     viewBox="0 0 24 24"
     stroke="currentColor"
     strokeWidth={2}
   >
-    <path strokeLinecap="round" strokeLinejoin="round" d="M12 8c-1.657 0-3 1.343-3 3s1.343 3 3 3 3-1.343 3-3-1.343-3-3-3z" />
+    <circle cx="12" cy="12" r="3" strokeLinecap="round" strokeLinejoin="round" />
     <path
       strokeLinecap="round"
       strokeLinejoin="round"
-      d="M12 1v2m0 18v2m9-11h2M1 12h2m15.364 6.364l1.414 1.414M4.222 4.222l1.414 1.414m12.728 0l-1.414 1.414M4.222 19.778l1.414-1.414"
+      d="M12 1v3m0 16v3m9-12h3M1 12h3m15.364 6.364l2.121 2.121M4.222 4.222l2.121 2.121m12.728 0l-2.121 2.121M4.222 19.778l2.121-2.121"
     />
   </svg>
 );
@@ -26,7 +26,7 @@ const ShieldIcon = (
     viewBox="0 0 24 24"
     strokeWidth={1.5}
     stroke="currentColor"
-    className="w-6 h-6 text-white"
+    className="w-7 h-7 text-white"
   >
     <path
       strokeLinecap="round"
@@ -39,7 +39,7 @@ const ShieldIcon = (
 const SupportIcon = (
   <svg
     xmlns="http://www.w3.org/2000/svg"
-    className="w-6 h-6 text-white"
+    className="w-7 h-7 text-white"
     fill="none"
     viewBox="0 0 24 24"
     stroke="currentColor"
@@ -58,46 +58,49 @@ const steps = [
     description: "$185K to $400K for Fast Casual\n$324K to $629K for Fine Dining",
   },
   {
-    iconBg: "bg-red-400",
+    iconBg: "bg-red-500",
     icon: SunIcon,
     title: "Initial Franchise Fees",
     description: "$36K for Fast Casual\n$45K for Fine Dining",
   },
   {
-    iconBg: "bg-lime-600",
+    iconBg: "bg-green-600",
     icon: ShieldIcon,
     title: "Brand Development Fund",
     description: "Contributing 2% of Gross Sales",
   },
   {
-    iconBg: "bg-teal-700",
+    iconBg: "bg-teal-600",
     icon: SupportIcon,
     title: "Ongoing Royalty",
-    description:
-      "Payment of 6% of the Gross Sales for continued support and training",
+    description: "Payment of 6% of the Gross Sales for continued support and training",
   },
 ];
 
 export default function FinancialSteps() {
   return (
-    <section className="relative py-12 overflow-hidden">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row md:space-x-8 space-y-10 md:space-y-0">
-        <div className="md:w-1/2">
-          <h1 className="text-4xl xl:text-5xl font-extrabold text-red-800 mb-8 leading-snug">
-            Financial <span className="text-black">Requirements</span>
+    <section className="relative py-16 bg-gradient-to-br from-gray-900 via-green-900 to-black overflow-hidden">
+      <div className="max-w-7xl mx-auto px-6 flex flex-col md:flex-row md:space-x-12 space-y-12 md:space-y-0">
+        {/* Left - Text and Steps */}
+        <div className="md:w-1/2 flex flex-col justify-center">
+          <h1 className="text-5xl font-extrabold text-transparent text-white mb-10">
+            Financial <span className="text-white">Requirements</span>
           </h1>
 
-          <div className="space-y-8">
+          <div className="space-y-10">
             {steps.map(({ iconBg, icon, title, description }, i) => (
-              <div key={i} className="flex items-start space-x-4">
+              <div
+                key={i}
+                className="flex items-start space-x-6 cursor-default hover:bg-gray-800 hover:rounded-lg p-4 transition-all duration-300"
+              >
                 <div
-                  className={`p-3 rounded-lg ${iconBg} flex items-center justify-center flex-shrink-0`}
+                  className={`p-4 rounded-lg flex items-center justify-center flex-shrink-0 ${iconBg} shadow-lg`}
                 >
                   {icon}
                 </div>
                 <div>
-                  <h3 className="font-semibold text-xl">{title}</h3>
-                  <p className="whitespace-pre-line mt-1 text-md leading-relaxed">
+                  <h3 className="font-bold text-2xl text-white">{title}</h3>
+                  <p className="whitespace-pre-line mt-2 text-gray-300 leading-relaxed text-lg">
                     {description}
                   </p>
                 </div>
@@ -107,36 +110,31 @@ export default function FinancialSteps() {
         </div>
 
         {/* Right - Card */}
-        <div className="md:w-1/2 mt-8 md:mt-0 flex justify-center px-2 sm:px-0">
-          <div className="bg-green-900 rounded-xl shadow-lg w-full relative financial-card text-white">
-            <div className="rounded-t-xl overflow-hidden">
+        <div className="md:w-1/2 flex justify-center items-center px-6">
+          <div className="bg-gradient-to-tr from-green-800 to-green-700 rounded-3xl shadow-2xl w-full max-w-md overflow-hidden transform transition-transform duration-500 hover:scale-105">
+            <div className="rounded-t-3xl overflow-hidden border-b border-green-600">
               <Image
-                src="/Contact/tree.webp"
+                src="/shared/tree.jpg"
                 alt="Tree"
-                width={320}
-                height={192}
+                width={400}
+                height={250}
                 className="object-cover w-full h-auto"
                 priority
               />
             </div>
-            <div className="p-6">
-            <div className="mt-4 font-normal text-lg text-center">
-              Franchise
-            </div>
-            <div className="flex items-center font-semibold justify-center space-x-4 text-md md:text-3xl mt-1">
-              <span>Fast Casual</span>
-              <span>|</span>
-              <span>Fine Dining</span>
-            </div>
-            {/* Call to Action Button */}
-            <div className="mt-6 text-center px-4 sm:px-0">
+            <div className="p-8 text-center">
+              <h2 className="text-3xl font-semibold text-white mb-3">Franchise</h2>
+              <div className="flex justify-center items-center space-x-6 font-semibold text-lg text-green-200 mb-6">
+                <span>Fast Casual</span>
+                <span className="text-white">|</span>
+                <span>Fine Dining</span>
+              </div>
               <a
                 href="#apply-now"
-                className="inline-block bg-orange-600 hover:bg-orange-700 hover:text-white text-white px-8 py-3 rounded-full text-base font-semibold shadow-lg transition-transform transform hover:scale-105"
+                className="inline-block bg-orange-500 hover:bg-orange-600 text-white px-10 py-3 rounded-full text-lg font-semibold shadow-lg transition-transform transform hover:scale-110 focus:outline-none focus:ring-4 focus:ring-orange-400"
               >
                 Get Started Today
               </a>
-            </div>
             </div>
           </div>
         </div>

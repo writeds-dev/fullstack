@@ -25,7 +25,6 @@ export default function ContactForm() {
   const router = useRouter();
   const pathname = usePathname();
 
-  // Store the search params string safely in client only
   const [searchParamsString, setSearchParamsString] = useState("");
 
   useEffect(() => {
@@ -150,90 +149,132 @@ export default function ContactForm() {
   });
 
   return (
-    <div className="bg-[#f2f5fc] py-5 md:py-20 px-6 sm:px-10">
-      <div className="max-w-6xl mt-10  mx-auto grid grid-cols-1 md:grid-cols-2 bg-white rounded-3xl overflow-hidden shadow-lg">
-        {/* Left Panel */}
-        <div className="bg-[#7D0C0C] text-white p-8 flex flex-col justify-between">
+    <div className="bg-gray-50 min-h-screen py-16 px-6 sm:px-12 md:px-20">
+      {/* Header Section */}
+      <section className="max-w-4xl mt-10 mx-auto mb-16 text-center">
+        <h1 className="text-5xl font-extrabold text-gray-900 mb-4 relative inline-block">
+  Ready to Connect?
+  <span className="absolute left-0 -bottom-2 w-24 h-1 bg-red-600 rounded-full"></span>
+</h1>
+
+        <p className="text-2xl italic font-bold text-gray-800 mb-6 drop-shadow-md">
+  Send us an email today
+</p>
+
+        <p className="max-w-xl mx-auto text-lg text-gray-600">
+          We specialize in helping tabla franchises expand their presence by
+          connecting with fast casual and fine dining restaurants.
+        </p>
+      </section>
+
+      {/* Contact Container */}
+      <div className="max-w-6xl mx-auto bg-white rounded-3xl shadow-lg grid grid-cols-1 md:grid-cols-2 overflow-hidden">
+        {/* Left Info Panel */}
+        <div className="bg-gradient-to-b from-red-900 to-red-700 p-10 text-white flex flex-col justify-between">
           <div>
-            <h3 className="text-2xl font-bold mb-3">Contact Information</h3>
-            <p className="text-sm mb-6">
-              Fill up the form and our Team will get back to you within 24 hours.
+            <h2 className="text-3xl font-semibold mb-4">Contact Information</h2>
+            <p className="mb-8 text-gray-200">
+              Fill up the form and our team will get back to you within 24
+              hours.
             </p>
-            <ul className="space-y-4 text-sm">
-              <li className="flex items-center gap-2">
-                <Phone size={18} /> +1 (689) 698-9212
+            <ul className="space-y-5 text-lg">
+              <li className="flex items-center gap-4">
+                <Phone size={20} />
+                <a href="tel:+16896989212" className="hover:underline">
+                  +1 (689) 698-9212
+                </a>
               </li>
-              <li className="flex items-center gap-2">
-                <Mail size={18} /> info@tablafranchise.com
+              <li className="flex items-center gap-4">
+                <Mail size={20} />
+                <a
+                  href="mailto:info@tablafranchise.com"
+                  className="hover:underline"
+                >
+                  info@tablafranchise.com
+                </a>
               </li>
-              <li className="flex items-center gap-2">
-                <MapPin size={18} /> 5829 Grand National Drive, Orlando, FL 32819
+              <li className="flex items-center gap-4">
+                <MapPin size={20} />
+                <address className="not-italic">
+                  5829 Grand National Drive, Orlando, FL 32819
+                </address>
               </li>
             </ul>
           </div>
-          <div className="mt-8">
+
+          {/* Map Image */}
+          <div className="mt-10 mx-auto">
             <Image
-              src="/About/map.webp"
+              src="/About/map.png"
               alt="Map"
-              className="w-full object-contain"
-              width={600}
-              height={400}
+              width={280}
+              height={186}
+              className="rounded-lg shadow-md"
               priority
             />
-            <div className="mt-6">
-              <h3 className="text-lg font-semibold text-white mb-3">Follow Us</h3>
-              <div className="flex space-x-4">
-                <Link
-                  href="https://www.instagram.com/tablacuisine/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-pink-400 hover:text-pink-600"
-                >
-                  <FaInstagram size={24} />
-                </Link>
-                <Link
-                  href="https://www.facebook.com/Tablacuisine"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-blue-300 hover:text-blue-500"
-                >
-                  <FaFacebook size={24} />
-                </Link>
-                <Link
-                  href="https://x.com/tablacuisine"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-blue-400 hover:text-blue-600"
-                >
-                  <FaTwitter size={24} />
-                </Link>
-                <Link
-                  href="https://www.youtube.com/@Tablacuisine"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-red-500 hover:text-red-700"
-                >
-                  <FaYoutube size={24} />
-                </Link>
-              </div>
+          </div>
+
+          {/* Social Links */}
+          <div className="mt-12">
+            <h3 className="text-lg font-semibold mb-4">Follow Us</h3>
+            <div className="flex space-x-6 text-white text-2xl">
+              <Link
+                href="https://www.instagram.com/tablacuisine/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram"
+                className="hover:text-pink-400"
+              >
+                <FaInstagram />
+              </Link>
+              <Link
+                href="https://www.facebook.com/Tablacuisine"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Facebook"
+                className="hover:text-blue-500"
+              >
+                <FaFacebook />
+              </Link>
+              <Link
+                href="https://x.com/tablacuisine"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Twitter"
+                className="hover:text-sky-400"
+              >
+                <FaTwitter />
+              </Link>
+              <Link
+                href="https://www.youtube.com/@Tablacuisine"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="YouTube"
+                className="hover:text-red-600"
+              >
+                <FaYoutube />
+              </Link>
             </div>
           </div>
         </div>
 
-        {/* Right Panel - Form */}
+        {/* Right Form Panel */}
         <form
           onSubmit={formik.handleSubmit}
-          className="p-8 sm:p-10 bg-white flex flex-col gap-6"
+          className="p-10 sm:p-12 flex flex-col gap-7"
           noValidate
         >
           <div>
-            <h2 className="text-2xl font-bold text-gray-900">Get in Touch</h2>
-            <p className="text-sm text-gray-500 mt-1">
-              Questions? Proposals? We&apos;d love to hear from you. Send us a message.
+            <h2 className="text-3xl font-bold text-gray-900 mb-2">
+              Get in Touch
+            </h2>
+            <p className="text-gray-600">
+              Questions? Proposals? We’d love to hear from you. Send us a
+              message.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
             <TextField
               label="First Name"
               fullWidth
@@ -268,8 +309,8 @@ export default function ContactForm() {
             />
           </div>
 
-          <FormControl component="fieldset" className="mt-4">
-            <FormLabel component="legend" className="text-sm text-gray-900">
+          <FormControl component="fieldset" className="mt-2">
+            <FormLabel component="legend" className="text-gray-900 font-medium">
               What type of franchise?
             </FormLabel>
             <RadioGroup
@@ -279,20 +320,20 @@ export default function ContactForm() {
               value={formik.values.franchiseType}
             >
               <FormControlLabel
-                className="text-black"
                 value="Franchise"
                 control={<Radio />}
                 label="Franchise"
               />
               <FormControlLabel
-                className="text-black"
                 value="Partnership"
                 control={<Radio />}
                 label="Partnership"
               />
             </RadioGroup>
             {formik.touched.franchiseType && formik.errors.franchiseType && (
-              <p className="text-sm text-red-600 mt-1">{formik.errors.franchiseType}</p>
+              <p className="text-sm text-red-600 mt-1">
+                {formik.errors.franchiseType}
+              </p>
             )}
           </FormControl>
 
@@ -300,7 +341,7 @@ export default function ContactForm() {
             label="Message"
             fullWidth
             multiline
-            rows={4}
+            rows={5}
             size="small"
             {...formik.getFieldProps("message")}
             error={formik.touched.message && Boolean(formik.errors.message)}
@@ -310,12 +351,12 @@ export default function ContactForm() {
           <Button
             disabled={isSubmitForm}
             type="submit"
-            className="w-fit"
+            variant="contained"
             sx={{
               backgroundColor: "#7D0C0C",
-              px: 4,
-              py: 1.5,
-              borderRadius: 10,
+              px: 5,
+              py: 1.8,
+              borderRadius: 12,
               fontWeight: "bold",
               color: "#fff",
               textTransform: "none",
@@ -323,7 +364,6 @@ export default function ContactForm() {
                 backgroundColor: "#580808",
               },
             }}
-            endIcon={<span>➤</span>}
             aria-label="Send contact message"
           >
             Send Message
