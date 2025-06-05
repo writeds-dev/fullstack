@@ -178,9 +178,11 @@ export default function FranchiseDetails() {
           max-w-full
         "
       >
-        <span className="inline-block bg-gradient-to-r from-yellow-400 via-yellow-500 to-yellow-600 text-yellow-900 font-extrabold tracking-wider font-sans select-none px-3 py-1 rounded-lg shadow-md hover:shadow-yellow-400 p-2 transition-shadow duration-300">
-Tabla Franchise Investment 
-        </span>
+     <span className="inline-block bg-transparent text-white font-bold tracking-tight font-sans select-none px-8 py-4 rounded-xl shadow-lg backdrop-blur-md backdrop-brightness-90 transform transition-all duration-300 ease-in-out hover:scale-105 hover:shadow-2xl text-3xl md:text-5xl max-w-lg">
+  Tabla Franchise Investment
+</span>
+
+
         <br />
         <span className="block mt-2 sm:mt-4 md:mt-5 lg:mt-8 xl:mt-10 text-yellow-400 font-thin dark:text-yellow-300 text-3xl sm:text-4xl font-semibold tracking-wide leading-tight max-w-lg mx-auto md:mx-0 text-center md:text-left drop-shadow-md">
   A Chance to Be Part of Tabla&apos;s Legacy!
@@ -224,7 +226,7 @@ Tabla Franchise Investment
       {/* Investment Breakdown */}
     <section className="py-20 px-6 sm:px-12 md:px-20 bg-white relative overflow-hidden">
   <div className="max-w-7xl mx-auto text-center">
-    <h2 className="inline-block bg-[#7D0C0C] text-white text-3xl sm:text-2xl font-bold tracking-wide px-6 py-3 rounded-full shadow-md text-center mb-6">
+    <h2 className="inline-block bg-[#7D0C0C] text-white text-3xl sm:text-2xl font-bold tracking-wide px-6 py-3  shadow-md text-center mb-6">
       Investment Breakdown
     </h2>
 
