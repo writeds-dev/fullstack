@@ -43,7 +43,6 @@ export default function TablaFranchisePage() {
   }, []);
 
   return (
-    // Ensure font-sans applied here for consistent font family everywhere
     <main className="bg-white text-black overflow-x-hidden font-sans">
       {/* Hero Section */}
       <section
