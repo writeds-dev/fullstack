@@ -48,12 +48,12 @@ export default function ModernIndian() {
 
         {/* Right Text Content */}
         <div className="content-order w-full max-w-[600px]" tabIndex={-1}>
-          <h1
+          <h2
             id="fastcasual-heading"
             className="text-4xl xl:text-5xl text-center text-red-800 font-extrabold mb-6 leading-tight"
           >
             Fast Casual <span className=" text-black">Franchise</span>
-          </h1>
+          </h2>
           <p className="text-gray-700 text-lg md:text-xl text-center mb-8 leading-relaxed">
             Leading Indian Restaurant & Catering Brand Since 2008. As a part of
             our pre-opening support, we provide onboarding and training to

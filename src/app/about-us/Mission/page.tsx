@@ -152,10 +152,10 @@ export default function FranchisePage() {
   };
 
   return (
-    <div className="max-w-full mx-auto space-y-20 sm:space-y-24 font-sans bg-gradient-to-b from-gray-50 to-gray-100">
+    <div className="max-w-full mx-auto  space-y-20 sm:space-y-24 font-sans bg-gradient-to-b from-gray-50 to-gray-100">
       {/* Hero Section */}
       <section
-        className="relative overflow-hidden py-12 px-4 sm:py-16 sm:px-6 md:py-20 md:px-12 bg-gray-700 shadow-lg text-gray-200 min-h-[70vh] flex items-center"
+        className="relative overflow-hidden py-12 px-4 sm:py-16 sm:px-6 md:py-20 md:px-12 bg-gray-700 shadow-lg text-gray-200 min-h-[100vh] flex items-center"
         style={{
           backgroundImage: "url('/FineDine/Crousel/01.webp')",
           backgroundRepeat: "no-repeat",
@@ -347,100 +347,97 @@ export default function FranchisePage() {
 
       {/* Core Values Carousel Section */}
 
-     <div className="relative w-full max-w-6xl mx-auto py-12 px-4 sm:py-16 sm:px-6 md:py-20 lg:px-0">
- <h2 className="relative text-3xl sm:text-4xl md:text-5xl font-extrabold text-center text-black mb-12 px-4 md:px-0">
-  <span className="inline-block relative z-10 px-6 py-1 border-l-8 border-red-600 shadow-lg bg-white text-gray-900">
-    Our Core Values
-  </span>
+      <div className="relative w-full max-w-6xl mx-auto py-12 px-4 sm:py-16 sm:px-6 md:py-20 lg:px-0">
+        <h2 className="relative text-3xl sm:text-4xl md:text-5xl font-extrabold text-center text-black mb-12 px-4 md:px-0">
+          <span className="inline-block relative z-10 px-6 py-1 border-l-8 border-red-600 shadow-lg bg-white text-gray-900">
+            Our Core Values
+          </span>
 
-  {/* Animated underline */}
-  <span
-    aria-hidden="true"
-    className="block mt-4 h-1 w-32 mx-auto rounded-full bg-gradient-to-r from-red-700 via-red-500 to-yellow-400
+          {/* Animated underline */}
+          <span
+            aria-hidden="true"
+            className="block mt-4 h-1 w-32 mx-auto rounded-full bg-gradient-to-r from-red-700 via-red-500 to-yellow-400
       before:absolute before:left-0 before:top-0 before:h-1 before:w-0 before:bg-yellow-400 before:rounded-full before:transition-all before:duration-500 hover:before:w-full relative"
-  />
-</h2>
+          />
+        </h2>
 
-
-
-  {/* Mobile: horizontal scroll */}
-  <div className="flex md:hidden overflow-x-auto snap-x snap-mandatory gap-4 scrollbar-thin scrollbar-thumb-red-400 scrollbar-track-gray-200">
-    {cards.map(({ id, title, Icon, desc, color, bgColor }) => (
-      <div
-        key={id}
-        className={`snap-center flex-shrink-0 w-64 bg-white rounded-2xl shadow-lg p-5 flex flex-col items-start text-left cursor-pointer`}
-      >
-        <div
-          className={`rounded-full p-4 mb-6 ${bgColor} ${color} inline-flex items-center justify-center drop-shadow-lg`}
-        >
-          <Icon className="h-10 w-10" />
+        {/* Mobile: horizontal scroll */}
+        <div className="flex md:hidden overflow-x-auto snap-x snap-mandatory gap-4 scrollbar-thin scrollbar-thumb-red-400 scrollbar-track-gray-200">
+          {cards.map(({ id, title, Icon, desc, color, bgColor }) => (
+            <div
+              key={id}
+              className={`snap-center flex-shrink-0 w-64 bg-white rounded-2xl shadow-lg p-5 flex flex-col items-start text-left cursor-pointer`}
+            >
+              <div
+                className={`rounded-full p-4 mb-6 ${bgColor} ${color} inline-flex items-center justify-center drop-shadow-lg`}
+              >
+                <Icon className="h-10 w-10" />
+              </div>
+              <h3 className="font-semibold text-2xl text-gray-900 mb-3">{title}</h3>
+              <p className="text-gray-700 text-base leading-relaxed">{desc}</p>
+            </div>
+          ))}
         </div>
-        <h3 className="font-semibold text-2xl text-gray-900 mb-3">{title}</h3>
-        <p className="text-gray-700 text-base leading-relaxed">{desc}</p>
-      </div>
-    ))}
-  </div>
 
-  <div className="hidden md:block relative flex justify-center items-center gap-3 overflow-visible">
-    {/* Left Arrow */}
-    <button
-      onClick={prevCard}
-      aria-label="Previous card"
-      className="absolute left-0 z-40 p-3 bg-red-700 text-white rounded-full hover:bg-red-800 focus:outline-none focus:ring-2 focus:ring-red-600"
-      style={{ top: "50%", transform: "translateY(-50%)" }}
-    >
-      &#8592;
-    </button>
-
-    {/* Cards */}
-    <div className="relative flex items-center justify-center w-full h-96 select-none">
-      {cards.map(({ id, title, Icon, desc, color, bgColor }, index) => (
-        <div
-          key={id}
-          className={`absolute top-0 left-1/2 w-80 bg-white rounded-2xl shadow-lg px-10 p-6 flex flex-col items-start text-left transition-transform duration-500 ease-in-out cursor-pointer ${getCardStyle(
-            index
-          )}`}
-          style={{ transformOrigin: "center center" }}
-          aria-hidden={index !== activeIndex}
-          tabIndex={index === activeIndex ? 0 : -1}
-        >
-          <div
-            className={`rounded-full p-5 mb-6 ${bgColor} ${color} inline-flex items-center justify-center drop-shadow-lg`}
+        <div className="hidden md:block relative flex justify-center items-center gap-3 overflow-visible">
+          {/* Left Arrow */}
+          <button
+            onClick={prevCard}
+            aria-label="Previous card"
+            className="absolute left-0 z-40 p-3 bg-red-700 text-white rounded-full hover:bg-red-800 focus:outline-none focus:ring-2 focus:ring-red-600"
+            style={{ top: "50%", transform: "translateY(-50%)" }}
           >
-            <Icon className="h-10 w-10" />
+            &#8592;
+          </button>
+
+          {/* Cards */}
+          <div className="relative flex items-center justify-center w-full h-96 select-none">
+            {cards.map(({ id, title, Icon, desc, color, bgColor }, index) => (
+              <div
+                key={id}
+                className={`absolute top-0 left-1/2 w-80 bg-white rounded-2xl shadow-lg px-10 p-6 flex flex-col items-start text-left transition-transform duration-500 ease-in-out cursor-pointer ${getCardStyle(
+                  index
+                )}`}
+                style={{ transformOrigin: "center center" }}
+                aria-hidden={index !== activeIndex}
+                tabIndex={index === activeIndex ? 0 : -1}
+              >
+                <div
+                  className={`rounded-full p-5 mb-6 ${bgColor} ${color} inline-flex items-center justify-center drop-shadow-lg`}
+                >
+                  <Icon className="h-10 w-10" />
+                </div>
+                <h3 className="font-semibold text-2xl text-gray-900 mb-3">{title}</h3>
+                <p className="text-gray-700 text-base leading-relaxed">{desc}</p>
+              </div>
+            ))}
           </div>
-          <h3 className="font-semibold text-2xl text-gray-900 mb-3">{title}</h3>
-          <p className="text-gray-700 text-base leading-relaxed">{desc}</p>
+
+          {/* Right Arrow */}
+          <button
+            onClick={nextCard}
+            aria-label="Next card"
+            className="absolute right-0 z-40 p-3 bg-red-700 text-white rounded-full hover:bg-red-800 focus:outline-none focus:ring-2 focus:ring-red-600"
+            style={{ top: "50%", transform: "translateY(-50%)" }}
+          >
+            &#8594;
+          </button>
         </div>
-      ))}
-    </div>
 
-    {/* Right Arrow */}
-    <button
-      onClick={nextCard}
-      aria-label="Next card"
-      className="absolute right-0 z-40 p-3 bg-red-700 text-white rounded-full hover:bg-red-800 focus:outline-none focus:ring-2 focus:ring-red-600"
-      style={{ top: "50%", transform: "translateY(-50%)" }}
-    >
-      &#8594;
-    </button>
-  </div>
-
-  {/* Pagination (show on desktop only) */}
-  <div className="hidden md:flex mt-8  justify-center gap-3">
-    {cards.map((_, i) => (
-      <button
-        key={i}
-        onClick={() => setActiveIndex(i)}
-        className={`w-4 h-4 rounded-full ${
-          i === activeIndex ? "bg-red-700" : "bg-gray-300"
-        }`}
-        aria-label={`Go to card ${i + 1}`}
-      />
-    ))}
-  </div>
-</div>
-
+        {/* Pagination (show on desktop only) */}
+        <div className="hidden md:flex mt-8  justify-center gap-3">
+          {cards.map((_, i) => (
+            <button
+              key={i}
+              onClick={() => setActiveIndex(i)}
+              className={`w-4 h-4 rounded-full ${
+                i === activeIndex ? "bg-red-700" : "bg-gray-300"
+              }`}
+              aria-label={`Go to card ${i + 1}`}
+            />
+          ))}
+        </div>
+      </div>
 
       {/* CTA Section */}
       <section

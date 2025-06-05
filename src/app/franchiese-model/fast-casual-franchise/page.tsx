@@ -381,7 +381,7 @@ export default function TablaFranchisePage() {
               Grab Your <span className="text-yellow-400">Opportunity</span>
             </h2>
             <p className="text-base sm:text-lg text-gray-200 max-w-xl">
-              Bring the joy of fine dining to your area and create a legacy of unforgettable experiences.
+              Bring the joy of Fast Casual to your area and create a legacy of unforgettable experiences.
             </p>
             <Link href="/contactUs" legacyBehavior>
               <a

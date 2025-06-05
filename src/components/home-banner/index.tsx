@@ -20,41 +20,43 @@ export default function HeroBanner() {
             src={"/About/bg.webp"}
             fill
             priority
-            alt=""
+            alt="Hero background"
             sizes="100vw"
             aria-hidden="true"
           />
-          <div className="absolute inset-0 bg-black bg-opacity-90 -z-10" />
+          <div className="absolute inset-0 bg-gradient-to-b from-transparent to-black/60 -z-10" />
         </div>
 
         {/* Content Grid */}
         <div
-          className="banner-content-area grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-16 max-w-6xl w-full px-4 sm:px-4 md:px-6 relative z-10 items-center mt-30 mb-10"
+          className="banner-content-area grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-16 max-w-6xl w-full px-6 sm:px-8 md:px-10 relative z-10 items-center mt-24 mb-16"
           role="group"
           aria-label="Hero Banner Content"
         >
           {/* Left Content */}
           <div
-            className="hero-content bg-black/20 backdrop-blur-sm border border-white/10 rounded-lg p-6 sm:p-8 md:p-10 w-full max-w-lg"
+            className="hero-content bg-gradient-to-r from-[#1a2b3b] to-[#1e3142] border border-white/10 rounded-xl p-6 sm:p-8 md:p-10 w-full max-w-lg shadow-lg"
             tabIndex={-1}
           >
-            <h1
-              id="hero-heading"
-              className="text-3xl md:text-4xl font-extrabold tracking-widest uppercase font-poppins block"
-            >
-              Modern{" "}
-              <span className="text-[#a9c439] underline-white">Indian</span>
-            </h1>
+          <h2
+  id="hero-heading"
+  className="text-3xl sm:text-4xl md:text-3xl lg:text-4xl font-extrabold tracking-wider uppercase font-poppins block text-white"
+>
+  Modern{" "}
+  <span className="text-[#a9c439] sm:text-4xl md:text-5xl lg:text-4xl underline">
+    Indian
+  </span>
+</h2>
 
-            <h2 className="text-white text-2xl md:text-3xl mt-2 mb-5 font-bold leading-snug font-poppins tracking-wide">
+            <h2 className="text-white text-3xl sm:text-4xl md:text-3xl mt-4 mb-5 font-semibold leading-tight font-poppins tracking-wide">
               Restaurant Franchise
             </h2>
 
-            <p className="mt-4 text-base sm:text-lg leading-7 font-light font-inter tracking-wide text-gray-300 max-w-md">
+            <p className="mt-4 text-lg sm:text-xl leading-8 font-light font-inter tracking-wide text-gray-300 max-w-md">
               For Franchise information,
             </p>
 
-            <p className="mt-2 text-sm sm:text-base font-semibold tracking-wide bg-black text-white p-3 sm:p-4 rounded-lg inline-block shadow-lg max-w-max">
+            <p className="mt-4 text-sm sm:text-base font-semibold tracking-wide bg-black text-white p-4 rounded-lg inline-block shadow-xl max-w-max">
               Contact Us:{" "}
               <a
                 href="tel:689-698-9212"
@@ -65,23 +67,25 @@ export default function HeroBanner() {
               </a>
             </p>
 
-            <h2 className="mt-8 text-xl leading-tight font-extrabold font-poppins tracking-wide uppercase text-white border-b-4 border-black-400 pb-3 max-w-max mob-none">
-              Recognized and Awarded by
-            </h2>
+            <h2 className="mt-8 text-3xl sm:text-4xl font-extrabold font-poppins text-transparent bg-clip-text bg-gradient-to-r from-[#f7bc4b] to-[#892430] tracking-wide uppercase text-center relative">
+  Recognized and Awarded by
+  <span className="absolute left-1/2 -bottom-2 w-16 h-1 bg-[#892430] transform -translate-x-1/2 rounded-full shadow-lg"></span>
+</h2>
+
 
             <div
-              className="flex flex-wrap justify-center sm:justify-center items-center gap-6 px-4 rounded-lg mt-5 shadow-lg bg-black py-4 max-w-md  mob-none"
+              className="flex flex-wrap justify-center sm:justify-start items-center gap-8 mt-6"
               role="list"
               aria-label="Awards and recognitions"
             >
               {[1, 2, 3, 4, 5, 6].map((num) => (
-                <div key={num} role="listitem">
+                <div key={num} role="listitem" className="transition-all duration-300 transform hover:scale-110">
                   <Image
-                    width={80}
-                    height={50}
+                    width={100}
+                    height={60}
                     src={`/shared/image-${num}.webp`}
                     alt={`Award ${num}`}
-                    className="transition-transform duration-300 hover:scale-110"
+                    className="object-contain"
                   />
                 </div>
               ))}
@@ -90,7 +94,7 @@ export default function HeroBanner() {
 
           {/* Right Content - Franchise Form */}
           <div
-            className="form-banner w-full h-full bg-white flex items-center justify-center rounded-xl shadow-xl"
+            className="form-banner w-full h-full bg-white flex items-center justify-center rounded-xl shadow-xl transition-transform duration-500 hover:scale-105"
             tabIndex={-1}
           >
             <FranchiseForm />

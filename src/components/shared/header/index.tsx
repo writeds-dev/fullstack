@@ -25,7 +25,7 @@ export default function Header() {
           <Image
             width={150}
             height={62}
-            src="/shared/tablafranchiseWhiteLogo.webp"
+            src="/shared/logo-new.svg"
             alt="Logo"
             priority
           />
@@ -129,7 +129,7 @@ export default function Header() {
               className="cursor-pointer mx-16 block w-[100px] sm:w-[110px] md:w-[120px]"
             >
               <Image
-                src="/shared/tablafranchiseWhiteLogo.webp"
+                src="/shared/logo-new.svg"
                 alt="Logo"
                 width={120}
                 height={50}

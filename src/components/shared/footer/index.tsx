@@ -1,5 +1,6 @@
-import { FaFacebook, FaInstagram, FaTwitter, FaYoutube } from 'react-icons/fa';
-import Link from 'next/link';
+import { FaFacebook, FaInstagram, FaYoutube } from "react-icons/fa";
+import { BsTwitterX } from "react-icons/bs"; // Correct import for TwitterX icon
+import Link from "next/link";
 import Image from "next/image";
 
 export default function Footer() {
@@ -11,11 +12,13 @@ export default function Footer() {
           <Image
             width={160}
             height={62}
-            src="/shared/tablafranchiseWhiteLogo.webp"
+            src="/shared/logo-new.svg"
             alt="Tabla Franchise Logo"
+            priority
           />
           <p className="mt-6 text-sm text-gray-700">
-            We cherish the awesome reviews and feedback from guests. Join us as a Franchise owner and be a part of our shared celebrations.
+            We cherish the awesome reviews and feedback from guests. Join us as
+            a Franchise owner and be a part of our shared celebrations.
           </p>
         </div>
 
@@ -38,9 +41,7 @@ export default function Footer() {
                 +1 (689) 698-9212
               </Link>
             </li>
-            <li>
-              Tabla Franchising LLC, 5829 Grand National Drive, Orlando, FL 32819
-            </li>
+            <li>Tabla Franchising LLC, 5829 Grand National Drive, Orlando, FL 32819</li>
           </ul>
         </div>
 
@@ -48,16 +49,40 @@ export default function Footer() {
         <div>
           <h3 className="text-lg font-semibold text-gray-800 mb-4">Follow Us</h3>
           <div className="flex space-x-4">
-            <Link href="https://www.instagram.com/tablacuisine/" target="_blank" className="text-pink-500 hover:text-pink-600">
+            <Link
+              href="https://www.instagram.com/tablacuisine/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram"
+              className="text-pink-500 hover:text-pink-600"
+            >
               <FaInstagram size={24} />
             </Link>
-            <Link href="https://www.facebook.com/Tablacuisine" target="_blank" className="text-blue-600 hover:text-blue-700">
+            <Link
+              href="https://www.facebook.com/Tablacuisine"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Facebook"
+              className="text-blue-600 hover:text-blue-700"
+            >
               <FaFacebook size={24} />
             </Link>
-            <Link href="https://x.com/tablacuisine" target="_blank" className="text-blue-400 hover:text-blue-500">
-              <FaTwitter size={24} />
+            <Link
+              href="https://x.com/tablacuisine"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Twitter"
+              className="text-black hover:text-black"
+            >
+              <BsTwitterX size={24} />
             </Link>
-            <Link href="https://www.youtube.com/@Tablacuisine" target="_blank" className="text-red-600 hover:text-red-700">
+            <Link
+              href="https://www.youtube.com/@Tablacuisine"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="YouTube"
+              className="text-red-600 hover:text-red-700"
+            >
               <FaYoutube size={24} />
             </Link>
           </div>
@@ -67,13 +92,24 @@ export default function Footer() {
       {/* Legal Info */}
       <div className="max-w-7xl mx-auto mt-10 text-center text-xs text-gray-600 border-t border-gray-300 pt-6">
         <p>
-          &copy; {new Date().getFullYear()} Tabla Franchise |{' '}
-          <Link href="https://www.tablacuisine.com/terms-and-condition" className="hover:underline">Terms & Conditions</Link> |{' '}
-          <Link href="https://www.tablacuisine.com/privacy-policy" className="hover:underline">Privacy Policy</Link>
+          &copy; {new Date().getFullYear()} Tabla Franchise |{" "}
+          <Link
+            href="https://www.tablacuisine.com/terms-and-condition"
+            className="hover:underline"
+          >
+            Terms & Conditions
+          </Link>{" "}
+          |{" "}
+          <Link
+            href="https://www.tablacuisine.com/privacy-policy"
+            className="hover:underline"
+          >
+            Privacy Policy
+          </Link>
         </p>
 
         <p className="mt-4">
-          This information is not an offer to sell a franchise, only a disclosure. We comply with all franchise laws including those in CA, HI, IN, ND, RI, SD, and WA.
+         We comply with all franchise laws. We are not offering franchises in HI, IN, ND, RI, SD, or WA until we are registered, as required by law.
         </p>
       </div>
     </footer>

@@ -5,6 +5,7 @@ import { useFormik } from "formik";
 import * as Yup from "yup";
 import { usePathname, useRouter } from "next/navigation";
 import Link from "next/link";
+import { BsTwitterX } from "react-icons/bs"; 
 
 import {
   TextField,
@@ -18,7 +19,7 @@ import {
 import SnackbarAlert from "@/shared/alert";
 import Image from "next/image";
 
-import { FaFacebook, FaInstagram, FaTwitter, FaYoutube } from "react-icons/fa";
+import { FaFacebook, FaInstagram,FaYoutube } from "react-icons/fa";
 import { Phone, Mail, MapPin } from "lucide-react";
 
 export default function ContactForm() {
@@ -162,8 +163,6 @@ export default function ContactForm() {
 </p>
 
         <p className="max-w-xl mx-auto text-lg text-gray-600">
-          We specialize in helping tabla franchises expand their presence by
-          connecting with fast casual and fine dining restaurants.
         </p>
       </section>
 
@@ -237,14 +236,14 @@ export default function ContactForm() {
                 <FaFacebook />
               </Link>
               <Link
-                href="https://x.com/tablacuisine"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Twitter"
-                className="hover:text-sky-400"
-              >
-                <FaTwitter />
-              </Link>
+  href="https://x.com/tablacuisine"
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="X (Twitter)"
+  className="hover:text-black"
+>
+  <BsTwitterX size={24} />
+</Link>
               <Link
                 href="https://www.youtube.com/@Tablacuisine"
                 target="_blank"
@@ -319,15 +318,15 @@ export default function ContactForm() {
               onChange={formik.handleChange}
               value={formik.values.franchiseType}
             >
-              <FormControlLabel
+              <FormControlLabel className="text-black"
                 value="Franchise"
                 control={<Radio />}
-                label="Franchise"
+                label="FastCasual"
               />
-              <FormControlLabel
+              <FormControlLabel className="text-black"
                 value="Partnership"
                 control={<Radio />}
-                label="Partnership"
+                label="FineDining"
               />
             </RadioGroup>
             {formik.touched.franchiseType && formik.errors.franchiseType && (

@@ -1,5 +1,4 @@
 import Image from "next/image";
-import React from "react";
 
 const SunIcon = (
   <svg
@@ -9,6 +8,7 @@ const SunIcon = (
     viewBox="0 0 24 24"
     stroke="currentColor"
     strokeWidth={2}
+    aria-hidden="true"
   >
     <circle cx="12" cy="12" r="3" strokeLinecap="round" strokeLinejoin="round" />
     <path
@@ -27,6 +27,7 @@ const ShieldIcon = (
     strokeWidth={1.5}
     stroke="currentColor"
     className="w-7 h-7 text-white"
+    aria-hidden="true"
   >
     <path
       strokeLinecap="round"
@@ -44,6 +45,7 @@ const SupportIcon = (
     viewBox="0 0 24 24"
     stroke="currentColor"
     strokeWidth={2}
+    aria-hidden="true"
   >
     <path strokeLinecap="round" strokeLinejoin="round" d="M9 17v-2a4 4 0 014-4h3" />
     <path strokeLinecap="round" strokeLinejoin="round" d="M15 11h3a2 2 0 012 2v2a2 2 0 01-2 2h-3v-4z" />
@@ -79,18 +81,22 @@ const steps = [
 
 export default function FinancialSteps() {
   return (
-    <section id="requirements" className="relative py-12 overflow-hidden">
-      <div className="req-outer max-w-6xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row md:space-x-8 space-y-10 md:space-y-0">
+    <section id="requirements" className="relative py-12 overflow-hidden bg-black">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row md:space-x-8 space-y-10 md:space-y-0">
+        {/* Left Content */}
         <div className="md:w-1/2">
           <h1 className="text-4xl xl:text-5xl font-extrabold text-red-800 mb-8 leading-snug">
             Financial <span className="text-white">Requirements</span>
           </h1>
 
-          <div className="space-y-8 req-list">
+          <div className="space-y-8">
             {steps.map(({ iconBg, icon, title, description }, i) => (
-              <div
+              <article
                 key={i}
                 className="flex items-start space-x-6 cursor-default hover:bg-gray-800 hover:rounded-lg p-4 transition-all duration-300"
+                role="group"
+                aria-label={title}
+                tabIndex={-1}
               >
                 <div
                   className={`p-4 rounded-lg flex items-center justify-center flex-shrink-0 ${iconBg} shadow-lg`}
@@ -103,12 +109,12 @@ export default function FinancialSteps() {
                     {description}
                   </p>
                 </div>
-              </div>
+              </article>
             ))}
           </div>
         </div>
 
-        {/* Right - Card */}
+        {/* Right Card */}
         <div className="md:w-1/2 flex justify-center items-center px-6">
           <div className="bg-gradient-to-tr from-green-800 to-green-700 rounded-3xl shadow-2xl w-full max-w-md overflow-hidden transform transition-transform duration-500 hover:scale-105">
             <div className="rounded-t-3xl overflow-hidden border-b border-green-600">
