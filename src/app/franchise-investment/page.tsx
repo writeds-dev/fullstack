@@ -135,16 +135,103 @@ export default function FranchiseDetails() {
   const [index, setIndex] = useState(0);
   const router = useRouter();
 
-  const goToForm = () => {
-    router.push("/contactUs");
-  };
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+
+    document.title = "Franchise Investment Opportunity | Launch a Profitable Franchise";
+
+    function setMeta(name: string, content: string) {
+      let element = document.querySelector(`meta[name="${name}"]`);
+      if (!element) {
+        element = document.createElement('meta');
+        element.setAttribute('name', name);
+        document.head.appendChild(element);
+      }
+      element.setAttribute('content', content);
+    }
+
+    setMeta("description", "Explore franchise investment opportunities with high ROI. Start your own profitable franchise business with full support and proven success.");
+    setMeta("keywords", "Franchise Investment, Franchise Investment Opportunity, Investment for Food Franchise");
+    setMeta("robots", "index, follow");
+
+   
+    let canonical = document.querySelector("link[rel='canonical']");
+    if (!canonical) {
+      canonical = document.createElement('link');
+      canonical.setAttribute('rel', 'canonical');
+      canonical.setAttribute('href', 'https://www.tablafranchise.com/franchise-investment');
+      document.head.appendChild(canonical);
+    }
+
+    const localBusinessJSON = {
+      "@context": "https://schema.org",
+      "@type": "LocalBusiness",
+      "name": "Franchise Investment Opportunity | Launch a Profitable Franchise",
+      "image": "",
+      "@id": "https://www.tablafranchise.com/franchise-investment/#localbusiness",
+      "url": "https://www.tablafranchise.com/franchise-investment",
+      "telephone": "+1 (689) 698-9212",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "5829 Grand National Drive",
+        "addressLocality": "Orlando",
+        "addressRegion": "FL",
+        "postalCode": "32819",
+        "addressCountry": "US"
+      },
+      "sameAs": [
+        "https://www.facebook.com/Tablacuisine",
+        "https://www.instagram.com/tablacuisine/#",
+        "https://www.youtube.com/@Tablacuisine",
+        "https://x.com/tablacuisine"
+      ]
+    };
+
+    const organizationJSON = {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Franchise Investment Opportunity | Launch a Profitable Franchise",
+      "alternateName": "Tabla Franchise",
+      "url": "https://www.tablafranchise.com/franchise-investment",
+      "logo": "https://www.tablafranchise.com/shared/logo-new.svg",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "",
+        "contactType": ""
+      },
+      "sameAs": [
+        "https://www.facebook.com/Tablacuisine",
+        "https://x.com/tablacuisine",
+        "https://www.instagram.com/tablacuisine/",
+        "https://www.youtube.com/@Tablacuisine"
+      ]
+    };
+
+    function addJsonLd(id: string, json: object) {
+      if (!document.getElementById(id)) {
+        const script = document.createElement('script');
+        script.type = 'application/ld+json';
+        script.id = id;
+        script.text = JSON.stringify(json);
+        document.head.appendChild(script);
+      }
+    }
+
+    addJsonLd('local-business-jsonld', localBusinessJSON);
+    addJsonLd('organization-jsonld', organizationJSON);
+
+  }, []);
 
   useEffect(() => {
     const iv = setInterval(() => {
-      setIndex((i) => (i + 1) % headings.length);
+      setIndex(i => (i + 1) % headings.length);
     }, 5000);
     return () => clearInterval(iv);
   }, []);
+
+  const goToForm = () => {
+    router.push("/contactUs");
+  };
 
   return (
     <div className="font-sans text-gray-800 overflow-x-hidden">
@@ -324,7 +411,6 @@ export default function FranchiseDetails() {
       </section>
 
       {/* Ongoing Investment Structure */}
-
       <section className="relative bg-white py-24 px-4 sm:px-8 md:px-16 lg:px-20 overflow-hidden">
         {/* Decorative side image */}
         <div className="hidden md:block absolute top-0 left-0 w-1/4 h-full">
