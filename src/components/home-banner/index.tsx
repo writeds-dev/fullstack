@@ -1,8 +1,87 @@
-import "./index.scss";
+"use client";
+
+import Head from "next/head";
 import Image from "next/image";
 import FranchiseForm from "@/shared/formWrapper";
+import React from "react";
 
-export default function HeroBanner() {
+export default function HomePage() {
+  return (
+    <>
+      <Head>
+        <title>Indian Restaurant Franchise in USA | Food Franchise Opportunity</title>
+        <meta
+          name="description"
+          content="Start your journey with Tabla Franchise – a leading Indian restaurant franchise in the USA. Explore profitable food franchise opportunities today!"
+        />
+        <meta
+          name="keywords"
+          content="restaurant franchise, indian restaurant franchise in usa, indian restaurant franchise, indian food franchise in usa, food franchises, food franchise opportunities, best food franchises to own, indian franchise in usa, tabla restaurant franchise, tabla franchise"
+        />
+        <link rel="canonical" href="https://www.tablafranchise.com/" />
+        {/* Organization Schema */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: `
+              {
+                "@context": "https://schema.org",
+                "@type": "Organization",
+                "name": "Indian Restaurant Franchise in USA | Food Franchise Opportunity",
+                "alternateName": "Tabla Franchise",
+                "url": "https://www.tablafranchise.com/",
+                "logo": "https://www.tablafranchise.com/shared/logo-new.svg",
+                "sameAs": [
+                  "https://www.facebook.com/Tablacuisine",
+                  "https://x.com/tablacuisine",
+                  "https://www.instagram.com/tablacuisine/",
+                  "https://www.youtube.com/@Tablacuisine"
+                ]
+              }
+            `,
+          }}
+        />
+        {/* LocalBusiness Schema */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: `
+              {
+                "@context": "https://schema.org",
+                "@type": "LocalBusiness",
+                "name": "Indian Restaurant Franchise in USA | Food Franchise Opportunity",
+                "image": "",
+                "@id": "https://www.tablafranchise.com/#localbusiness",
+                "url": "https://www.tablafranchise.com/franchiese-model/fine-dining-franchise",
+                "telephone": "+1 (689) 698-9212",
+                "address": {
+                  "@type": "PostalAddress",
+                  "streetAddress": "5829 Grand National Drive",
+                  "addressLocality": "Orlando",
+                  "addressRegion": "FL",
+                  "postalCode": "32819",
+                  "addressCountry": "US"
+                },
+                "sameAs": [
+                  "https://www.facebook.com/Tablacuisine",
+                  "https://www.instagram.com/tablacuisine/#",
+                  "https://www.youtube.com/@Tablacuisine",
+                  "https://x.com/tablacuisine"
+                ]
+              }
+            `,
+          }}
+        />
+      </Head>
+
+      <main>
+        <HeroBanner />
+      </main>
+    </>
+  );
+}
+
+function HeroBanner() {
   return (
     <>
       {/* Hero Section */}
@@ -38,15 +117,15 @@ export default function HeroBanner() {
             className="hero-content bg-gradient-to-r from-[#1a2b3b] to-[#1e3142] border border-white/10 rounded-xl p-6 sm:p-8 md:p-10 w-full max-w-lg shadow-lg"
             tabIndex={-1}
           >
-          <h2
-  id="hero-heading"
-  className="text-3xl sm:text-4xl md:text-3xl lg:text-4xl font-extrabold tracking-wider uppercase font-poppins block text-white"
->
-  Modern{" "}
-  <span className="text-[#a9c439] sm:text-4xl md:text-5xl lg:text-4xl underline">
-    Indian
-  </span>
-</h2>
+            <h2
+              id="hero-heading"
+              className="text-3xl sm:text-4xl md:text-3xl lg:text-4xl font-extrabold tracking-wider uppercase font-poppins block text-white"
+            >
+              Modern{" "}
+              <span className="text-[#a9c439] sm:text-4xl md:text-5xl lg:text-4xl underline">
+                Indian
+              </span>
+            </h2>
 
             <h2 className="text-white text-3xl sm:text-4xl md:text-3xl mt-4 mb-5 font-semibold leading-tight font-poppins tracking-wide">
               Restaurant Franchise
@@ -68,10 +147,9 @@ export default function HeroBanner() {
             </p>
 
             <h2 className="mt-8 text-3xl sm:text-4xl font-extrabold font-poppins text-transparent bg-clip-text bg-gradient-to-r from-[#f7bc4b] to-[#892430] tracking-wide uppercase text-center relative">
-  Recognized and Awarded by
-  <span className="absolute left-1/2 -bottom-2 w-16 h-1 bg-[#892430] transform -translate-x-1/2 rounded-full shadow-lg"></span>
-</h2>
-
+              Recognized and Awarded by
+              <span className="absolute left-1/2 -bottom-2 w-16 h-1 bg-[#892430] transform -translate-x-1/2 rounded-full shadow-lg"></span>
+            </h2>
 
             <div
               className="flex flex-wrap justify-center sm:justify-start items-center gap-8 mt-6"
@@ -79,7 +157,11 @@ export default function HeroBanner() {
               aria-label="Awards and recognitions"
             >
               {[1, 2, 3, 4, 5, 6].map((num) => (
-                <div key={num} role="listitem" className="transition-all duration-300 transform hover:scale-110">
+                <div
+                  key={num}
+                  role="listitem"
+                  className="transition-all duration-300 transform hover:scale-110"
+                >
                   <Image
                     width={100}
                     height={60}
