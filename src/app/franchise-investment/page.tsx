@@ -461,7 +461,7 @@ export default function FranchiseDetails() {
       </section>
 
       {/* Investment Inclusions */}
-      <section className="bg-[#0f121a] py-20 px-4 mb-5 sm:px-8 md:px-16 space-y-14">
+      <section className="bg-[#0f121a] py-20 px-4  sm:px-8 md:px-16 space-y-14">
         <div className="max-w-5xl mx-auto text-center">
           <div className="text-center max-w-4xl mx-auto">
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-[#f3704b] via-[#ff9068] to-[#f3704b] leading-tight mb-4">
@@ -519,7 +519,7 @@ export default function FranchiseDetails() {
       </section>
 
       {/* Call To Action */}
-      <section className="relative bg-black text-white md:min-h-[400px] md:pt-20 py-12 overflow-hidden px-4 sm:px-8 md:px-16 max-w-3xl mx-auto text-center max-w-full px-2">
+      <section className="relative bg-black text-white md:min-h-[450px] md:pt-30 py-12 overflow-hidden px-4 sm:px-8 md:px-16 max-w-3xl mx-auto text-center max-w-full px-2 ">
         <div className="absolute inset-0">
           <Image
             src="/Investment/finedine.webp"
@@ -532,7 +532,7 @@ export default function FranchiseDetails() {
           <div className="absolute inset-0 bg-[#892430]/80 mix-blend-multiply" />
         </div>
 
-        <div className="relative z-10">
+        <div className="relative z-10 ">
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4 leading-snug">
             Join a brand that values authenticity and unforgettable guest experiences.
           </h2>
