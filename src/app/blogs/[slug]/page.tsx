@@ -1,70 +1,70 @@
 import Image from "next/image";
-import Layout from "@/components/shared/layout";
 import Link from "next/link";
 import axios from "axios";
 import { notFound } from "next/navigation";
 import React from "react";
 
 interface BlogImage {
-  imageUrl: {
-    original: string;
-    key: string;
-  };
-  altText: string;
-}
-
-interface BlogData {
-  _id: string;
-  urlSlug: string;
-  title: string;
-  shortDescription: string;
-  metaData: {
+    imageUrl: {
+      original: string;
+      key: string
+    };
+    altText: string;
+  }
+  
+  interface BlogData {
+    _id: string;
+    urlSlug: string;
     title: string;
-    keyword: string;
-    description: string;
-  };
-  body: {
-    blocks: Array<{
-      type: string;
-      id: string;
-      data: {
-        level?: number;
-        text?: string;
-        style?: string;
-        items?: string[];
-        caption?: string;
-        file?: { url?: string };
-        title?: string;
-        message?: string;
-        code?: string;
-        content?: string[][];
-      };
-      tunes?: {
-        textVariant?: string;
-      };
-    }>;
-  };
-  writer: {
-    name: string;
-    description: string;
-    image: BlogImage;
-  };
-  activityDate: string;
-  images: BlogImage;
-}
+    shortDescription: string;
+    metaData: {
+        title: string,
+        keyword: string,
+        description: string
+    }
+    body: {
+      blocks: Array<{
+        type: string;
+        id: string;
+        data: {
+          level?: number;
+          text?: string;
+          style?: string;
+          items?: string[];
+          caption?: string;
+          file?: { url?: string };
+          title?: string;
+          message?: string;
+          code?: string;
+          content?: string[][];
+        };
+        tunes?: {
+          textVariant?: string;
+        };
+      }>;
+    };
+    writer: {
+      name: string,
+      description: string
+      image: BlogImage;
+    }
+    activityDate: string;
+    images: BlogImage;
+  }
 
-type BlogDetailPageProps = {
-  params: Promise<{ slug: string[] }>;
-};
+  type BlogDetailPageProps = {
+    params: Promise<{ slug: string[] }>;
+  };  
 
-export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
-  const { slug } = await params;
+
+  export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
+    const { slug } = await params;
 
   // Fetch blog details and related blog list in a single API call
   const blogResponse = await axios.get(
     `https://api.tablacuisine.com/api/website/activity/${slug}?website=TABLAFRANCHISE`
   );
-  const blog: BlogData = blogResponse.data?.data;
+  const blog:BlogData = blogResponse.data?.data;
   if (!blog) {
     notFound(); // Handle if blog is not found
   }
@@ -85,10 +85,9 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
 
   return (
     <>
-      <Layout>
         <div className="max-w-7xl mx-auto px-4">
           <nav className="flex mt-30 pt-6 bread-outer" aria-label="Breadcrumb">
-            <ol className="inline-flex flex-wrap items-start space-x-1 md:space-x-2 rtl:space-x-reverse">
+            <ol className=" inline-flex flex-wrap items-start space-x-1 md:space-x-2 rtl:space-x-reverse">
               <li className="inline-flex items-center">
                 <Link href="/" className="inline-flex items-center text-sm font-medium text-gray-700 hover:text-red-900 dark:text-gray-400 dark:hover:text-white">
                   <svg className="w-3 h-3 me-2.5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 20">
@@ -140,22 +139,22 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
                     return (
                       <React.Fragment key={elem.id}>
                         {elem.data.level === 1 && (
-                          <h1 id={elem.id} className="text-3xl font-semibold mb-4 text-red-800 dark:text-white" dangerouslySetInnerHTML={{ __html: elem.data.text || '' }} />
+                          <h1 id={elem.id} className="text-3xl font-semibold mb-4 text-red-800" dangerouslySetInnerHTML={{ __html: elem.data.text || '' }} />
                         )}
                         {elem.data.level === 2 && (
-                          <h2 id={elem.id} className="text-2xl font-semibold mb-4 text-gray-800 dark:text-gray-300" dangerouslySetInnerHTML={{ __html: elem.data.text || ''}} />
+                          <h2 id={elem.id} className="text-2xl font-semibold mb-4 text-gray-800" dangerouslySetInnerHTML={{ __html: elem.data.text || ''}} />
                         )}
                         {elem.data.level === 3 && (
-                          <h3 id={elem.id} className="text-xl font-semibold mb-4 text-gray-800 dark:text-gray-300" dangerouslySetInnerHTML={{ __html: elem.data.text || ''}} />
+                          <h3 id={elem.id} className="text-xl font-semibold mb-4 text-gray-800" dangerouslySetInnerHTML={{ __html: elem.data.text || ''}} />
                         )}
                         {elem.data.level === 4 && (
-                          <h4 id={elem.id} className="text-lg font-semibold mb-4 text-gray-800 dark:text-gray-300" dangerouslySetInnerHTML={{ __html: elem.data.text || ''}} />
+                          <h4 id={elem.id} className="text-lg font-semibold mb-4 text-gray-800" dangerouslySetInnerHTML={{ __html: elem.data.text || ''}} />
                         )}
                         {elem.data.level === 5 && (
-                          <h5 id={elem.id} className="text-md font-semibold mb-4 text-gray-800 dark:text-gray-300" dangerouslySetInnerHTML={{ __html: elem.data.text || ''}} />
+                          <h5 id={elem.id} className="text-md font-semibold mb-4 text-gray-800" dangerouslySetInnerHTML={{ __html: elem.data.text || ''}} />
                         )}
                         {elem.data.level === 6 && (
-                          <h6 id={elem.id} className="text-sm font-semibold mb-4 text-gray-800 dark:text-gray-300" dangerouslySetInnerHTML={{ __html: elem.data.text || ''}} />
+                          <h6 id={elem.id} className="text-sm font-semibold mb-4 text-gray-800" dangerouslySetInnerHTML={{ __html: elem.data.text || ''}} />
                         )}
                       </React.Fragment>
                     );
@@ -164,16 +163,16 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
                     return (
                       <React.Fragment key={elem.id}>
                         {elem.tunes?.textVariant === '' && (
-                          <p id={elem.id} className="text-gray-800 dark:text-gray-300 mb-4" dangerouslySetInnerHTML={{ __html: elem.data.text || ''}} />
+                          <p id={elem.id} className="text-gray-800 mb-4" dangerouslySetInnerHTML={{ __html: elem.data.text || ''}} />
                         )}
                         {elem.tunes?.textVariant === 'call-out' && (
-                          <p id={elem.id} className="call-out text-gray-800 dark:text-gray-300 mb-4" dangerouslySetInnerHTML={{ __html: elem.data.text || ''}} />
+                          <p id={elem.id} className="call-out text-gray-800 mb-4" dangerouslySetInnerHTML={{ __html: elem.data.text || ''}} />
                         )}
                         {elem.tunes?.textVariant === 'citation' && (
-                          <p id={elem.id} className="italic text-gray-800 dark:text-gray-300 mb-4" dangerouslySetInnerHTML={{ __html: elem.data.text || ''}} />
+                          <p id={elem.id} className="italic text-gray-800 mb-4" dangerouslySetInnerHTML={{ __html: elem.data.text || ''}} />
                         )}
                         {elem.tunes?.textVariant === 'details' && (
-                          <p id={elem.id} className="text-gray-800 dark:text-gray-300 mb-4" dangerouslySetInnerHTML={{ __html: elem.data.text || ''}} />
+                          <p id={elem.id} className="text-gray-800 mb-4" dangerouslySetInnerHTML={{ __html: elem.data.text || ''}} />
                         )}
                       </React.Fragment>
                     );
@@ -182,14 +181,14 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
                     return (
                       <React.Fragment key={elem.id}>
                         {elem.data.style === 'unordered' && (
-                          <ul id={elem.id} className="text-gray-500 dark:text-gray-300 unordered-list pl-5">
+                          <ul id={elem.id} className="text-gray-500 unordered-list pl-5">
                             {elem.data.items?.map((item, i) => (
                               <li key={i} className="mb-3" dangerouslySetInnerHTML={{ __html: item }} />
                             ))}
                           </ul>
                         )}
                         {elem.data.style === 'ordered' && (
-                          <ol id={elem.id} className="text-gray-500 dark:text-gray-300 ordered-list pl-5">
+                          <ol id={elem.id} className="text-gray-500 ordered-list pl-5">
                             {elem.data.items?.map((item, i) => (
                               <li key={i} className="mb-3" dangerouslySetInnerHTML={{ __html: item }} />
                             ))}
@@ -228,9 +227,9 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
                     return (
                       <table id={elem.id} className="mb-4 mt-4 table-auto border-collapse w-full" key={elem.id}>
                         <thead>
-                          <tr className="bg-gray-200 dark:bg-gray-700">
+                          <tr className="bg-gray-200">
                             {elem.data.content?.[0].map((column, colIndex) => (
-                              <th key={colIndex} className="border px-4 py-2 dark:text-gray-200" dangerouslySetInnerHTML={{ __html: column }} />
+                              <th key={colIndex} className="border px-4 py-2" dangerouslySetInnerHTML={{ __html: column }} />
                             ))}
                           </tr>
                         </thead>
@@ -238,7 +237,7 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
                           {elem.data.content?.slice(1).map((row, rowIndex) => (
                             <tr key={rowIndex}>
                               {row.map((column, colIndex) => (
-                                <td key={colIndex} className="border px-4 py-2 dark:text-gray-200" dangerouslySetInnerHTML={{ __html: column }} />
+                                <td key={colIndex} className="border px-4 py-2" dangerouslySetInnerHTML={{ __html: column }} />
                               ))}
                             </tr>
                           ))}
@@ -251,7 +250,8 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
                 }
               })}
 
-              <div className="comments-area my-4 p-4 bg-gray-200 dark:bg-gray-800 rounded-lg flex items-start">
+              <div className="comments-area my-4 p-4 bg-gray-200 rounded-lg flex items-start">
+                
                 <Image
                   width={50}
                   height={30}
@@ -260,9 +260,9 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
                   alt={blog?.writer?.image?.altText}
                 />
                 <div className="w-full">
-                  <p className="font-semibold dark:text-white">{blog?.writer?.name}</p>
-                  <p className="text-gray-600 dark:text-gray-300 text-[14px]">
-                    {blog?.writer?.description}
+                  <p className="font-semibold">{blog?.writer?.name}</p>
+                  <p className="text-gray-600 text-[14px]">
+                  {blog?.writer?.description}
                   </p>
                 </div>
               </div>
@@ -273,13 +273,13 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
             </div>
 
             {/* Featured Posts */}
-            <div className="p-6 pt-0 featured-posts dark:bg-gray-900">
-              <h2 className="text-2xl font-semibold text-red-900 dark:text-white mb-4">
+            <div className="p-6 pt-0 featured-posts">
+              <h2 className="text-2xl font-semibold text-red-900 mb-4">
                 - Featured Posts
               </h2>
               <div className="featured-posts-inner pr-4">
                 {blogList.map((blog) => (
-                  <div key={blog._id} className="flex items-start flex-col space-y-4 pb-4 border-b border-gray-200 dark:border-gray-700">
+                  <div key={blog._id} className="flex items-start flex-col space-y-4 pb-4 border-b border-gray-200">
                     <Image
                       width={400}
                       height={140}
@@ -288,12 +288,12 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
                       alt={blog.images.altText || 'Blog Image'}
                     />
                     <div>
-                      <h3 className="text-lg font-semibold line-clamp-2 dark:text-white">
+                      <h3 className="text-lg font-semibold line-clamp-2">
                         <Link href={`/blogs/${blog.urlSlug}`} className="hover:text-blue-500 transition">
                           {blog?.title}
                         </Link>
                       </h3>
-                      <p className="text-gray-600 dark:text-gray-400 text-sm line-clamp-2">
+                      <p className="text-gray-600 text-sm line-clamp-2">
                         {blog.shortDescription}
                       </p>
                     </div>
@@ -303,19 +303,20 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
             </div>
           </div>
         </section>
-      </Layout>
     </>
   );
 }
 
+
 export async function generateMetadata({ params }: BlogDetailPageProps) {
+
   const { slug } = await params;
 
   // Fetch blog details and related blog list in a single API call
   const blogResponse = await axios.get(
     `https://api.tablacuisine.com/api/website/activity/${slug}?website=TABLAFRANCHISE`
   );
-  const blog: BlogData = blogResponse.data.data;
+  const blog:BlogData = blogResponse.data.data;
   if (!blog) {
     notFound(); // Handle if blog is not found
   }
