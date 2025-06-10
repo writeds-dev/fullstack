@@ -1,79 +1,28 @@
+import { Sun, Shield, HelpCircle, IndianRupee } from 'lucide-react';
 import Image from "next/image";
-
-const SunIcon = (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    className="w-7 h-7 text-white"
-    fill="none"
-    viewBox="0 0 24 24"
-    stroke="currentColor"
-    strokeWidth={2}
-    aria-hidden="true"
-  >
-    <circle cx="12" cy="12" r="3" strokeLinecap="round" strokeLinejoin="round" />
-    <path
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      d="M12 1v3m0 16v3m9-12h3M1 12h3m15.364 6.364l2.121 2.121M4.222 4.222l2.121 2.121m12.728 0l-2.121 2.121M4.222 19.778l2.121-2.121"
-    />
-  </svg>
-);
-
-const ShieldIcon = (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    fill="none"
-    viewBox="0 0 24 24"
-    strokeWidth={1.5}
-    stroke="currentColor"
-    className="w-7 h-7 text-white"
-    aria-hidden="true"
-  >
-    <path
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      d="M20.25 14.15v4.25c0 1.094-.787 2.036-1.872 2.18-2.087.277-4.216.42-6.378.42s-4.291-.143-6.378-.42c-1.085-.144-1.872-1.086-1.872-2.18v-4.25m16.5 0a2.18 2.18 0 0 0 .75-1.661V8.706c0-1.081-.768-2.015-1.837-2.175a48.114 48.114 0 0 0-3.413-.387m4.5 8.006c-.194.165-.42.295-.673.38A23.978 23.978 0 0 1 12 15.75c-2.648 0-5.195-.429-7.577-1.22a2.016 2.016 0 0 1-.673-.38m0 0A2.18 2.18 0 0 1 3 12.489V8.706c0-1.081.768-2.015 1.837-2.175a48.111 48.111 0 0 1 3.413-.387m7.5 0V5.25A2.25 2.25 0 0 0 13.5 3h-3a2.25 2.25 0 0 0-2.25 2.25v.894m7.5 0a48.667 48.667 0 0 0-7.5 0M12 12.75h.008v.008H12v-.008Z"
-    />
-  </svg>
-);
-
-const SupportIcon = (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    className="w-7 h-7 text-white"
-    fill="none"
-    viewBox="0 0 24 24"
-    stroke="currentColor"
-    strokeWidth={2}
-    aria-hidden="true"
-  >
-    <path strokeLinecap="round" strokeLinejoin="round" d="M9 17v-2a4 4 0 014-4h3" />
-    <path strokeLinecap="round" strokeLinejoin="round" d="M15 11h3a2 2 0 012 2v2a2 2 0 01-2 2h-3v-4z" />
-  </svg>
-);
 
 const steps = [
   {
-    iconBg: "bg-yellow-500",
-    icon: SunIcon,
+    iconBg: "bg-yellow-100",
+    iconSrc: "req/2.svg", 
     title: "Startup Investment",
     description: "$185K to $400K for Fast Casual\n$324K to $629K for Fine Dining",
   },
   {
-    iconBg: "bg-red-500",
-    icon: SunIcon,
+    iconBg: "bg-red-100",
+    iconSrc: "/req/3.svg",
     title: "Initial Franchise Fees",
     description: "$36K for Fast Casual\n$45K for Fine Dining",
   },
   {
-    iconBg: "bg-green-600",
-    icon: ShieldIcon,
+    iconBg: "bg-green-100",
+    iconSrc: "/req/4.svg",
     title: "Brand Development Fund",
     description: "Contributing 2% of Gross Sales",
   },
   {
-    iconBg: "bg-teal-600",
-    icon: SupportIcon,
+    iconBg: "bg-teal-100",
+    iconSrc: "/req/1.svg",
     title: "Ongoing Royalty",
     description: "Payment of 6% of the Gross Sales for continued support and training",
   },
@@ -90,7 +39,7 @@ export default function FinancialSteps() {
           </h1>
 
           <div className="space-y-8">
-            {steps.map(({ iconBg, icon, title, description }, i) => (
+            {steps.map(({ iconBg, iconSrc, title, description }, i) => (
               <article
                 key={i}
                 className="flex items-start space-x-6 cursor-default hover:bg-gray-800 hover:rounded-lg p-4 transition-all duration-300"
@@ -101,7 +50,14 @@ export default function FinancialSteps() {
                 <div
                   className={`p-4 rounded-lg flex items-center justify-center flex-shrink-0 ${iconBg} shadow-lg`}
                 >
-                  {icon}
+                  {/* Render the image as the icon */}
+                  <Image
+                    src={iconSrc}
+                    alt={title}
+                    width={50} 
+                    height={50} 
+                    className="object-contain" 
+                  />
                 </div>
                 <div>
                   <h3 className="font-bold text-2xl text-white">{title}</h3>

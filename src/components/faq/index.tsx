@@ -6,36 +6,9 @@ import AccordionSummary from "@mui/material/AccordionSummary";
 import AccordionDetails from "@mui/material/AccordionDetails";
 import Typography from "@mui/material/Typography";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
+import Head from "next/head";
 
 export default function Faq() {
-  useEffect(() => {
-    document.title = "Frequently Asked Questions | Tabla Restaurants";
-
-    const metaDescription = document.querySelector("meta[name='description']");
-    if (metaDescription) {
-      metaDescription.setAttribute(
-        "content",
-        "Frequently Asked Questions about owning and operating Tabla restaurants. Learn about multi-unit ownership, space requirements, startup costs, employee needs, and more."
-      );
-    } else {
-      const meta = document.createElement("meta");
-      meta.name = "description";
-      meta.content =
-        "Frequently Asked Questions about owning and operating Tabla restaurants. Learn about multi-unit ownership, space requirements, startup costs, employee needs, and more.";
-      document.head.appendChild(meta);
-    }
-
-    const metaRobots = document.querySelector("meta[name='robots']");
-    if (metaRobots) {
-      metaRobots.setAttribute("content", "index, follow");
-    } else {
-      const meta = document.createElement("meta");
-      meta.name = "robots";
-      meta.content = "index, follow";
-      document.head.appendChild(meta);
-    }
-  }, []);
-
   const faqs = [
     {
       question: "Can I own more than one restaurant?",
@@ -83,6 +56,29 @@ export default function Faq() {
         "We will be able to share our Financial Performance Representation, called an Item 19, in our Franchise Disclosure Document which highlights affiliate performance and history. This can be a useful tool to help you evaluate the revenue potential of your Tabla restaurant or cafe.",
     },
   ];
+  useEffect(() => {
+    const faqSchema = {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": faqs.map((faq) => ({
+        "@type": "Question",
+        "name": faq.question,
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": faq.answer,
+        },
+      })),
+    };
+
+    const script = document.createElement("script");
+    script.type = "application/ld+json";
+    script.innerHTML = JSON.stringify(faqSchema);
+    document.head.appendChild(script);
+
+    return () => {
+      document.head.removeChild(script);
+    };
+  }, [faqs]);
 
   return (
     <section id="faq" className="faq-area bg-white py-12">

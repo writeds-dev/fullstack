@@ -4,6 +4,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect } from 'react';
+import Head from 'next/head';
 import {
   Mail,
   Coffee,
@@ -87,6 +88,105 @@ export default function FineDiningPage() {
   }, [router]);
 
   return (
+   <>
+    <Head>
+        {/* Canonical Tag */}
+        <link 
+          rel="canonical" 
+          href="https://www.tablafranchise.com/franchiese-model/fine-dining-franchise" 
+        />
+        
+        {/* Meta Title */}
+        <title>Fine Dining Franchise Opportunity | Tabla Franchise</title>
+        
+        {/* Meta Description */}
+        <meta 
+          name="description" 
+          content="Partner with Tabla Franchise and bring a premium fine dining experience to your city. Join a trusted brand now!" 
+        />
+        
+        {/* Meta Keywords */}
+        <meta 
+          name="keywords" 
+          content="Fine Dining Franchise, fine dining restaurant franchise, Best fine dining franchise in USA, Luxury restaurant franchise, Invest in fine dining franchise, restaurant franchise business" 
+        />
+        
+        {/* Open Graph / Facebook */}
+        <meta 
+          property="og:title" 
+          content="Fine Dining Franchise Opportunity | Tabla Franchise" 
+        />
+        <meta 
+          property="og:description" 
+          content="Partner with Tabla Franchise and bring a premium fine dining experience to your city. Join a trusted brand now!" 
+        />
+        <meta 
+          property="og:url" 
+          content="https://www.tablafranchise.com/franchiese-model/fine-dining-franchise" 
+        />
+        <meta 
+          property="og:type" 
+          content="website" 
+        />
+
+        {/* Organization Schema */}
+        <script 
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Organization",
+              "name": "Fine Dining Franchise Opportunity | Tabla Franchise",
+              "alternateName": "Tabla Franchise",
+              "url": "https://www.tablafranchise.com/franchiese-model/fine-dining-franchise",
+              "logo": "https://www.tablafranchise.com/shared/logo-new.svg",
+              "contactPoint": {
+                "@type": "ContactPoint",
+                "telephone": "+1 (689) 698-9212",
+                "contactType": "customer service",
+                "areaServed": "US"
+              },
+              "sameAs": [
+                "https://www.facebook.com/Tablacuisine",
+                "https://x.com/tablacuisine",
+                "https://www.instagram.com/tablacuisine/",
+                "https://www.youtube.com/@Tablacuisine"
+              ]
+            })
+          }}
+        />
+        
+        {/* Local Business Schema */}
+        <script 
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "LocalBusiness",
+              "name": "Fine Dining Franchise Opportunity | Tabla Franchise",
+              "image": "",
+              "@id": "https://www.tablafranchise.com/franchiese-model/fine-dining-franchise/#localbusiness",
+              "url": "https://www.tablafranchise.com/franchiese-model/fine-dining-franchise",
+              "telephone": "+1 (689) 698-9212",
+              "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "5829 Grand National Drive",
+                "addressLocality": "Orlando",
+                "addressRegion": "FL",
+                "postalCode": "32819",
+                "addressCountry": "US"
+              },
+              "sameAs": [
+                "https://www.facebook.com/Tablacuisine",
+                "https://www.instagram.com/tablacuisine/#",
+                "https://www.youtube.com/@Tablacuisine",
+                "https://x.com/tablacuisine"
+              ]
+            })
+          }}
+        />
+      </Head>
+
     <div className="font-sans text-gray-800 overflow-x-hidden">
       {/* Hero Section */}
       <section
@@ -414,5 +514,6 @@ export default function FineDiningPage() {
         </div>
       </section>
     </div>
+   </>
   );
 }

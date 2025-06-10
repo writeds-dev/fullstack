@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Mail } from "lucide-react";
 import Link from "next/link";
+import Head from "next/head";
 
 const faqs = [
   {
@@ -59,6 +60,86 @@ export default function TablaFranchisePage() {
   };
 
   return (
+    <>
+      <Head>
+        {/* Meta Tags */}
+        <meta
+          name="description"
+          content="Invest in a fast casual concept with Tabla Franchise. Low risk, high reward—perfect for modern food entrepreneurs!"
+        />
+        <meta
+          name="keywords"
+          content="fast casual restaurant franchise, fast casual franchises, best fast casual franchises, fast casual franchise opportunities, fast casual asian franchise"
+        />
+        <meta
+          name="title"
+          content="Fast Casual Restaurant Franchise | Tabla Franchise"
+        />
+
+        {/* Canonical Link */}
+        <link
+          rel="canonical"
+          href="https://www.tablafranchise.com/franchiese-model/fast-casual-franchise"
+        />
+
+        {/* Organization Schema */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Organization",
+              "name": "Fast Casual Restaurant Franchise | Tabla Franchise",
+              "alternateName": "Tabla Franchise",
+              "url": "https://www.tablafranchise.com/franchiese-model/fast-casual-franchise/",
+              "logo": "https://www.tablafranchise.com/shared/logo-new.svg",
+              "contactPoint": {
+                "@type": "ContactPoint",
+                "telephone": "+1 (689) 698-9212",
+                "contactType": "customer service",
+                "areaServed": "US",
+              },
+              "sameAs": [
+                "https://www.facebook.com/Tablacuisine",
+                "https://x.com/tablacuisine",
+                "https://www.instagram.com/tablacuisine/",
+                "https://www.youtube.com/@Tablacuisine",
+              ],
+            }),
+          }}
+        />
+
+        {/* Local Business Schema */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "LocalBusiness",
+              "name": "Fast Casual Restaurant Franchise | Tabla Franchise",
+              "image": "",
+              "@id": "https://www.tablafranchise.com/franchiese-model/fast-casual-franchise/#localbusiness",
+              "url": "https://www.tablafranchise.com/franchiese-model/fast-casual-franchise",
+              "telephone": "+1 (689) 698-9212",
+              "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "5829 Grand National Drive",
+                "addressLocality": "Orlando",
+                "addressRegion": "FL",
+                "postalCode": "32819",
+                "addressCountry": "US",
+              },
+              "sameAs": [
+                "https://www.facebook.com/Tablacuisine",
+                "https://www.instagram.com/tablacuisine/#",
+                "https://www.youtube.com/@Tablacuisine",
+                "https://x.com/tablacuisine",
+              ],
+            }),
+          }}
+        />
+      </Head>
+  
     <main className="min-h-screen bg-gray-200 text-gray-900 font-sans">
       {/* Hero Section */}
       <div
@@ -525,5 +606,6 @@ export default function TablaFranchisePage() {
         </div>
       </section>
     </main>
+    </>
   );
 }

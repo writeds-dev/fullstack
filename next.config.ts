@@ -24,8 +24,11 @@ const nextConfig: NextConfig = {
         protocol: 'https',
         hostname: 'api.tablacuisine.com',
       },
+      {
+        protocol: 'https',
+        hostname: 'tabla-cuisine.s3.us-east-2.amazonaws.com', 
+      },
     ],
-   
   },
   async rewrites() {
     return [

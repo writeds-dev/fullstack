@@ -8,6 +8,7 @@ import {
   Home, Sofa, Package, PartyPopper, DollarSign, Flag, Monitor, UserCheck, FileText, Star, Wine, Megaphone, MapPin, Cpu,
 } from 'lucide-react';
 import { Mail } from "lucide-react";
+import Head from 'next/head'; // Importing the Head component
 
 function InfoItem({ icon, label, value }: { icon: React.ReactNode; label: string; value: string }) {
   return (
@@ -134,94 +135,6 @@ const headings = [
 export default function FranchiseDetails() {
   const [index, setIndex] = useState(0);
   const router = useRouter();
-
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-
-    document.title = "Franchise Investment Opportunity | Launch a Profitable Franchise";
-
-    function setMeta(name: string, content: string) {
-      let element = document.querySelector(`meta[name="${name}"]`);
-      if (!element) {
-        element = document.createElement('meta');
-        element.setAttribute('name', name);
-        document.head.appendChild(element);
-      }
-      element.setAttribute('content', content);
-    }
-
-    setMeta("description", "Explore franchise investment opportunities with high ROI. Start your own profitable franchise business with full support and proven success.");
-    setMeta("keywords", "Franchise Investment, Franchise Investment Opportunity, Investment for Food Franchise");
-    setMeta("robots", "index, follow");
-
-   
-    let canonical = document.querySelector("link[rel='canonical']");
-    if (!canonical) {
-      canonical = document.createElement('link');
-      canonical.setAttribute('rel', 'canonical');
-      canonical.setAttribute('href', 'https://www.tablafranchise.com/franchise-investment');
-      document.head.appendChild(canonical);
-    }
-
-    const localBusinessJSON = {
-      "@context": "https://schema.org",
-      "@type": "LocalBusiness",
-      "name": "Franchise Investment Opportunity | Launch a Profitable Franchise",
-      "image": "",
-      "@id": "https://www.tablafranchise.com/franchise-investment/#localbusiness",
-      "url": "https://www.tablafranchise.com/franchise-investment",
-      "telephone": "+1 (689) 698-9212",
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "5829 Grand National Drive",
-        "addressLocality": "Orlando",
-        "addressRegion": "FL",
-        "postalCode": "32819",
-        "addressCountry": "US"
-      },
-      "sameAs": [
-        "https://www.facebook.com/Tablacuisine",
-        "https://www.instagram.com/tablacuisine/#",
-        "https://www.youtube.com/@Tablacuisine",
-        "https://x.com/tablacuisine"
-      ]
-    };
-
-    const organizationJSON = {
-      "@context": "https://schema.org",
-      "@type": "Organization",
-      "name": "Franchise Investment Opportunity | Launch a Profitable Franchise",
-      "alternateName": "Tabla Franchise",
-      "url": "https://www.tablafranchise.com/franchise-investment",
-      "logo": "https://www.tablafranchise.com/shared/logo-new.svg",
-      "contactPoint": {
-        "@type": "ContactPoint",
-        "telephone": "",
-        "contactType": ""
-      },
-      "sameAs": [
-        "https://www.facebook.com/Tablacuisine",
-        "https://x.com/tablacuisine",
-        "https://www.instagram.com/tablacuisine/",
-        "https://www.youtube.com/@Tablacuisine"
-      ]
-    };
-
-    function addJsonLd(id: string, json: object) {
-      if (!document.getElementById(id)) {
-        const script = document.createElement('script');
-        script.type = 'application/ld+json';
-        script.id = id;
-        script.text = JSON.stringify(json);
-        document.head.appendChild(script);
-      }
-    }
-
-    addJsonLd('local-business-jsonld', localBusinessJSON);
-    addJsonLd('organization-jsonld', organizationJSON);
-
-  }, []);
-
   useEffect(() => {
     const iv = setInterval(() => {
       setIndex(i => (i + 1) % headings.length);
@@ -235,6 +148,71 @@ export default function FranchiseDetails() {
 
   return (
     <div className="font-sans text-gray-800 overflow-x-hidden">
+      <Head>
+        {/* Meta Tags */}
+        <meta name="description" content="Explore franchise investment opportunities with high ROI. Start your own profitable franchise business with full support and proven success." />
+        <meta name="keywords" content="Franchise Investment, Franchise Investment Opportunity, Investment for Food Franchise" />
+        <meta name="robots" content="index, follow" />
+        <meta property="og:title" content="Franchise Investment Opportunity | Launch a Profitable Franchise" />
+        <meta property="og:description" content="Explore franchise investment opportunities with high ROI. Start your own profitable franchise business with full support and proven success." />
+        <meta property="og:image" content="/Investment/franchise-image.jpg" />
+        <meta property="og:url" content="https://www.tablafranchise.com/franchise-investment" />
+        <link rel="canonical" href="https://www.tablafranchise.com/franchise-investment" />
+
+        {/* JSON-LD Schema Markup */}
+        <script type="application/ld+json">
+          {`
+          {
+            "@context": "https://schema.org",
+            "@type": "LocalBusiness",
+            "name": "Franchise Investment Opportunity | Launch a Profitable Franchise",
+            "image": "",
+            "@id": "https://www.tablafranchise.com/franchise-investment/#localbusiness",
+            "url": "https://www.tablafranchise.com/franchise-investment",
+            "telephone": "+1 (689) 698-9212",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "5829 Grand National Drive",
+              "addressLocality": "Orlando",
+              "addressRegion": "FL",
+              "postalCode": "32819",
+              "addressCountry": "US"
+            },
+            "sameAs": [
+              "https://www.facebook.com/Tablacuisine",
+              "https://www.instagram.com/tablacuisine/#",
+              "https://www.youtube.com/@Tablacuisine",
+              "https://x.com/tablacuisine"
+            ]
+          }
+          `}
+        </script>
+
+        <script type="application/ld+json">
+          {`
+          {
+            "@context": "https://schema.org",
+            "@type": "Organization",
+            "name": "Franchise Investment Opportunity | Launch a Profitable Franchise",
+            "alternateName": "Tabla Franchise",
+            "url": "https://www.tablafranchise.com/franchise-investment",
+            "logo": "https://www.tablafranchise.com/shared/logo-new.svg",
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "telephone": "",
+              "contactType": ""
+            },
+            "sameAs": [
+              "https://www.facebook.com/Tablacuisine",
+              "https://x.com/tablacuisine",
+              "https://www.instagram.com/tablacuisine/",
+              "https://www.youtube.com/@Tablacuisine"
+            ]
+          }
+          `}
+        </script>
+      </Head>
+
       <section
         className="relative bg-black min-h-screen text-white py-16 sm:py-20 md:py-24 px-6 sm:px-12 md:px-20 lg:px-28 xl:px-36 overflow-hidden w-full"
         aria-label="Tabla Franchise section"
@@ -256,7 +234,7 @@ export default function FranchiseDetails() {
 
         <div className="relative z-10 max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-20 items-center px-4 sm:px-6 md:px-0">
           {/* Text Content */}
-          <div className="space-y-8 py-12 mt-5 sm:mt-3 md:mt-5 lg:mt-20 px-4 sm:px-6 md:px-0 max-w-3xl mx-auto md:mx-0 text-center md:text-left">
+          <div className="space-y-8 py-12 sm:mt-3 md:mt-5 lg:mt-20 px-4 sm:px-6 md:px-0 max-w-3xl mx-auto md:mx-0 text-center md:text-left">
             <h1
               className="
                 text-4xl sm:text-5xl lg:text-4xl xl:text-5xl 
