@@ -3,25 +3,25 @@ import Image from "next/image";
 
 const steps = [
   {
-    iconBg: "bg-yellow-100",
+    
     iconSrc: "req/2.svg", 
     title: "Startup Investment",
     description: "$185K to $400K for Fast Casual\n$324K to $629K for Fine Dining",
   },
   {
-    iconBg: "bg-red-100",
+   
     iconSrc: "/req/3.svg",
     title: "Initial Franchise Fees",
     description: "$36K for Fast Casual\n$45K for Fine Dining",
   },
   {
-    iconBg: "bg-green-100",
+   
     iconSrc: "/req/4.svg",
     title: "Brand Development Fund",
     description: "Contributing 2% of Gross Sales",
   },
   {
-    iconBg: "bg-teal-100",
+   
     iconSrc: "/req/1.svg",
     title: "Ongoing Royalty",
     description: "Payment of 6% of the Gross Sales for continued support and training",
@@ -39,7 +39,7 @@ export default function FinancialSteps() {
           </h1>
 
           <div className="space-y-8">
-            {steps.map(({ iconBg, iconSrc, title, description }, i) => (
+            {steps.map(({ iconSrc, title, description }, i) => (
               <article
                 key={i}
                 className="flex items-start space-x-6 cursor-default hover:bg-gray-800 hover:rounded-lg p-4 transition-all duration-300"
@@ -48,7 +48,7 @@ export default function FinancialSteps() {
                 tabIndex={-1}
               >
                 <div
-                  className={`p-4 rounded-lg flex items-center justify-center flex-shrink-0 ${iconBg} shadow-lg`}
+                  className={`p-4 rounded-lg flex items-center justify-center flex-shrink-0 shadow-lg`}
                 >
                   {/* Render the image as the icon */}
                   <Image
