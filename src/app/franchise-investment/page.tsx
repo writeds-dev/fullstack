@@ -135,6 +135,7 @@ const headings = [
 export default function FranchiseDetails() {
   const [index, setIndex] = useState(0);
   const router = useRouter();
+  
   useEffect(() => {
     const iv = setInterval(() => {
       setIndex(i => (i + 1) % headings.length);
@@ -166,7 +167,7 @@ export default function FranchiseDetails() {
             "@context": "https://schema.org",
             "@type": "LocalBusiness",
             "name": "Franchise Investment Opportunity | Launch a Profitable Franchise",
-            "image": "",
+            "image": "/Investment/franchise-image.jpg",
             "@id": "https://www.tablafranchise.com/franchise-investment/#localbusiness",
             "url": "https://www.tablafranchise.com/franchise-investment",
             "telephone": "+1 (689) 698-9212",
@@ -183,30 +184,6 @@ export default function FranchiseDetails() {
               "https://www.instagram.com/tablacuisine/#",
               "https://www.youtube.com/@Tablacuisine",
               "https://x.com/tablacuisine"
-            ]
-          }
-          `}
-        </script>
-
-        <script type="application/ld+json">
-          {`
-          {
-            "@context": "https://schema.org",
-            "@type": "Organization",
-            "name": "Franchise Investment Opportunity | Launch a Profitable Franchise",
-            "alternateName": "Tabla Franchise",
-            "url": "https://www.tablafranchise.com/franchise-investment",
-            "logo": "https://www.tablafranchise.com/shared/logo-new.svg",
-            "contactPoint": {
-              "@type": "ContactPoint",
-              "telephone": "",
-              "contactType": ""
-            },
-            "sameAs": [
-              "https://www.facebook.com/Tablacuisine",
-              "https://x.com/tablacuisine",
-              "https://www.instagram.com/tablacuisine/",
-              "https://www.youtube.com/@Tablacuisine"
             ]
           }
           `}
