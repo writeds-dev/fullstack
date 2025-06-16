@@ -4,8 +4,8 @@ import Head from "next/head";
 
 const images = [
   "/About/Lake-Nona.webp",
-  "/About/Orlando.webp",
-  "/About/Oviedo.webp",
+  "/Investment/finedine.webp",
+  "/Investment/investment-banner.webp",
   "/About/Winter-Park.webp",
   "/FineDine/Crousel/05.webp",
   "/FineDine/Crousel/03.webp"
