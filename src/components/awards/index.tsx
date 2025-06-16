@@ -40,18 +40,19 @@ export default function Awards() {
       {/* Mobile Image full viewport width but max width limit */}
       
       <div
-        className="block md:hidden relative w-full max-w-full overflow-hidden"
-        style={{ aspectRatio: "1 / 1", maxWidth: "600px", margin: "0 auto" }}
-      >
-        <Image
-          src="/About/mobile.webp"
-          alt="Mobile-friendly timeline showing the franchise growth and awards."
-          fill
-          className="object-contain"
-          priority
-          sizes="(max-width: 640px) 100vw"
-        />
-      </div>
+  className="block md:hidden relative w-full h-screen overflow-hidden"
+  style={{ maxWidth: "100%", margin: "0 auto" }}
+>
+  <Image
+    src="/About/mobile.webp"
+    alt="Mobile-friendly timeline showing the franchise growth and awards."
+    fill
+    className="object-cover"
+    priority
+    sizes="(max-width: 640px) 100vw"
+  />
+</div>
+
     </section>
   );
 }

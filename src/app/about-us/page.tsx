@@ -1,6 +1,4 @@
-"use client";
 
-import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import Head from "next/head";
 
@@ -9,6 +7,8 @@ const images = [
   "/About/Orlando.webp",
   "/About/Oviedo.webp",
   "/About/Winter-Park.webp",
+  "/FineDine/Crousel/05.webp",
+  "/FineDine/Crousel/03.webp"
 ];
 const founders = [
   {
@@ -31,18 +31,9 @@ const founders = [
   },
 ];
 
-const locations = ["Lake Nona", "Orlando", "Oviedo", "WinterPark"];
+
 
 export default function TablaFranchisePage() {
-  const [index, setIndex] = useState(0);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setIndex((prev) => (prev + 1) % images.length);
-    }, 3000);
-    return () => clearInterval(interval);
-  }, []);
-
   return (
     <>
       <Head>
@@ -126,187 +117,164 @@ export default function TablaFranchisePage() {
 
       <main className="bg-white text-black overflow-x-hidden font-sans">
         {/* Hero Section */}
-        <section className="relative bg-gradient-to-br from-[#0e0e0e] via-[#1a1a1a] to-[#111] text-white py-16 sm:py-20 md:py-24 lg:py-28 xl:py-32 overflow-hidden shadow-2xl min-h-screen max-w-full">
-          <div className="absolute inset-0">
+     <section className="relative bg-gradient-to-br from-[#0e0e0e] via-[#1a1a1a] to-[#111] text-white py-16 sm:py-20 md:py-24 lg:py-28 xl:py-32 overflow-hidden shadow-2xl min-h-screen max-w-full">
+  <div className="absolute inset-0">
+    <Image
+      src="/About/orlando.webp"
+      alt="Tabla Ambience"
+      className="w-full h-full object-cover opacity-10"
+      fill
+      priority={false}
+    />
+    <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-transparent" />
+  </div>
+
+  <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 xl:px-16 grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16 items-center xl:mt-10">
+    {/* Text Content */}
+    <div className="max-w-xl mx-auto md:mx-0 px-4 sm:px-0">
+      <h1 className="text-4xl sm:text-5xl md:text-4xl lg:text-5xl font-extrabold leading-tight mb-6 sm:mb-8 max-w-4xl mx-auto text-center md:text-left">
+        Let’s Know <span className="text-[#7D0C0C]">Tabla</span>
+        <span className="block mt-2 w-24 h-1 bg-[#7D0C0C] rounded-full mx-auto md:mx-0"></span>
+      </h1>
+
+     <p className="text-gray-400 text-base sm:text-lg md:text-lg mb-8 leading-relaxed max-w-3xl mx-auto md:mx-0 text-center md:text-left font-light tracking-wide">
+  Tabla Indian Restaurant isn’t just about food — it’s about bringing people together over the rich, vibrant flavors of India.
+  
+  <ul className="space-y-6 mt-8 text-gray-300 max-w-3xl mx-auto">
+  <li className="flex items-start space-x-4">
+    <div className="w-2 h-2 bg-[white] rounded-full mt-2"></div>
+    <p className="text-lg sm:text-xl md:text-lg font-medium leading-relaxed">
+      What started in 2008 as a family-run restaurant in Orlando by Anshu and Nora Jain has grown into a beloved name across the U.S. Known for its flavorful Indian, Indo-Chinese, and Thai dishes.
+    </p>
+  </li>
+  <li className="flex items-start space-x-4">
+    <div className="w-2 h-2 bg-[white] rounded-full mt-2"></div>
+    <p className="text-lg sm:text-xl md:text-lg font-medium leading-relaxed">
+      Tabla mixes tradition with creativity in every bite. From comforting curries to fusion street food, Tabla serves up something for everyone.
+    </p>
+  </li>
+</ul>
+
+</p>
+
+
+      <a href="#founders" className="inline-flex items-center gap-3 bg-[#7D0C0C] hover:bg-red-700 text-white px-6 py-3 rounded-full font-semibold transition-all shadow-lg text-lg sm:text-base mx-auto md:mx-0">
+        <svg xmlns="http://www.w3.org/2000/svg" className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
+          <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+        </svg>
+        Get Started
+      </a>
+    </div>
+
+    {/* Image Collage with Text Overlays */}
+    <div className="hidden md:grid grid-cols-2 sm:grid-cols-3 gap-6 lg:gap-8 relative">
+      {images.map((src, i) => {
+        const gridClasses = i % 2 === 0
+          ? "col-span-1 row-span-1 transform transition-transform duration-300 ease-in-out hover:scale-105"
+          : "col-span-1 row-span-1 transform transition-transform duration-300 ease-in-out hover:scale-110";
+
+        return (
+          <div key={i} className={`relative rounded-2xl overflow-hidden shadow-xl ${gridClasses}`}>
             <Image
-              src="/About/orlando.webp"
-              alt="Tabla Ambience"
-              className="w-full h-full object-cover opacity-10"
-              fill
+              src={src}
+              alt={`Image ${i + 1}`}
+              className="w-full h-full object-cover rounded-2xl"
+              width={300}
+              height={300}
               priority={false}
             />
-            <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-transparent" />
           </div>
+        );
+      })}
+    </div>
+  </div>
+</section>
 
-          <div
-            className="relative z-10 max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 xl:px-16
-              grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16 items-center xl:mt-10"
-          >
-            {/* Text Content */}
-            <div className="max-w-xl mx-auto md:mx-0 px-4 sm:px-0">
-              <h1
-                className="text-4xl sm:text-5xl md:text-4xl lg:text-5xl font-extrabold leading-tight mb-6 sm:mb-8 max-w-4xl mx-auto text-center md:text-left"
-              >
-                Let’s Know <span className="text-[#7D0C0C]">Tabla</span>
-                <span className="block mt-2 w-24 h-1 bg-[#7D0C0C] rounded-full mx-auto md:mx-0"></span>
-              </h1>
 
-              <p
-                className="text-gray-400 text-base sm:text-lg md:text-lg mb-8 leading-relaxed max-w-3xl mx-auto md:mx-0 text-center md:text-left font-light tracking-wide"
-              >
-                Tabla Indian Restaurant isn’t just about food — it’s about bringing people together over the rich, vibrant flavors of India.  
-                What started in 2008 as a family-run restaurant in Orlando by Anshu and Nora Jain has grown into a beloved name across the U.S.  
-                Known for its flavorful Indian, Indo-Chinese, and Thai dishes, Tabla mixes tradition with creativity in every bite.  
-                From comforting curries to fusion street food, Tabla serves up something for everyone.
-              </p>
-
-              <a
-                href="#founders"
-                className="inline-flex items-center gap-3 bg-[#7D0C0C] hover:bg-red-700 text-white px-6 py-3 rounded-full font-semibold transition-shadow shadow-lg text-lg sm:text-base mx-auto md:mx-0"
-              >
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  className="w-5 h-5"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  strokeWidth={2}
-                  aria-hidden="true"
-                >
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
-                </svg>
-                Get Started
-              </a>
-            </div>
-
-            {/* Carousel - hidden on mobile */}
-            <div
-              className="hidden md:flex flex-col items-center relative px-4 md:px-0"
-              style={{ minWidth: 0 }}
-            >
-              <div
-                className="relative flex items-center justify-center
-                w-48 h-44
-                sm:w-64 sm:h-56
-                md:w-[380px] md:h-[400px]
-                lg:w-[440px] lg:h-[460px]
-                overflow-visible mb-6"
-              >
-                {images.map((src, i) => {
-                  const diff = (i - index + images.length) % images.length;
-                  const isActive = diff === 0;
-                  const transformClass = {
-                    0: "z-30 scale-100",
-                    1: "translate-x-14 sm:translate-x-20 z-20 scale-90 opacity-60",
-                    [images.length - 1]: "-translate-x-14 sm:-translate-x-20 z-20 scale-90 opacity-60",
-                  }[diff] || "opacity-0 scale-90 z-10";
-
-                  const sizeClasses = isActive
-                    ? "w-36 h-52 sm:w-48 sm:h-64 md:w-[340px] md:h-[380px] lg:w-[420px] lg:h-[440px]"
-                    : "w-28 h-40 sm:w-36 sm:h-52 md:w-[260px] md:h-[280px] lg:w-[320px] lg:h-[340px]";
-
-                  return (
-                    <Image
-                      key={i}
-                      src={src}
-                      alt={`Slide ${i + 1}`}
-                      className={`absolute rounded-2xl shadow-xl object-cover transition-transform duration-700 ease-in-out ${transformClass} ${sizeClasses}`}
-                      width={isActive ? 420 : 320}
-                      height={isActive ? 440 : 340}
-                      priority={false}
-                    />
-                  );
-                })}
-              </div>
-
-              {/* Floating Location Text */}
-              <h3
-                className="
-                  absolute top-6 left-1/2 transform -translate-x-1/2
-                  text-2xl sm:text-3xl md:text-4xl
-                  font-extrabold font-sans
-                  text-[#7D0C0C]
-                  bg-white bg-opacity-90
-                  px-8 py-3 rounded-2xl
-                  pointer-events-none select-none
-                  z-50
-                  tracking-wide
-                  whitespace-nowrap
-                  shadow-lg
-                  border-2 border-[#7D0C0C]
-                  backdrop-blur-sm
-                  transition-shadow duration-300
-                  max-w-[90vw]
-                  text-center
-                "
-              >
-                {locations[index]}
-              </h3>
-            </div>
-          </div>
-        </section>
 
         {/* Our Story Section */}
-        <section className="relative py-16 sm:py-20 md:py-24 bg-[#f9f6f2] overflow-hidden">
-          <div
-            className="absolute inset-0 pointer-events-none opacity-5 bg-[url('https://www.transparenttextures.com/patterns/asfalt-light.png')]"
-            aria-hidden="true"
-          />
 
-          <div className="relative max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 flex flex-col md:flex-row items-center gap-12 md:gap-20">
-            {/* Text Content */}
-            <div className="flex-1 bg-white rounded-3xl shadow-lg p-6 sm:p-10 md:p-16 border border-[#f1d8c0] max-w-full min-w-0">
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold mb-4 sm:mb-6 border-l-8 border-[#7D0C0C] pl-4 sm:pl-6 text-[#7D0C0C] drop-shadow-md">
-                Our Story
-              </h2>
+        
+ <section className="relative py-16 sm:py-20 md:py-24 bg-gradient-to-r from-[#f9f6f2] to-[#ffffff] overflow-hidden">
+  <div
+    className="absolute inset-0 pointer-events-none opacity-20 bg-[url('https://www.transparenttextures.com/patterns/asfalt-light.png')]"
+    aria-hidden="true"
+  />
+  <div className="relative max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 flex flex-col md:flex-row items-center gap-12 md:gap-20">
 
-              <div className="text-gray-700 text-sm sm:text-base md:text-lg space-y-5 sm:space-y-6 leading-relaxed tracking-wide">
-                <p>
-                  We started Tabla in 2008 with a vision to bring authentic and high-quality Indian food to our hometown, Orlando.
-                </p>
-                <p>
-                  What began as a local restaurant quickly became a community favorite. Later, we added a ballroom to allow guests a welcoming space to meet, celebrate, and create memories over delicious food.
-                </p>
-              </div>
+    {/* Text Content */}
+    <div className="flex-1 bg-white rounded-3xl shadow-xl p-8 sm:p-12 md:p-16 border-2 border-[#f1d8c0] max-w-full min-w-0 transition-all transform hover:scale-105 hover:shadow-2xl hover:border-[#7D0C0C] relative overflow-hidden">
+  {/* Card Background Effect */}
+  <div className="absolute inset-0 bg-gradient-to-r from-[#f9f6f2] to-[#ffffff] opacity-30 pointer-events-none rounded-3xl"></div>
 
-              <blockquote className="mt-8 sm:mt-10 bg-[#ffe6d1] border-l-8 border-[#d35400] p-5 sm:p-7 rounded-xl shadow-md italic text-[#b94800] text-sm sm:text-base md:text-lg font-semibold relative select-text">
-                <svg
-                  className="absolute top-3 sm:top-4 left-3 sm:left-4 w-7 sm:w-9 h-7 sm:h-9 text-[#d35400] opacity-70"
-                  fill="currentColor"
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
-                >
-                  <path d="M7.17 6A5.994 5.994 0 0 0 2 12c0 3.31 2.69 6 6 6v-2a4 4 0 0 1 0-8h1V6H7.17zm10 0A5.994 5.994 0 0 0 12 12c0 3.31 2.69 6 6 6v-2a4 4 0 0 1 0-8h1V6h-1.83z" />
-                </svg>
-                <p className="pl-9 sm:pl-12 relative z-10">
-                  “The passion and drive to take <span className="font-bold text-[#b94800]">Tabla</span> to the next step—closer to the dream of becoming a franchise and evolving as a company. What started as a way to serve a city is now a mission to serve the nation.”
-                </p>
-              </blockquote>
-            </div>
+  {/* Content */}
+  <div className="relative z-10">
+    {/* Heading */}
+    <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold mb-6 sm:mb-8 border-l-8 border-[#7D0C0C] pl-6 sm:pl-8 text-[#7D0C0C] drop-shadow-lg">
+      Our Story
+    </h2>
 
-            {/* Video Content */}
-            <div className="flex-1 max-w-full sm:max-w-lg w-full relative rounded-3xl shadow-2xl overflow-hidden transform transition-transform duration-300 ease-in-out hover:scale-[1.04]">
-              <iframe
-                title="Tabla Story Video"
-                src="https://player.vimeo.com/video/951267091?h=a3aa651a1a&autoplay=1&muted=1"
-                className="w-full aspect-video rounded-3xl"
-                frameBorder="0"
-                allow="autoplay; fullscreen; picture-in-picture"
-                allowFullScreen
-                loading="lazy"
-              />
-            </div>
-          </div>
-        </section>
+    {/* Paragraph Content */}
+    <div className="text-gray-700 text-sm sm:text-base md:text-lg lg:text-xl space-y-6 sm:space-y-8 leading-relaxed tracking-wide mb-8">
+      <p>
+        We started Tabla in 2008 with a vision to bring authentic and high-quality Indian food to our hometown, Orlando.
+      </p>
+      <p>
+        What began as a local restaurant quickly became a community favorite. Later, we added a ballroom to allow guests a welcoming space to meet, celebrate, and create memories over delicious food.
+      </p>
+    </div>
+
+    {/* Blockquote */}
+    <blockquote className="mt-8 sm:mt-10 bg-[#ffe6d1] border-l-8 border-[#d35400] p-6 sm:p-8 rounded-xl shadow-lg italic text-[#b94800] text-sm sm:text-lg font-semibold relative select-text">
+      <svg
+        className="absolute top-3 sm:top-4 left-3 sm:left-4 w-9 sm:w-10 h-9 sm:h-10 text-[#d35400] opacity-70"
+        fill="currentColor"
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+      >
+        <path d="M7.17 6A5.994 5.994 0 0 0 2 12c0 3.31 2.69 6 6 6v-2a4 4 0 0 1 0-8h1V6H7.17zm10 0A5.994 5.994 0 0 0 12 12c0 3.31 2.69 6 6 6v-2a4 4 0 0 1 0-8h1V6h-1.83z" />
+      </svg>
+      <p className="pl-10 sm:pl-14 relative z-10 text-base sm:text-lg">
+        “The passion and drive to take <span className="font-bold text-[#b94800]">Tabla</span> to the next step—closer to the dream of becoming a franchise and evolving as a company. What started as a way to serve a city is now a mission to serve the nation.”
+      </p>
+    </blockquote>
+  </div>
+</div>
+
+
+  {/* Video Content */}
+<div className="flex-1 w-full h-[350px] sm:h-[450px] md:h-[500px] lg:h-[600px] relative rounded-3xl shadow-2xl overflow-hidden transform transition-transform duration-300 ease-in-out hover:scale-105 sm:h-screen md:h-[500px]">
+  <div className="relative w-full h-full">
+    <iframe
+      title="Tabla Story Video"
+      src="https://res.cloudinary.com/dv1bullaf/video/upload/v1750096864/xeeivtvypgnxua1ekpgy.mp4?autoplay=1&controls=0"
+      className="w-full h-full sm:h-screen sm:object-cover object-fill rounded-3xl md:rounded-none sm:rounded-3xl md:h-full"
+      frameBorder="0"
+      allow="autoplay; fullscreen; picture-in-picture"
+      allowFullScreen
+      loading="lazy"
+    />
+  </div>
+</div>
+
+
+
+
+  </div>
+</section>
+
+
+
 
         {/* Founders Section */}
         <section
           id="founders"
           className="max-w-8xl mx-auto px-6 sm:px-10 lg:px-32 py-20 bg-gray-50 text-gray-900 font-sans"
         >
-          <h2 className="text-5xl font-extrabold text-center text-[#7D0C0C] mb-20 tracking-tight">
-            Our Founders
-          </h2>
+         <h2 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-center text-[#7D0C0C] mb-12 sm:mb-16 tracking-tight leading-tight relative">
+  <span className="relative z-10">Our Founders</span>
+  <span className="absolute left-1/2 transform -translate-x-1/2 bottom-0 w-16 h-1 bg-[#7D0C0C] rounded-full mb-1"></span>
+</h2>
 
           <div className="flex flex-col gap-20">
             {founders.map((founder) => (
@@ -349,6 +317,8 @@ export default function TablaFranchisePage() {
             ))}
           </div>
         </section>
+
+        
          <section className="w-full bg-white py-10 relative overflow-x-hidden">
         <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-20 relative z-10">
           <h2 className="text-4xl sm:text-5xl font-extrabold text-center text-black mb-8 relative max-w-3xl mx-auto">

@@ -1,4 +1,4 @@
-"use client"
+"use client";
 
 import React, { useEffect } from "react";
 import Accordion from "@mui/material/Accordion";
@@ -8,6 +8,7 @@ import Typography from "@mui/material/Typography";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 
 export default function Faq() {
+  // Static FAQ array - no need to place it in useEffect dependencies
   const faqs = [
     {
       question: "Can I own more than one restaurant?",
@@ -55,6 +56,7 @@ export default function Faq() {
         "We will be able to share our Financial Performance Representation, called an Item 19, in our Franchise Disclosure Document which highlights affiliate performance and history. This can be a useful tool to help you evaluate the revenue potential of your Tabla restaurant or cafe.",
     },
   ];
+
   useEffect(() => {
     const faqSchema = {
       "@context": "https://schema.org",
@@ -77,7 +79,7 @@ export default function Faq() {
     return () => {
       document.head.removeChild(script);
     };
-  }, [faqs]);
+  }, []); // Empty dependency array, since faqs is static and doesn't need to change.
 
   return (
     <section id="faq" className="faq-area bg-white py-12">
