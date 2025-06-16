@@ -232,7 +232,7 @@ export default function TablaFranchisePage() {
   <div className="relative w-full h-full">
     <iframe
       title="Tabla Story Video"
-      src="https://res.cloudinary.com/dv1bullaf/video/upload/v1750096864/xeeivtvypgnxua1ekpgy.mp4?autoplay=1&controls=0"
+      src="https://res.cloudinary.com/dv1bullaf/video/upload/v1750096864/xeeivtvypgnxua1ekpgy.mp4?autoplay=1&controls=0&mute=1"
       className="w-full h-full sm:h-screen sm:object-cover object-fill rounded-3xl md:rounded-none sm:rounded-3xl md:h-full"
       frameBorder="0"
       allow="autoplay; fullscreen; picture-in-picture"
@@ -241,6 +241,7 @@ export default function TablaFranchisePage() {
     />
   </div>
 </div>
+
   </div>
   <blockquote className="mt-8 sm:mt-10 bg-[#ffe6d1] border-l-8 border-[#d35400] p-4 sm:p-6 rounded-xl shadow-lg italic text-[#b94800] text-sm sm:text-lg font-semibold relative select-text mx-auto max-w-[80%] sm:max-w-[60%] transition-all duration-300 transform hover:scale-105 hover:shadow-2xl">
   {/* Quote Icon */}
