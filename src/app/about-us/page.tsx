@@ -223,21 +223,6 @@ export default function TablaFranchisePage() {
         What began as a local restaurant quickly became a community favorite. Later, we added a ballroom to allow guests a welcoming space to meet, celebrate, and create memories over delicious food.
       </p>
     </div>
-
-    {/* Blockquote */}
-    <blockquote className="mt-8 sm:mt-10 bg-[#ffe6d1] border-l-8 border-[#d35400] p-6 sm:p-8 rounded-xl shadow-lg italic text-[#b94800] text-sm sm:text-lg font-semibold relative select-text">
-      <svg
-        className="absolute top-3 sm:top-4 left-3 sm:left-4 w-9 sm:w-10 h-9 sm:h-10 text-[#d35400] opacity-70"
-        fill="currentColor"
-        viewBox="0 0 24 24"
-        aria-hidden="true"
-      >
-        <path d="M7.17 6A5.994 5.994 0 0 0 2 12c0 3.31 2.69 6 6 6v-2a4 4 0 0 1 0-8h1V6H7.17zm10 0A5.994 5.994 0 0 0 12 12c0 3.31 2.69 6 6 6v-2a4 4 0 0 1 0-8h1V6h-1.83z" />
-      </svg>
-      <p className="pl-10 sm:pl-14 relative z-10 text-base sm:text-lg">
-        “The passion and drive to take <span className="font-bold text-[#b94800]">Tabla</span> to the next step—closer to the dream of becoming a franchise and evolving as a company. What started as a way to serve a city is now a mission to serve the nation.”
-      </p>
-    </blockquote>
   </div>
 </div>
 
@@ -256,11 +241,27 @@ export default function TablaFranchisePage() {
     />
   </div>
 </div>
-
-
-
-
   </div>
+  <blockquote className="mt-8 sm:mt-10 bg-[#ffe6d1] border-l-8 border-[#d35400] p-4 sm:p-6 rounded-xl shadow-lg italic text-[#b94800] text-sm sm:text-lg font-semibold relative select-text mx-auto max-w-[80%] sm:max-w-[60%] transition-all duration-300 transform hover:scale-105 hover:shadow-2xl">
+  {/* Quote Icon */}
+  <svg
+    className="absolute top-3 sm:top-4 left-3 sm:left-4 w-8 sm:w-9 h-8 sm:h-9 text-[#d35400] opacity-70"
+    fill="currentColor"
+    viewBox="0 0 24 24"
+    aria-hidden="true"
+  >
+    <path d="M7.17 6A5.994 5.994 0 0 0 2 12c0 3.31 2.69 6 6 6v-2a4 4 0 0 1 0-8h1V6H7.17zm10 0A5.994 5.994 0 0 0 12 12c0 3.31 2.69 6 6 6v-2a4 4 0 0 1 0-8h1V6h-1.83z" />
+  </svg>
+
+  {/* Quote Text */}
+  <p className="pl-8 sm:pl-10 relative z-10 text-base sm:text-lg leading-relaxed">
+    “The passion and drive to take <span className="font-bold text-[#b94800]">Tabla</span> to the next step—closer to the dream of becoming a franchise and evolving as a company. What started as a way to serve a city is now a mission to serve the nation.”
+  </p>
+
+  {/* Bottom Gradient Effect */}
+  <div className="absolute inset-x-0 bottom-0 h-2 bg-gradient-to-r from-[#d35400] to-[#f7bc4b] rounded-b-xl"></div>
+</blockquote>
+
 </section>
 
 
