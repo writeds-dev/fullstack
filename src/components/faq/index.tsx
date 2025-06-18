@@ -79,7 +79,7 @@ export default function Faq() {
     return () => {
       document.head.removeChild(script);
     };
-  }, []); // Empty dependency array, since faqs is static and doesn't need to change.
+  },); 
 
   return (
     <section id="faq" className="faq-area bg-white py-12">
