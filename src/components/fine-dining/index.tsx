@@ -5,105 +5,91 @@ import Image from "next/image";
 
 export default function AboutSection() {
   return (
-    <section id="dining-area"
-      className="bg-gray-100 py-12"
+    <section
+      id="dining-area"
+      className="bg-gray-100 py-20"
       aria-labelledby="about-heading"
     >
-      <div className="max-w-6xl mx-auto  px-4 sm:px-6">
-        {/* Heading */}
-        <div className="text-center mb-12">
+      <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14">
+        {/* Section Header */}
+        <div className="text-center mb-14">
           <h2
             id="about-heading"
-            className="text-4xl xl:text-5xl font-extrabold text-red-800 leading-tight mb-1  tracking-tight"
+            className="text-4xl lg:text-5xl font-extrabold text-red-800 leading-tight tracking-tight mb-3"
           >
             Fine Dining <span className="text-black">Franchise</span>
           </h2>
-
-          <p className="text-lg md:text-2xl text-center text-black tracking-wide leading-relaxed">
+          <p className="text-lg sm:text-xl md:text-2xl text-gray-800 font-medium">
             Leading Indian Restaurant & Catering Brand Since 2008
           </p>
         </div>
 
         {/* Main Content */}
-        <div className="flex flex-col md:flex-row gap-8">
-          {/* Left Big Image */}
-          <div
-            className="image-order flex-shrink-0 rounded-xl overflow-hidden md:w-[360px] w-full relative dining-img-outer"
-            style={{ aspectRatio: "1 / 1" }}
-          >
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
+          {/* Left - Primary Image */}
+          <div className="relative w-full h-[400px] sm:h-[500px] rounded-xl overflow-hidden shadow-xl">
             <Image
               src="/FineDine/Crousel/0.2.webp"
-              alt="Interior of Tabla fine dining restaurant showing elegant setting"
+              alt="Elegant fine dining space"
               fill
-              className="object-cover rounded-xl"
+              className="object-cover"
               priority
               sizes="(max-width: 768px) 100vw, 360px"
             />
           </div>
 
-          {/* Right Content */}
-          <div className="flex flex-col flex-grow gap-6 content-order">
-            <section
-              className="relative bg-green-900 rounded-xl p-8 text-white flex flex-col justify-between overflow-hidden"
-              aria-labelledby="training-support-heading"
-            >
-              <div
-                className="absolute top-1/2 right-4 opacity-80 -translate-y-1/2 pointer-events-none select-none"
-                style={{ width: 192, height: 192, position: "absolute" }}
+          {/* Right - Info Block */}
+          <div className="flex flex-col gap-8">
+            {/* Onboarding Block */}
+            <div className="relative bg-green-900 text-white rounded-3xl p-8 shadow-2xl overflow-hidden">
+              <Image
+                src="/FineDine/knife.webp"
+                alt=""
+                width={192}
+                height={192}
+                className="absolute top-1/2 right-4 transform -translate-y-1/2 opacity-20 pointer-events-none"
                 aria-hidden="true"
-              >
-                <Image
-                  src="/FineDine/knife.webp"
-                  alt=""
-                  width={192}
-                  height={192}
-                  className="object-contain"
-                  priority
-                />
-              </div>
+              />
 
-              {/* Content */}
-              <h3
-                id="training-support-heading"
-                className="relative text-xl mb-5 text-center"
-              >
-                As a part of our pre-opening support, we provide onboarding and training to prepare you to open.
+              <h3 className="text-xl sm:text-2xl font-semibold text-center mb-6 relative z-10">
+                Pre-Opening Support & Training
               </h3>
 
-              <ul className="space-y-6 max-w-md mx-auto" role="list">
-                <li className="flex items-start gap-4 bg-white p-5 rounded-lg shadow-md hover:shadow-lg transition-shadow duration-300">
-                  <span
-                    className="mt-1 inline-block w-5 h-5 bg-orange-500 rounded-full flex-shrink-0"
-                    aria-hidden="true"
-                  />
-                  <p className="text-gray-900 text-lg">
-                    Join us for <strong>3 weeks</strong> of initial training
+              <ul className="space-y-5 max-w-md mx-auto z-10 relative">
+                <li className="flex items-start gap-4 bg-white text-gray-900 p-5 rounded-xl shadow-md hover:shadow-lg transition">
+                  <span className="mt-1 w-4 h-4 bg-orange-500 rounded-full" />
+                  <p className="text-lg">
+                    Join us for <strong>3 weeks</strong> of comprehensive training
                   </p>
                 </li>
-                <li className="flex items-start gap-4 bg-white p-5 rounded-lg shadow-md hover:shadow-lg transition-shadow duration-300">
-                  <span
-                    className="mt-1 inline-block w-5 h-5 bg-orange-500 rounded-full flex-shrink-0"
-                    aria-hidden="true"
-                  />
-                  <p className="text-gray-900 text-lg">
-                    Then, onsite support in your <strong>Tabla</strong> as you get ready to open your restaurant
+                <li className="flex items-start gap-4 bg-white text-gray-900 p-5 rounded-xl shadow-md hover:shadow-lg transition">
+                  <span className="mt-1 w-4 h-4 bg-orange-500 rounded-full" />
+                  <p className="text-lg">
+                    Get onsite support during your <strong>restaurant launch</strong>
                   </p>
                 </li>
               </ul>
-            </section>
+            </div>
 
-            {/* Small Images */}
-            <div className="flex gap-4" role="list">
+            {/* Small Image Grid */}
+            <div className="grid grid-cols-3 gap-4">
               {[
-                { src: "/FineDine/Home-1.webp", alt: "Plated fine dining dish with garnish" },
-                { src: "/FineDine/Home-2.webp", alt: "Elegant fine dining entree with sauce" },
-                { src: "/FineDine/Home-3.webp", alt: "Close-up of colorful Indian cuisine dish" },
+                {
+                  src: "/FineDine/Home-1.webp",
+                  alt: "Plated fine dining dish with garnish",
+                },
+                {
+                  src: "/FineDine/Home-2.webp",
+                  alt: "Elegant fine dining entree with sauce",
+                },
+                {
+                  src: "/FineDine/Home-3.webp",
+                  alt: "Close-up of colorful Indian cuisine dish",
+                },
               ].map(({ src, alt }) => (
                 <div
                   key={src}
-                  className="w-1/3 relative rounded-xl overflow-hidden"
-                  style={{ aspectRatio: "4 / 3" }}
-                  role="listitem"
+                  className="relative h-32 sm:h-40 rounded-xl overflow-hidden shadow-md hover:shadow-xl transition"
                 >
                   <Image src={src} alt={alt} fill className="object-cover" />
                 </div>

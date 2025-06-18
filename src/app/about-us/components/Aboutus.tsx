@@ -132,20 +132,18 @@ const videoRef = useRef<HTMLVideoElement | null>(null);
      <p className="text-gray-400 text-base sm:text-lg md:text-lg mb-8 leading-relaxed max-w-3xl mx-auto md:mx-0 text-center md:text-left font-light tracking-wide">
   Tabla Indian Restaurant isn’t just about food — it’s about bringing people together over the rich, vibrant flavors of India.
   
-  <ul className="space-y-6 mt-8 text-gray-300 max-w-3xl mx-auto">
-  <li className="flex items-start space-x-4">
-    <div className="w-2 h-2 bg-[white] rounded-full mt-2"></div>
-    <p className="text-lg sm:text-xl md:text-lg font-medium leading-relaxed">
-      What started in 2008 as a family-run restaurant in Orlando by Anshu and Nora Jain has grown into a beloved name across the U.S. Known for its flavorful Indian, Indo-Chinese, and Thai dishes.
-    </p>
-  </li>
-  <li className="flex items-start space-x-4">
-    <div className="w-2 h-2 bg-[white] rounded-full mt-2"></div>
-    <p className="text-lg sm:text-xl md:text-lg font-medium leading-relaxed">
-      Tabla mixes tradition with creativity in every bite. From comforting curries to fusion street food, Tabla serves up something for everyone.
-    </p>
-  </li>
+ <ul className="space-y-8 mt-10 text-gray-100 max-w-4xl mx-auto px-4 sm:px-0">
+  {[
+    "What started in 2008 as a family-run restaurant in Orlando by Anshu and Nora Jain has grown into a beloved name across the U.S. Known for its flavorful Indian, Indo-Chinese, and Thai dishes.",
+    "Tabla mixes tradition with creativity in every bite. From comforting curries to fusion street food, Tabla serves up something for everyone."
+  ].map((text, i) => (
+    <li key={i} className="flex items-start gap-4">
+      <div className="flex-shrink-0 mt-2 w-3 h-3 rounded-full bg-gradient-to-br from-[#7D0C0C] to-yellow-400 shadow-md"></div>
+      <p className="text-lg sm:text-xl leading-relaxed font-medium text-white">{text}</p>
+    </li>
+  ))}
 </ul>
+
 
 </p>
       <a href="#founders" className="inline-flex items-center gap-3 bg-[#7D0C0C] hover:bg-red-700 text-white px-6 py-3 rounded-full font-semibold transition-all shadow-lg text-lg sm:text-base mx-auto md:mx-0">
@@ -305,13 +303,15 @@ const videoRef = useRef<HTMLVideoElement | null>(null);
                     <span className="underline decoration-red-600">{founder.name}</span>
                   </h3>
 
-                  <p className="text-lg md:text-xl font-semibold text-[#7D0C0C] mb-8">
-                    Here to {founder.title}
-                  </p>
+                  <p className="text-lg sm:text-xl md:text-2xl font-semibold text-[#7D0C0C] tracking-tight mb-8 text-center md:text-left">
+  Here to <span className="underline underline-offset-4 decoration-yellow-400">{founder.title}</span>
+</p>
 
-                  <p className="text-gray-700 text-base md:text-lg leading-relaxed">
-                    {founder.bio}
-                  </p>
+
+                <blockquote className="bg-gray-50 border-l-4 border-[#7D0C0C] p-6 rounded-xl shadow-sm max-w-3xl mx-auto text-gray-700 text-base md:text-lg font-medium leading-relaxed">
+  {founder.bio}
+</blockquote>
+
                 </div>
               </article>
             ))}

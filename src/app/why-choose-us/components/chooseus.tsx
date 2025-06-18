@@ -135,9 +135,12 @@ export default function Chooseus() {
               <span className="block w-24 h-1 bg-white rounded-full mt-3 mx-auto shadow-md" />
             </h1>
 
-            <p className="mt-8 text-lg md:text-xl text-gray-200 font-medium leading-relaxed tracking-wide max-w-xl mx-auto">
-              Have a question about our menu, reservations, franchise, or events? Our team at Tabla is happy to assist. Call us, message us, or stop by — we&apos;re always here to help you enjoy the best dining experience.
-            </p>
+           <p className="mt-8 text-base sm:text-lg md:text-xl text-gray-100 font-medium leading-relaxed tracking-wide max-w-2xl mx-auto text-center md:text-left bg-[#7D0C0C]/10 p-6 rounded-xl border-l-4 border-yellow-400 shadow-sm">
+  Have a question about our menu, reservations, franchise, or events? 
+  <span className="text-yellow-300 font-semibold"> Our team at Tabla is happy to assist.</span> 
+  Call us, message us, or stop by — we&apos;re always here to help you enjoy the best dining experience.
+</p>
+
 
             <div className="mt-10">
               <button
@@ -208,13 +211,22 @@ export default function Chooseus() {
                 aria-hidden="true"
               />
             </h2>
-            <p className="mt-8 text-lg sm:text-xl md:text-2xl text-gray-700 font-semibold max-w-3xl mx-auto leading-relaxed">
-              Join a legacy of excellence where{" "}
-              <span className="text-black font-bold">flavor</span>,{" "}
-              <span className="text-black font-bold">culture</span>, and{" "}
-              <span className="text-black font-bold">innovation</span> unite to deliver
-              an unmatched franchise experience.
-            </p>
+           <div className="bg-gradient-to-br from-[#FFF7F3] to-[#FFFDF9] border border-[#FDEDD9] rounded-xl p-6 sm:p-8 max-w-4xl mx-auto shadow-md mt-10">
+  <p className="text-lg sm:text-xl md:text-2xl text-gray-800 leading-relaxed font-semibold text-center sm:text-left">
+    Step into a legacy where&nbsp;
+    <span className="text-[#7D0C0C] font-bold underline  decoration-yellow-400">
+      flavor
+    </span>,&nbsp;
+    <span className="text-[#7D0C0C] font-bold underline  decoration-yellow-400">
+      culture
+    </span>, and&nbsp;
+    <span className="text-[#7D0C0C] font-bold underline  decoration-yellow-400">
+      innovation
+    </span>&nbsp;
+    converge — delivering an extraordinary franchise experience you won’t want to miss.
+  </p>
+</div>
+
           </div>
 
           <div
@@ -252,11 +264,12 @@ export default function Chooseus() {
                     {item.title}
                   </h3>
                   <p
-                    id={`feature-desc-${i}`}
-                    className="text-gray-700 text-base flex-grow leading-relaxed"
-                  >
-                    {item.desc}
-                  </p>
+  id={`feature-desc-${i}`}
+  className="text-gray-600 text-sm sm:text-base leading-relaxed tracking-wide mt-1 group-hover:text-gray-800 transition-colors duration-300"
+>
+  {item.desc}
+</p>
+
                   <button
                     onClick={goToForm}
                     className="mt-6 self-start inline-flex items-center gap-2 font-semibold text-[#7D0C0C] hover:text-red-600 transition-colors"

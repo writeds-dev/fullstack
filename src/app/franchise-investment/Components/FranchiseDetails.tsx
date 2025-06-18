@@ -205,19 +205,26 @@ export default function FranchiseDetails() {
                 max-w-full
               "
             >
-              <span className="inline-block bg-transparent text-white font-bold tracking-tight font-sans select-none px-8 py-4 rounded-xl shadow-lg backdrop-blur-md backdrop-brightness-90 transform transition-all duration-300 ease-in-out hover:scale-105 hover:shadow-2xl text-3xl md:text-5xl max-w-lg">
-                Tabla Franchise Investment
-              </span>
+              <span className="inline-block text-white text-3xl md:text-5xl font-extrabold tracking-tight px-2 md:px-0 transition-all duration-300 ease-in-out hover:tracking-widest hover:text-yellow-400">
+  Tabla Franchise Investment
+</span>
+
 
               <br />
-              <span className="block mt-2 sm:mt-4 md:mt-5 lg:mt-8 xl:mt-10 text-yellow-400 font-thin dark:text-yellow-300 text-3xl sm:text-4xl font-semibold tracking-wide leading-tight max-w-lg mx-auto md:mx-0 text-center md:text-left drop-shadow-md">
-                A Chance to Be Part of Tabla&apos;s Legacy!
-              </span>
+              <span className="block mt-6 sm:mt-8 md:mt-10 text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-snug text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 via-yellow-300 to-yellow-500 max-w-2xl mx-auto md:mx-0 text-center md:text-left drop-shadow-lg">
+  Be a Part of Tabla’s Growing Legacy
+</span>
+
             </h1>
 
-            <p className="mt-6 text-gray-300 text-lg sm:text-xl font-light leading-relaxed max-w-xl mx-auto md:mx-0 drop-shadow-sm">
-              Join a brand that blends tradition, innovation, and community. Choose your option – a cozy Fast Casual place or an elegant Fine Dining experience.
-            </p>
+            <p className="mt-6 text-lg sm:text-xl font-medium text-white/90 leading-relaxed max-w-xl mx-auto md:mx-0 bg-white/5 backdrop-blur-sm px-6 py-4 rounded-xl shadow-md border border-white/10">
+  Join a brand that blends <span className="text-yellow-300 font-semibold">tradition</span>, 
+  <span className="text-yellow-300 font-semibold"> innovation</span>, and 
+  <span className="text-yellow-300 font-semibold"> community</span>. Choose your option – a cozy 
+  <span className="italic text-yellow-200"> Fast Casual</span> place or an elegant 
+  <span className="italic text-yellow-200"> Fine Dining</span> experience.
+</p>
+
 
             <button
               onClick={goToForm}
@@ -235,171 +242,206 @@ export default function FranchiseDetails() {
           </div>
 
           {/* Right Column - Card */}
-          <div className="relative hidden sm:flex justify-center w-full">
-            <div
-              className="bg-white text-[#892430] rounded-2xl shadow-2xl border border-orange-200 backdrop-blur-md text-center p-6 sm:p-8 w-full max-w-xs md:absolute md:-bottom-10 md:left-1/2 md:-translate-x-1/2"
-              role="complementary"
-            >
-              <h4 className="font-bold text-lg sm:text-xl mb-2">{headings[index].title}</h4>
-              <p className="text-sm sm:text-base text-gray-700">{headings[index].subtitle}</p>
-            </div>
-          </div>
+         <div className="relative hidden sm:flex justify-center w-full">
+  <div
+    className="bg-white border border-gray-200 rounded-xl shadow-md p-6 sm:p-8 w-full max-w-sm md:absolute md:-bottom-12 md:left-1/2 md:-translate-x-1/2 transition duration-300 ease-in-out hover:shadow-lg"
+    role="complementary"
+  >
+    <h4 className="text-lg sm:text-xl font-semibold text-gray-800 text-center mb-2">
+      {headings[index].title}
+    </h4>
+    <hr className="w-12 border-t-2 border-yellow-400 mx-auto mb-4" />
+    <p className="text-gray-600 text-sm sm:text-base text-center leading-relaxed">
+      {headings[index].subtitle}
+    </p>
+  </div>
+</div>
+
         </div>
       </section>
+
+
 
       {/* Investment Breakdown */}
       <section className="py-20 px-6 sm:px-12 md:px-20 bg-white relative overflow-hidden">
-        <div className="max-w-7xl mx-auto text-center">
-          <h2 className="inline-block bg-[#7D0C0C] text-white text-3xl sm:text-2xl font-bold tracking-wide px-6 py-3 shadow-md text-center mb-6">
-            Investment Breakdown
-          </h2>
+      <div className="max-w-7xl mx-auto text-center px-4 sm:px-6 lg:px-8">
+  <h2 className="text-4xl sm:text-5xl font-extrabold text-[#7D0C0C] tracking-tight mb-6 relative">
+    Investment Breakdown
+    <span className="block mx-auto mt-3 w-20 h-1 bg-gradient-to-r from-yellow-400 to-orange-400 rounded-full" />
+  </h2>
 
-          <div className="relative pl-6 max-w-2xl mx-auto mb-6">
-            <span className="absolute left-0 top-2 w-1 h-5 bg-[#7D0C0C] rounded"></span>
-            <p className="text-gray-700 text-base sm:text-lg leading-snug">
-              Choose a model that fits your goals — from quick-service concepts to premium dining spaces.
-            </p>
-          </div>
-        </div>
+  <div className="relative max-w-2xl mx-auto mt-6 text-gray-700">
+    <p className="text-base sm:text-lg leading-relaxed font-medium bg-[#FFF7ED] px-5 py-4 rounded-lg shadow-sm border-l-4 border-yellow-400">
+      <span className="absolute -left-3 top-4 w-2 h-2 bg-[#7D0C0C] rounded-full" />
+      Choose a model that fits your goals — from quick-service concepts to premium dining spaces.
+    </p>
+  </div>
+</div>
 
         <div className="mt-20 space-y-28">
           {/* Fast Casual */}
-          <div className="flex flex-col lg:flex-row items-center gap-12">
-            <div
-              className="relative w-full lg:w-1/2 rounded-3xl overflow-hidden shadow-2xl group transform hover:scale-[1.03] transition-transform duration-500 border border-yellow-300"
-              style={{ aspectRatio: '7 / 4.5', minHeight: '250px' }}
-            >
-              <Image
-                src="/Investment/fc01.webp"
-                alt="Fast Casual Concept"
-                layout="fill"
-                objectFit="cover"
-                className="rounded-3xl"
-                priority
-              />
-            </div>
+         <div className="flex flex-col lg:flex-row items-center gap-14">
+  {/* Image Section */}
+  <div
+    className="relative w-full lg:w-1/2 rounded-3xl overflow-hidden shadow-xl hover:shadow-2xl transition-transform duration-500 transform hover:scale-105 border border-yellow-300"
+    style={{ aspectRatio: '7 / 4.5', minHeight: '260px' }}
+  >
+    <Image
+      src="/Investment/fc01.webp"
+      alt="Fast Casual Concept"
+      layout="fill"
+      objectFit="cover"
+      className="rounded-3xl"
+      priority
+    />
+  </div>
 
-            <div className="relative w-full lg:w-1/2 bg-[#fffefc] rounded-3xl border shadow-xl px-8 py-10 space-y-6 overflow-hidden border-yellow-300 before:absolute before:inset-y-0 before:left-0 before:w-2 before:bg-gradient-to-b before:from-yellow-400 before:to-orange-400 before:rounded-l-3xl">
-              {/* Header with Icon */}
-              <div className="flex items-center gap-4">
-                <div className="bg-gradient-to-tr from-yellow-400 to-orange-400 text-white p-4 rounded-full shadow-md">
-                  <Home size={24} />
-                </div>
-                <h3 className="text-2xl font-bold text-gray-900">Fast Casual Restaurant</h3>
-              </div>
+  {/* Info Card */}
+  <div className="relative w-full lg:w-1/2 bg-white rounded-3xl border border-yellow-300 shadow-lg px-8 py-10 space-y-6 transition-transform duration-300 hover:shadow-2xl">
+    {/* Accent Bar */}
+    <div className="absolute inset-y-0 left-0 w-1.5 bg-gradient-to-b from-yellow-400 to-orange-400 rounded-l-3xl" />
 
-              {/* List Items */}
-              <ul className="text-gray-700 space-y-4 text-base leading-relaxed">
-                <InfoItem icon={<DollarSign />} label="Startup Investment" value="$185,000 to $400,000" />
-                <InfoItem icon={<FileText />} label="Franchise Fee" value="$36,000" />
-                <InfoItem icon={<Star />} label="Description" value="Ideal for entrepreneurs looking for a streamlined and profitable model with lower startup costs." />
-              </ul>
-            </div>
-          </div>
+    {/* Title and Icon */}
+    <div className="flex items-center gap-4 mb-4">
+      <div className="bg-gradient-to-tr from-yellow-400 to-orange-400 text-white p-3 rounded-full shadow-md">
+        <Home size={22} />
+      </div>
+      <h3 className="text-2xl font-bold text-gray-900">Fast Casual Restaurant</h3>
+    </div>
+
+    {/* Investment Details */}
+    <ul className="space-y-5 text-gray-700 text-base leading-relaxed">
+      <InfoItem
+        icon={<DollarSign className="text-yellow-500" />}
+        label="Startup Investment"
+        value="$185,000 – $400,000"
+      />
+      <InfoItem
+        icon={<FileText className="text-yellow-500" />}
+        label="Franchise Fee"
+        value="$36,000"
+      />
+      <InfoItem
+        icon={<Star className="text-yellow-500" />}
+        label="Why This Model"
+        value="Perfect for entrepreneurs seeking high-efficiency and lower-cost entry into the Indian cuisine market."
+      />
+    </ul>
+  </div>
+</div>
 
           {/* Fine Dining */}
-          <div className="flex flex-col lg:flex-row-reverse items-center gap-12">
-            <div
-              className="relative w-full lg:w-1/2 overflow-hidden rounded-3xl shadow-xl border border-red-300 hover:scale-105 transition-transform duration-300"
-              style={{ aspectRatio: '8 / 4.5', minHeight: '250px' }}
-            >
-              <Image
-                src="/Investment/finedine.webp"
-                alt="Fine Dining Restaurant"
-                layout="fill"
-                objectFit="cover"
-                className="rounded-3xl"
-                priority
-              />
-            </div>
+         <div className="flex flex-col lg:flex-row-reverse items-center gap-14">
+  {/* Image Section */}
+  <div
+    className="relative w-full lg:w-1/2 overflow-hidden rounded-3xl shadow-xl border border-red-300 transition-transform duration-500 hover:scale-105"
+    style={{ aspectRatio: '8 / 4.5', minHeight: '260px' }}
+  >
+    <Image
+      src="/Investment/finedine.webp"
+      alt="Fine Dining Restaurant"
+      layout="fill"
+      objectFit="cover"
+      className="rounded-3xl"
+      priority
+    />
+  </div>
 
-            <div className="relative w-full lg:w-1/2 bg-white rounded-3xl shadow-xl border border-red-300 p-10 overflow-hidden transition-transform hover:scale-[1.02] duration-300 group">
-              {/* Decorative Left Bar */}
-              <div className="absolute inset-y-0 left-0 w-1 bg-gradient-to-b from-red-400 to-yellow-300 rounded-l-3xl" />
+  {/* Info Card */}
+  <div className="relative w-full lg:w-1/2 bg-white rounded-3xl shadow-lg border border-red-300 px-8 py-10 overflow-hidden transition-transform duration-300 hover:shadow-2xl">
+    {/* Accent Gradient Bar */}
+    <div className="absolute inset-y-0 left-0 w-1.5 bg-gradient-to-b from-red-500 to-yellow-300 rounded-l-3xl" />
 
-              {/* Header Section */}
-              <div className="flex items-center gap-4 mb-6">
-                <div className="bg-gradient-to-tr from-red-400 to-yellow-400 text-white p-4 rounded-full shadow-lg">
-                  <Wine size={26} />
-                </div>
-                <div>
-                  <h3 className="text-2xl font-bold text-gray-900">Fine Dining Restaurant</h3>
-                  <p className="text-sm text-gray-500">Elegant & elevated experiences</p>
-                </div>
-              </div>
+    {/* Title + Icon */}
+    <div className="flex items-center gap-4 mb-4">
+      <div className="bg-gradient-to-tr from-red-400 to-yellow-400 text-white p-3 rounded-full shadow-md">
+        <Wine size={22} />
+      </div>
+      <div>
+        <h3 className="text-2xl font-bold text-gray-900">Fine Dining Restaurant</h3>
+        <p className="text-sm text-gray-500">Elegant & Elevated Experiences</p>
+      </div>
+    </div>
 
-              {/* Information Items */}
-              <div className="space-y-5 text-gray-700">
-                <InfoItem
-                  icon={<DollarSign />}
-                  label="Startup Investment"
-                  value="$324,000 to $629,000"
-                />
-                <InfoItem
-                  icon={<FileText />}
-                  label="Franchise Fee"
-                  value="$45,000"
-                />
-                <InfoItem
-                  icon={<Star />}
-                  label="Description"
-                  value="Perfect for owners seeking to provide a premium dining experience with higher revenue potential."
-                />
-              </div>
-            </div>
-          </div>
-        </div>
+    {/* Investment Details */}
+    <ul className="space-y-5 text-gray-700 text-base leading-relaxed">
+      <InfoItem
+        icon={<DollarSign className="text-red-400" />}
+        label="Startup Investment"
+        value="$324,000 – $629,000"
+      />
+      <InfoItem
+        icon={<FileText className="text-red-400" />}
+        label="Franchise Fee"
+        value="$45,000"
+      />
+      <InfoItem
+        icon={<Star className="text-red-400" />}
+        label="Why This Model"
+        value="Perfect for owners looking to create a high-end Indian dining experience with elevated ambiance and revenue."
+      />
+    </ul>
+  </div>
+</div>
+</div>
+
       </section>
 
       {/* Ongoing Investment Structure */}
-      <section className="relative bg-white py-24 px-4 sm:px-8 md:px-16 lg:px-20 overflow-hidden">
-        {/* Decorative side image */}
-        <div className="hidden md:block absolute top-0 left-0 w-1/4 h-full">
-          <Image
-            src="/Investment/3d.webp"
-            alt="Investment graphic"
-            width={320}
-            height={600}
-            className="h-full object-contain opacity-80"
-            priority
-          />
+
+
+      <section className="relative bg-white py-24 px-4 sm:px-8 md:px-16 lg:px-24 overflow-hidden">
+  {/* Decorative side image */}
+  <div className="hidden md:block absolute top-0 left-0 w-1/4 h-full pointer-events-none">
+    <Image
+      src="/Investment/3d.webp"
+      alt="Investment graphic"
+      width={320}
+      height={600}
+      className="h-full object-contain opacity-80"
+      priority
+    />
+  </div>
+
+  <div className="relative z-10 max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-start">
+    {/* Left Content */}
+    <div className="bg-white rounded-3xl p-10 shadow-xl border border-gray-100 max-w-xl mx-auto md:mx-0 transition-all duration-300 hover:shadow-2xl">
+      <h2 className="text-4xl sm:text-5xl font-extrabold bg-gradient-to-r from-[#a83232] via-[#7D0C0C] to-[#a83232] text-transparent bg-clip-text mb-6 leading-tight">
+        Ongoing Investment
+      </h2>
+      <p className="text-gray-700 text-base sm:text-lg leading-relaxed mb-6">
+        Our ongoing investment model is designed to support your success from day one.
+        Enjoy access to industry-leading tools, powerful marketing strategies, and dedicated support from our expert team.
+      </p>
+
+      <div className="flex items-center gap-4">
+        <span className="inline-block w-2 h-2 bg-[#7D0C0C] rounded-full animate-ping"></span>
+        <button
+          onClick={goToForm}
+          className="bg-[#7D0C0C]  cursor-pointer text-white px-6 py-3 rounded-full shadow-md font-semibold transition-transform duration-300 hover:bg-[#a51111] hover:scale-105"
+        >
+          Join Tabla Franchise
+        </button>
+      </div>
+    </div>
+
+    {/* Right Cards */}
+    <div className="grid sm:grid-cols-2 gap-6">
+      {cards.map((card, i) => (
+        <div
+          key={i}
+          className="p-6 rounded-2xl bg-gradient-to-br from-[#fff9f8] to-[#fff3f1] border border-[#f4e3dd] shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 hover:scale-[1.02]"
+        >
+          <div className="text-[#7D0C0C] text-3xl mb-3">{card.icon}</div>
+          <h4 className="text-lg font-bold text-gray-900 mb-1">{card.title}</h4>
+          <p className="text-sm text-[#a75b4e] mb-1 font-semibold">{card.subtitle}</p>
+          <p className="text-sm text-gray-600">{card.desc}</p>
         </div>
-        <div className="relative z-10 max-w-7xl mx-auto grid md:grid-cols-2 gap-14 md:gap-20 items-start">
-          {/* Left Content Block */}
-          <div className="relative bg-white rounded-3xl p-8 sm:p-10 lg:p-12 shadow-xl border border-gray-100 max-w-xl mx-auto text-left transition-all duration-300 hover:shadow-2xl">
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold leading-tight tracking-tight bg-gradient-to-r from-[#a83232] via-[#7D0C0C] to-[#a83232] bg-clip-text text-transparent mb-6">
-              Ongoing Investment
-            </h2>
-            <p className="text-gray-700 text-base sm:text-lg leading-relaxed mb-6">
-              Our ongoing investment model is designed to support your success from day one.
-              Enjoy access to industry-leading tools, powerful marketing strategies, and dedicated support from our expert team.
-            </p>
-            <div className="flex items-center gap-4">
-              <span className="inline-block w-2 h-2 rounded-full bg-[#7D0C0C] animate-ping"></span>
-              <button
-                onClick={goToForm}
-                className="bg-[#7D0C0C] text-white cursor-pointer font-semibold py-3 px-6 rounded-xl shadow-md hover:bg-[#a51111] transition duration-300 hover:scale-105"
-              >
-                Join Tabla Franchise
-              </button>
-            </div>
-          </div>
-          {/* Right Cards Grid */}
-          <div className="grid sm:grid-cols-2 gap-6">
-            {cards.map((card, i) => (
-              <div
-                key={i}
-                className="group p-6 bg-[#fff8f6] border border-[#f4e3dd] rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 hover:scale-105"
-              >
-                <div className="text-[#7D0C0C] text-3xl mb-3">{card.icon}</div>
-                <h4 className="text-lg font-bold text-gray-800 mb-1">{card.title}</h4>
-                <p className="text-sm text-[#a75b4e] mb-1 font-medium">{card.subtitle}</p>
-                <p className="text-sm text-gray-600">{card.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      ))}
+    </div>
+  </div>
+</section>
+
 
       {/* Investment Inclusions */}
       <section className="bg-[#0f121a] py-20 px-4  sm:px-8 md:px-16 space-y-14">

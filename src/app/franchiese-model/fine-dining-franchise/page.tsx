@@ -1,7 +1,7 @@
 import FineDiningPage from "./components/finedine";
 
 export const metadata = {
-  title: 'Fine Dining Franchise Opportunity | Tabla Franchise',
+  title: 'Fine Dining Franchise Opportunity in USA | Tabla Franchise',
   description:
     'Partner with Tabla Franchise and bring a premium fine dining experience to your city. Join a trusted brand now!',
   keywords: [

@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import { Check } from "lucide-react";
 
 export default function ModernIndian() {
   return (
@@ -16,7 +15,7 @@ export default function ModernIndian() {
         aria-labelledby="fastcasual-heading"
       >
         <div
-          className="max-w-6xl mx-auto absolute inset-0 bg-center bg-no-repeat bg-cover pointer-events-none z-1 opacity-30"
+          className="max-w-full mx-auto absolute inset-0 bg-center bg-no-repeat bg-cover pointer-events-none z-1 opacity-30"
           style={{ backgroundImage: "url('/shared/green2.webp')" }}
           aria-hidden="true"
         >
@@ -55,28 +54,42 @@ export default function ModernIndian() {
             Fast Casual <span className=" text-black">Franchise</span>
           </h2>
           <p className="text-gray-700 text-lg md:text-xl text-center mb-8 leading-relaxed">
-            Leading Indian Restaurant & Catering Brand Since 2008. As a part of
-            our pre-opening support, we provide onboarding and training to
-            prepare you to open.
+            Leading Indian Restaurant & Catering Franchise Brand Since 2008. As a part of our pre-opening support, we provide onboarding and training to prepare you to open your franchise successfully. 
           </p>
-          <ul className="space-y-4 max-w-md mx-auto" aria-label="Fast casual franchise training benefits">
-            {[
-              "Join us for 2 weeks of initial training",
-              "Then, onsite support in your Tabla as you get ready to open your restaurant",
-            ].map((text, idx) => (
-              <li
-                key={idx}
-                className="flex items-center gap-4 p-4 bg-white rounded-xl shadow-md hover:shadow-lg transition-shadow duration-300"
-              >
-                <span className="flex-shrink-0 flex items-center justify-center w-8 h-8 rounded-full bg-green-100">
-                  <Check className="w-5 h-5 text-green-600" aria-hidden="true" />
-                </span>
-                <span className="text-gray-900 font-semibold text-base leading-snug">
-                  {text}
-                </span>
-              </li>
-            ))}
-          </ul>
+          <ul
+  className="space-y-5 max-w-xl mx-auto"
+  aria-label="Fast casual franchise training benefits"
+>
+  {[
+    "Join us for 2 weeks of initial training",
+    "Then, onsite support in your Tabla as you get ready to open your restaurant",
+  ].map((text, idx) => (
+    <li
+      key={idx}
+      className="flex items-start gap-4 bg-white p-5 rounded-2xl shadow-md hover:shadow-xl transition duration-300 border border-gray-200"
+    >
+      {/* Icon Bubble */}
+      <div className="flex-shrink-0 w-10 h-10 rounded-full bg-green-100 flex items-center justify-center shadow-sm">
+        <svg
+          className="w-5 h-5 text-green-600"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth={3}
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+        >
+          <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+        </svg>
+      </div>
+
+      {/* Text */}
+      <p className="text-gray-800 text-base sm:text-lg leading-relaxed font-medium">
+        {text}
+      </p>
+    </li>
+  ))}
+</ul>
+
         </div>
       </div>
 

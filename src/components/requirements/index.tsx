@@ -1,98 +1,89 @@
-
 import Image from "next/image";
 
 const steps = [
   {
-    
-    iconSrc: "req/2.svg", 
+    iconSrc: "/req/2.svg",
     title: "Startup Investment",
-    description: "$185K to $400K for Fast Casual\n$324K to $629K for Fine Dining",
+    description:
+      "$185K to $400K for Fast Casual\n$324K to $629K for Fine Dining",
   },
   {
-   
     iconSrc: "/req/3.svg",
     title: "Initial Franchise Fees",
     description: "$36K for Fast Casual\n$45K for Fine Dining",
   },
   {
-   
     iconSrc: "/req/4.svg",
     title: "Brand Development Fund",
     description: "Contributing 2% of Gross Sales",
   },
   {
-   
     iconSrc: "/req/1.svg",
     title: "Ongoing Royalty",
-    description: "Payment of 6% of the Gross Sales for continued support and training",
+    description:
+      "Payment of 6% of the Gross Sales for continued support and training",
   },
 ];
 
 export default function FinancialSteps() {
   return (
-    <section id="requirements" className="relative py-12 overflow-hidden bg-black">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row md:space-x-8 space-y-10 md:space-y-0">
-        {/* Left Content */}
-        <div className="md:w-1/2">
-          <h1 className="text-4xl xl:text-5xl font-extrabold text-red-800 mb-8 leading-snug">
+    <section id="requirements" className="bg-black py-16 overflow-hidden">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 flex flex-col lg:flex-row gap-12">
+        {/* Left: Financial Steps */}
+        <div className="w-full lg:w-1/2">
+          <h2 className="text-4xl sm:text-5xl font-extrabold text-red-800 mb-10">
             Financial <span className="text-white">Requirements</span>
-          </h1>
+          </h2>
 
-          <div className="space-y-8">
+          <div className="space-y-6">
             {steps.map(({ iconSrc, title, description }, i) => (
-              <article
+              <div
                 key={i}
-                className="flex items-start space-x-6 cursor-default hover:bg-gray-800 hover:rounded-lg p-4 transition-all duration-300"
-                role="group"
-                aria-label={title}
-                tabIndex={-1}
+                className="flex items-start gap-5 p-5 bg-white/5 border border-white/10 rounded-2xl backdrop-blur-sm shadow-md hover:shadow-lg hover:scale-[1.02] transition duration-300"
               >
-                <div
-                  className={`p-4 rounded-lg flex items-center justify-center flex-shrink-0 shadow-lg`}
-                >
-                  {/* Render the image as the icon */}
+                <div className="w-14 h-14 flex items-center justify-center bg-white rounded-full shadow-lg">
                   <Image
                     src={iconSrc}
                     alt={title}
-                    width={50} 
-                    height={50} 
-                    className="object-contain" 
+                    width={32}
+                    height={32}
+                    className="object-contain"
                   />
                 </div>
                 <div>
-                  <h3 className="font-bold text-2xl text-white">{title}</h3>
-                  <p className="whitespace-pre-line mt-2 text-gray-300 leading-relaxed text-lg">
+                  <h3 className="text-xl font-semibold text-white">{title}</h3>
+                  <p className="whitespace-pre-line text-gray-300 mt-1 leading-relaxed text-base sm:text-lg">
                     {description}
                   </p>
                 </div>
-              </article>
+              </div>
             ))}
           </div>
         </div>
 
-        {/* Right Card */}
-        <div className="md:w-1/2 flex justify-center items-center px-6">
-          <div className="bg-gradient-to-tr from-green-800 to-green-700 rounded-3xl shadow-2xl w-full max-w-md overflow-hidden transform transition-transform duration-500 hover:scale-105">
-            <div className="rounded-t-3xl overflow-hidden border-b border-green-600">
+        {/* Right: Franchise CTA Card */}
+        <div className="w-full lg:w-1/2 flex justify-center items-center">
+          <div className="w-full max-w-md bg-gradient-to-tr from-green-800 to-green-700 rounded-3xl shadow-2xl overflow-hidden transform transition-transform hover:scale-105">
+            <div className="rounded-t-3xl overflow-hidden">
               <Image
                 src="/shared/tree.jpg"
-                alt="Tree"
-                width={400}
-                height={250}
-                className="object-cover w-full h-auto"
+                alt="Franchise Investment Visual"
+                width={600}
+                height={300}
+                className="w-full h-56 object-cover"
                 priority
               />
             </div>
-            <div className="p-8 text-center">
-              <h2 className="text-3xl font-semibold text-white mb-3">Franchise</h2>
-              <div className="flex justify-center items-center space-x-6 font-semibold text-lg text-green-200 mb-6">
+            <div className="p-8 text-center space-y-4">
+              <h3 className="text-3xl font-bold text-white">Franchise Options</h3>
+              <div className="flex justify-center items-center gap-4 text-lg font-medium text-green-200">
                 <span>Fast Casual</span>
                 <span className="text-white">|</span>
                 <span>Fine Dining</span>
               </div>
               <a
                 href="#apply-now"
-                className="inline-block bg-orange-500 hover:bg-orange-600 text-white px-10 py-3 rounded-full text-lg font-semibold shadow-lg transition-transform transform hover:scale-110 focus:outline-none focus:ring-4 focus:ring-orange-400"
+                className="inline-block mt-4 bg-orange-500 hover:bg-orange-600 text-white px-8 py-3 rounded-full text-lg font-semibold shadow-lg transition hover:scale-110 focus:outline-none focus:ring-4 focus:ring-orange-300"
               >
                 Get Started Today
               </a>

@@ -1,6 +1,5 @@
 "use client";
 import Image from "next/image";
-import { useState } from "react";
 import { useRouter } from "next/navigation";
 import {
   Search,
@@ -120,37 +119,6 @@ export default function Mission() {
   const goToForm = () => {
     router.push("/contactUs");
   };
-
-  const [activeIndex, setActiveIndex] = useState(0);
-
-  const prevCard = () => {
-    setActiveIndex((prev) => (prev === 0 ? cards.length - 1 : prev - 1));
-  };
-
-  const nextCard = () => {
-    setActiveIndex((prev) => (prev === cards.length - 1 ? 0 : prev + 1));
-  };
-
-  const getCardStyle = (index: number) => {
-    const total = cards.length;
-    const diff = (index - activeIndex + total) % total;
-
-    switch (diff) {
-      case 0:
-        return "z-30 scale-110 opacity-100 translate-x-0";
-      case 1:
-        return "z-20 scale-90 opacity-70 translate-x-20 translate-z-0";
-      case 2:
-        return "z-10 scale-75 opacity-50 translate-x-40";
-      case total - 1:
-        return "z-20 scale-90 opacity-70 -translate-x-36";
-      case total - 2:
-        return "z-10 scale-75 opacity-50 -translate-x-72";
-      default:
-        return "opacity-0 scale-50 -translate-x-80 pointer-events-none absolute";
-    }
-  };
-
   return (
     <>
       <div className="max-w-full mx-auto space-y-20 sm:space-y-24 font-sans bg-gradient-to-b from-gray-50 to-gray-100">
@@ -239,19 +207,23 @@ export default function Mission() {
           <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center gap-8 md:gap-16 relative z-10 w-full">
             {/* Left Text Content */}
             <div className="flex-1 max-w-full md:max-w-md space-y-6 text-center md:text-left">
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold leading-tight text-white">
-                Bring the{" "}
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-800 via-red-800 to-red-500 underline decoration-yellow-400 decoration-4">
-                  Tabla Experience
-                </span>{" "}
-                – to Your City
-              </h2>
+           <h2 className="text-center md:text-left text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-white mb-6">
+  Bring the{" "}
+  <span className="relative inline-block text-transparent bg-clip-text bg-gradient-to-r from-[#7D0C0C] via-[#B91C1C] to-[#F87171]">
+    Tabla Experience
+    <span className="absolute -bottom-1 left-0 w-full h-1 bg-yellow-400 rounded-full"></span>
+  </span>{" "}
+  to Your City
+</h2>
 
-              <p className="text-gray-300 max-w-full md:max-w-md mx-auto md:mx-0 text-base sm:text-lg leading-relaxed">
-                Join a prosperous fine dining brand with a reputable system,
-                support, and a menu that has guests returning. Check out franchise
-                opportunities today.
-              </p>
+
+            <p className="text-gray-200 text-base sm:text-lg md:text-xl leading-relaxed max-w-xl mx-auto md:mx-0 font-medium tracking-wide">
+  Become part of a thriving{" "}
+  <span className="text-yellow-400 font-semibold">fine dining legacy</span> — built on a proven model, reliable support, and a flavorful menu that keeps guests coming back.
+  <br className="hidden sm:block" />
+  <span className="block mt-2">Explore our franchise opportunities today.</span>
+</p>
+
 
               <div className="flex justify-center md:justify-start items-center gap-4">
                 <button
@@ -322,19 +294,28 @@ export default function Mission() {
           <div className="relative z-10 max-w-7xl mx-auto">
             <div className="text-center mb-16 md:mb-20">
               <h2
-                id="focus-section-title"
-                className="relative text-3xl sm:text-4xl md:text-6xl font-extrabold text-gray-900 mb-10 tracking-tight leading-tight max-w-4xl mx-auto"
-              >
-                Our <span className="text-[#7D0C0C]">Focus</span>
-                <span
-                  aria-hidden="true"
-                  className="block w-28 h-1 bg-[#7D0C0C] rounded-full mx-auto mt-4 shadow-md"
-                />
-              </h2>
+  id="focus-section-title"
+  className="text-center text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-tight text-gray-900 mb-12 relative"
+>
+  <span className="inline-block relative z-10">
+    Our <span className="text-[#7D0C0C]">Focus</span>
+  </span>
 
-              <p className="text-base sm:text-lg text-gray-800 max-w-3xl mx-auto leading-relaxed">
-                Core priorities that shape every guest&apos;s experience.
-              </p>
+  {/* Decorative underline */}
+  <span
+    aria-hidden="true"
+    className="absolute left-1/2 -bottom-4 transform -translate-x-1/2 w-32 h-1 rounded-full bg-gradient-to-r from-[#7D0C0C] via-[#B8322F] to-[#FBBF24] shadow-md"
+  />
+</h2>
+
+
+             <p className="text-lg sm:text-xl font-medium text-gray-700 max-w-3xl mx-auto text-center leading-relaxed tracking-wide px-4 sm:px-0">
+  <span className="inline-block px-3 py-1 bg-gradient-to-r from-[#FFF7ED] to-[#FEF3C7] text-[#7D0C0C] rounded-full shadow-sm">
+    Core priorities
+  </span>{' '}
+  that shape every guest’s experience with passion, precision, and consistency.
+</p>
+
             </div>
 
             <div
@@ -373,28 +354,29 @@ export default function Mission() {
                   </div>
 
                   {/* Text Content */}
-                  <div className="pt-14 px-4 sm:px-6 pb-6 text-center">
-                    <p
-                      id={`focus-label-${idx}`}
-                      className="inline-block bg-red-100 text-[#7D0C0C] text-xs font-bold uppercase tracking-widest px-4 sm:px-6 py-1 rounded-full mb-3 shadow-sm select-none"
-                    >
-                      {item.label}
-                    </p>
+                  <div className="pt-16 px-6 pb-8 text-center space-y-4">
+  <p
+    id={`focus-label-${idx}`}
+    className="inline-block bg-gradient-to-r from-yellow-200 to-orange-100 text-[#7D0C0C] text-xs font-semibold uppercase tracking-widest px-4 py-1 rounded-full shadow-md"
+  >
+    {item.label}
+  </p>
 
-                    <h3
-                      id={`focus-title-${idx}`}
-                      className="text-xl sm:text-2xl font-extrabold text-gray-900 mb-2 sm:mb-3 leading-snug"
-                    >
-                      {item.title}
-                    </h3>
+  <h3
+    id={`focus-title-${idx}`}
+    className="text-2xl sm:text-3xl font-bold text-gray-900 leading-tight tracking-tight"
+  >
+    {item.title}
+  </h3>
 
-                    <p
-                      id={`focus-desc-${idx}`}
-                      className="text-gray-700 text-sm sm:text-base leading-relaxed tracking-wide"
-                    >
-                      {item.desc}
-                    </p>
-                  </div>
+  <p
+    id={`focus-desc-${idx}`}
+    className="text-base sm:text-lg text-gray-700 leading-relaxed max-w-xs sm:max-w-sm mx-auto"
+  >
+    {item.desc}
+  </p>
+</div>
+
                 </article>
               ))}
             </div>
@@ -402,95 +384,70 @@ export default function Mission() {
         </section>
 
         {/* Core Values Carousel Section */}
-        <div className="relative w-full max-w-6xl mx-auto py-12 px-4 sm:py-16 sm:px-6 md:py-20 lg:px-0">
-          <h2 className="relative text-3xl sm:text-4xl md:text-5xl font-extrabold text-center text-black mb-12 px-4 md:px-0">
-            <span className="inline-block relative z-10 px-6 py-1 border-l-8 border-red-600 shadow-lg bg-white text-gray-900">
-              Our Core Values
-            </span>
 
-            {/* Animated underline */}
-            <span
-              aria-hidden="true"
-              className="block mt-4 h-1 w-32 mx-auto rounded-full bg-gradient-to-r from-red-700 via-red-500 to-yellow-400
-      before:absolute before:left-0 before:top-0 before:h-1 before:w-0 before:bg-yellow-400 before:rounded-full before:transition-all before:duration-500 hover:before:w-full relative"
-            />
-          </h2>
 
-          {/* Mobile: horizontal scroll */}
-          <div className="flex md:hidden overflow-x-auto snap-x snap-mandatory gap-4 scrollbar-thin scrollbar-thumb-red-400 scrollbar-track-gray-200">
-            {cards.map(({ id, title, Icon, desc, color, bgColor }) => (
-              <div
-                key={id}
-                className={`snap-center flex-shrink-0 w-64 bg-white rounded-2xl shadow-lg p-5 flex flex-col items-start text-left cursor-pointer`}
-              >
-                <div
-                  className={`rounded-full p-4 mb-6 ${bgColor} ${color} inline-flex items-center justify-center drop-shadow-lg`}
-                >
-                  <Icon className="h-10 w-10" />
-                </div>
-                <h3 className="font-semibold text-2xl text-gray-900 mb-3">{title}</h3>
-                <p className="text-gray-700 text-base leading-relaxed">{desc}</p>
-              </div>
-            ))}
+        <section className="relative bg-gradient-to-b from-white via-[#fff8f2] to-white py-24 px-6 sm:px-10 lg:px-20 overflow-hidden">
+  <div className="max-w-7xl mx-auto text-center">
+    <h2 className="text-4xl sm:text-5xl font-extrabold text-[#7D0C0C] mb-6">
+      Our Core Values
+    </h2>
+    <div className="w-24 h-1 mx-auto bg-gradient-to-r from-yellow-400 via-orange-500 to-red-500 rounded-full mb-12" />
+
+    {/* Responsive Card Grid */}
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+      {cards.map(({ id, title, Icon, desc, color, bgColor }) => (
+        <div
+          key={id}
+          className="relative bg-white rounded-2xl shadow-lg p-6 text-left border border-gray-100 hover:shadow-xl transition-all duration-300 group"
+        >
+          <div className={`w-14 h-14 mb-4 flex items-center justify-center rounded-full ${bgColor} ${color} shadow-md`}>
+            <Icon className="w-7 h-7" />
           </div>
+          <h3
+  className="
+    text-2xl sm:text-2xl
+    font-extrabold
+    text-gray-900
+    mb-2
+    tracking-tight
+    relative
+    transition-all
+    duration-300
+    group-hover:text-[#7D0C0C]
+    group-hover:tracking-wider
+  "
+>
+  {title}
+  <span
+    className="block w-10 h-1 bg-gradient-to-r from-yellow-400 to-orange-500 rounded-full mt-2"
+    aria-hidden="true"
+  />
+</h3>
 
-          <div className="hidden md:block relative flex justify-center items-center gap-3 overflow-visible">
-            {/* Left Arrow */}
-            <button
-              onClick={prevCard}
-              aria-label="Previous card"
-              className="absolute left-0 z-40 p-3 bg-red-700 text-white rounded-full hover:bg-red-800 focus:outline-none focus:ring-2 focus:ring-red-600"
-              style={{ top: "50%", transform: "translateY(-50%)" }}
-            >
-              &#8592;
-            </button>
+        <p
+  className="
+    text-base sm:text-lg
+    text-gray-700
+    leading-relaxed
+    tracking-wide
+    font-medium
+    transition-colors
+    duration-300
+    group-hover:text-[#7D0C0C]
+  "
+>
+  {desc}
+</p>
 
-            {/* Cards */}
-            <div className="relative flex items-center justify-center w-full h-96 select-none">
-              {cards.map(({ id, title, Icon, desc, color, bgColor }, index) => (
-                <div
-                  key={id}
-                  className={`absolute top-0 left-1/2 w-80 bg-white rounded-2xl shadow-lg px-10 p-6 flex flex-col items-start text-left transition-transform duration-500 ease-in-out cursor-pointer ${getCardStyle(
-                    index
-                  )}`}
-                  style={{ transformOrigin: "center center" }}
-                  aria-hidden={index !== activeIndex}
-                  tabIndex={index === activeIndex ? 0 : -1}
-                >
-                  <div
-                    className={`rounded-full p-5 mb-6 ${bgColor} ${color} inline-flex items-center justify-center drop-shadow-lg`}
-                  >
-                    <Icon className="h-10 w-10" />
-                  </div>
-                  <h3 className="font-semibold text-2xl text-gray-900 mb-3">{title}</h3>
-                  <p className="text-gray-700 text-base leading-relaxed">{desc}</p>
-                </div>
-              ))}
-            </div>
 
-            {/* Right Arrow */}
-            <button
-              onClick={nextCard}
-              aria-label="Next card"
-              className="absolute right-0 z-40 p-3 bg-red-700 text-white rounded-full hover:bg-red-800 focus:outline-none focus:ring-2 focus:ring-red-600"
-              style={{ top: "50%", transform: "translateY(-50%)" }}
-            >
-              &#8594;
-            </button>
-          </div>
-
-          {/* Pagination (show on desktop only) */}
-          <div className="hidden md:flex mt-8 justify-center gap-3">
-            {cards.map((_, i) => (
-              <button
-                key={i}
-                onClick={() => setActiveIndex(i)}
-                className={`w-4 h-4 rounded-full ${i === activeIndex ? "bg-red-700" : "bg-gray-300"}`}
-                aria-label={`Go to card ${i + 1}`}
-              />
-            ))}
-          </div>
+          {/* Decorative line on hover */}
+          <div className="absolute bottom-0 left-6 w-0 h-1 bg-gradient-to-r from-yellow-400 to-red-400 rounded-full transition-all duration-500 group-hover:w-1/2" />
         </div>
+      ))}
+    </div>
+  </div>
+</section>
+
 
         {/* CTA Section */}
         <section
