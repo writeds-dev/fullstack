@@ -20,7 +20,7 @@ export default function WhyChoose() {
         <div className="relative rounded-2xl overflow-hidden shadow-xl hover:scale-105 transition-all duration-500 ease-in-out transform">
           <Image
             src="/About/tabla.webp"
-            alt="Fast Casual Restaurant Franchise"
+            alt=""
             width={600}
             height={800}
             className="object-cover w-full h-full rounded-2xl"
@@ -45,31 +45,6 @@ export default function WhyChoose() {
               means more than just business — it&apos;s a step into a legacy of modern Indian fine dining excellence. With proven systems, ongoing support, and a beloved menu, you&apos;re investing in more than a brand — you&apos;re joining a family of growth, flavor, and success.
             </p>
           </div>
-        </div>
-      </div>
-
-      {/* Benefits Section: Cards */}
-      <div className="max-w-7xl mx-auto px-6 sm:px-10 md:px-14 mt-20">
-        <h3 className="text-center text-2xl sm:text-3xl font-semibold text-white mb-10 bg-clip-text bg-gradient-to-r from-yellow-400 via-yellow-500 to-yellow-600 hover:text-transparent hover:bg-clip-text hover:bg-gradient-to-r hover:from-yellow-300 hover:via-yellow-400 hover:to-yellow-500 transition-all duration-300 ease-in-out transform hover:scale-105 drop-shadow-md">
-          Why Franchise with Tabla?
-        </h3>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
-          {[ 
-            { title: "Higher Sales", description: "Franchise restaurants earn 1.8 times higher sales than non-franchise establishments." },
-            { title: "Job Creation", description: "They create 2.3 times more jobs, benefiting local economies." },
-            { title: "Employee Growth", description: "Employees enjoy better wages, benefits, and growth opportunities." }
-          ].map((benefit, index) => (
-            <div key={index} className="bg-white/10 p-8 rounded-xl shadow-xl hover:shadow-2xl transition-all duration-300 ease-in-out">
-              <div className="flex items-center gap-6 mb-6">
-                <div className="w-14 h-14 bg-[#9B1B1B] rounded-full flex items-center justify-center shadow-lg">
-                  <FaCheck size={24} className="text-white" />
-                </div>
-                <h4 className="text-2xl font-semibold text-white">{benefit.title}</h4>
-              </div>
-              <p className="text-base sm:text-lg leading-relaxed text-white/90">{benefit.description}</p>
-            </div>
-          ))}
         </div>
       </div>
     </section>
