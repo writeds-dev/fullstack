@@ -476,7 +476,7 @@ export default function FineDiningPage() {
             <div className="relative rounded-3xl overflow-hidden shadow-xl">
               <Image
                 src="/FineDine/finedine.webp"
-                alt="Tabla Chef"
+                alt="Premium Indian food franchise opportunity"
                 width={800}
                 height={600}
                 className="object-cover w-full h-96"
@@ -578,7 +578,7 @@ export default function FineDiningPage() {
               <div className="aspect-video">
                 <video
                   src="https://res.cloudinary.com/dv1bullaf/video/upload/v1748289909/cq42ujlx9rlhcx9c5lza.mp4"
-                  title="Tabla Franchise Video"
+                  title="Fine-dining Indian restaurant franchise"
                   className="w-full h-full object-cover"
                   autoPlay
                   muted

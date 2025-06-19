@@ -27,7 +27,7 @@ const steps = [
 
 export default function FinancialSteps() {
   return (
-    <section id="requirements" className="bg-black py-16 overflow-hidden">
+    <section id="requirements" className="bg-gray-900 py-16 overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 flex flex-col lg:flex-row gap-12">
         {/* Left: Financial Steps */}
         <div className="w-full lg:w-1/2">
@@ -67,7 +67,7 @@ export default function FinancialSteps() {
             <div className="rounded-t-3xl overflow-hidden">
               <Image
                 src="/shared/tree.jpg"
-                alt="Franchise Investment Visual"
+                alt="Restaurant Franchise Investment"
                 width={600}
                 height={300}
                 className="w-full h-56 object-cover"

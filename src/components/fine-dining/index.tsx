@@ -30,7 +30,7 @@ export default function AboutSection() {
           <div className="relative w-full h-[400px] sm:h-[500px] rounded-xl overflow-hidden shadow-xl">
             <Image
               src="/FineDine/Crousel/0.2.webp"
-              alt="Elegant fine dining space"
+              alt="best restaurant franchise usa"
               fill
               className="object-cover"
               priority
@@ -44,7 +44,7 @@ export default function AboutSection() {
             <div className="relative bg-green-900 text-white rounded-3xl p-8 shadow-2xl overflow-hidden">
               <Image
                 src="/FineDine/knife.webp"
-                alt=""
+                alt="best restaurant franchise usa"
                 width={192}
                 height={192}
                 className="absolute top-1/2 right-4 transform -translate-y-1/2 opacity-20 pointer-events-none"

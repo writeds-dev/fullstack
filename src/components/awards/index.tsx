@@ -29,7 +29,7 @@ export default function Awards() {
       >
         <Image
           src="/About/journey2.jpg"
-          alt="Timeline showing the growth and awards of the franchise."
+          alt="best restaurant franchise usa"
           fill
           className="object-contain"
           priority
@@ -45,7 +45,7 @@ export default function Awards() {
 >
   <Image
     src="/About/mobile.webp"
-    alt="Mobile-friendly timeline showing the franchise growth and awards."
+    alt="best restaurant franchise usa"
     fill
     className="object-cover"
     priority

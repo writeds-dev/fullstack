@@ -182,20 +182,21 @@ export default function TablaFranchisePage() {
         <div className="absolute inset-0 bg-blue-900/30 mix-blend-overlay pointer-events-none"></div>
 
         <div className="relative z-10 max-w-4xl mx-auto text-center text-white px-6 md:px-0">
-          <h1
-            className="text-5xl font-extrabold leading-tight bg-clip-text text-transparent"
-            style={{
-              fontFamily: "'Playfair Display', serif",
-              background:
-                "linear-gradient(90deg, #b88a00 0%, #f0c419 25%, #ffd54f 50%, #b88a00 75%, #f0c419 100%)",
-              WebkitBackgroundClip: "text",
-              WebkitTextFillColor: "transparent",
-              textShadow: "0 2px 6px rgba(184, 138, 0, 0.8)",
-            }}
-          >
-            Indian Fast Casual Franchise{" "}
-            <span>Own a Trending Food Business in the USA </span>
-          </h1>
+         <h1
+  className="text-5xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-extrabold leading-tight bg-clip-text text-transparent"
+  style={{
+    fontFamily: "'Playfair Display', serif",
+    background:
+      "linear-gradient(90deg, #b88a00 0%, #f0c419 25%, #ffd54f 50%, #b88a00 75%, #f0c419 100%)",
+    WebkitBackgroundClip: "text",
+    WebkitTextFillColor: "transparent",
+    textShadow: "0 2px 6px rgba(184, 138, 0, 0.8)",
+  }}
+>
+  Indian Fast Casual Franchise{" "}
+  <span>Own a Trending Food Business in the USA</span>
+</h1>
+
 
           <p className="mt-6 text-lg leading-relaxed max-w-lg mx-auto text-gray-200">
             Provide an informal setting for lovers of Indian and Asian cuisine in your
@@ -255,13 +256,16 @@ export default function TablaFranchisePage() {
           className="bg-white rounded-3xl shadow-lg hover:shadow-2xl transition duration-300 overflow-hidden flex flex-col md:flex-row items-stretch group"
         >
           {/* Image Section */}
-          <div className="relative w-full md:w-1/2 h-64 md:h-auto">
-            <Image
-              src={img}
-              alt={title}
-              className="object-cover w-full h-full"
-            />
-          </div>
+         <div className="relative w-full md:w-1/2 h-64 md:h-auto">
+  <Image
+    src={img}
+    alt={title}
+    className="object-cover w-full h-full"
+    width={500} 
+    height={500} 
+  />
+</div>
+
 
           {/* Text Section */}
           <div className="flex flex-col justify-center px-6 py-8 md:py-10 md:px-8 space-y-4">
@@ -474,7 +478,7 @@ export default function TablaFranchisePage() {
       <div className="relative w-full aspect-[4/5] rounded-3xl overflow-hidden shadow-2xl border border-[#fce0a2]">
         <Image
           src="/FineDine/Crousel/01.webp"
-          alt="Tabla Franchise Visual"
+          alt="Indian fast casual franchise USA"
           fill
           className="object-cover"
         />
@@ -566,7 +570,7 @@ export default function TablaFranchisePage() {
 
       <Image
         src="/FastCasual/okok.webp"
-        alt="Dish Visual"
+        alt="Modern Indian restaurant franchise"
         fill
         className="object-contain z-10"
         priority
@@ -575,13 +579,13 @@ export default function TablaFranchisePage() {
 
       {/* Floating Decoratives */}
       <div className="absolute top-4 left-[-20px] w-10 h-10 rotate-12">
-        <Image src="/shared/pepper.webp" alt="Chili" fill className="object-contain" />
+        <Image src="/shared/pepper.webp" alt="Quick service Indian food franchise" fill className="object-contain" />
       </div>
       <div className="absolute top-12 right-[-15px] w-8 h-8 rotate-6">
-        <Image src="/shared/2pizza.webp" alt="Topping" fill className="object-contain" />
+        <Image src="/shared/2pizza.webp" alt="Quick service Indian food franchise" fill className="object-contain" />
       </div>
       <div className="absolute bottom-6 right-[-20px] w-10 h-10 rotate-12">
-        <Image src="/shared/pepper.webp" alt="Spice" fill className="object-contain" />
+        <Image src="/shared/pepper.webp" alt="Quick service Indian food franchise" fill className="object-contain" />
       </div>
     </div>
   </div>

@@ -29,7 +29,7 @@ export default function ModernIndian() {
         >
           <Image
             src="/FastCasual/fastcasual-1.webp"
-            alt="Fast casual dish showing Indian fusion cuisine"
+            alt="Best food franchise"
             width={400}
             height={400}
             className="w-full h-auto object-cover aspect-square"
@@ -37,7 +37,7 @@ export default function ModernIndian() {
           />
           <Image
             src="/FastCasual/fastcasual-2.webp"
-            alt="Additional fast casual dish presentation"
+            alt="Food Franchise"
             width={200}
             height={200}
             className="absolute bottom-[-15px] right-[-15px] w-[100px] sm:w-[140px] md:w-[180px] rounded-[20px] object-cover shadow-xl"

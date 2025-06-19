@@ -10,7 +10,7 @@ export default function HomePage() {
     <>
       <Head>
         <title>
-          Indian Restaurant Franchise in USA | Food Franchise Opportunity
+          Indian Restaurant & Food Franchise Opportunity in USA 
         </title>
         <meta
           name="description"
@@ -41,7 +41,7 @@ function HeroSection() {
       <div className="absolute inset-0 -z-10">
         <Image
           src="/About/bg.webp"
-          alt="Hero background"
+          alt="Restaurant Food Franchise"
           fill
           priority
           sizes="100vw"
@@ -73,32 +73,38 @@ function HeroSection() {
             with full support — let&apos;s build your success.
           </p>
 
-          <div className="pt-2">
-            <Link
-              href="tel:689-698-9212"
-              className="inline-flex items-center gap-3 px-6 py-3 rounded-full bg-[#a9c439] hover:bg-lime-400 text-black font-semibold text-lg shadow-lg hover:shadow-yellow-400/30 transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-lime-300"
-              aria-label="Call 689-698-9212"
-            >
-              <svg
-                className="w-5 h-5 text-black"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                viewBox="0 0 24 24"
-              >
-                <path strokeLinecap="round" strokeLinejoin="round" d="M15 5l-6 6 6 6" />
-              </svg>
-              <span className="font-bold text-lg">689-698-9212</span>
-            </Link>
-          </div>
+         <div className="pt-4">
+  <Link
+    href="tel:689-698-9212"
+    className="inline-flex items-center gap-4 px-8 py-4 rounded-full bg-gradient-to-r from-lime-500 via-lime-600 to-lime-700 hover:from-lime-600 hover:via-lime-700 hover:to-lime-800 text-white font-semibold text-lg shadow-xl hover:shadow-2xl transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-lime-300"
+    aria-label="Call 689-698-9212"
+  >
+    <svg
+      className="w-6 h-6 text-white"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      viewBox="0 0 24 24"
+    >
+      <path
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        d="M15 5l-6 6 6 6"
+      />
+    </svg>
+    <span className="font-bold text-xl">689-698-9212</span>
+  </Link>
+</div>
+
         </div>
 
         {/* Right Content (Form) */}
-        <div className="w-full md:w-1/2">
-          <div className="bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl p-6 sm:p-8 shadow-xl w-full">
-            <FranchiseForm />
-          </div>
-        </div>
+       <div className="w-full md:w-1/2 flex justify-center items-center">
+  <div className="  rounded-2xl p-6 sm:p-8 w-full min-h-[500px] lg:min-h-[600px] flex flex-col justify-between">
+    <FranchiseForm />
+  </div>
+</div>
+
       </div>
 
       {/* Awards Section */}

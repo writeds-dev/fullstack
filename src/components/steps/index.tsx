@@ -86,7 +86,7 @@ export default function Steps() {
             <div className="relative w-full max-w-sm aspect-[3/4] rounded-xl overflow-hidden">
               <Image
                 src="/shared/chef2.webp"
-                alt="Tabla Chef"
+                alt="Top franchise in usa"
                 fill
                 className="object-cover"
               />

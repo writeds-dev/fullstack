@@ -59,9 +59,9 @@ export default function Invest() {
         {/* Right Image */}
         <div className="w-full max-w-md sm:max-w-lg mx-auto md:mx-0 rounded-2xl overflow-hidden  transform hover:scale-105 transition duration-500">
           <Image
-            src="/shared/plantgrow.png"
-            alt="Tabla investment growth visual"
-            width={800}
+            src="/About/coins.png"
+            alt="Restaurant Franchise Investment"
+            width={1200}
             height={600}
             className="object-cover w-full h-full"
             priority

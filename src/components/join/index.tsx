@@ -31,7 +31,7 @@ export default function Join() {
             width={600}
             height={200}
             src="/About/map.png"
-            alt="Restaurant locations map"
+            alt="Fine Dining Franchise"
             className="w-full h-auto rounded-lg"
             priority
           />

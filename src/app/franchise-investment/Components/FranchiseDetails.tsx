@@ -185,7 +185,7 @@ export default function FranchiseDetails() {
         <div className="absolute inset-0 z-0">
           <Image
             src="/Investment/investment-banner.webp"
-            alt="Tabla Franchise"
+            alt="Food franchise cost"
             fill
             className="object-cover object-center opacity-40"
             priority
@@ -288,7 +288,7 @@ export default function FranchiseDetails() {
   >
     <Image
       src="/Investment/fc01.webp"
-      alt="Fast Casual Concept"
+      alt="Franchise Furniture"
       layout="fill"
       objectFit="cover"
       className="rounded-3xl"
@@ -339,7 +339,7 @@ export default function FranchiseDetails() {
   >
     <Image
       src="/Investment/finedine.webp"
-      alt="Fine Dining Restaurant"
+      alt="Startup Investment Franchise"
       layout="fill"
       objectFit="cover"
       className="rounded-3xl"
@@ -387,15 +387,12 @@ export default function FranchiseDetails() {
 
       </section>
 
-      {/* Ongoing Investment Structure */}
-
-
       <section className="relative bg-white py-24 px-4 sm:px-8 md:px-16 lg:px-24 overflow-hidden">
   {/* Decorative side image */}
   <div className="hidden md:block absolute top-0 left-0 w-1/4 h-full pointer-events-none">
     <Image
       src="/Investment/3d.webp"
-      alt="Investment graphic"
+      alt="Fast Casual Restaurant Investment"
       width={320}
       height={600}
       className="h-full object-contain opacity-80"
@@ -506,7 +503,7 @@ export default function FranchiseDetails() {
         <div className="absolute inset-0">
           <Image
             src="/Investment/finedine.webp"
-            alt="Tabla Ambience"
+            alt="Franchise investment opportunity "
             fill
             className="object-cover opacity-30"
             sizes="100vw"

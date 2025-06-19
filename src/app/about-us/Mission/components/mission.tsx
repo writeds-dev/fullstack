@@ -255,7 +255,7 @@ export default function Mission() {
                   <Image
                     key={i}
                     src={`/shared/${img}`}
-                    alt={`Award or recognition logo number ${i + 1}`}
+                    alt={`Tabla Restaurant Franchise ${i + 1}`}
                     width={60}
                     height={20}
                     className="object-contain grayscale hover:grayscale-0 transition"
@@ -272,7 +272,7 @@ export default function Mission() {
                 <Image
                   key={i}
                   src={src}
-                  alt={`Restaurant interior photo ${i + 1}`}
+                  alt={`Tabla Franchise ${i + 1}`}
                   width={600}
                   height={256}
                   className="rounded-xl shadow-lg object-cover w-full h-48 sm:h-56 md:h-64"

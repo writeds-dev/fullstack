@@ -1,4 +1,4 @@
-"use client";
+'use client';
 
 import React, { useEffect } from "react";
 import Accordion from "@mui/material/Accordion";
@@ -8,7 +8,7 @@ import Typography from "@mui/material/Typography";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 
 export default function Faq() {
-  // Static FAQ array - no need to place it in useEffect dependencies
+  // Static FAQ array
   const faqs = [
     {
       question: "Can I own more than one restaurant?",
@@ -79,7 +79,7 @@ export default function Faq() {
     return () => {
       document.head.removeChild(script);
     };
-  },); 
+  }); 
 
   return (
     <section id="faq" className="faq-area bg-white py-12">
@@ -91,7 +91,7 @@ export default function Faq() {
         <div className="w-24 h-1 bg-red-800 mx-auto mb-16 rounded-full shadow-md"></div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
-          {/* Responsive Video */}
+          {/* Video Section */}
           <div className="img-order video-area aspect-[16/9] w-full rounded-xl overflow-hidden shadow-xl border border-gray-200">
             <iframe
               title="vimeo-player"
@@ -118,10 +118,7 @@ export default function Faq() {
                   id={`panel${idx + 1}-header`}
                   className="focus-visible:outline-none"
                 >
-                  <Typography
-                    component="span"
-                    className="font-semibold text-gray-900 text-lg"
-                  >
+                  <Typography component="span" className="font-semibold text-gray-900 text-lg">
                     {question}
                   </Typography>
                 </AccordionSummary>
