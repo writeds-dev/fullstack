@@ -100,7 +100,7 @@ function HeroSection() {
 
         {/* Right Content (Form) */}
        <div className="w-full md:w-1/2 flex justify-center items-center">
-  <div className="  rounded-2xl p-6 sm:p-8 w-full min-h-[500px] lg:min-h-[600px] flex flex-col justify-between">
+  <div className="  rounded-2xl p-6 sm:p-8 w-full min-h-[500px] lg:min-h-[500px] flex flex-col justify-between">
     <FranchiseForm />
   </div>
 </div>

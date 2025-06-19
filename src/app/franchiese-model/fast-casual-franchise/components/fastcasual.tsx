@@ -183,7 +183,7 @@ export default function TablaFranchisePage() {
 
         <div className="relative z-10 max-w-4xl mx-auto text-center text-white px-6 md:px-0">
          <h1
-  className="text-5xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-extrabold leading-tight bg-clip-text text-transparent"
+  className="text-3xl sm:text-2xl md:text-5xl lg:text-6xl xl:text-7xl font-extrabold leading-tight bg-clip-text text-transparent"
   style={{
     fontFamily: "'Playfair Display', serif",
     background:
