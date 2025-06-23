@@ -1,3 +1,10 @@
+/**
+ * Todo:
+ * - Remove the use client from this file.
+ * 
+ */
+
+
 "use client";
 
 import Link from "next/link";

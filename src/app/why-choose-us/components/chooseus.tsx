@@ -1,3 +1,13 @@
+/**
+ * Todo:
+ * 
+ * - Remove the use client from here!
+ * - Schema need to be added in a head tag instead of body.
+ * - Add the meta tags for SEO
+ * - Optimize the loading of images and other assets
+ * */
+
+
 "use client"
 
 import { useRouter } from "next/navigation";

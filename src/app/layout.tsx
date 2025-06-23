@@ -1,3 +1,9 @@
+/**
+ * Todo:
+ * Remove all meta tags from here as we are going to add it on the page.tsx file
+ * Optimized the code of this file to increase performance
+ */
+
 // app/layout.tsx
 import "@/app/globals.scss";
 import Layout from "@/components/shared/layout";

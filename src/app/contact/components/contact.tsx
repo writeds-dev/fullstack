@@ -1,3 +1,10 @@
+/**
+ * Todo:
+ * - Remove the use client from this file.
+ * - Add meta tags for SEO
+ * - Add schema for this page
+ */
+
 "use client";
 
 import { useState, useEffect } from "react";

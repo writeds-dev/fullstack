@@ -1,3 +1,9 @@
+/**
+ * Todo: 
+ * - Make a component for Fixed social links and tablacuisine button
+ * - export meta tags for SEO from here for Home page
+ */
+
 import HeroBanner from "@/components/home-banner";
 import About from "@/components/about";
 import WhyChoose from "@/components/why-choose";

@@ -1,3 +1,12 @@
+/**
+ *
+ * Todo:
+ * - Remove the use client from here!
+ * - Schema need to be added in a head tag instead of body.
+ * - Add the meta tags for SEO
+ * - use const file for all static data.
+ */
+
 'use client';
 
 import { useRouter } from "next/navigation";
