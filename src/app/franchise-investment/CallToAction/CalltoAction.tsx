@@ -25,7 +25,7 @@ export default function InvestmentCTASection() {
         <p className="text-lg opacity-90 mb-6">
           Ready to take the first step? Contact us today to schedule a consultation and start your Tabla journey!
         </p>
-        <Link href="/contactUs" legacyBehavior>
+        <Link href="/contact" legacyBehavior>
           <a
             className="inline-flex items-center gap-2 px-6 py-3 sm:px-8 sm:py-4 bg-[#7D0C0C] hover:bg-[#600808] text-white text-sm sm:text-base font-semibold rounded-full shadow-lg transition-transform duration-300 hover:scale-105"
             aria-label="Contact Us"

@@ -163,7 +163,7 @@ export default function Header() {
                 >
                   <li>
                     <Link
-                      href="/about-us"
+                      href="/about"
                       className="
                         block px-4 py-2 text-sm text-gray-700 font-semibold
                         rounded-t-xl
@@ -176,7 +176,7 @@ export default function Header() {
                   </li>
                   <li>
                     <Link
-                      href="/about-us/Mission"
+                      href="/about/Mission"
                       className="
                         block px-4 py-2 text-sm text-gray-700 font-semibold
                         rounded-b-xl
@@ -194,7 +194,7 @@ export default function Header() {
                 <Link
                   href="/why-choose-us"
                   className="header-text cursor-pointer font-bold block nav-link relative group text-black"
-                  onClick={handleLinkClick} // Added handleLinkClick here
+                  onClick={handleLinkClick} 
                 >
                   Why Choose Us
                   <span className="absolute left-0 bottom-0 w-0 group-hover:w-full h-[2px] bg-[#7D0C0C] transition-all duration-300" />
@@ -202,9 +202,9 @@ export default function Header() {
               </li>
               <li className="max-lg:border-b max-lg:py-3">
                 <Link
-                  href="/contactUs"
+                  href="/contact"
                   className="header-text cursor-pointer font-bold block nav-link relative group text-black"
-                  onClick={handleLinkClick} // Added handleLinkClick here
+                  onClick={handleLinkClick} 
                 >
                   Contact
                   <span className="absolute left-0 bottom-0 w-0 group-hover:w-full h-[2px] bg-[#7D0C0C] transition-all duration-300" />
@@ -270,12 +270,12 @@ export default function Header() {
               {aboutOpen && (
                 <ul id="about-menu" className="pl-4 mt-2 space-y-2 border-l border-gray-200">
                   <li>
-                    <Link href="/about-us" className="block text-gray-700" onClick={handleLinkClick}>
+                    <Link href="/about" className="block text-gray-700" onClick={handleLinkClick}>
                       About Tabla
                     </Link>
                   </li>
                   <li>
-                    <Link href="/about-us/Mission" className="block text-gray-700" onClick={handleLinkClick}>
+                    <Link href="/about/Mission" className="block text-gray-700" onClick={handleLinkClick}>
                       Our Mission
                     </Link>
                   </li>
@@ -290,7 +290,7 @@ export default function Header() {
             </li>
 
             <li>
-              <Link href="/contactUs" className="block font-bold text-black" onClick={handleLinkClick}>
+              <Link href="/contact" className="block font-bold text-black" onClick={handleLinkClick}>
                 Contact
               </Link>
             </li>

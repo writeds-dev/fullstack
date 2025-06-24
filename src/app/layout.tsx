@@ -1,4 +1,4 @@
-// app/layout.tsx
+
 import "@/app/globals.scss";
 import Layout from "@/components/shared/layout";
 import PixelScripts from "@/components/pixelScripts";

@@ -1,16 +1,10 @@
-"use client";
+
 import Image from "next/image";
-import { useRouter } from "next/navigation";
-import {
-  Search,
-  Calendar,
-  Settings,
-  MapPin,
-  Home,
-  Users,
-  Wallet,
-  Target,
-} from "lucide-react";
+import { Values } from "./Values/page";
+import MissionSchemaData from "./Schema/page";
+import CalltoAction from "./CTA/page";
+import Link from "next/link";
+import { Metadata } from "next";
 
 const focusItems = [
   {
@@ -46,139 +40,13 @@ const focusItems = [
     label: "Ambience",
   },
 ];
-
-const cards = [
-  {
-    id: 1,
-    title: "Guest Friendliness",
-    Icon: Search,
-    desc: "We prioritize our guests in our every action and decision ",
-    color: "text-red-500",
-    bgColor: "bg-red-100",
-  },
-  {
-    id: 2,
-    title: "Hospitality",
-    Icon: Calendar,
-    desc: "We aim to welcome everyone with warmth, care, and respect ",
-    color: "text-purple-500",
-    bgColor: "bg-purple-100",
-  },
-  {
-    id: 3,
-    title: "Integrity",
-    Icon: Settings,
-    desc: "We uphold ethical standards in all our operations.",
-    color: "text-orange-500",
-    bgColor: "bg-orange-100",
-  },
-  {
-    id: 4,
-    title: "Creative",
-    Icon: MapPin,
-    desc: "Our talented kitchen staff strive to innovate and bring new flavors to the table. ",
-    color: "text-teal-500",
-    bgColor: "bg-teal-100",
-  },
-  {
-    id: 5,
-    title: "Committed",
-    Icon: Home,
-    desc: "We are committed to our mission, our guests, and our team.",
-    color: "text-sky-500",
-    bgColor: "bg-sky-100",
-  },
-  {
-    id: 6,
-    title: "Teamwork",
-    Icon: Users,
-    desc: "Our team exhibits collaborative culture to achieve excellence together.",
-    color: "text-blue-700",
-    bgColor: "bg-blue-100",
-  },
-  {
-    id: 7,
-    title: "Authenticity",
-    Icon: Wallet,
-    desc: "We are always true to our roots and traditions.",
-    color: "text-green-500",
-    bgColor: "bg-green-100",
-  },
-  {
-    id: 8,
-    title: "Eco Friendliness",
-    Icon: Target,
-    desc: "We commit to environmental sustainability through eco-friendly practices.",
-    color: "text-yellow-500",
-    bgColor: "bg-yellow-100",
-  },
-];
-
 export default function Mission() {
-  const router = useRouter();
-  const goToForm = () => {
-    router.push("/contactUs");
-  };
   return (
     <>
-      <div className="max-w-full mx-auto space-y-20 sm:space-y-24 font-sans bg-gradient-to-b from-gray-50 to-gray-100">
-        {/* Hero Section */}
-        <script
-  type="application/ld+json"
-  dangerouslySetInnerHTML={{
-    __html: JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "Organization",
-      name: "Our Mission – Tabla Franchise",
-      alternateName: "Tabla Franchise",
-      url: "https://www.tablafranchise.com/about-us/Mission",
-      logo: "https://www.tablafranchise.com/shared/logo-new.svg",
-      contactPoint: {
-        "@type": "ContactPoint",
-        telephone: "+1 (689) 698-9212",
-        contactType: "customer service",
-        areaServed: "US",
-      },
-      sameAs: [
-        "https://www.facebook.com/Tablacuisine",
-        "https://x.com/tablacuisine",
-        "https://www.instagram.com/tablacuisine/",
-        "https://www.youtube.com/@Tablacuisine",
-      ],
-    }),
-  }}
-/>
-
-<script
-  type="application/ld+json"
-  dangerouslySetInnerHTML={{
-    __html: JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "LocalBusiness",
-      name: "Our Mission – Tabla Franchise",
-      image: "",
-      "@id": "https://www.tablafranchise.com/about-us/Mission/#localbusiness",
-      url: "https://www.tablafranchise.com/about-us/Mission/",
-      telephone: "+1 (689) 698-9212",
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: "5829 Grand National Drive",
-        addressLocality: "Orlando",
-        addressRegion: "FL",
-        postalCode: "32819",
-        addressCountry: "US",
-      },
-      sameAs: [
-        "https://www.facebook.com/Tablacuisine",
-        "https://www.instagram.com/tablacuisine/#",
-        "https://www.youtube.com/@Tablacuisine",
-        "https://x.com/tablacuisine",
-      ],
-    }),
-  }}
-/>
-
-        <section
+<div className="max-w-full mx-auto space-y-20 sm:space-y-24 font-sans bg-gradient-to-b from-gray-50 to-gray-100">
+{/* Hero Section */}
+<MissionSchemaData/>
+<section
           className="relative overflow-hidden py-12 px-4 sm:py-16 sm:px-6 md:py-20 md:px-12 bg-gray-700 shadow-lg text-gray-200 min-h-[100vh] flex items-center"
           style={{
             backgroundImage: "url('/FineDine/Crousel/01.webp')",
@@ -226,14 +94,13 @@ export default function Mission() {
 
 
               <div className="flex justify-center md:justify-start items-center gap-4">
-                <button
-                  onClick={goToForm}
-                  type="button"
-                  className="bg-[#7D0C0C] text-white cursor-pointer px-6 py-3 rounded-full text-lg font-semibold hover:bg-red-600 transition-shadow shadow-md flex items-center gap-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-400"
-                  aria-label="Join Tabla franchise"
-                >
-                  Join Us <span aria-hidden="true">&rarr;</span>
-                </button>
+                <Link
+  href="/contact"
+  aria-label="Join Tabla franchise"
+  className="bg-[#7D0C0C] text-white cursor-pointer px-6 py-3 rounded-full text-lg font-semibold hover:bg-red-600 transition-shadow shadow-md flex items-center gap-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-400"
+>
+  Join Us <span aria-hidden="true">&rarr;</span>
+</Link>
               </div>
 
               <hr className="border-gray-700 my-6" />
@@ -283,10 +150,9 @@ export default function Mission() {
               ))}
             </div>
           </div>
-        </section>
-
-        {/* Focus Section */}
-        <section
+</section>
+ {/* Focus Section */}
+<section
           className="relative px-4 sm:px-8 md:px-20 bg-[#F9FAFB] rounded-3xl shadow-xl overflow-hidden"
           aria-labelledby="focus-section-title"
           role="region"
@@ -381,132 +247,45 @@ export default function Mission() {
               ))}
             </div>
           </div>
-        </section>
-
-        {/* Core Values Carousel Section */}
-
-
-        <section className="relative bg-gradient-to-b from-white via-[#fff8f2] to-white py-24 px-6 sm:px-10 lg:px-20 overflow-hidden">
-  <div className="max-w-7xl mx-auto text-center">
-    <h2 className="text-4xl sm:text-5xl font-extrabold text-[#7D0C0C] mb-6">
-      Our Core Values
-    </h2>
-    <div className="w-24 h-1 mx-auto bg-gradient-to-r from-yellow-400 via-orange-500 to-red-500 rounded-full mb-12" />
-
-    {/* Responsive Card Grid */}
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-      {cards.map(({ id, title, Icon, desc, color, bgColor }) => (
-        <div
-          key={id}
-          className="relative bg-white rounded-2xl shadow-lg p-6 text-left border border-gray-100 hover:shadow-xl transition-all duration-300 group"
-        >
-          <div className={`w-14 h-14 mb-4 flex items-center justify-center rounded-full ${bgColor} ${color} shadow-md`}>
-            <Icon className="w-7 h-7" />
-          </div>
-          <h3
-  className="
-    text-2xl sm:text-2xl
-    font-extrabold
-    text-gray-900
-    mb-2
-    tracking-tight
-    relative
-    transition-all
-    duration-300
-    group-hover:text-[#7D0C0C]
-    group-hover:tracking-wider
-  "
->
-  {title}
-  <span
-    className="block w-10 h-1 bg-gradient-to-r from-yellow-400 to-orange-500 rounded-full mt-2"
-    aria-hidden="true"
-  />
-</h3>
-
-        <p
-  className="
-    text-base sm:text-lg
-    text-gray-700
-    leading-relaxed
-    tracking-wide
-    font-medium
-    transition-colors
-    duration-300
-    group-hover:text-[#7D0C0C]
-  "
->
-  {desc}
-</p>
-
-
-          {/* Decorative line on hover */}
-          <div className="absolute bottom-0 left-6 w-0 h-1 bg-gradient-to-r from-yellow-400 to-red-400 rounded-full transition-all duration-500 group-hover:w-1/2" />
-        </div>
-      ))}
-    </div>
-  </div>
 </section>
-
-
-        {/* CTA Section */}
-        <section
-          className="relative bg-white text-black py-12 px-4 sm:py-16 sm:px-6 md:py-20 md:px-20 rounded-3xl shadow-lg border border-gray-200 max-w-7xl mx-auto"
-          aria-label="Call to action to join the Tabla franchise"
-          role="region"
-        >
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-14 items-center">
-            <div
-              className="space-y-6 relative p-6 sm:p-12 rounded-xl bg-cover bg-left"
-              style={{
-                backgroundImage: "url('/Mission/chose.webp')",
-              }}
-            >
-              <div
-                className="absolute inset-0 bg-white/80 rounded-xl pointer-events-none"
-                aria-hidden="true"
-              />
-
-              <div className="relative z-10 max-w-md mx-auto md:mx-0">
-                <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold leading-tight text-[#7D0C0C]">
-                  Join the <span className="underline">Tabla</span> <span>Franchise</span>
-                </h2>
-                <p className="text-base sm:text-lg text-gray-700 leading-relaxed mt-4">
-                  Be part of a growing brand that&apos;s redefining Indian dining across the
-                  country. Partner with us and bring Tabla to your city.
-                </p>
-                <button
-                  onClick={goToForm}
-                  type="button"
-                  className="mt-6 bg-[#7D0C0C] text-white px-6 py-3 cursor-pointer rounded-full font-semibold hover:bg-[#5c0808] transition shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600"
-                  aria-label="Become a partner in Tabla franchise"
-                >
-                  Become a Partner
-                </button>
-              </div>
-            </div>
-
-            <div
-              className="rounded-xl overflow-hidden border border-gray-200 shadow-md relative"
-              style={{ paddingBottom: "56.25%" }}
-              aria-label="Tabla franchise promotional video"
-            >
-              <iframe
-                src="https://player.vimeo.com/video/951267091?h=a3aa651a1a&autoplay=1&muted=1&loop=1&title=0&byline=0&portrait=0"
-                className="absolute top-0 left-0 w-full h-full"
-                frameBorder="0"
-                allow="autoplay; fullscreen; picture-in-picture"
-                allowFullScreen
-                title="Tabla Franchise Video"
-                aria-describedby="video-description"
-              />
-              <p id="video-description" className="sr-only">
-                Promotional video about joining the Tabla franchise, autoplaying muted in loop.
-              </p>
-            </div>
-          </div>
-        </section>
+{/* Core Values Carousel Section */}
+<Values/>
+{/* CTA Section */}
+<CalltoAction/>
       </div>
     </>
   );
 }
+
+
+export const metadata:Metadata = {
+  title: 'Our Mission – Tabla Franchise',
+  description:
+    'At Tabla Franchise, our mission is to bring authentic Indian cuisine to communities across the USA while empowering entrepreneurs through successful restaurant franchise opportunities.',
+  keywords: ['mission tabla franchise'],
+  alternates: {
+    canonical: 'https://www.tablafranchise.com/about-us/Mission',
+  },
+  openGraph: {
+    title: 'Our Mission – Tabla Franchise',
+    description:
+      'Discover Tabla Franchise\'s mission to bring rich Indian flavors to the nation and empower restaurateurs.',
+    url: 'https://www.tablafranchise.com/about-us/Mission',
+    type: 'website',
+    images: [
+      {
+        url: 'https://www.tablafranchise.com/shared/logo-new.svg',
+        width: 800,
+        height: 600,
+        alt: 'Tabla Franchise Logo',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Our Mission – Tabla Franchise',
+    description:
+      'Bringing authentic Indian food to communities across America with our visionary franchise model.',
+    images: ['https://www.tablafranchise.com/shared/logo-new.svg'],
+  },
+};
