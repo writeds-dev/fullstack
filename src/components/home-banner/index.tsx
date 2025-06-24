@@ -40,7 +40,7 @@ function HeroSection() {
       {/* Background Image with Overlay */}
       <div className="absolute inset-0 -z-10">
         <Image
-          src="/About/bg.webp"
+          src="/FineDine/Crousel/01.webp"
           alt="Restaurant Food Franchise"
           fill
           priority

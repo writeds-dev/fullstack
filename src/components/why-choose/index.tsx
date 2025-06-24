@@ -1,49 +1,80 @@
-import { FaCheck } from "react-icons/fa";
-import Image from "next/image";
+import Image from 'next/image';
 
-export default function WhyChoose() {
+export default function HeritageSection() {
+  const benefits = [
+    {
+      title: 'Strong Marketing & Tech Support',
+      description: 'Access professional branding, digital marketing, SEO, and reservation tech tools.'
+    },
+    {
+      title: 'Proven Success Across the U.S.',
+      description: 'Join a fast-growing Indian restaurant brand already thriving in prime U.S. cities.'
+    },
+    {
+      title: 'Franchise Support You Can Count On',
+      description: 'From training to marketing to menu innovation — we’re with you at every step.'
+    }
+  ];
+
   return (
-    <section id="about" className="relative py-28 bg-gray-900 text-white overflow-hidden">
-      {/* Title Section */}
-      <h2 className="text-center text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-extrabold leading-tight tracking-tight text-white drop-shadow-lg sm:drop-shadow-md bg-clip-text bg-gradient-to-r from-yellow-400 to-yellow-500 transform transition-all duration-300 ease-in-out hover:scale-105 hover:opacity-90">
-        Tabla as Your Food{" "}
-        <span className="text-transparent bg-clip-text bg-gradient-to-r from-yellow-300 via-yellow-400 to-yellow-500 underline decoration-4 underline-offset-8 decoration-yellow-300">
-          Restaurant Franchise Partner
-        </span>
-        ?
-      </h2>
+    <section className="relative py-20 px-6 md:px-12 lg:px-20 bg-gray-100 text-black font-serif overflow-hidden">
+      {/* Decorative Background Image - Bottom Right */}
+      <div className="absolute bottom-0 right-0 w-64 h-64 opacity-40 pointer-events-none">
+        <Image
+          src="/About/bg-tree.webp"
+          alt="Decorative background"
+          fill
+          className="object-contain"
+          sizes="(max-width: 768px) 50vw, 25vw"
+        />
+      </div>
 
-      {/* Main Content Layout */}
-      <div className="max-w-7xl mx-auto px-6 sm:px-10 md:px-14 grid grid-cols-1 md:grid-cols-2 gap-16 items-center z-10 relative">
-        
-        {/* Image Section */}
-        <div className="relative rounded-2xl overflow-hidden shadow-xl hover:scale-105 transition-all duration-500 ease-in-out transform">
-          <Image
-            src="/About/tabla.webp"
-            alt=""
-            width={600}
-            height={800}
-            className="object-cover w-full h-full rounded-2xl"
-            priority
-            draggable={false}
-          />
+      <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-12 items-start">
+        {/* Left Column */}
+        <div className="md:col-span-6 space-y-8">
+          <div>
+            <p className="text-xs tracking-widest text-gray-600 uppercase font-bold mb-3">Why Choose Us</p>
+            <h2 className="text-4xl sm:text-5xl font-extrabold text-[#7D0C0C] tracking-tight leading-tight relative inline-block after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-16 after:h-1 after:bg-yellow-400">
+              Tabla as Your Food Restaurant <br className="hidden sm:block" />
+              <span className="text-yellow-500">Franchise Partner</span>
+            </h2>
+          </div>
+          <div className="relative aspect-[4/3] w-full rounded-lg overflow-hidden shadow-lg">
+            <Image
+              src="/About/tabla.webp"
+              alt="Restaurant interior view"
+              fill
+              className="object-cover"
+              sizes="(max-width: 768px) 100vw, 50vw"
+            />
+          </div>
         </div>
 
-        {/* Content Section */}
-        <div className="space-y-10">
-          <h3 className="text-lg sm:text-xl mt-10 font-semibold text-white/80 drop-shadow-md text-center md:text-left">
-            Franchised businesses consistently outperform non-franchise ones. According to Open for Opportunity research:
-          </h3>
-          
-          {/* CTA Section */}
-          <div className="mx-auto max-w-3xl bg-white/10 border border-white/20 backdrop-blur-lg rounded-3xl p-10 mt-10 text-center shadow-xl hover:shadow-lg hover:shadow-yellow-500/30 transition-all duration-500">
-            <p className="text-white text-base sm:text-lg md:text-xl font-medium leading-relaxed tracking-wide">
-              Partnering with{" "}
-              <span className="text-yellow-400 font-semibold">
-                Tabla Restaurant Franchise
-              </span>{" "}
-              means more than just business — it&apos;s a step into a legacy of modern Indian fine dining excellence. With proven systems, ongoing support, and a beloved menu, you&apos;re investing in more than a brand — you&apos;re joining a family of growth, flavor, and success.
+        {/* Right Column */}
+        <div className="md:col-span-6 flex flex-col gap-8">
+          <div className="bg-[#f9f5f2] p-8 rounded-3xl shadow-xl border border-gray-200 text-gray-800">
+            <p className="text-lg sm:text-xl leading-relaxed">
+              Partnering with <span className="font-semibold text-[#7D0C0C]">Tabla Restaurant Franchise</span> means more than just business — it&apos;s a step into a legacy of modern Indian fine dining excellence. With <span className="font-medium text-[#7D0C0C]">proven systems</span>, ongoing support, and a beloved menu, you&apos;re investing in more than a brand — you&apos;re joining a family of <span className="italic text-[#7D0C0C]">growth, flavor,</span> and <span className="italic text-[#7D0C0C]">success</span>.
             </p>
+          </div>
+
+          <div className="space-y-4">
+            <p className="text-base sm:text-lg leading-relaxed font-medium text-gray-800 bg-[#FFF3F0] border-l-4 border-[#7D0C0C] px-5 py-4 rounded-md shadow-sm">
+              <span className="text-[#7D0C0C] font-semibold">Franchised businesses</span> consistently outperform non-franchise operations. According to <span className="font-bold text-black">Open for Opportunity</span> research, franchise models offer higher success rates, stronger brand loyalty, and greater long-term profitability.
+            </p>
+
+            <ul className="space-y-4">
+              {benefits.map((benefit, index) => (
+                <li key={index} className="bg-white border border-gray-200 rounded-xl p-5 shadow-sm hover:shadow-md transition">
+                  <h3 className="text-xl font-bold text-[#7D0C0C] tracking-tight relative pl-4 before:absolute before:left-0 before:top-1/2 before:-translate-y-1/2 before:w-2 before:h-2 before:bg-yellow-400 before:rounded-full">
+                    {benefit.title}
+                  </h3>
+                  <p className="mt-2 text-lg sm:text-lg md:text-xl lg:text-xl text-gray-700 leading-relaxed border-l-4 font-thin border-yellow-400 pl-4 italic">
+                    {benefit.description}
+                  </p>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </div>

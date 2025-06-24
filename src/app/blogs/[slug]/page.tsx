@@ -60,7 +60,7 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
   const { slug } = await params;
 
   const blogResponse = await axios.get(
-    `https://api.tablacuisine.com/api/website/activity/${slug}?website=TABLAFRANCHISE`
+    `${process.env.NEXT_PUBLIC_API_BASE_URL}/website/activity/${slug}?website=TABLAFRANCHISE`
   );
   const blog: BlogData = blogResponse.data?.data;
   if (!blog) {
@@ -68,7 +68,7 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
   }
 
   const blogDetails = await axios.get(
-    `https://api.tablacuisine.com/api/website/activity?pagination=true&type=BLOG&page=1&limit=6&website=TABLAFRANCHISE`
+    `${process.env.NEXT_PUBLIC_API_BASE_URL}/website/activity?pagination=true&type=BLOG&page=1&limit=6&website=TABLAFRANCHISE`
   );
 
   const blogList: BlogData[] = blogDetails.data.data.filter(
