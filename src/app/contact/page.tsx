@@ -3,7 +3,7 @@ import ContactForm from './Components/ContactFormClient'
 import SchemaHead from './Schema/Schema'
 import { Metadata } from 'next'
 
-export const contact = () => {
+const contact = () => {
   return (
     <div>
         <SchemaHead/>

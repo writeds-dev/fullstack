@@ -1,6 +1,6 @@
 
 import Image from "next/image";
-import { Values } from "./Values/page";
+import Values from "./Values/page";
 import MissionSchemaData from "./Schema/page";
 import CalltoAction from "./CTA/page";
 import Link from "next/link";
