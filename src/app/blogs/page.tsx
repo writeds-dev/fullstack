@@ -1,7 +1,3 @@
-/**
- * Todo:
- * - Optimize the code of this file.
- */
 
 import Image from "next/image";
 import Link from "next/link";
