@@ -1,103 +1,125 @@
-"use client";
+import React from 'react';
+import Image from 'next/image';
+import { FiBookOpen, FiMapPin } from 'react-icons/fi';
+import { FaCheckCircle } from 'react-icons/fa';
 
-import React from "react";
-import Image from "next/image";
+const benefits = [
+  "Brand Recognition",
+  "Marketing Power",
+  "Networking and Community",
+  "Operational Guidance",
+];
 
-export default function AboutSection() {
+const FineDiningSection = () => {
   return (
-    <section
-      id="dining-area"
-      className="bg-gray-100 py-20"
-      aria-labelledby="about-heading"
-    >
-      <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14">
-        {/* Section Header */}
-        <div className="text-center mb-14">
-          <h2
-            id="about-heading"
-            className="text-4xl lg:text-5xl font-extrabold text-red-800 leading-tight tracking-tight mb-3"
-          >
+    <section className="relative bg-white py-20 overflow-hidden">
+      {/* === Decorative Elements === */}
+      <Image
+        src="/FineDine/svg/d-1.png"
+        alt="Decorative Leaf"
+        width={244}
+        height={244}
+        className="absolute top-0 left-0 w-24 sm:w-36 lg:w-44 opacity-30 rotate-[12deg] z-0 pointer-events-none"
+      />
+     <Image
+  src="/FineDine/svg/finedine-glass.png"
+  alt="Floating Herb"
+  width={200}
+  height={200}
+  className="absolute top-12 right-6 w-20 sm:w-28 md:w-36 lg:w-48 opacity-25 z-0 pointer-events-none hidden sm:block"
+/>
+
+<Image
+  src="/FineDine/svg/finedine-chef.png"
+  alt="Decorative Chef"
+  width={200}
+  height={200}
+  className="absolute bottom-10 left-4 w-24 sm:w-32 md:w-40 lg:w-56 opacity-25 rotate-[10deg] z-0 pointer-events-none hidden sm:block"
+/>
+
+
+
+      {/* === Main Content === */}
+      <div className="relative z-10 max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-start px-4 sm:px-8 lg:px-16">
+        
+        {/* === Left Content === */}
+        <div>
+          <h2 className="text-4xl lg:text-5xl font-extrabold text-[#7A1515] leading-tight mb-4">
             Fine Dining <span className="text-black">Franchise</span>
           </h2>
-          <p className="text-lg sm:text-xl md:text-2xl text-gray-800 font-medium">
+          <p className="text-xl sm:text-2xl font-serif text-gray-800 mb-8">
             Leading Indian Restaurant & Catering Brand Since 2008
           </p>
+
+          {/* Support Card */}
+          <div className="bg-gradient-to-br from-white to-gray-50/80 backdrop-blur-lg rounded-3xl shadow-xl border border-gray-200 p-6 sm:p-8 lg:p-10 mb-8">
+            <h3 className="text-2xl sm:text-3xl font-extrabold text-green-800 mb-6">
+              Pre-Opening Support & Training
+            </h3>
+            <ul className="space-y-5">
+              <li className="flex items-start gap-4 bg-white p-4 rounded-xl border border-gray-100 shadow-sm hover:shadow-md transition">
+                <FiBookOpen className="text-green-700 text-2xl mt-1" />
+                <p className="text-gray-800 text-base sm:text-lg">
+                  Join us for <strong>3 weeks</strong> of comprehensive training covering operations,
+                  team setup, and guest service.
+                </p>
+              </li>
+              <li className="flex items-start gap-4 bg-white p-4 rounded-xl border border-gray-100 shadow-sm hover:shadow-md transition">
+                <FiMapPin className="text-green-700 text-2xl mt-1" />
+                <p className="text-gray-800 text-base sm:text-lg">
+                  Receive full onsite support during your <strong>restaurant launch</strong> for a seamless opening.
+                </p>
+              </li>
+            </ul>
+          </div>
+
+          {/* Image Grid */}
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+            {['/FineDine/Full-Dine.webp', '/FineDine/Home-3.webp', '/FineDine/Home-2.webp', '/FineDine/Home-1.webp'].map((src, index) => (
+              <div key={index} className="relative w-full aspect-square rounded-xl overflow-hidden shadow hover:shadow-md transition">
+                <Image src={src} alt={`Dish ${index + 1}`} fill className="object-cover" />
+              </div>
+            ))}
+          </div>
         </div>
 
-        {/* Main Content */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
-          {/* Left - Primary Image */}
-          <div className="relative w-full h-[400px] sm:h-[500px] rounded-xl overflow-hidden shadow-xl">
+        {/* === Right Side: Cards + Main Image === */}
+        <div className="space-y-8 w-full">
+          <div>
+            <h2 className="text-3xl font-bold text-gray-800 mb-6 text-center lg:text-left">
+              Reasons You Should Own a Franchise
+            </h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+  {benefits.map((title, index) => (
+    <div
+      key={index}
+      className="flex items-center gap-4 bg-gradient-to-br from-white to-gray-100 border border-gray-200 rounded-xl p-5 shadow-md hover:shadow-lg transition duration-300"
+    >
+      <div className="text-green-600 text-2xl">
+        <FaCheckCircle />
+      </div>
+      <div className="text-lg font-semibold text-gray-800">
+        {title}
+      </div>
+    </div>
+  ))}
+</div>
+          </div>
+
+          {/* Image Section */}
+          <div className="relative w-full h-[300px] sm:h-[400px] lg:h-[500px] rounded-tl-[200px] lg:rounded-tl-[300px] overflow-hidden shadow-xl">
             <Image
               src="/FineDine/Crousel/0.2.webp"
-              alt="best restaurant franchise usa"
+              alt="Dining Setup"
               fill
               className="object-cover"
               priority
-              sizes="(max-width: 768px) 100vw, 360px"
             />
-          </div>
-
-          {/* Right - Info Block */}
-          <div className="flex flex-col gap-8">
-            {/* Onboarding Block */}
-            <div className="relative bg-green-900 text-white rounded-3xl p-8 shadow-2xl overflow-hidden">
-              <Image
-                src="/FineDine/knife.webp"
-                alt="best restaurant franchise usa"
-                width={192}
-                height={192}
-                className="absolute top-1/2 right-4 transform -translate-y-1/2 opacity-20 pointer-events-none"
-                aria-hidden="true"
-              />
-
-              <h3 className="text-xl sm:text-2xl font-semibold text-center mb-6 relative z-10">
-                Pre-Opening Support & Training
-              </h3>
-
-              <ul className="space-y-5 max-w-md mx-auto z-10 relative">
-                <li className="flex items-start gap-4 bg-white text-gray-900 p-5 rounded-xl shadow-md hover:shadow-lg transition">
-                  <span className="mt-1 w-4 h-4 bg-orange-500 rounded-full" />
-                  <p className="text-lg">
-                    Join us for <strong>3 weeks</strong> of comprehensive training
-                  </p>
-                </li>
-                <li className="flex items-start gap-4 bg-white text-gray-900 p-5 rounded-xl shadow-md hover:shadow-lg transition">
-                  <span className="mt-1 w-4 h-4 bg-orange-500 rounded-full" />
-                  <p className="text-lg">
-                    Get onsite support during your <strong>restaurant launch</strong>
-                  </p>
-                </li>
-              </ul>
-            </div>
-
-            {/* Small Image Grid */}
-            <div className="grid grid-cols-3 gap-4">
-              {[
-                {
-                  src: "/FineDine/Home-1.webp",
-                  alt: "Plated fine dining dish with garnish",
-                },
-                {
-                  src: "/FineDine/Home-2.webp",
-                  alt: "Elegant fine dining entree with sauce",
-                },
-                {
-                  src: "/FineDine/Home-3.webp",
-                  alt: "Close-up of colorful Indian cuisine dish",
-                },
-              ].map(({ src, alt }) => (
-                <div
-                  key={src}
-                  className="relative h-32 sm:h-40 rounded-xl overflow-hidden shadow-md hover:shadow-xl transition"
-                >
-                  <Image src={src} alt={alt} fill className="object-cover" />
-                </div>
-              ))}
-            </div>
           </div>
         </div>
       </div>
     </section>
   );
-}
+};
+
+export default FineDiningSection;

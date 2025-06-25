@@ -17,7 +17,7 @@ export default function HeritageSection() {
   ];
 
   return (
-    <section className="relative py-20 px-6 md:px-12 lg:px-20 bg-gray-100 text-black font-serif overflow-hidden">
+    <section className="relative  px-6 md:px-12 lg:px-20 bg-gray-100 text-black font-serif overflow-hidden">
       {/* Decorative Background Image - Bottom Right */}
       <div className="absolute bottom-0 right-0 w-64 h-64 opacity-40 pointer-events-none">
         <Image
@@ -63,7 +63,7 @@ export default function HeritageSection() {
               <span className="text-[#7D0C0C] font-semibold">Franchised businesses</span> consistently outperform non-franchise operations. According to <span className="font-bold text-black">Open for Opportunity</span> research, franchise models offer higher success rates, stronger brand loyalty, and greater long-term profitability.
             </p>
 
-            <ul className="space-y-4">
+            <ul className="space-y-4 mb-5">
               {benefits.map((benefit, index) => (
                 <li key={index} className="bg-white border border-gray-200 rounded-xl p-5 shadow-sm hover:shadow-md transition">
                   <h3 className="text-xl font-bold text-[#7D0C0C] tracking-tight relative pl-4 before:absolute before:left-0 before:top-1/2 before:-translate-y-1/2 before:w-2 before:h-2 before:bg-yellow-400 before:rounded-full">

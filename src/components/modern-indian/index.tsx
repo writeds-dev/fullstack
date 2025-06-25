@@ -1,4 +1,4 @@
-"use client";
+
 
 import Image from "next/image";
 
@@ -10,87 +10,66 @@ export default function ModernIndian() {
       aria-label="Fast Casual Franchise and Commitment to Excellence"
     >
       {/* Top Section */}
-      <div
-        className="fast-casual relative max-w-6xl mx-auto   px-4 sm:px-6 flex flex-col md:flex-row items-center justify-center gap-10 py-12 overflow-hidden"
-        aria-labelledby="fastcasual-heading"
-      >
-        <div
-          className="max-w-full mx-auto absolute inset-0 bg-center bg-no-repeat bg-cover pointer-events-none z-1 opacity-30"
-          style={{ backgroundImage: "url('/shared/green2.webp')" }}
-          aria-hidden="true"
-        >
-          <div className="absolute inset-0 bg-white/20" aria-hidden="true"></div>
+<div className="max-w-7xl mx-auto px-6 pt-10 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+        {/* Left Image Block */}
+        <div className="relative">
+          <div className="rounded-lg overflow-hidden shadow-lg">
+            <Image
+              src="/FastCasual/fastcasual-1.webp"
+              alt="Chef"
+              width={500}
+              height={600}
+              className="object-cover w-full h-auto"
+            />
+          </div>
+          <div className="absolute -bottom-6 -right-6 w-60  overflow-hidden shadow-xl border-4 border-white">
+            <Image
+              src="/FastCasual/fastcasual-2.webp"
+              alt="Chef plating food"
+              width={300}
+              height={200}
+              className="object-cover"
+            />
+          </div>
         </div>
 
-        <div
-          className="img-order relative flex-shrink-0 w-full max-w-[400px] md:max-w-[400px] rounded-[20px] overflow-hidden shadow-lg bg-[url('/FastCasual/leaf.png')] bg-no-repeat bg-right-bottom bg-[length:150px]"
-          tabIndex={-1}
-          aria-label="Images of Fast Casual Franchise dishes"
-        >
-          <Image
-            src="/FastCasual/fastcasual-1.webp"
-            alt="Best food franchise"
-            width={400}
-            height={400}
-            className="w-full h-auto object-cover aspect-square"
-            priority
-          />
-          <Image
-            src="/FastCasual/fastcasual-2.webp"
-            alt="Food Franchise"
-            width={200}
-            height={200}
-            className="absolute bottom-[-15px] right-[-15px] w-[100px] sm:w-[140px] md:w-[180px] rounded-[20px] object-cover shadow-xl"
-            priority
-          />
-        </div>
-
-        {/* Right Text Content */}
-        <div className="content-order w-full max-w-[600px]" tabIndex={-1}>
-          <h2
-            id="fastcasual-heading"
-            className="text-4xl xl:text-5xl text-center text-red-800 font-extrabold mb-6 leading-tight"
-          >
-            Fast Casual <span className=" text-black">Franchise</span>
+        {/* Right Text Block */}
+        <div>
+          <h2 className="text-3xl sm:text-4xl md:text-4xl lg:text-5xl font-extrabold text-[#7A1515] leading-tight mb-4 tracking-tight">
+            Fast Casual <span className="text-black">Franchise</span>
           </h2>
-          <p className="text-gray-700 text-lg md:text-xl text-center mb-8 leading-relaxed">
-            Leading Indian Restaurant & Catering Franchise Brand Since 2008. As a part of our pre-opening support, we provide onboarding and training to prepare you to open your franchise successfully. 
-          </p>
-          <ul
-  className="space-y-5 max-w-xl mx-auto"
-  aria-label="Fast casual franchise training benefits"
->
+          <p className="text-lg sm:text-xl p-5 text-gray-700 leading-relaxed mb-8 border-l-4 border-red-600 pl-5 italic bg-white/60 backdrop-blur-md rounded-md shadow-sm">
+  <span className="font-semibold text-black">
+    Leading Indian Restaurant & Catering Franchise Brand Since 2008.
+  </span>{' '}
+  As part of our pre-opening support, we provide onboarding and training to ensure
+  you launch your franchise confidently and successfully.
+</p>
+
+
+          <div className="space-y-6">
   {[
-    "Join us for 2 weeks of initial training",
-    "Then, onsite support in your Tabla as you get ready to open your restaurant",
+    'Join us for 2 weeks of initial training',
+    'Then, onsite support in your Tabla as you get ready to open your restaurant.',
   ].map((text, idx) => (
-    <li
+    <div
       key={idx}
-      className="flex items-start gap-4 bg-white p-5 rounded-2xl shadow-md hover:shadow-xl transition duration-300 border border-gray-200"
+      className="flex items-start gap-4 bg-white p-5 border-l-4 border-green-600 rounded-xl shadow hover:shadow-md transition"
     >
       {/* Icon Bubble */}
-      <div className="flex-shrink-0 w-10 h-10 rounded-full bg-green-100 flex items-center justify-center shadow-sm">
-        <svg
-          className="w-5 h-5 text-green-600"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth={3}
-          viewBox="0 0 24 24"
-          aria-hidden="true"
-        >
-          <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-        </svg>
+      <div className="w-10 h-10 min-w-[2.5rem] rounded-full bg-green-100 flex items-center justify-center text-green-600 font-bold text-xl shadow-sm">
+        ✓
       </div>
 
       {/* Text */}
       <p className="text-gray-800 text-base sm:text-lg leading-relaxed font-medium">
         {text}
       </p>
-    </li>
+    </div>
   ))}
-</ul>
+</div>
+</div>
 
-        </div>
       </div>
 
       {/* Commitment Section */}
