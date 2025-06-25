@@ -15,14 +15,14 @@ const FineDiningSection = () => {
     <section className="relative bg-white py-20 overflow-hidden">
       {/* === Decorative Elements === */}
       <Image
-        src="/FineDine/svg/d-1.png"
+        src="/FineDine/Svg/d-1.png"
         alt="Decorative Leaf"
         width={244}
         height={244}
         className="absolute top-0 left-0 w-24 sm:w-36 lg:w-44 opacity-30 rotate-[12deg] z-0 pointer-events-none"
       />
      <Image
-  src="/FineDine/svg/finedine-glass.png"
+  src="/FineDine/Svg/finedine-glass.png"
   alt="Floating Herb"
   width={200}
   height={200}
@@ -30,7 +30,7 @@ const FineDiningSection = () => {
 />
 
 <Image
-  src="/FineDine/svg/finedine-chef.png"
+  src="/FineDine/Svg/finedine-chef.png"
   alt="Decorative Chef"
   width={200}
   height={200}
