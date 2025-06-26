@@ -49,7 +49,7 @@ export default function ModernIndian() {
       {/* Left Images Section */}
       <div className="grid grid-cols-2 gap-4 max-w-lg">
         <Image
-          src="/FastCasual/fc-1.webp"
+          src="/FastCasual/fastcasual-11.webp"
           alt="Image 1"
           width={300}
           height={200}
@@ -63,17 +63,18 @@ export default function ModernIndian() {
           className="rounded-lg"
         />
         <Image
-          src="/FastCasual/fastcasual-2.webp"
+          src="/FastCasual/fastcasual-12.webp"
           alt="Image 3"
           width={300}
           height={200}
           className="rounded-lg"
         />
         {/* Experience Badge */}
-        <div className=" bg-green-400 text-center p-6 rounded-lg flex flex-col justify-center items-center text-white font-bold text-3xl">
-          <span>17</span>
-          <span className="text-sm font-normal">Years Experience</span>
-        </div>
+       <div className="bg-green-500 text-white rounded-xl p-8 shadow-lg flex flex-col items-center justify-center  hover:scale-105 transition-transform duration-300">
+  <span className="text-5xl font-extrabold">17+</span>
+  <span className="text-sm font-medium mt-2 tracking-wide uppercase">Years Experience</span>
+</div>
+
       </div>
 
       {/* Right Text Section */}
@@ -144,7 +145,7 @@ export default function ModernIndian() {
             className="flex justify-center flex-shrink-0"
             aria-label="Fine Dine customer image"
           >
-            <div className="max-w-[600px] min-w-[280px] h-[280px] rounded-[30px] shadow-2xl overflow-hidden">
+            <div className="max-w-[600px] min-w-[280px] h-[280px]  shadow-2xl overflow-hidden">
               <Image
                 src="/Contact/customer.webp"
                 alt="Fine dining customer enjoying a meal"
@@ -206,7 +207,7 @@ export default function ModernIndian() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-10 mb-5 items-center">
           {/* Left Image */}
           <div className="flex justify-center items-center" aria-label="Fine Dine plate image">
-            <div className="max-w-[600px] min-w-[280px] h-[280px] rounded-[30px] shadow-2xl overflow-hidden">
+            <div className="max-w-[600px] min-w-[280px] h-[280px]  shadow-2xl overflow-hidden">
               <Image
                 src="/Contact/plate.webp"
                 alt="Fine dining plate with Indian cuisine"
@@ -253,7 +254,7 @@ export default function ModernIndian() {
 
           {/* Right Image */}
           <div className="flex justify-center flex-shrink-0" aria-label="Fine Dine lemon image">
-            <div className="max-w-[600px] min-w-[280px] h-[280px] rounded-[30px] shadow-2xl overflow-hidden">
+            <div className="max-w-[600px] min-w-[280px] h-[280px]  shadow-2xl overflow-hidden">
               <Image
                 src="/Contact/lemon.webp"
                 alt="Fine dining lemon garnish"

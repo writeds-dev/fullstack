@@ -119,7 +119,7 @@ const TablaFranchise = () => {
             {/* CTA Button */}
             <div className="text-center mt-10">
           <Link
-            href="/contactUs"
+            href="/contact"
             className="inline-flex items-center justify-center gap-2 px-10 py-4 bg-gradient-to-r from-[#7D0C0C] to-[#9e1c1c] hover:from-red-700 hover:to-red-800 text-white font-semibold rounded-full text-lg shadow-xl hover:shadow-2xl transition-all duration-300 ease-in-out transform hover:-translate-y-1 focus:outline-none focus:ring-4 focus:ring-red-400/50"
             aria-label="Inquire about Tabla Franchise"
           >

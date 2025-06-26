@@ -65,7 +65,7 @@ export default function FineDiningPage() {
 
               <div className="flex justify-center md:justify-start">
                 <Link
-                  href="/contactUs"
+                  href="/contact"
                   className="inline-flex items-center gap-2 px-6 py-3 sm:px-8 sm:py-4 bg-[#7D0C0C] hover:bg-[#600808] text-white text-sm sm:text-base font-semibold rounded-full shadow-lg transition-transform duration-300 hover:scale-105"
                   aria-label="Contact Us"
                 >

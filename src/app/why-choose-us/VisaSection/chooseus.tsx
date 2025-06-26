@@ -45,7 +45,7 @@ export default function E2VisaSection() {
           </p>
 
           <Link
-            href="/contactUs"
+            href="/contact"
             className="inline-flex items-center justify-center gap-3 bg-[#7D0C0C] hover:bg-[#5a0909] text-white px-14 py-4 rounded-full text-lg font-semibold shadow-xl transition-transform duration-300 ease-in-out hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow-400"
             aria-label="Contact Tabla team"
           >

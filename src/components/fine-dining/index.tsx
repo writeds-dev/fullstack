@@ -84,7 +84,7 @@ const FineDiningSection = () => {
         </div>
 
         {/* === Right Side: Cards + Main Image === */}
-        <div className="space-y-8 w-full">
+        <div className="space-y-8 w-full mt-5">
           <div>
             <h2 className="text-3xl font-bold text-gray-800 mb-6 text-center lg:text-left">
               Reasons You Should Own a Franchise

@@ -33,7 +33,7 @@ const CallToAction = () => {
         </p>
 
         <Link
-          href="/contactUs"
+          href="/contact"
           className="inline-flex items-center gap-3 bg-[#7D0C0C] text-white hover:bg-red-800 font-bold text-base md:text-lg py-4 px-10 rounded-full shadow-2xl transition-transform duration-300 hover:scale-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-yellow-400 focus-visible:ring-offset-2"
           aria-label="Navigate to contact page to become a Tabla franchise partner"
         >

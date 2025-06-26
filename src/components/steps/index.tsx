@@ -1,96 +1,137 @@
-"use client";
+
 
 import "./index.scss";
 import Image from "next/image";
+import {
+  MessageCircle,
+  Inbox,
+  MapPin,
+  BadgeCheck,
+  UserPlus,
+} from "lucide-react";
 
 export default function Steps() {
   return (
-    <section className="bg-green-900 relative overflow-hidden pt-16 pb-12 text-white">
-      {/* Background Image */}
+    <section className="relative py-10 sm:py-20 md:py-24 bg-white px-4 sm:px-8 md:px-20 overflow-hidden">
+      {/* Decorative Background Blobs */}
       <Image
-        src="/shared/steps-bg.webp"
-        width={1920}
-        height={400}
-        alt="Background"
-        className="absolute inset-0 w-full h-full object-cover opacity-10 pointer-events-none"
+        src="/SVG/6.png"
+        alt="Dots Left"
+        className="
+          absolute 
+          w-24 sm:w-32 md:w-40 
+          bottom-2 sm:bottom-4 md:bottom-8 
+          left-2 sm:left-6 md:left-10 
+          opacity-40 
+          animate-spin-slow 
+          z-0"
+        width={280}
+        height={80}
+      />
+      <Image
+        src="/SVG/2.png"
+        alt="Dots Right"
+        className="
+          absolute 
+          w-24 sm:w-32 md:w-40 
+          h-28 sm:h-32 md:h-40 
+          bottom-2 sm:bottom-4 md:bottom-8 
+          right-2 sm:right-6 md:right-10 
+          opacity-40 
+          animate-spin-slow 
+          z-0"
+        width={480}
+        height={520}
       />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 items-start">
-          {/* Left: Steps */}
-          <div className="md:col-span-7 space-y-8">
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white leading-tight tracking-tight">
-              Steps to <span className="text-orange-500">Own a Tabla</span>
+      <div className="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+        {/* Left Side Image */}
+        <div className="relative w-full max-w-md sm:max-w-lg h-80 sm:h-96 mx-auto">
+          <div className="w-full h-full overflow-hidden rounded-bl-[60px] shadow-xl border border-gray-200">
+            <Image
+              src="/FineDine/Crousel/01.webp"
+              alt="Property"
+              width={800}
+              height={800}
+              className="object-cover w-full h-full"
+            />
+          </div>
+        </div>
+
+        {/* Right Side Content */}
+        <div>
+          {/* Heading + Sub Image */}
+          <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4 sm:gap-6">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 leading-tight tracking-tight">
+              Steps{" "}
+              <span className="relative inline-block">
+                <span className="relative  z-10">to</span>
+              </span>{" "}
+              Own a <span className="text-red-700">Tabla Franchise</span>
             </h2>
-
-            <div className="grid gap-6 sm:grid-cols-2">
-              {[
-                {
-                  step: "1",
-                  title: "Chat",
-                  desc: "Chat with us to start your franchise journey.",
-                },
-                {
-                  step: "2",
-                  title: "Receive",
-                  desc: "Complete a confidential questionnaire to receive our Franchise Disclosure Document (FDD).",
-                },
-                {
-                  step: "3",
-                  title: "Visit Us",
-                  desc: "Meet the Tabla team and explore ownership options at our restaurant.",
-                },
-                {
-                  step: "4",
-                  title: "Approval",
-                  desc: "Final review with leadership. Qualified candidates will be approved to join Tabla.",
-                },
-                {
-                  step: "5",
-                  title: "Onboarding",
-                  desc: "Begin onboarding and set up your Tabla franchise location.",
-                },
-              ].map(({ step, title, desc }) => (
-                <div
-                  key={step}
-                  className="group bg-white/5 border border-white/10 backdrop-blur-md p-5 rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
-                >
-                  {/* Icon Circle */}
-                  <div className="w-11 h-11 bg-white text-orange-600 font-bold text-lg rounded-full flex items-center justify-center shadow-xl ring-2 ring-orange-300 mb-4">
-                    {step}
-                  </div>
-
-                  {/* Text */}
-                  <h3 className="text-xl  md:text-xl lg:text-2xl font-semibold text-white mb-2 group-hover:text-orange-400 transition">
-                    {title}
-                  </h3>
-                  <p className="text-white/80 text-sm md:text-base leading-relaxed">
-                    {desc}
-                  </p>
-                </div>
-              ))}
-            </div>
-
-            <div className="mt-8">
-              <a
-                href="#home-form"
-                className="inline-block bg-orange-600 hover:bg-orange-700 text-white px-6 py-3 rounded-lg text-base sm:text-lg font-semibold shadow-md transition duration-300"
-              >
-                Get Started
-              </a>
-            </div>
+            <Image
+              src="/FineDine/finedine.webp"
+              alt="Family"
+              width={160}
+              height={100}
+              className="hidden md:block rounded-md shadow-md mt-2"
+            />
           </div>
 
-          {/* Right: Image */}
-          <div className="md:col-span-5 flex justify-center">
-            <div className="relative w-full max-w-sm aspect-[3/4] rounded-xl overflow-hidden">
-              <Image
-                src="/shared/chef2.webp"
-                alt="Top franchise in usa"
-                fill
-                className="object-cover"
-              />
-            </div>
+          {/* Steps List */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6 mb-10">
+            {[
+              {
+                title: "Chat",
+                desc: "Chat with our franchise team to get started.",
+                icon: <MessageCircle className="w-6 h-6 text-white" />,
+              },
+              {
+                title: "Receive",
+                desc: "Get detailed documentation and the Franchise Kit.",
+                icon: <Inbox className="w-6 h-6 text-white" />,
+              },
+              {
+                title: "Visit Us",
+                desc: "Explore our concept and meet the Tabla team.",
+                icon: <MapPin className="w-6 h-6 text-white" />,
+              },
+              {
+                title: "Approval",
+                desc: "Get reviewed and approved by leadership.",
+                icon: <BadgeCheck className="w-6 h-6 text-white" />,
+              },
+              {
+                title: "Onboarding",
+                desc: "Begin onboarding and launch planning.",
+                icon: <UserPlus className="w-6 h-6 text-white" />,
+              },
+            ].map((item, index) => (
+              <div
+                key={index}
+                className="flex items-start gap-4 bg-white rounded-xl p-4 sm:p-5 shadow-md hover:shadow-lg transition duration-300 border border-gray-100"
+              >
+                <div className="bg-red-700 p-3 rounded-full shadow-sm flex items-center justify-center">
+                  {item.icon}
+                </div>
+                <div>
+                  <h4 className="text-lg font-semibold text-gray-800 mb-1">
+                    {item.title}
+                  </h4>
+                  <p className="text-sm text-gray-600">{item.desc}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* CTA Button */}
+          <div className="text-center sm:text-left">
+            <a
+              href="#home-form"
+              className="inline-block bg-red-900 hover:bg-red-800 text-white font-semibold px-6 py-3 rounded-lg transition duration-300 shadow-md"
+            >
+              Get Started
+            </a>
           </div>
         </div>
       </div>

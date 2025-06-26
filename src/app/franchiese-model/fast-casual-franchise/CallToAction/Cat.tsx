@@ -22,7 +22,7 @@ const CallToAction = () => {
             <p className="text-base sm:text-lg text-gray-200 max-w-xl">
               Bring the joy of Fast Casual to your area and create a legacy of unforgettable experiences.
             </p>
-            <Link href="/contactUs" legacyBehavior>
+            <Link href="/contact" legacyBehavior>
               <a
                 className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-white text-black font-semibold rounded-full shadow-md transition-transform duration-300 hover:scale-105"
                 role="button"
@@ -62,7 +62,7 @@ const CallToAction = () => {
               </div>
               <div className="p-6 text-center">
                 <h3 className="text-2xl font-semibold text-gray-800 mb-2">Tabla Franchise</h3>
-                <Link href="/contactUs" legacyBehavior>
+                <Link href="/contact" legacyBehavior>
                   <a
                     className="inline-flex items-center justify-center gap-2 px-6 py-2.5 bg-[#7D0C0C] hover:bg-[#5c0a0a] text-white font-medium rounded-full transition-transform duration-300 hover:scale-105"
                     role="button"

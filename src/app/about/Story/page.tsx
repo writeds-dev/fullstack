@@ -52,8 +52,8 @@ const toggleSound = () => {
         
         
           {/* Video Content */}
-        <div className="flex-1 w-full h-[350px] sm:h-[450px] md:h-[500px] lg:h-[600px] relative rounded-3xl shadow-2xl overflow-hidden transform transition-transform duration-300 ease-in-out hover:scale-105">
-          <div className="relative w-full h-full">
+        <div className="flex-1 w-full p-2 h-[350px] sm:h-[450px] md:h-[500px] lg:h-[600px] relative  shadow-2xl overflow-hidden transform transition-transform duration-300 ease-in-out hover:scale-105">
+          <div className="relative w-full  h-full">
             <video
               ref={videoRef}
               className="w-full h-full object-cover rounded-3xl md:rounded-none sm:rounded-3xl"

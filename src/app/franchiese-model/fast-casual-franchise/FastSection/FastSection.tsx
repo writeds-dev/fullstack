@@ -56,7 +56,7 @@ const FastCasualFeatureSection = () => {
               Enjoy handcrafted meals delivered fast — with all the richness of culture and comfort you crave.
             </p>
            <Link
-  href="/contactUs" 
+  href="/contact" 
   className="mt-4 inline-flex cursor-pointer items-center justify-center gap-2 px-8 py-3 bg-[#7D0C0C] text-white text-sm sm:text-base font-semibold rounded-full shadow-md hover:bg-[#950F0F] hover:scale-105 transition-all duration-300"
   aria-label="Explore More"
 >

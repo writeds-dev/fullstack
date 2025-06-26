@@ -1,12 +1,14 @@
-import Head from 'next/head';
-import Accordion from "@mui/material/Accordion";
-import AccordionSummary from "@mui/material/AccordionSummary";
-import AccordionDetails from "@mui/material/AccordionDetails";
-import Typography from "@mui/material/Typography";
-import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
+"use client";
 
-export default function Faq() {
-  const faqs = [
+import React, { useState } from "react";
+import Head from "next/head";
+
+interface FAQ {
+  question: string;
+  answer: string;
+}
+
+ const faqs:FAQ[] = [
     {
       question: "Is this franchise suitable for a fine dining setup in a metropolitan area?",
       answer:
@@ -74,6 +76,12 @@ export default function Faq() {
     },
   ];
 
+const FAQHandbook: React.FC = () => {
+  const [openFAQ, setOpenFAQ] = useState<number | null>(null);
+
+  const toggleFAQ = (index: number) => {
+    setOpenFAQ(openFAQ === index ? null : index);
+  };
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -88,52 +96,57 @@ export default function Faq() {
   };
 
   return (
-    <>
-      <Head>
+     <>
+     <Head>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
         />
       </Head>
 
-     <section id="faq" className="bg-gray-50 py-20 px-4 sm:px-6 lg:px-8" aria-labelledby="faq-heading">
-  <div className="max-w-6xl mx-auto">
-   <h2 id="faq-heading" className="text-4xl sm:text-5xl font-bold text-center text-gray-800 mb-6">
-  Got <span className="text-[#7A1515]">Questions?</span> We&rsquo;ve Got Answers.
-</h2>
-<p className="text-center text-gray-600 text-lg mb-12 max-w-2xl mx-auto">
-  Here&rsquo;s everything you need to know before you get started with Tabla Franchise.
-</p>
+    <div className="bg-gray-100 p-8">
+      <div className="max-w-7xl mx-auto">
+        <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-black mb-6">
+          Got{" "}
+          <span className=" text-red-800 hover:text-[#4A2C2A] transition-all duration-300 ease-in-out">
+            Questions? <span className="text-gray-800">We've Got Answers</span>
+          </span>{" "}
+        </h1>
 
+        <p className="text-lg sm:text-xl text-[#4A2C2A] mb-8 font-medium leading-relaxed tracking-wide max-w-3xl mx-auto transition-all duration-300 ease-in-out hover:text-[#9B6E57]">
+         Here’s everything you need to know before you get started with Tabla Franchise.
+        </p>
 
-    <div className="space-y-6">
-      {faqs.map((faq, idx) => (
-        <Accordion
-          key={idx}
-          defaultExpanded={false}
-          className="bg-white border border-gray-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-300"
-          TransitionProps={{ unmountOnExit: true }}
-        >
-          <AccordionSummary
-            expandIcon={<ExpandMoreIcon className="text-[#7A1515]" />}
-            aria-controls={`panel${idx + 1}-content`}
-            id={`panel${idx + 1}-header`}
-          >
-            <Typography component="h3" className="text-lg font-semibold text-gray-900">
-              {faq.question}
-            </Typography>
-          </AccordionSummary>
-          <AccordionDetails>
-            <Typography className="text-gray-700 text-base leading-relaxed">
-              {faq.answer}
-            </Typography>
-          </AccordionDetails>
-        </Accordion>
-      ))}
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+          {faqs.map((faq, index) => (
+            <div
+              key={index}
+              className="bg-white p-6 rounded-lg shadow-lg hover:shadow-xl transition-shadow duration-300 ease-in-out"
+            >
+              <div className="flex justify-between items-center">
+                <h3 className="font-semibold text-lg text-[#4A2C2A]">{faq.question}</h3>
+                <button
+                  className="text-[#9B6E57] text-xl cursor-pointer"
+                  onClick={() => toggleFAQ(index)}
+                >
+                  {openFAQ === index ? "−" : "+"}
+                </button>
+              </div>
+
+              <div
+                className={`mt-4 text-sm text-[#4A2C2A] transition-all duration-300 ease-in-out ${
+                  openFAQ === index ? "max-h-screen opacity-100" : "max-h-0 opacity-0"
+                } overflow-hidden`}
+              >
+                {faq.answer}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
     </div>
-  </div>
-</section>
-
-    </>
+     </>
   );
-}
+};
+
+export default FAQHandbook;

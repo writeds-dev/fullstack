@@ -58,7 +58,7 @@ const Feature = () => {
     if (formSection) {
       formSection.scrollIntoView({ behavior: 'smooth' });
     } else {
-      router.push('/contactUs');
+      router.push('/contact');
     }
   };
 
