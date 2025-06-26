@@ -11,7 +11,7 @@ export default function SummitIntro() {
         <div className="grid grid-cols-2 gap-4">
           <div className="row-span-2 h-full">
             <Image
-              src="/Svg/r-3.jpg"
+              src="/SVG/r-3.jpg"
               alt="Speaker"
               width={400}
               height={500}
