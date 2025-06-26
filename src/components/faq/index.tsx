@@ -96,55 +96,44 @@ export default function Faq() {
         />
       </Head>
 
-      <section id="faq" className="bg-white py-12" aria-labelledby="faq-heading">
-        <div className="max-w-7xl mx-auto px-6 md:px-12">
-          <h2 id="faq-heading" className="text-4xl font-extrabold text-center text-gray-900 mb-4">
-            <span className="text-red-800">Frequently Asked</span> Questions
-          </h2>
-          <div className="w-24 h-1 bg-red-800 mx-auto mb-16 rounded-full shadow-md" />
+     <section id="faq" className="bg-gray-50 py-20 px-4 sm:px-6 lg:px-8" aria-labelledby="faq-heading">
+  <div className="max-w-6xl mx-auto">
+   <h2 id="faq-heading" className="text-4xl sm:text-5xl font-bold text-center text-gray-800 mb-6">
+  Got <span className="text-[#7A1515]">Questions?</span> We&rsquo;ve Got Answers.
+</h2>
+<p className="text-center text-gray-600 text-lg mb-12 max-w-2xl mx-auto">
+  Here&rsquo;s everything you need to know before you get started with Tabla Franchise.
+</p>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
-            {/* Video */}
-            <div className="aspect-[16/9] w-full rounded-xl overflow-hidden shadow-xl border border-gray-200">
-              <iframe
-                title="Tabla Franchise Overview"
-                src="https://player.vimeo.com/video/951267091?h=a3aa651a1a"
-                className="w-full h-full"
-                frameBorder="0"
-                allow="autoplay; fullscreen; picture-in-picture"
-                allowFullScreen
-              />
-            </div>
 
-            {/* Accordion list */}
-            <div className="space-y-3">
-              {faqs.map((faq, idx) => (
-                <Accordion
-                  key={idx}
-                  defaultExpanded={idx === 0}
-                  className="rounded-xl border border-gray-200 shadow-sm hover:shadow-md transition-shadow duration-300"
-                  TransitionProps={{ unmountOnExit: true }}
-                >
-                  <AccordionSummary
-                    expandIcon={<ExpandMoreIcon className="text-red-600" />}
-                    aria-controls={`panel${idx + 1}-content`}
-                    id={`panel${idx + 1}-header`}
-                  >
-                    <Typography component="span" className="font-semibold text-gray-900 text-lg">
-                      {faq.question}
-                    </Typography>
-                  </AccordionSummary>
-                  <AccordionDetails>
-                    <Typography component="div" className="text-gray-700 text-base leading-relaxed">
-                      {faq.answer}
-                    </Typography>
-                  </AccordionDetails>
-                </Accordion>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
+    <div className="space-y-6">
+      {faqs.map((faq, idx) => (
+        <Accordion
+          key={idx}
+          defaultExpanded={false}
+          className="bg-white border border-gray-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-300"
+          TransitionProps={{ unmountOnExit: true }}
+        >
+          <AccordionSummary
+            expandIcon={<ExpandMoreIcon className="text-[#7A1515]" />}
+            aria-controls={`panel${idx + 1}-content`}
+            id={`panel${idx + 1}-header`}
+          >
+            <Typography component="h3" className="text-lg font-semibold text-gray-900">
+              {faq.question}
+            </Typography>
+          </AccordionSummary>
+          <AccordionDetails>
+            <Typography className="text-gray-700 text-base leading-relaxed">
+              {faq.answer}
+            </Typography>
+          </AccordionDetails>
+        </Accordion>
+      ))}
+    </div>
+  </div>
+</section>
+
     </>
   );
 }

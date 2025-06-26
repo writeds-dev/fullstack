@@ -73,7 +73,7 @@ export default function Steps() {
 
             <div className="mt-8">
               <a
-                href="#apply-now"
+                href="#home-form"
                 className="inline-block bg-orange-600 hover:bg-orange-700 text-white px-6 py-3 rounded-lg text-base sm:text-lg font-semibold shadow-md transition duration-300"
               >
                 Get Started

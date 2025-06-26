@@ -60,7 +60,7 @@ export default function FranchiseDetails() {
               </p>
 
               <Link
-                href="/contactUs"
+                href="/contact"
                 className="relative inline-flex items-center justify-center px-12 py-4 mt-10 text-lg font-semibold text-[#892430] bg-white rounded-full shadow-lg group transition duration-300 hover:text-white hover:bg-gradient-to-r hover:from-[#b54e3c] hover:to-[#892430]"
                 aria-label="Contact us to learn more"
               >

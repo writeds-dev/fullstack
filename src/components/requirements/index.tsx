@@ -1,96 +1,62 @@
-import Image from "next/image";
+import React from 'react';
+import Image from 'next/image';
 
-const steps = [
-  {
-    iconSrc: "/req/2.svg",
-    title: "Startup Investment",
-    description:
-      "$185K to $400K for Fast Casual\n$324K to $629K for Fine Dining",
-  },
-  {
-    iconSrc: "/req/3.svg",
-    title: "Initial Franchise Fees",
-    description: "$36K for Fast Casual\n$45K for Fine Dining",
-  },
-  {
-    iconSrc: "/req/4.svg",
-    title: "Brand Development Fund",
-    description: "Contributing 2% of Gross Sales",
-  },
-  {
-    iconSrc: "/req/1.svg",
-    title: "Ongoing Royalty",
-    description:
-      "Payment of 6% of the Gross Sales for continued support and training",
-  },
+const stats = [
+  { value: 'Startup Investment', description: '$185K to $400K for Fast Casual $324K to $629K for Fine Dining' },
+  { value: 'Initial Franchise Fee', description: '$36K for Fast Casual $45K for Fine Dining' },
+  { value: 'Brand Development Fund', description: 'Contributing 2% of Gross Sales' },
+  { value: 'Ongoing Royalty', description: 'Payment of 6% of the Gross Sales for continued support and training' },
 ];
 
-export default function FinancialSteps() {
+const AchievementsSection: React.FC = () => {
   return (
-    <section id="requirements" className="bg-gray-900 py-16 overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 flex flex-col lg:flex-row gap-12">
-        {/* Left: Financial Steps */}
-        <div className="w-full lg:w-1/2">
-          <h2 className="text-4xl sm:text-5xl font-extrabold text-red-800 mb-10">
-            Financial <span className="text-white">Requirements</span>
-          </h2>
+    <section className="relative bg-[#033230] text-white py-20 px-4 sm:px-8 lg:px-16 overflow-hidden">
+      {/* Background Icon (Right Corner) */}
+      <div className="absolute right-10 bottom-10 opacity-50 hidden lg:block">
+        <Image
+          src="/SVG/invest-1.png"
+          alt="Insurance Icon"
+          width={150}
+          height={150}
+        />
+      </div>
 
-          <div className="space-y-6">
-            {steps.map(({ iconSrc, title, description }, i) => (
+      <div className="max-w-7xl mx-auto flex flex-col lg:flex-row gap-12">
+        {/* Left Title */}
+        <div className="lg:w-1/3">
+          <h2 className="text-4xl sm:text-5xl font-extrabold uppercase tracking-tight leading-tight">
+            Financial<br />
+            Requirements
+          </h2>
+        </div>
+
+        {/* Center Stats + Image */}
+        <div className="lg:w-2/3 flex flex-col xl:flex-row gap-8 items-start">
+          {/* Stats */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 flex-1">
+            {stats.map((stat, index) => (
               <div
-                key={i}
-                className="flex items-start gap-5 p-5 bg-white/5 border border-white/10 rounded-2xl backdrop-blur-sm shadow-md hover:shadow-lg hover:scale-[1.02] transition duration-300"
+                key={index}
+                className="bg-[#042f2b] p-6 rounded-md shadow-lg border border-[#0c4943]"
               >
-                <div className="w-14 h-14 flex items-center justify-center bg-white rounded-full shadow-lg">
-                  <Image
-                    src={iconSrc}
-                    alt={title}
-                    width={32}
-                    height={32}
-                    className="object-contain"
-                  />
-                </div>
-                <div>
-                  <h3 className="text-xl font-semibold text-white">{title}</h3>
-                  <p className="whitespace-pre-line text-gray-300 mt-1 leading-relaxed text-base sm:text-lg">
-                    {description}
-                  </p>
-                </div>
+                <h3 className="text-xl font-semibold">{stat.value}</h3>
+                <p className="text-sm text-gray-300 mt-1">{stat.description}</p>
               </div>
             ))}
           </div>
-        </div>
 
-        {/* Right: Franchise CTA Card */}
-        <div className="w-full lg:w-1/2 flex justify-center items-center">
-          <div className="w-full max-w-md bg-gradient-to-tr from-green-800 to-green-700 rounded-3xl shadow-2xl overflow-hidden transform transition-transform hover:scale-105">
-            <div className="rounded-t-3xl overflow-hidden">
-              <Image
-                src="/shared/tree.jpg"
-                alt="Restaurant Franchise Investment"
-                width={600}
-                height={300}
-                className="w-full h-56 object-cover"
-                priority
-              />
-            </div>
-            <div className="p-8 text-center space-y-4">
-              <h3 className="text-3xl font-bold text-white">Franchise Options</h3>
-              <div className="flex justify-center items-center gap-4 text-lg font-medium text-green-200">
-                <span>Fast Casual</span>
-                <span className="text-white">|</span>
-                <span>Fine Dining</span>
-              </div>
-              <a
-                href="#apply-now"
-                className="inline-block mt-4 bg-orange-500 hover:bg-orange-600 text-white px-8 py-3 rounded-full text-lg font-semibold shadow-lg transition hover:scale-110 focus:outline-none focus:ring-4 focus:ring-orange-300"
-              >
-                Get Started Today
-              </a>
-            </div>
+          {/* Image on Right */}
+          <div className="w-full xl:w-[280px] flex justify-center">
+            <Image
+              src="/About/invest.webp"
+              alt="Investment Overview"
+              className="rounded-lg shadow-xl max-w-full h-auto"
+            />
           </div>
         </div>
       </div>
     </section>
   );
-}
+};
+
+export default AchievementsSection;

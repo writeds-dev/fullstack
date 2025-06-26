@@ -13,6 +13,7 @@ import Founders from "@/components/founders";
 import Faq from "@/components/faq";
 import AccessibilityScript from "@/components/accessibie";
 import SocialLinks from "@/components/fixedLinks/page";
+import VideoSection from "@/components/Video/page";
 export default async function Home() {
   return (
     <>
@@ -27,6 +28,7 @@ export default async function Home() {
       <Join />
       <Requirements />
       <Founders />
+      <VideoSection/>
       <Faq />
 <SocialLinks/>
  <AccessibilityScript />

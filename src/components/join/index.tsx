@@ -77,7 +77,7 @@ export default function Join() {
 
           <div className="mt-8">
             <a
-              href="#apply-now"
+              href="#home-form"
               className="inline-block bg-green-900 text-white px-8 py-3 rounded-lg text-lg font-semibold shadow-md hover:bg-green-900 transition"
             >
               Get Started Today

@@ -47,7 +47,7 @@ export default function Invest() {
 
           <div className="text-center md:text-left">
             <a
-              href="#apply-now"
+              href="#home-form"
               className="inline-block bg-orange-600 hover:bg-orange-700 text-white px-6 sm:px-8 py-3 rounded-full text-base sm:text-lg font-semibold shadow-md hover:shadow-orange-400/30 transition focus:outline-none focus:ring-4 focus:ring-orange-300"
               aria-label="Get started today with Tabla investment opportunity"
             >

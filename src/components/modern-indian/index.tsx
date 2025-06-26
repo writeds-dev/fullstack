@@ -10,69 +10,80 @@ export default function ModernIndian() {
       aria-label="Fast Casual Franchise and Commitment to Excellence"
     >
       {/* Top Section */}
-<div className="max-w-7xl mx-auto px-6 pt-10 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-        {/* Left Image Block */}
-        <div className="relative">
-          <div className="rounded-lg overflow-hidden shadow-lg">
-            <Image
-              src="/FastCasual/fastcasual-1.webp"
-              alt="Chef"
-              width={500}
-              height={600}
-              className="object-cover w-full h-auto"
-            />
-          </div>
-          <div className="absolute -bottom-6 -right-6 w-60  overflow-hidden shadow-xl border-4 border-white">
-            <Image
-              src="/FastCasual/fastcasual-2.webp"
-              alt="Chef plating food"
-              width={300}
-              height={200}
-              className="object-cover"
-            />
-          </div>
-        </div>
-
-        {/* Right Text Block */}
-        <div>
-          <h2 className="text-3xl sm:text-4xl md:text-4xl lg:text-5xl font-extrabold text-[#7A1515] leading-tight mb-4 tracking-tight">
+ <div className="text-white px-6 py-12 lg:px-24 flex flex-col lg:flex-row items-center justify-between gap-12">
+   <div className="max-w-4xl w-full mx-auto px-4 lg:px-0 text-white">
+  {/* Section Heading */}
+    <h1 className="text-4xl lg:text-5xl font-extrabold text-[#7A1515] leading-tight mb-4">
             Fast Casual <span className="text-black">Franchise</span>
-          </h2>
-          <p className="text-lg sm:text-xl p-5 text-gray-700 leading-relaxed mb-8 border-l-4 border-red-600 pl-5 italic bg-white/60 backdrop-blur-md rounded-md shadow-sm">
-  <span className="font-semibold text-black">
-    Leading Indian Restaurant & Catering Franchise Brand Since 2008.
-  </span>{' '}
-  As part of our pre-opening support, we provide onboarding and training to ensure
-  you launch your franchise confidently and successfully.
-</p>
+          </h1>
 
+  {/* Main Title */}
+  <h2 className="text-3xl lg:text-4xl font-extrabold leading-tight  text-black mb-6">
+    LEADING INDIAN RESTAURANT & <br />
+    CATERING FRANCHISE BRAND SINCE 2008
+  </h2>
 
-          <div className="space-y-6">
-  {[
-    'Join us for 2 weeks of initial training',
-    'Then, onsite support in your Tabla as you get ready to open your restaurant.',
-  ].map((text, idx) => (
-    <div
-      key={idx}
-      className="flex items-start gap-4 bg-white p-5 border-l-4 border-green-600 rounded-xl shadow hover:shadow-md transition"
-    >
-      {/* Icon Bubble */}
-      <div className="w-10 h-10 min-w-[2.5rem] rounded-full bg-green-100 flex items-center justify-center text-green-600 font-bold text-xl shadow-sm">
-        ✓
+  {/* Subtitle */}
+  <p className="text-lg text-gray-800 leading-relaxed mb-10">
+  As part of our pre-opening support , we provide onboarding and training to ensure you launch your franchise confidently and successfully.
+  </p>
+
+  {/*Vision */}
+ <div className="bg-[#111827] p-6 rounded-xl shadow-md border border-gray-700 max-w-3xl ">
+  <h3 className="text-xl font-semibold text-white mb-4">
+    What You’ll Get
+  </h3>
+  <ul className="space-y-4 text-gray-400">
+    <li className="flex items-start">
+      <span className="text-green-400 mr-3 mt-1">✓</span>
+      <span>Join us for <strong>2 weeks of initial training</strong> to set you up for success.</span>
+    </li>
+    <li className="flex items-start">
+      <span className="text-green-400 mr-3 mt-1">✓</span>
+      <span>Get <strong>on-site support</strong> at your Tabla location as you prepare to open.</span>
+    </li>
+  </ul>
+</div>
+
+</div>
+      {/* Left Images Section */}
+      <div className="grid grid-cols-2 gap-4 max-w-lg">
+        <Image
+          src="/FastCasual/fc-1.webp"
+          alt="Image 1"
+          width={300}
+          height={200}
+          className="rounded-lg"
+        />
+        <Image
+          src="/FastCasual/fastcasual-1.webp"
+          alt="Image 2"
+          width={300}
+          height={200}
+          className="rounded-lg"
+        />
+        <Image
+          src="/FastCasual/fastcasual-2.webp"
+          alt="Image 3"
+          width={300}
+          height={200}
+          className="rounded-lg"
+        />
+        {/* Experience Badge */}
+        <div className=" bg-green-400 text-center p-6 rounded-lg flex flex-col justify-center items-center text-white font-bold text-3xl">
+          <span>17</span>
+          <span className="text-sm font-normal">Years Experience</span>
+        </div>
       </div>
 
-      {/* Text */}
-      <p className="text-gray-800 text-base sm:text-lg leading-relaxed font-medium">
-        {text}
-      </p>
+      {/* Right Text Section */}
+      
+    
+
     </div>
-  ))}
-</div>
-</div>
-
-      </div>
 
       {/* Commitment Section */}
+      
       <div
         className="commitment-area relative max-w-6xl mx-auto px-4 sm:px-6 py-12"
         aria-labelledby="commitment-heading"

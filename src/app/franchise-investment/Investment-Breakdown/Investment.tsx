@@ -49,7 +49,7 @@ const cards = [
 const Investment = () => {
     const router = useRouter();
     const goToForm = () => {
-    router.push("/contactUs");
+    router.push("/contact");
   };
   return (
     <div>

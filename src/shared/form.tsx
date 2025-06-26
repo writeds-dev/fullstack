@@ -167,7 +167,7 @@ export default function Form() {
 
   return (
     <div
-      className="form-area min text-black h-full"
+      className="form-area min text-black h-full" id="home-form"
       style={{ maxWidth: "100%", overflowX: "hidden" }}
     >
       <LocalizationProvider dateAdapter={AdapterDayjs}>
