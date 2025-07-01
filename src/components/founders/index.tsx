@@ -1,131 +1,98 @@
-"use client";
 
 import React from "react";
 import Image from "next/image";
+import { Quote } from "lucide-react";
 
 export default function Founders() {
-  const paragraphClasses =
-    "text-base text-lg leading-relaxed tracking-wide text-gray-800";
+  const para = "text-base lg:text-lg leading-relaxed tracking-wide text-gray-800";
+
+  const founders = [
+    {
+      name: "Anshu Jain",
+      title: "CEO & Founder",
+      image: "/shared/Anshujain.png",
+      quote:
+        "What started as a single restaurant in 2008 has grown into a franchise. Anshu leads Tabla’s national rollout, bringing Indian flavors to communities nationwide and supporting franchisee success.",
+      description:
+        "Anshu Jain, a graduate of Ohio State University’s Fisher College of Business, brings over 25 years of hospitality experience. He co-founded Stealth Management Group and Tabla, blending business excellence with authentic Indian cuisine.",
+    },
+    {
+      name: "Nora Jain",
+      title: "Co-Founder & President",
+      image: "/shared/Norajain.png",
+      quote:
+        "With an engineering mind and culinary passion, Nora has shaped operations from the ground up — ensuring consistent quality and supporting partner growth.",
+      description:
+        "Nora Jain is Co‑Founder and COO of Gourmet Chefs, LLC and Tabla Franchise LLC. With a Master's in Structural Engineering from Arizona State University, she combines technical acumen with culinary passion.",
+    },
+  ];
 
   return (
     <section
       id="founders"
-      className="bg-gray-50 py-12"
+      className="bg-gray-50 py-20"
       aria-labelledby="founders-heading"
-      role="region"
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-20">
-       
-        {/* Heading with underline accent */}
-        <div className="relative mb-14">
-        <h2
-          id="awards-heading"
-          className="text-4xl xl:text-5xl text-red-800 font-extrabold text-center pb-4 leading-tight relative"
-        >
-          Meet Our{" "}
-          <span className="text-black relative z-10">Founders</span>
-          
-        </h2>
-          <span className="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-24 h-1 bg-red-700 rounded-full mt-4" aria-hidden="true" />
-          </div>
+      <div className="max-w-6xl mx-auto px-4 space-y-24">
+        {/* Section Heading */}
+        <div className="text-center relative">
+          <h2
+            id="founders-heading"
+            className="text-4xl lg:text-5xl font-extrabold text-red-800"
+          >
+            Meet Our <span className="text-black">Founders</span>
+          </h2>
+          <div className="mt-4 w-24 h-1 bg-red-600 mx-auto rounded-full" />
+        </div>
 
-        {/* Founder 1 */}
-        <article
-          aria-labelledby="founder-anshu-name"
-          className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center"
-        >
-          <figure className="relative rounded-lg overflow-hidden shadow-lg  mx-auto md:mx-0 w-full img-order">
-            <Image
-              width={500}
-              height={400}
-              src="/shared/Anshujain.png"
-              alt="Portrait of Anshu Jain, CEO and Founder of Tabla"
-              className="object-cover w-full h-full"
-              priority
-            />
-            <figcaption
-              className="absolute bottom-0 left-0 w-full bg-gradient-to-t from-black/90 via-black/60 to-transparent backdrop-blur-sm px-6 sm:px-8 py-5 sm:py-6 rounded-b-lg"
-            >
-              <h3
-                id="founder-anshu-name"
-                className="text-white text-2xl sm:text-3xl font-semibold"
-              >
-                Anshu Jain
+        {/* Founders Loop */}
+        {founders.map((founder, idx) => (
+          <div
+            key={founder.name}
+            className={`flex flex-col-reverse lg:flex-row items-center gap-10 ${
+              idx % 2 === 1 ? "lg:flex-row-reverse" : ""
+            }`}
+          >
+            {/* Text Content */}
+            <div className="w-full lg:w-1/2 space-y-6">
+              <h3 className="text-2xl font-bold text-gray-900">
+                {founder.name}
               </h3>
-              <p className="text-gray-300 uppercase text-xs sm:text-sm tracking-wider mt-1">
-                CEO &amp; Founder
+              <p className="text-sm uppercase tracking-wider text-red-600 font-semibold">
+                {founder.title}
               </p>
-            </figcaption>
-          </figure>
+              <p className={para}>{founder.description}</p>
+             <blockquote className="relative p-6 bg-white border-l-8 border-red-600 shadow-md rounded-lg">
+  <Quote className="absolute top-6 left-6 w-6 h-6 text-red-600 opacity-30" />
+  <p className="text-lg text-gray-800 font-medium italic pl-10">
+    {founder.quote}
+  </p>
+  <div className="mt-4 border-t border-dashed border-red-200 pt-2 text-sm text-gray-600 italic">
 
-          {/* Text Content */}
-          <div className="mx-auto md:mx-0 px-2 sm:px-0 content-order">
-            <p className={`${paragraphClasses} mb-6`}>
-              <strong>Anshu Jain,</strong> who graduated from Ohio State
-              University&apos;s Fisher College of Business, is an entrepreneur
-              with over 25 years of hospitality industry experience. He
-              co-founded Stealth Management Group and Tabla by combining strong
-              business acumen with a passionate love for authentic Indian
-              cuisine.
-            </p>
+  </div>
+</blockquote>
 
-            <aside
-              className="relative text-lg leading-relaxed tracking-wide p-5 border-l-4 border-[#7D0C0C] pl-5 italic bg-yellow-50 rounded-md shadow-sm pb-8"
-              aria-label="Business growth statement about Anshu Jain"
-              tabIndex={0}
-              role="complementary"
-            >
-              <p className={`${paragraphClasses} italic`}>
-                What started as a single restaurant in 2008 has grown into a
-                franchise. Anshu leads Tabla&apos;s national rollout, bringing
-                Indian flavors to communities nationwide and supporting
-                franchisee success.
-              </p>
-            </aside>
+            </div>
+
+            {/* Image */}
+            <div className="w-full lg:w-1/2 relative group overflow-hidden rounded-xl shadow-lg">
+              <Image
+                src={founder.image}
+                alt={founder.name}
+                width={600}
+                height={400}
+                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                priority
+              />
+              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent text-white p-6">
+                <h4 className="text-xl font-semibold">{founder.name}</h4>
+                <p className="text-xs uppercase tracking-widest mt-1">
+                  {founder.title}
+                </p>
+              </div>
+            </div>
           </div>
-        </article>
-
-        {/* Founder 2 */}
-        <article
-          aria-labelledby="founder-nora-name"
-          className="grid grid-cols-1 md:grid-cols-2 gap-10 items-center"
-        >
-          {/* Text Content */}
-          <div className="content-order mx-auto md:mx-0 px-2 sm:px-0">
-            <p
-              id="founder-nora-name"
-              className={paragraphClasses}
-              aria-label="Information about Nora Jain's role and background"
-            >
-              <strong>Nora Jain</strong> is Co-Founder and COO of Gourmet Chefs,
-              LLC and Tabla Franchise LLC. With a Master&apos;s in Structural
-              Engineering from Arizona State University, she blends technical
-              expertise with culinary passion.
-            </p>
-          </div>
-
-          {/* Image with overlay */}
-          <figure className="relative rounded-lg overflow-hidden shadow-lg  mx-auto md:mx-0 w-full img-order">
-            <Image
-              width={500}
-              height={400}
-              src="/shared/Norajain.png"
-              alt="Portrait of Nora Jain, Co-Founder and President of Tabla"
-              className="object-cover w-full"
-              priority
-            />
-            <figcaption
-              className="absolute bottom-0 left-0 w-full bg-gradient-to-t from-black/90 via-black/60 to-transparent backdrop-blur-sm px-6 sm:px-8 py-5 sm:py-6 rounded-b-lg"
-            >
-              <h3 className="text-white text-2xl sm:text-3xl font-semibold">
-                Nora Jain
-              </h3>
-              <p className="text-gray-300 uppercase text-xs sm:text-sm tracking-wider mt-1">
-                Co-Founder &amp; President
-              </p>
-            </figcaption>
-          </figure>
-        </article>
+        ))}
       </div>
     </section>
   );

@@ -1,14 +1,7 @@
-"use client"
+
 import React from 'react';
-import { useRouter } from 'next/navigation';
-
+import Link from 'next/link';
 const CalltoAction = () => {
-  const router = useRouter();
-
-  const goToForm = () => {
-    router.push('/contact');
-  };
-
   return (
     <section
       className="relative bg-white text-black py-12 px-4 sm:py-16 sm:px-6 md:py-20 md:px-20 rounded-3xl shadow-lg border border-gray-200 max-w-7xl mx-auto"
@@ -33,14 +26,16 @@ const CalltoAction = () => {
               Be part of a growing brand that&apos;s redefining Indian dining across the
               country. Partner with us and bring Tabla to your city.
             </p>
-            <button
-              onClick={goToForm}
-              type="button"
-              className="mt-6 bg-[#7D0C0C] text-white px-6 py-3 cursor-pointer rounded-full font-semibold hover:bg-[#5c0808] transition shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600"
-              aria-label="Become a partner in Tabla franchise"
-            >
-              Become a Partner
-            </button>
+          
+           {/* {add the client button} */}
+<Link
+  href="/contact"
+  className="mt-6 inline-block bg-[#7D0C0C] text-white px-6 py-3 rounded-full font-semibold hover:bg-[#5c0808] transition shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600"
+  aria-label="Become a partner in Tabla franchise"
+>
+  Become a Partner
+</Link>
+      
           </div>
         </div>
 

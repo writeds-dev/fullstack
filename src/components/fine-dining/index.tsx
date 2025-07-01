@@ -58,14 +58,14 @@ const FineDiningSection = () => {
             </h3>
             <ul className="space-y-5">
               <li className="flex items-start gap-4 bg-white p-4 rounded-xl border border-gray-100 shadow-sm hover:shadow-md transition">
-                <FiBookOpen className="text-green-700 text-2xl mt-1" />
+                <FiBookOpen className="text-orange-600 text-2xl mt-1" />
                 <p className="text-gray-800 text-base sm:text-lg">
                   Join us for <strong>3 weeks</strong> of comprehensive training covering operations,
                   team setup, and guest service.
                 </p>
               </li>
               <li className="flex items-start gap-4 bg-white p-4 rounded-xl border border-gray-100 shadow-sm hover:shadow-md transition">
-                <FiMapPin className="text-green-700 text-2xl mt-1" />
+                <FiMapPin className="text-orange-700 text-2xl mt-1" />
                 <p className="text-gray-800 text-base sm:text-lg">
                   Receive full onsite support during your <strong>restaurant launch</strong> for a seamless opening.
                 </p>
@@ -95,7 +95,7 @@ const FineDiningSection = () => {
       key={index}
       className="flex items-center gap-4 bg-gradient-to-br from-white to-gray-100 border border-gray-200 rounded-xl p-5 shadow-md hover:shadow-lg transition duration-300"
     >
-      <div className="text-green-600 text-2xl">
+      <div className="text-orange-600 text-2xl">
         <FaCheckCircle />
       </div>
       <div className="text-lg font-semibold text-gray-800">

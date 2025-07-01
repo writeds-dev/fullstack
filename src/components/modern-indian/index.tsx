@@ -13,12 +13,12 @@ export default function ModernIndian() {
  <div className="text-white px-6 py-12 lg:px-24 flex flex-col lg:flex-row items-center justify-between gap-12">
    <div className="max-w-4xl w-full mx-auto px-4 lg:px-0 text-white">
   {/* Section Heading */}
-    <h1 className="text-4xl lg:text-5xl font-extrabold text-[#7A1515] leading-tight mb-4">
+    <h2 className="text-3xl sm:text-2xl lg:text-5xl font-extrabold text-[#7A1515] leading-tight mb-4">
             Fast Casual <span className="text-black">Franchise</span>
-          </h1>
+          </h2>
 
   {/* Main Title */}
-  <h2 className="text-3xl lg:text-4xl font-extrabold leading-tight  text-black mb-6">
+  <h2 className="text-2xl lg:text-4xl font-extrabold leading-tight  text-black mb-6">
     LEADING INDIAN RESTAURANT & <br />
     CATERING FRANCHISE BRAND SINCE 2008
   </h2>

@@ -1,10 +1,11 @@
-
 import "@/app/globals.scss";
 import Layout from "@/components/shared/layout";
 import PixelScripts from "@/components/pixelScripts";
 import { PostHogProvider } from "@/components/PostHogProvider";
 import Script from "next/script";
 import { Poppins } from "next/font/google";
+import type { Metadata } from "next";
+import Image from "next/image";
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -13,52 +14,69 @@ const poppins = Poppins({
   display: "swap",
 });
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export const metadata: Metadata = {
+  metadataBase: new URL("https://www.tablafranchise.com"),
+  title: {
+    default: "Indian Restaurant & Food Franchise Opportunity in USA | Tabla",
+    template: "%s | Tabla Franchise",
+  },
+  description:
+    "Start your journey with Tabla Franchise – a leading Indian restaurant franchise in the USA. Explore profitable food franchise opportunities today!",
+  keywords: [
+    "restaurant franchise",
+    "indian restaurant franchise in usa",
+    "indian restaurant franchise",
+    "indian food franchise in usa",
+    "food franchises",
+    "food franchise opportunities",
+    "best food franchises to own",
+    "indian franchise in usa",
+    "best restaurant franchises to own",
+    "tabla restaurant franchise",
+    "tabla franchise",
+    "buy a franchise",
+  ],
+  openGraph: {
+    title: "Indian Restaurant Franchise in USA | Tabla Franchise Opportunity",
+    description:
+      "Own a Tabla Indian Restaurant Franchise in USA. Explore the best food franchise opportunities with a proven brand. Buy a franchise & start your success today!",
+    url: "https://www.tablafranchise.com",
+    siteName: "Tabla Franchise",
+    images: [
+      {
+        url: "https://www.tablafranchise.com/shared/logo-new.svg",
+        width: 1200,
+        height: 630,
+        alt: "Tabla Franchise Logo",
+      },
+    ],
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Indian Restaurant Franchise in USA | Tabla Franchise Opportunity",
+    description:
+      "Own a Tabla Indian Restaurant Franchise in USA. Explore the best food franchise opportunities with a proven brand.",
+    images: ["https://www.tablafranchise.com/shared/logo-new.svg"],
+  },
+  robots: "index, follow",
+  alternates: {
+    canonical: "https://www.tablafranchise.com",
+  },
+};
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
     <html lang="en" className={poppins.variable}>
-      <head>
-        {/* Meta Tags for SEO */}
-        <meta charSet="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <meta
-          name="description"
-          content="Own a Tabla Indian Restaurant Franchise in USA. Explore the best food franchise opportunities with a proven brand. Buy a franchise & start your success today!"
-        />
-        <meta name="author" content="Tabla Cuisine" />
-        <meta
-          name="keywords"
-          content="restaurant franchise, indian restaurant franchise in usa, indian restaurant franchise, indian food franchise in usa, food franchises, food franchise opportunities, best food franchises to own, indian franchise in usa, best restaurant franchises to own, tabla restaurant franchise, tabla franchise, buy a franchise"
-        />
-
-        {/* Open Graph Meta Tags */}
-        <meta
-          property="og:title"
-          content="Indian Restaurant Franchise in USA | Tabla Franchise Opportunity"
-        />
-        <meta
-          property="og:description"
-          content="Own a Tabla Indian Restaurant Franchise in USA. Explore the best food franchise opportunities with a proven brand. Buy a franchise & start your success today!"
-        />
-        <meta property="og:image" content="/default-og-image.jpg" />
-
-        {/* Twitter Card Meta Tags */}
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta
-          name="twitter:title"
-          content="Indian Restaurant Franchise in USA | Tabla Franchise Opportunity"
-        />
-        <meta
-          name="twitter:description"
-          content="Own a Tabla Indian Restaurant Franchise in USA. Explore the best food franchise opportunities with a proven brand. Buy a franchise & start your success today!"
-        />
-        <meta name="twitter:image" content="/default-og-image.jpg" />
-
-        {/* Title */}
-        <title>Indian Restaurant Franchise in USA | Tabla Franchise Opportunity</title>
-
-        <link rel="canonical" href="https://www.tablafranchise.com" />
-
-        {/* Meta Pixel Base Code - Using next/script */}
+      <body
+        className="font-sans"
+        style={{ fontFamily: "var(--font-poppins), sans-serif" }}
+      >
+        {/* Meta Pixel */}
         <Script id="fb-pixel-base" strategy="afterInteractive">
           {`
             !function(f,b,e,v,n,t,s)
@@ -73,11 +91,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             fbq('track', 'PageView');
           `}
         </Script>
-
-        {/* Meta Pixel NoScript Fallback */}
         <noscript>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
+          <Image
             height={1}
             width={1}
             style={{ display: "none" }}
@@ -86,7 +101,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           />
         </noscript>
 
-        {/* Google Analytics - Using next/script */}
+        {/* Google Analytics */}
         <Script
           strategy="afterInteractive"
           src="https://www.googletagmanager.com/gtag/js?id=G-3WH3RV9Q65"
@@ -100,27 +115,22 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           `}
         </Script>
 
+        {/* Tawk.to Chatbot */}
         <Script id="tawk-to-chatbot" strategy="afterInteractive">
           {`
-    var Tawk_API = Tawk_API || {}, Tawk_LoadStart = new Date();
-    (function() {
-      var s1 = document.createElement("script"), s0 = document.getElementsByTagName("script")[0];
-      s1.async = true;
-      s1.src = 'https://embed.tawk.to/682f8d5c669d85190ea028a5/1irss0csv';
-      s1.charset = 'UTF-8';
-      s1.setAttribute('crossorigin', '*');
-      s0.parentNode.insertBefore(s1, s0);
-    })();
-  `}
+            var Tawk_API = Tawk_API || {}, Tawk_LoadStart = new Date();
+            (function() {
+              var s1 = document.createElement("script"), s0 = document.getElementsByTagName("script")[0];
+              s1.async = true;
+              s1.src = 'https://embed.tawk.to/682f8d5c669d85190ea028a5/1irss0csv';
+              s1.charset = 'UTF-8';
+              s1.setAttribute('crossorigin', '*');
+              s0.parentNode.insertBefore(s1, s0);
+            })();
+          `}
         </Script>
 
-
-
-      </head>
-      <body
-        className="font-sans"
-        style={{ fontFamily: "var(--font-poppins), sans-serif" }}
-      >
+        {/* Your Pixel Scripts and Layout */}
         <PixelScripts />
         <PostHogProvider>
           <Layout>{children}</Layout>

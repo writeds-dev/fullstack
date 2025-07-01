@@ -1,7 +1,6 @@
-'use client';
 
 import Image from 'next/image';
-import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 import {
   FaUtensils,
   FaPepperHot,
@@ -51,16 +50,6 @@ const features = [
 ];
 
 const Feature = () => {
-  const router = useRouter();
-
-  const goToForm = () => {
-    const formSection = document.getElementById('contact-form');
-    if (formSection) {
-      formSection.scrollIntoView({ behavior: 'smooth' });
-    } else {
-      router.push('/contact');
-    }
-  };
 
   return (
     <section
@@ -130,8 +119,8 @@ const Feature = () => {
                 {item.desc}
               </p>
 
+             <Link href="/contact">
               <button
-                onClick={goToForm}
                 className="mt-6 self-start inline-flex items-center gap-2 font-semibold text-[#7D0C0C] hover:text-red-600 transition-colors"
                 aria-label={`Learn more about ${item.title}`}
               >
@@ -148,6 +137,7 @@ const Feature = () => {
                   <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
                 </svg>
               </button>
+              </Link>
             </div>
           </article>
         ))}

@@ -8,7 +8,7 @@ import FastCasualFeatureSection from "./FastSection/FastSection";
 import Head from "next/head";
 import FastCasualSection from "./whyTabla/whyTabla";
 import MenuHighlightSection from "./Menu/Menu";
-import Faq from "./Faq/Faq";
+import FAQHandbook from "./faq";
 import CallToAction from "./CallToAction/Cat";
 import { Metadata } from "next";
 const images = [
@@ -57,7 +57,7 @@ export default function TablaFranchisePage() {
             opportunity to serve them authentic, flavorful, and fresh Indian food.
           </p>
 <Link
-  href="/contactUs" 
+  href="/contact" 
   className="mt-8 bg-[#7D0C0C] px-4 py-3 rounded-full flex items-center justify-center gap-2 cursor-pointer font-semibold hover:bg-[#5a0808] transition mx-auto text-white"
   aria-label="Contact Us"
 >
@@ -100,16 +100,16 @@ src={src}
 {/* Franchise Video Call to Action Section */}
 <CallToAction/>
 {/* FAQ Section */}
-<Faq/>
+<FAQHandbook/>
 </main>
     </>
   );
 }
 {/* meta data */}
 export const metadata:Metadata = {
-  title: 'Fast Casual Restaurant Franchise | Tabla Franchise',
+  title: 'Fast Casual Restaurant Franchise in USA',
   description:
-    'Invest in a fast casual concept with Tabla Franchise. Low risk, high reward—perfect for modern food entrepreneurs!',
+    'Invest in a Fast Casual Restaurant Franchise in USA with Tabla. Low risk, high reward—perfect for modern food entrepreneurs',
   keywords: [
     'fast casual restaurant franchise',
     'fast casual franchises',

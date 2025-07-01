@@ -1,83 +1,99 @@
-'use client';
+import { CheckCircle, Leaf, User, Crown } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
 
-import Image from 'next/image';
-import { CheckCircle } from 'lucide-react';
-
-export default function SummitIntro() {
+export default function FinancialRequirement() {
   return (
-    <section className="py-16 px-4 sm:px-8 md:px-20 bg-white">
-      <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-        {/* Left Image Grid */}
-        <div className="grid grid-cols-2 gap-4">
-          <div className="row-span-2 h-full">
+    <section className="bg-white px-4 sm:px-6 lg:px-12 py-24">
+      <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-14 items-center">
+        {/* Left Content */}
+        <div>
+          <h2 className="text-4xl sm:text-5xl font-bold text-gray-900 flex items-center gap-3 mb-6">
+            <Leaf className="w-9 h-9 text-green-700" />
+            Financial Requirement
+          </h2>
+          <p className="text-gray-700 text-lg leading-relaxed mb-8">
+            To successfully launch and operate a Tabla Restaurant Franchise, it&apos;s essential to understand the financial commitment involved. Your investment not only secures the brand, systems, and support but also sets the foundation for long-term success.
+          </p>
+
+          <div className="relative rounded-xl overflow-hidden shadow-lg h-64 sm:h-72">
             <Image
-              src="/SVG/r-3.jpg"
-              alt="Speaker"
-              width={400}
-              height={500}
-              className="rounded-xl border shadow-md object-cover w-full h-full"
+              src="/SVG/r-2.webp"
+              alt="Tabla Financial Investment"
+              fill
+              className="object-cover"
             />
+            <div className="absolute inset-0 bg-black opacity-20"></div>
           </div>
-          <Image
-            src="/SVG/r-1.webp"
-            alt="Audience 1"
-            width={200}
-            height={200}
-            className="rounded-xl border shadow-md object-cover w-full h-full"
-          />
-          <Image
-            src="/SVG/r-2.webp"
-            alt="Audience 2"
-            width={200}
-            height={200}
-            className="rounded-xl border shadow-md object-cover w-full h-full"
-          />
         </div>
 
-        {/* Right Content */}
-        <div className="space-y-6">
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-gray-900 leading-tight">
-            FINANCIAL REQUIREMENTS
-          </h2>
+        {/* Right Features */}
+        <div className="space-y-8">
+          {/* Feature Block */}
+          {[
+            {
+              icon: <Leaf className="w-7 h-7 text-green-700" />,
+              bg: "bg-green-100",
+              title: "Startup Investment",
+              description: (
+                <>
+                  $185K to $400K for Fast Casual <br />
+                  $324K to $629K for Fine Dining
+                </>
+              ),
+            },
+            {
+              icon: <CheckCircle className="w-7 h-7 text-emerald-800" />,
+              bg: "bg-white",
+              wrapperBg: "bg-emerald-800 text-white",
+              title: "Initial Franchise Fee",
+              description: (
+                <>
+                  $36K for Fast Casual <br />
+                  $45K for Fine Dining
+                </>
+              ),
+            },
+            {
+              icon: <User className="w-7 h-7 text-yellow-700" />,
+              bg: "bg-yellow-100",
+              title: "Brand Development Fund",
+              description: "Contributing 2% of Gross Sales",
+            },
+            {
+              icon: <Crown className="w-7 h-7 text-red-700" />,
+              bg: "bg-red-100",
+              title: "Ongoing Royalty",
+              description: "6% of Gross Sales for continued support and training",
+            },
+          ].map((item, idx) => (
+            <div
+              key={idx}
+              className={`flex items-start gap-4 p-5 rounded-xl shadow-md ${
+                item.wrapperBg || "bg-gray-50"
+              }`}
+            >
+              <div className={`p-3 rounded-full shadow-md ${item.bg}`}>
+                {item.icon}
+              </div>
+              <div>
+                <h3 className="text-lg text-black font-semibold">
+                  {item.title}
+                </h3>
+                <p className="mt-1 text-sm sm:text-base text-black dark:text-black">
+                  {item.description}
+                </p>
+              </div>
+            </div>
+          ))}
 
-          <ul className="text-gray-700 text-base leading-relaxed space-y-4">
-            {[
-              {
-                title: 'Startup Investment',
-                detail:
-                  ' $185K to $400K for Fast Casual, $324K to $629K for Fine Dining',
-              },
-              {
-                title: 'Initial Franchise Fee',
-                detail: '$36K for Fast Casual, $45K for Fine Dining',
-              },
-              {
-                title: 'Brand Development Fund',
-                detail: 'Contributing 2% of Gross Sales',
-              },
-              {
-                title: 'Ongoing Royalty',
-                detail:
-                  '6% of Gross Sales for continued support and training',
-              },
-            ].map((item, index) => (
-              <li key={index} className="flex items-start gap-3">
-                <CheckCircle className="w-5 h-5 text-orange-500 mt-1 flex-shrink-0" />
-                <div>
-                  <strong>{item.title}:</strong> <br />
-                  {item.detail}
-                </div>
-              </li>
-            ))}
-          </ul>
-
-          <div className="pt-4">
-            <a
+          <div className="pt-6">
+            <Link
               href="#home-form"
-              className="inline-block bg-orange-600 hover:bg-orange-700 text-white font-semibold px-6 py-3 rounded-lg shadow transition duration-300"
+              className="inline-block bg-red-600 hover:bg-red-700 text-white px-6 py-3 text-base font-semibold rounded-lg transition duration-200 shadow-md"
             >
               Get Started
-            </a>
+            </Link>
           </div>
         </div>
       </div>

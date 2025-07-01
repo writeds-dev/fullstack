@@ -8,6 +8,7 @@ import ChooseUs from './WhyChooseUs/ChooseUs';
 import Beliefs from './TrueBeliefs/Beliefs';
 import FineDiningData from './FineDine-Schema/Schema';
 import { Metadata } from 'next';
+import FAQHandbook from './faq';
 
 const packages = [
   {
@@ -128,13 +129,15 @@ export default function FineDiningPage() {
         <ChooseUs />
         <CallToAction />
       </div>
+      {/* FAQ Section */}
+      <FAQHandbook/>
     </>
   );
 }
 
 
 export const metadata:Metadata = {
-  title: 'Fine Dining Franchise Opportunity in USA | Tabla Franchise',
+  title: 'Fine Dining Franchise Opportunity in USA |',
   description:
     'Partner with Tabla Franchise and bring a premium fine dining experience to your city. Join a trusted brand now!',
   keywords: [

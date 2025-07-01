@@ -2,7 +2,7 @@ const MissionSchemaData = () => {
   const organization = {
     "@context": "https://schema.org",
     "@type": "Organization",
-    name: "Our Mission – Tabla Franchise",
+    name: "Tabla Franchise",
     alternateName: "Tabla Franchise",
     url: "https://www.tablafranchise.com/about-us/Mission",
     logo: "https://www.tablafranchise.com/shared/logo-new.svg",
@@ -15,7 +15,7 @@ const MissionSchemaData = () => {
     sameAs: [
       "https://www.facebook.com/Tablacuisine",
       "https://x.com/tablacuisine",
-      "https://www.instagram.com/tablacuisine/",
+      "https://www.instagram.com/tablacuisine",
       "https://www.youtube.com/@Tablacuisine",
     ],
   };
@@ -23,10 +23,10 @@ const MissionSchemaData = () => {
   const localBusiness = {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
-    name: "Our Mission – Tabla Franchise",
-    image: "",
+    name: "Tabla Franchise",
+    image: "https://www.tablafranchise.com/shared/logo-new.svg",
     "@id": "https://www.tablafranchise.com/about-us/Mission/#localbusiness",
-    url: "https://www.tablafranchise.com/about-us/Mission/",
+    url: "https://www.tablafranchise.com/about-us/Mission",
     telephone: "+1 (689) 698-9212",
     address: {
       "@type": "PostalAddress",
@@ -38,7 +38,7 @@ const MissionSchemaData = () => {
     },
     sameAs: [
       "https://www.facebook.com/Tablacuisine",
-      "https://www.instagram.com/tablacuisine/#",
+      "https://www.instagram.com/tablacuisine",
       "https://www.youtube.com/@Tablacuisine",
       "https://x.com/tablacuisine",
     ],

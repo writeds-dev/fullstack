@@ -173,16 +173,13 @@ export default function Mission() {
     className="absolute left-1/2 -bottom-4 transform -translate-x-1/2 w-32 h-1 rounded-full bg-gradient-to-r from-[#7D0C0C] via-[#B8322F] to-[#FBBF24] shadow-md"
   />
 </h2>
-
-
-             <p className="text-lg sm:text-xl font-medium text-gray-700 max-w-3xl mx-auto text-center leading-relaxed tracking-wide px-4 sm:px-0">
+<p className="text-lg sm:text-xl font-medium text-gray-700 max-w-3xl mx-auto text-center leading-relaxed tracking-wide px-4 sm:px-0">
   <span className="inline-block px-3 py-1 bg-gradient-to-r from-[#FFF7ED] to-[#FEF3C7] text-[#7D0C0C] rounded-full shadow-sm">
     Core priorities
   </span>{' '}
   that shape every guest’s experience with passion, precision, and consistency.
 </p>
-
-            </div>
+</div>
 
             <div
               className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-12"
@@ -256,8 +253,6 @@ export default function Mission() {
     </>
   );
 }
-
-
 export const metadata:Metadata = {
   title: 'Our Mission – Tabla Franchise',
   description:

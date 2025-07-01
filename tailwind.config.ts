@@ -1,6 +1,6 @@
 import type { Config } from "tailwindcss";
 
-export default {
+const config: Config = {
   content: [
     "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
@@ -8,19 +8,23 @@ export default {
   ],
   theme: {
     container: {
-        center: true,
-        padding: '1rem',
-  
-        screens: {
-          sm: '540px',
-          md: '720px',
-          lg: '960px',
-          xl: '1140px',
-          '2xl': '1320px',
-        },
+      center: true,
+      padding: "1rem",
+      screens: {
+        sm: "540px",
+        md: "720px",
+        lg: "960px",
+        xl: "1140px",
+        "2xl": "1320px",
+      },
     },
     extend: {
-     },
+      animation: {
+        'spin-slow': 'spin 120s linear infinite',
+      },
+    },
   },
   plugins: [],
-} satisfies Config;
+};
+
+export default config;
