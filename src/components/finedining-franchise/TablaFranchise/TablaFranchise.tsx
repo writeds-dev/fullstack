@@ -1,5 +1,5 @@
-import React from 'react'
-import Link from 'next/link'
+import React from 'react';
+import Link from 'next/link';
 import { FaCheckCircle, FaTools, FaSitemap, FaUserGraduate, FaBullhorn, FaUtensils } from "react-icons/fa";
 
 const Card = [
@@ -47,7 +47,7 @@ const TablaFranchise = () => {
               Why Partner with <span className="text-[#C1351D] underline">Tabla</span> Franchise?
             </h2>
             <p className="text-lg sm:text-xl text-black max-w-3xl mx-auto leading-relaxed">
-              As a Tabla Franchise partner, you’ll benefit from a proven system, chef-driven menu, and full operational support tailored for success.
+              As a Tabla Franchise partner, you&apos;ll benefit from a proven system, chef-driven menu, and full operational support tailored for success.
             </p>
           </div>
 
@@ -94,7 +94,7 @@ const TablaFranchise = () => {
             {/* Body Content */}
             <div className="space-y-6 text-white/90 text-base sm:text-lg leading-relaxed">
               <p>
-                Whether you're an entrepreneur looking to invest in food & hospitality or an experienced restaurateur ready to expand,{" "}
+                Whether you&apos;re an entrepreneur looking to invest in food & hospitality or an experienced restaurateur ready to expand,{" "}
                 <strong className="text-yellow-300 font-semibold">Tabla offers a franchise model</strong> that blends creativity, profitability, and operational consistency.
               </p>
               <p>
@@ -105,7 +105,7 @@ const TablaFranchise = () => {
               {/* Callout Block */}
               <div className="bg-yellow-500/10 border-l-4 border-yellow-400 p-5 rounded-2xl shadow-inner">
                 <p className="text-lg sm:text-xl font-semibold text-yellow-200">
-                  Don’t miss your chance to lead a premium dining revolution. Join the Tabla Franchise family and grow with one of America’s top Indian restaurant brands.
+                  Don&apos;t miss your chance to lead a premium dining revolution. Join the Tabla Franchise family and grow with one of America&apos;s top Indian restaurant brands.
                 </p>
               </div>
             </div>
@@ -139,7 +139,7 @@ const TablaFranchise = () => {
         </div>
       </section>
     </div>
-  )
+  );
 }
 
 export default TablaFranchise;
