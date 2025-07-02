@@ -176,7 +176,7 @@ export default function Header() {
                   </li>
                   <li>
                     <Link
-                      href="/about/mission"
+                      href="/about/Mission"
                       className="
                         block px-4 py-2 text-sm text-gray-700 font-semibold
                         rounded-b-xl
@@ -275,7 +275,7 @@ export default function Header() {
                     </Link>
                   </li>
                   <li>
-                    <Link href="/about/mission" className="block text-gray-700" onClick={handleLinkClick}>
+                    <Link href="/about/Mission" className="block text-gray-700" onClick={handleLinkClick}>
                       Our Mission
                     </Link>
                   </li>
