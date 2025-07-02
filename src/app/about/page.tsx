@@ -1,7 +1,7 @@
 import Image from "next/image";
-import Story from "./Story/page";
-import Vision from "./Vision/page";
-import Timeline from "./Timeline/page";
+import Story from "../../components/about/Story/page";
+import Vision from "../../components/about/Vision/page";
+import Timeline from "../../components/about/Timeline/page";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {

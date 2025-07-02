@@ -1,8 +1,8 @@
 
 import Image from "next/image";
-import Values from "./Values/page";
-import MissionSchemaData from "./Schema/page";
-import CalltoAction from "./CTA/page";
+import Values from "../../../components/mission/Values/page";
+import MissionSchemaData from "../../../components/mission/Schema/page";
+import CalltoAction from "../../../components/mission/CTA/page";
 import Link from "next/link";
 import { Metadata } from "next";
 

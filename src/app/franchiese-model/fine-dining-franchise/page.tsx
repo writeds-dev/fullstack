@@ -2,13 +2,13 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { Mail } from 'lucide-react';
-import CallToAction from './CallToAction/Cat';
-import TablaFranchise from './TablaFranchise/TablaFranchise';
-import ChooseUs from './WhyChooseUs/ChooseUs';
-import Beliefs from './TrueBeliefs/Beliefs';
-import FineDiningData from './FineDine-Schema/Schema';
+import CallToAction from '../../../components/finedining-franchise/CallToAction/Cat';
+import TablaFranchise from '../../../components/finedining-franchise/TablaFranchise/TablaFranchise';
+import ChooseUs from '../../../components/finedining-franchise/WhyChooseUs/ChooseUs';
+import Beliefs from '../../../components/finedining-franchise/TrueBeliefs/Beliefs';
+import FineDiningData from '../../../components/finedining-franchise/FineDine-Schema/Schema';
 import { Metadata } from 'next';
-import FAQHandbook from './faq';
+import FAQHandbook from '../../../components/finedining-franchise/faq';
 
 const packages = [
   {

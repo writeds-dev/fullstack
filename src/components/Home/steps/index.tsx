@@ -54,12 +54,15 @@ const Steps: React.FC = () => {
 
         {/* Right Column - Image */}
         <div className="w-full">
-          <Image
-            src="/Home/orlando.webp"
-            alt="Tabla Fine Dining Franchise"
-            className="w-full h-auto rounded-xl shadow-md object-cover"
-          />
-        </div>
+  <Image
+    src="/Home/orlando.webp"
+    alt="Tabla Fine Dining Franchise"
+    width={1200} // Set the width of the image
+    height={800} // Set the height of the image (this will determine the aspect ratio)
+    className="rounded-xl shadow-md object-cover"
+  />
+</div>
+
       </div>
     </section>
   );

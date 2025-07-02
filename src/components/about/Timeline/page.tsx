@@ -1,5 +1,5 @@
 import React from 'react'
-import HorizontalTimeline from '@/components/awards'
+import HorizontalTimeline from '@/components/Home/awards'
 const Timeline = () => {
   return (
     <div>

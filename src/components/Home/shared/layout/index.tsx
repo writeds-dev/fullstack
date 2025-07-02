@@ -1,6 +1,6 @@
 import { Geist, Geist_Mono } from "next/font/google";
-import Header from "@/components/shared/header";
-import Footer from "@/components/shared/footer";
+import Header from "@/components/Home/shared/header";
+import Footer from "@/components/Home/shared/footer";
 import React from "react";
 import { AppRouterCacheProvider } from '@mui/material-nextjs/v15-appRouter';
 

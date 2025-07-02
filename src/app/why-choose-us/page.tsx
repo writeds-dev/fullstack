@@ -1,13 +1,13 @@
 
 import Image from "next/image";
 import { Mail } from "lucide-react";
-import Feature from "./Static/StaticFeatures";
-import WhyChooseSchema from "./Schema/Schema";
+import Feature from "../../components/chooseus/Static/StaticFeatures";
+import WhyChooseSchema from "../../components/chooseus/Schema/Schema";
 import Head from "next/head";
-import CallToAction from "./CallToAction/CallAction";
+import CallToAction from "../../components/chooseus/CallToAction/CallAction";
 import Link from "next/link";
 import { Metadata } from "next";
-import E2VisaSection from "./VisaSection/chooseus";
+import E2VisaSection from "../../components/chooseus/VisaSection/chooseus";
 export default function Chooseus() {
   return (
     <>

@@ -1,15 +1,15 @@
 
 import Image from "next/image";
-import SchemaData from "./Schema/Schema";
+import SchemaData from "../../../components/fastcasual-franchise/Schema/Schema";
 import { Mail } from "lucide-react";
 import Link from "next/link";
-import Chooseus from "./Choose-us/Chooseus";
-import FastCasualFeatureSection from "./FastSection/FastSection";
+import Chooseus from "../../../components/fastcasual-franchise/Choose-us/Chooseus";
+import FastCasualFeatureSection from "../../../components/fastcasual-franchise/FastSection/FastSection";
 import Head from "next/head";
-import FastCasualSection from "./whyTabla/whyTabla";
-import MenuHighlightSection from "./Menu/Menu";
-import FAQHandbook from "./faq";
-import CallToAction from "./CallToAction/Cat";
+import FastCasualSection from "../../../components/fastcasual-franchise/whyTabla/whyTabla";
+import MenuHighlightSection from "../../../components/fastcasual-franchise/Menu/Menu";
+import FAQHandbook from "../../../components/fastcasual-franchise/faq";
+import CallToAction from "../../../components/fastcasual-franchise/CallToAction/Cat";
 import { Metadata } from "next";
 const images = [
   "/FastCasual/fc-1.webp",

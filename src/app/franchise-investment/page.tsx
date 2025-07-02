@@ -1,11 +1,11 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import InvestmentCTASection from './CallToAction/CalltoAction';
-import Investment from './Investment-Breakdown/Investment';
-import InvestmentInclusionsSection from './Investment-Inclusion/Inclusion';
-import InvestmentTags from './Tags/InvestmentTags';
-import InvestmentData from './Investment-Schema/InvestmentSchema';
+import InvestmentCTASection from '../../components/franchise-investment/CallToAction/CalltoAction';
+import Investment from '../../components/franchise-investment/Investment-Breakdown/Investment';
+import InvestmentInclusionsSection from '../../components/franchise-investment/Investment-Inclusion/Inclusion';
+import InvestmentTags from '../../components/franchise-investment/Tags/InvestmentTags';
+import InvestmentData from '../../components/franchise-investment/Investment-Schema/InvestmentSchema';
 import { Metadata } from 'next';
 
 export default function FranchiseDetails() {
