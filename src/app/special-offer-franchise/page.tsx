@@ -15,7 +15,7 @@ import SocialLinks from "@/components/Home/fixedLinks/page";
 import VideoSection from "@/components/Home/Video/page";
 import Head from "next/head"; // Import Head component
 
-export default async function Home() {
+export default function Home() {
   return (
     <>
       {/* Add noindex meta tag */}
