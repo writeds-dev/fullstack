@@ -2,8 +2,6 @@
 import Image from "next/image";
 import { Mail } from "lucide-react";
 import Feature from "../../components/chooseus/Static/StaticFeatures";
-import WhyChooseSchema from "../../components/chooseus/Schema/Schema";
-import Head from "next/head";
 import CallToAction from "../../components/chooseus/CallToAction/CallAction";
 import Link from "next/link";
 import { Metadata } from "next";
@@ -11,9 +9,7 @@ import E2VisaSection from "../../components/chooseus/VisaSection/chooseus";
 export default function Chooseus() {
   return (
     <>
-    <Head>
-      <WhyChooseSchema/>
-    </Head>
+    
       <main className="min-h-screen bg-white text-gray-800 font-sans">
         <section
         className="relative w-full min-h-screen flex items-center justify-center overflow-hidden"

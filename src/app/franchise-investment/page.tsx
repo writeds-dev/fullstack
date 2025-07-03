@@ -5,14 +5,12 @@ import InvestmentCTASection from '../../components/franchise-investment/CallToAc
 import Investment from '../../components/franchise-investment/Investment-Breakdown/Investment';
 import InvestmentInclusionsSection from '../../components/franchise-investment/Investment-Inclusion/Inclusion';
 import InvestmentTags from '../../components/franchise-investment/Tags/InvestmentTags';
-import InvestmentData from '../../components/franchise-investment/Investment-Schema/InvestmentSchema';
 import { Metadata } from 'next';
 
 export default function FranchiseDetails() {
   return (
     <>
-      {/*structured data */}
-      <InvestmentData />
+  
 
       <div className="font-sans text-gray-800 overflow-x-hidden">
         {/* Hero Section */}

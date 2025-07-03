@@ -1,12 +1,10 @@
 import React from 'react'
 import ContactForm from '../../components/contact/Components/ContactFormClient'
-import SchemaHead from '../../components/contact/Schema/Schema'
 import { Metadata } from 'next'
 
 const contact = () => {
   return (
     <div>
-        <SchemaHead/>
         <ContactForm/>
     </div>
   )

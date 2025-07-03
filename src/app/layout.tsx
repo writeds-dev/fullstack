@@ -4,8 +4,317 @@ import PixelScripts from "@/components/Home/pixelScripts";
 import { PostHogProvider } from "@/components/Home/PostHogProvider";
 import Script from "next/script";
 import { Poppins } from "next/font/google";
+import { headers } from "next/headers"; // Make sure to import headers for URL
 import type { Metadata } from "next";
-import Image from "next/image";
+
+const Schemas=[
+{
+  "url": "/about",
+  "local_schema": {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "About Us | Get to Know Tabla Franchise",
+    "image": "",
+    "@id": "https://www.tablafranchise.com/about-us/#localbusiness",
+    "url": "https://www.tablafranchise.com/about-us",
+    "telephone": "+1 (689) 698-9212",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "5829 Grand National Drive",
+      "addressLocality": "Orlando",
+      "addressRegion": "FL",
+      "postalCode": "32819",
+      "addressCountry": "US"
+    },
+    "sameAs": [
+      "https://www.facebook.com/Tablacuisine",
+      "https://www.instagram.com/tablacuisine/#",
+      "https://www.youtube.com/@Tablacuisine",
+      "https://x.com/tablacuisine"
+    ]
+  },
+  "organization_schema": {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "About Us | Get to Know Tabla Franchise",
+    "alternateName": "Tabla Franchise",
+    "url": "https://www.tablafranchise.com/about-us/",
+    "logo": "https://www.tablafranchise.com/shared/logo-new.svg",
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "telephone": "+1 (689) 698-9212",
+      "contactType": "customer service",
+      "areaServed": "US"
+    },
+    "sameAs": [
+      "https://www.facebook.com/Tablacuisine",
+      "https://x.com/tablacuisine",
+      "https://www.instagram.com/tablacuisine/",
+      "https://www.youtube.com/@Tablacuisine"
+    ]
+  }
+},
+// Mission
+{
+  "url": "/about/Mission",
+  "local_schema": {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "Tabla Franchise",
+    "image": "https://www.tablafranchise.com/shared/logo-new.svg",
+    "@id": "https://www.tablafranchise.com/about-us/Mission/#localbusiness",
+    "url": "https://www.tablafranchise.com/about-us/Mission",
+    "telephone": "+1 (689) 698-9212",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "5829 Grand National Drive",
+      "addressLocality": "Orlando",
+      "addressRegion": "FL",
+      "postalCode": "32819",
+      "addressCountry": "US"
+    },
+    "sameAs": [
+      "https://www.facebook.com/Tablacuisine",
+      "https://www.instagram.com/tablacuisine",
+      "https://www.youtube.com/@Tablacuisine",
+      "https://x.com/tablacuisine"
+    ]
+  },
+  "organization_schema": {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Tabla Franchise",
+    "alternateName": "Tabla Franchise",
+    "url": "https://www.tablafranchise.com/about-us/Mission",
+    "logo": "https://www.tablafranchise.com/shared/logo-new.svg",
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "telephone": "+1 (689) 698-9212",
+      "contactType": "customer service",
+      "areaServed": "US"
+    },
+    "sameAs": [
+      "https://www.facebook.com/Tablacuisine",
+      "https://x.com/tablacuisine",
+      "https://www.instagram.com/tablacuisine",
+      "https://www.youtube.com/@Tablacuisine"
+    ]
+  }
+},
+// contact
+{
+  "url": "/contact",
+  "local_schema": {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "Contact Tabla Franchise | Start Your Journey",
+    "@id": "https://www.tablafranchise.com/contactUs/#localbusiness",
+    "url": "https://www.tablafranchise.com/contactUs/",
+    "telephone": "+1 (689) 698-9212",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "5829 Grand National Drive",
+      "addressLocality": "Orlando",
+      "addressRegion": "FL",
+      "postalCode": "32819",
+      "addressCountry": "US"
+    },
+    "sameAs": [
+      "https://www.facebook.com/Tablacuisine",
+      "https://www.instagram.com/tablacuisine/",
+      "https://www.youtube.com/@Tablacuisine",
+      "https://x.com/tablacuisine"
+    ]
+  },
+  "organization_schema": {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Contact Tabla Franchise | Start Your Journey",
+    "alternateName": "Tabla Franchise",
+    "url": "https://www.tablafranchise.com/contactUs",
+    "logo": "https://www.tablafranchise.com/shared/logo-new.svg",
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "telephone": "+1 (689) 698-9212",
+      "contactType": "customer service",
+      "areaServed": "US"
+    },
+    "sameAs": [
+      "https://www.facebook.com/Tablacuisine",
+      "https://x.com/tablacuisine",
+      "https://www.instagram.com/tablacuisine/",
+      "https://www.youtube.com/@Tablacuisine"
+    ]
+  }
+},
+// fast casual 
+{
+  "url": "/franchiese-model/fast-casual-franchise",
+  "local_schema": {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "Fast Casual Restaurant Franchise | Tabla Franchise",
+    "image": "",
+    "@id": "https://www.tablafranchise.com/franchiese-model/fast-casual-franchise/#localbusiness",
+    "url": "https://www.tablafranchise.com/franchiese-model/fast-casual-franchise",
+    "telephone": "+1 (689) 698-9212",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "5829 Grand National Drive",
+      "addressLocality": "Orlando",
+      "addressRegion": "FL",
+      "postalCode": "32819",
+      "addressCountry": "US"
+    },
+    "sameAs": [
+      "https://www.facebook.com/Tablacuisine",
+      "https://www.instagram.com/tablacuisine/#",
+      "https://www.youtube.com/@Tablacuisine",
+      "https://x.com/tablacuisine"
+    ]
+  },
+  "organization_schema": {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Fast Casual Restaurant Franchise | Tabla Franchise",
+    "alternateName": "Tabla Franchise",
+    "url": "https://www.tablafranchise.com/franchiese-model/fast-casual-franchise/",
+    "logo": "https://www.tablafranchise.com/shared/logo-new.svg",
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "telephone": "+1 (689) 698-9212",
+      "contactType": "customer service",
+      "areaServed": "US"
+    },
+    "sameAs": [
+      "https://www.facebook.com/Tablacuisine",
+      "https://x.com/tablacuisine",
+      "https://www.instagram.com/tablacuisine/",
+      "https://www.youtube.com/@Tablacuisine"
+    ]
+  }
+},
+// fine dine
+{
+  "url": "/franchiese-model/fine-dining-franchise",
+  "local_schema": {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "Fine Dining Franchise Opportunity | Tabla Franchise",
+    "image": "",
+    "@id": "https://www.tablafranchise.com/franchiese-model/fine-dining-franchise/#localbusiness",
+    "url": "https://www.tablafranchise.com/franchiese-model/fine-dining-franchise",
+    "telephone": "+1 (689) 698-9212",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "5829 Grand National Drive",
+      "addressLocality": "Orlando",
+      "addressRegion": "FL",
+      "postalCode": "32819",
+      "addressCountry": "US"
+    },
+    "sameAs": [
+      "https://www.facebook.com/Tablacuisine",
+      "https://www.instagram.com/tablacuisine/#",
+      "https://www.youtube.com/@Tablacuisine",
+      "https://x.com/tablacuisine"
+    ]
+  },
+  "organization_schema": {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Fine Dining Franchise Opportunity in USA | Tabla Franchise",
+    "alternateName": "Tabla Franchise",
+    "url": "https://www.tablafranchise.com/franchiese-model/fine-dining-franchise",
+    "logo": "https://www.tablafranchise.com/shared/logo-new.svg",
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "telephone": "+1 (689) 698-9212",
+      "contactType": "customer service",
+      "areaServed": "US"
+    },
+    "sameAs": [
+      "https://www.facebook.com/Tablacuisine",
+      "https://x.com/tablacuisine",
+      "https://www.instagram.com/tablacuisine/",
+      "https://www.youtube.com/@Tablacuisine"
+    ]
+  }
+},
+// investment 
+{
+  "url": "/franchise-investment",
+  "local_schema": {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "Franchise Investment Opportunity | Launch a Profitable Franchise",
+    "image": "https://www.tablafranchise.com/Investment/franchise-image.jpg",
+    "@id": "https://www.tablafranchise.com/franchise-investment/#localbusiness",
+    "url": "https://www.tablafranchise.com/franchise-investment",
+    "telephone": "+1 (689) 698-9212",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "5829 Grand National Drive",
+      "addressLocality": "Orlando",
+      "addressRegion": "FL",
+      "postalCode": "32819",
+      "addressCountry": "US"
+    },
+    "sameAs": [
+      "https://www.facebook.com/Tablacuisine",
+      "https://www.instagram.com/tablacuisine/#",
+      "https://www.youtube.com/@Tablacuisine",
+      "https://x.com/tablacuisine"
+    ]
+  }
+},
+// why-choose-us
+{
+  "url": "/why-choose-us",
+  "local_schema": {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "Why Choose Tabla Franchise | Proven Restaurant Model",
+    "@id": "https://www.tablafranchise.com/why-choose-us/#localbusiness",
+    "url": "https://www.tablafranchise.com/why-choose-us/",
+    "telephone": "+1 (689) 698-9212",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "5829 Grand National Drive",
+      "addressLocality": "Orlando",
+      "addressRegion": "FL",
+      "postalCode": "32819",
+      "addressCountry": "US"
+    },
+    "sameAs": [
+      "https://www.facebook.com/Tablacuisine",
+      "https://www.instagram.com/tablacuisine/",
+      "https://www.youtube.com/@Tablacuisine",
+      "https://x.com/tablacuisine"
+    ]
+  },
+  "organization_schema": {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Why Choose Tabla Franchise | Proven Restaurant Model",
+    "alternateName": "Tabla Franchise",
+    "url": "https://www.tablafranchise.com/why-choose-us/",
+    "logo": "https://www.tablafranchise.com/shared/logo-new.svg",
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "telephone": "+1 (689) 698-9212",
+      "contactType": "customer service",
+      "areaServed": "US"
+    },
+    "sameAs": [
+      "https://www.facebook.com/Tablacuisine",
+      "https://x.com/tablacuisine",
+      "https://www.instagram.com/tablacuisine/",
+      "https://www.youtube.com/@Tablacuisine"
+    ]
+  }
+}
+]
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -65,11 +374,16 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const headersList = await headers();
+  const currentUrl = headersList.get("x-original-uri") || "/";  
+
+  //current URL
+  const matchedSchema = Schemas.find((schema) => schema.url === currentUrl);
   return (
     <html lang="en" className={poppins.variable}>
       <head>
@@ -115,17 +429,8 @@ export default function RootLayout({
             'https://connect.facebook.net/en_US/fbevents.js');
             fbq('init', '1381085842889541');
             fbq('track', 'PageView');
-          `}
+          `} 
         </Script>
-        <noscript>
-          <Image
-            height={1}
-            width={1}
-            style={{ display: "none" }}
-            src="https://www.facebook.com/tr?id=1381085842889541&ev=PageView&noscript=1"
-            alt="Fb pixel"
-          />
-        </noscript>
 
         {/* Google Analytics */}
         <Script
@@ -141,22 +446,42 @@ export default function RootLayout({
           `}
         </Script>
 
-        {/* Tawk.to Chatbot */}
-        <Script id="tawk-to-chatbot" strategy="afterInteractive">
-          {`
-            var Tawk_API = Tawk_API || {}, Tawk_LoadStart = new Date();
-            (function() {
-              var s1 = document.createElement("script"), s0 = document.getElementsByTagName("script")[0];
-              s1.async = true;
-              s1.src = 'https://embed.tawk.to/682f8d5c669d85190ea028a5/1irss0csv';
-              s1.charset = 'UTF-8';
-              s1.setAttribute('crossorigin', '*');
-              s0.parentNode.insertBefore(s1, s0);
-            })();
-          `}
-        </Script>
+        {/* Insert Schema JSON-LD only if a match is found */}
+        {matchedSchema ? (
+          <>
+            {matchedSchema.local_schema && (
+              <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{
+                  __html: JSON.stringify(matchedSchema.local_schema),
+                }}
+              />
+            )}
+            {matchedSchema.organization_schema && (
+              <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{
+                  __html: JSON.stringify(matchedSchema.organization_schema),
+                }}
+              />
+            )}
+          </>
+        ) : (
+          // Optional: Add default schema or handle missing schema gracefully
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify({
+                "@context": "https://schema.org",
+                "@type": "Organization",
+                "name": "Default Organization",
+                "url": "https://www.tablafranchise.com",
+                "logo": "https://www.tablafranchise.com/shared/logo-new.svg",
+              }),
+            }}
+          />
+        )}
 
-        {/* Your Pixel Scripts and Layout */}
         <PixelScripts />
         <PostHogProvider>
           <Layout>{children}</Layout>
