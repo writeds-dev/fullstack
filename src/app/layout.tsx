@@ -4,7 +4,7 @@ import PixelScripts from "@/components/Home/pixelScripts";
 import { PostHogProvider } from "@/components/Home/PostHogProvider";
 import Script from "next/script";
 import { Poppins } from "next/font/google";
-import { headers } from "next/headers"; // Make sure to import headers for URL
+import { headers } from "next/headers"; 
 import type { Metadata } from "next";
 
 const Schemas=[
@@ -481,7 +481,6 @@ export default async function RootLayout({
             }}
           />
         )}
-
         <PixelScripts />
         <PostHogProvider>
           <Layout>{children}</Layout>

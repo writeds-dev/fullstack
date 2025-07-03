@@ -73,7 +73,7 @@ export default function WhyChooseUs() {
                   {
                     title: "Strong Marketing & Tech Support",
                     description:
-                      "From digital marketing to reservation tech — we&apos;ve got you covered.",
+                      "From digital marketing to reservation tech — we've got you covered.",
                   },
                   {
                     title: "Proven Success Across the U.S.",
