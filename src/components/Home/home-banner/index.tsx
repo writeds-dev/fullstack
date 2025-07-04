@@ -63,7 +63,7 @@ export default function HeroSection() {
 
           {/* Right Column - Form */}
           <div className="w-full md:w-1/2 flex justify-center items-center">
-            <div className=" rounded-2xl p-6 sm:p-8 w-full max-w-lg min-h-[500px]">
+            <div className=" rounded-2xl sm:p-2 w-full max-w-lg min-h-[500px]">
               <FranchiseForm />
             </div>
           </div>

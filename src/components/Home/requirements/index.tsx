@@ -45,7 +45,7 @@ export default function FinancialRequirement() {
             {
               icon: <CheckCircle className="w-7 h-7 text-emerald-800" />,
               bg: "bg-white",
-              wrapperBg: "bg-emerald-800 text-white",
+              wrapperBg: "bg-white text-white",
               title: "Initial Franchise Fee",
               description: (
                 <>

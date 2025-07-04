@@ -38,13 +38,18 @@ body {
   }
 }
 
-/* Fixed social buttons with transition effects */
 #fixed-social {
   position: fixed;
   top: 130px;
   z-index: 999;
 }
 
+/* Hide fixed social icons on mobile */
+@media (max-width: 767px) {
+  #fixed-social {
+    display: none;
+  }
+}
 #fixed-social a {
   color: #fff;
   display: flex;
