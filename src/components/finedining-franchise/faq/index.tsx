@@ -1,6 +1,6 @@
-"use client";
-
+"use client"
 import React, { useState } from "react";
+import { FiChevronDown, FiChevronUp } from "react-icons/fi"; // Importing better toggle icons
 
 interface FAQ {
   question: string;
@@ -37,7 +37,7 @@ const faqs: FAQ[] = [
     question: "How do I know if fine dining will work in my market?",
     answer:
       "If your target location draws a well-traveled, affluent, or experience-seeking audience, a fine dining concept like Tabla’s can do exceptionally well. We help assess the location’s potential and fit before onboarding.",
-  }
+  },
 ];
 
 const FAQHandbook: React.FC = () => {
@@ -59,7 +59,8 @@ const FAQHandbook: React.FC = () => {
         </h2>
 
         <p className="text-lg sm:text-xl text-[#4A2C2A] mb-8 font-medium leading-relaxed tracking-wide max-w-3xl mx-auto transition-all duration-300 ease-in-out hover:text-[#9B6E57]">
-          Here&rsquo;s everything you need to know before you get started with Tabla Franchise.
+          Here&rsquo;s everything you need to know before you get started with
+          Tabla Franchise.
         </p>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
@@ -77,13 +78,19 @@ const FAQHandbook: React.FC = () => {
                   onClick={() => toggleFAQ(index)}
                   aria-label="Toggle FAQ answer"
                 >
-                  {openFAQ === index ? "−" : "+"}
+                  {openFAQ === index ? (
+                    <FiChevronUp className="text-xl" />
+                  ) : (
+                    <FiChevronDown className="text-xl" />
+                  )}
                 </button>
               </div>
 
               <div
                 className={`mt-4 text-sm text-[#4A2C2A] transition-all duration-300 ease-in-out ${
-                  openFAQ === index ? "max-h-screen opacity-100" : "max-h-0 opacity-0"
+                  openFAQ === index
+                    ? "max-h-screen opacity-100"
+                    : "max-h-0 opacity-0"
                 } overflow-hidden`}
               >
                 {faq.answer}

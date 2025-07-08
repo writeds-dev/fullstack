@@ -41,43 +41,55 @@ export default function FineDiningPage() {
       <div className="font-sans text-gray-800 overflow-x-hidden">
         {/* Hero Section */}
         <section
-          className="relative w-full min-h-screen bg-cover bg-center flex items-center justify-center text-white"
-          style={{ backgroundImage: "url('/FineDine/finedine.webp')" }}
-          aria-label="Hero section"
+  className="relative w-full min-h-screen bg-cover bg-center flex items-center justify-center text-white"
+  style={{ backgroundImage: "url('/FineDine/finedine.webp')" }}
+  aria-label="Hero section"
+>
+  <div className="absolute inset-0 bg-black/70"></div>
+
+  <div className="relative z-10 w-full max-w-7xl px-4 sm:px-6 lg:px-10 py-16 md:py-20 grid grid-cols-1 md:grid-cols-12 items-center gap-12">
+    {/* Left Text Content */}
+    <div className="md:col-span-7 space-y-6 text-center md:text-left">
+      <h1
+        className="text-2xl sm:text-5xl md:text-3xl lg:text-5xl mt-5 font-extrabold bg-gradient-to-r from-yellow-400 via-yellow-500 to-yellow-600 bg-clip-text text-transparent leading-tight drop-shadow-lg"
+        style={{ fontFamily: "'Playfair Display', serif" }}
+      >
+        Modern Indian Fine Dining Franchise Opportunity with Tabla
+      </h1>
+
+      <p className="text-center md:text-left text-base sm:text-lg lg:text-xl text-gray-200 leading-relaxed max-w-3xl mx-auto md:mx-0 px-4 py-4 bg-white/5 border border-white/10 rounded-xl backdrop-blur-sm shadow-lg transition duration-300 hover:shadow-2xl">
+        Are you ready to be part of a premium dining revolution?{" "}
+        <strong className="text-white">Tabla Franchise</strong> offers a unique opportunity to own a modern Indian fine dining restaurant franchise — a brand that brings authentic Indian flavors with a contemporary twist to diners across the USA.
+        <br className="hidden sm:block" />
+        <br />
+        Tabla is more than just an Indian restaurant. With years of proven success and multiple thriving locations, we’ve built a reputation for rich culinary experiences in an upscale, inviting atmosphere — blending traditional Indian cuisine with global influence.
+      </p>
+
+      <div className="flex justify-center md:justify-start">
+        <Link
+          href="/contact"
+          className="inline-flex items-center gap-2 px-6 py-3 sm:px-8 sm:py-4 bg-[#7D0C0C] hover:bg-[#600808] text-white text-sm sm:text-base font-semibold rounded-full shadow-lg transition-transform duration-300 hover:scale-105"
+          aria-label="Contact Us"
         >
-          <div className="absolute inset-0 bg-black/70 backdrop-blur-sm"></div>
+          <Mail size={20} aria-hidden="true" />
+          Contact Us
+        </Link>
+      </div>
+    </div>
 
-          <div className="relative z-10 w-full max-w-7xl px-4 sm:px-6 lg:px-10 py-16 md:py-20 grid grid-cols-1 md:grid-cols-12 items-center gap-12">
-            <div className="md:col-span-7 space-y-6 text-center md:text-left">
-              <h1
-                className="text-2xl sm:text-5xl md:text-3xl lg:text-5xl mt-5 font-extrabold bg-gradient-to-r from-yellow-400 via-yellow-500 to-yellow-600 bg-clip-text text-transparent leading-tight drop-shadow-lg"
-                style={{ fontFamily: "'Playfair Display', serif" }}
-              >
-                Modern Indian Fine Dining Franchise Opportunity with Tabla
-              </h1>
+    {/* Right Image Section */}
+    <div className="md:col-span-5 flex justify-center md:justify-end">
+      <div className="w-full max-w-[400px] md:max-w-full flex-shrink-0 relative shadow-xl rounded-3xl overflow-hidden transform transition-transform duration-300 hover:scale-105">
+        <img
+          src="/FineDine/Crousel/01.webp"
+          alt="Fine Dining"
+          className="w-full h-auto object-cover rounded-3xl"
+        />
+      </div>
+    </div>
+  </div>
+</section>
 
-              <p className="text-center md:text-left text-base sm:text-lg lg:text-xl text-gray-200 leading-relaxed max-w-3xl mx-auto md:mx-0 px-4 py-4 bg-white/5 border border-white/10 rounded-xl backdrop-blur-sm shadow-lg transition duration-300 hover:shadow-2xl">
-                Are you ready to be part of a premium dining revolution?{" "}
-                <strong className="text-white">Tabla Franchise</strong> offers a unique opportunity to own a modern Indian fine dining restaurant franchise — a brand that brings authentic Indian flavors with a contemporary twist to diners across the USA.
-                <br className="hidden sm:block" />
-                <br />
-                Tabla is more than just an Indian restaurant. With years of proven success and multiple thriving locations, we’ve built a reputation for rich culinary experiences in an upscale, inviting atmosphere — blending traditional Indian cuisine with global influence.
-              </p>
-
-              <div className="flex justify-center md:justify-start">
-                <Link
-                  href="/contact"
-                  className="inline-flex items-center gap-2 px-6 py-3 sm:px-8 sm:py-4 bg-[#7D0C0C] hover:bg-[#600808] text-white text-sm sm:text-base font-semibold rounded-full shadow-lg transition-transform duration-300 hover:scale-105"
-                  aria-label="Contact Us"
-                >
-                  <Mail size={20} aria-hidden="true" />
-                  Contact Us
-                </Link>
-              </div>
-            </div>
-            <div className="hidden md:block md:col-span-5"></div>
-          </div>
-        </section>
 
         {/* Tabla Franchise Section */}
         <TablaFranchise />

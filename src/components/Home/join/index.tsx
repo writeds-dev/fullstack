@@ -12,9 +12,9 @@ interface Marker {
 
 export default function Join() {
   const markers: Marker[] = [
-    { id: 1, top: "65%", left: "45%", label: "Location 1: FORT WORTH" },
-    { id: 2, top: "45%", left: "62%", label: "Location 2: Schaumberg" },
-    { id: 5, top: "70%", left: "78%", label: "Location 5: WinterPark, Ovideo, LakeNona, Orlando Cafe" },
+    { id: 1, top: "65%", left: "45%", label: "FORT WORTH" },
+    { id: 2, top: "45%", left: "62%", label: "Schaumburg" },
+    { id: 5, top: "70%", left: "78%", label: "WinterPark, Ovideo, LakeNona, Orlando Cafe" },
   ];
   const [hovered, setHovered] = useState<number | null>(null);
 
@@ -38,7 +38,7 @@ export default function Join() {
           {markers.map(({ id, top, left, label }) => (
             <button
               key={id}
-              className="absolute cursor-pointer focus:outline-none focus:ring-2 focus:ring-lime-500 focus:ring-offset-2 rounded-full"
+              className="absolute cursor-pointer focus:outline-none focus:ring-2 focus:ring-lime-500 focus:ring-offset-2 rounded-full transition-all duration-300 ease-in-out"
               style={{ top, left, transform: "translate(-50%, -50%)" }}
               onMouseEnter={() => setHovered(id)}
               onMouseLeave={() => setHovered(null)}
@@ -48,13 +48,12 @@ export default function Join() {
               aria-label={label}
               type="button"
             >
-              <span className="w-5 h-5 bg-lime-500 rounded-full border-2 border-white shadow-lg inline-block" />
-
+              <span className="w-5 h-5 bg-lime-500 rounded-full border-2 border-white shadow-lg inline-block transform transition-transform duration-300 group-hover:scale-125" />
               {hovered === id && (
                 <div
                   id={`tooltip-${id}`}
                   role="tooltip"
-                  className="absolute bottom-full mb-2 left-1/2 transform -translate-x-1/2 bg-black text-white text-xs sm:text-sm rounded px-3 py-1 whitespace-nowrap z-20 shadow-lg pointer-events-none select-none"
+                  className="absolute bottom-full mb-2 left-1/2 transform -translate-x-1/2 bg-black text-white text-xs sm:text-sm rounded px-3 py-1 whitespace-nowrap z-20 shadow-lg pointer-events-none select-none transition-opacity duration-200 opacity-100"
                 >
                   {label}
                 </div>

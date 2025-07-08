@@ -1,3 +1,4 @@
+"use client";
 import React from "react";
 
 const Story = () => {
@@ -31,21 +32,19 @@ const Story = () => {
           </div>
         </div>
 
-        {/* Video */}
-        <div className="flex-1 w-full p-2 relative shadow-2xl overflow-hidden transform transition-transform duration-300 ease-in-out ">
-  <div className="relative w-full aspect-[9/16]">
-    <video
-      className="w-full h-full object-cover rounded-3xl md:rounded-none sm:rounded-3xl"
-      src="https://res.cloudinary.com/dv1bullaf/video/upload/v1750096864/xeeivtvypgnxua1ekpgy.mp4"
-      autoPlay
-      muted
-      loop
-      playsInline
-      controls
-    />
-  </div>
-</div>
-
+        {/* Video Section */}
+        <div className="flex-1 w-full p-2 relative shadow-2xl overflow-hidden transform transition-transform duration-300 ease-in-out">
+          <div className="relative w-full aspect-[9/16]">
+            <iframe
+              className="w-full h-full object-cover rounded-3xl md:rounded-none sm:rounded-3xl"
+              src="https://player.vimeo.com/video/1099411520?title=0&byline=0&portrait=0&badge=0&autopause=0&player_id=0&app_id=58479"
+              frameBorder="0"
+              allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
+              title="Franchise Video"
+              allowFullScreen
+            />
+          </div>
+        </div>
       </div>
 
       {/* Quote Section */}

@@ -8,7 +8,6 @@ import {
   Leaf,
   TrendingUp,
 } from 'lucide-react';
-import { FaSitemap } from 'react-icons/fa';
 import type { ReactElement } from 'react';
 
 interface Feature {
@@ -48,11 +47,6 @@ const features: Feature[] = [
   {
     title: 'Marketable Brand',
     icon: <TrendingUp size={32} className="text-[#B04F4F]" aria-label="Trending up icon" />,
-    desc: 'Marketable brand that has been successful at locations using consistent practices.',
-  },
-  {
-    title: 'Clear & Confident',
-    icon: <FaSitemap size={32} className="text-[#B04F4F]" aria-label="Trending up icon" />,
     desc: 'Marketable brand that has been successful at locations using consistent practices.',
   },
 ];

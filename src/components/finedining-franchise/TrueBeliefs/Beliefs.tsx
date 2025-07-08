@@ -1,34 +1,33 @@
-import React from 'react'
+import React from 'react';
 
 const Beliefs = () => {
   return (
     <div>
-         <section
-        className="relative text-white py-24 px-6 md:px-20 bg-cover bg-center overflow-hidden"
+      <section
+        className="relative text-white py-24 px-6 md:px-20 bg-cover bg-center overflow-hidden min-h-screen"
         style={{ backgroundImage: "url('/FineDine/leafe.webp')" }}
         aria-label="Our True Beliefs"
       >
         {/* Dark Overlay */}
-        <div className="absolute inset-0 bg-black/40 backdrop-blur-sm z-0" />
+        <div className="absolute inset-0 bg-black/80  z-0" />
 
         <div className="relative max-w-7xl mx-auto grid md:grid-cols-2 items-start gap-16 z-10">
           {/* Left Column */}
           <div className="space-y-8">
-            <h2 className="text-4xl sm:text-5xl font-serif font-semibold leading-tight">
+            <h2 className="text-4xl sm:text-5xl font-serif font-semibold leading-tight text-[#F3A847]">
               What Tabla Franchise{' '}
               <span className="italic font-bold text-[#F3A847] bg-white/10 px-3 py-1 rounded">
                 Believes in...
               </span>
             </h2>
             <p className="text-lg text-gray-200 max-w-lg">
-              Our core principles are designed to guide every franchisee on a journey
-              of support, quality, innovation, and lasting impact.
+              Our core principles are designed to guide every franchisee on a journey of support, quality, innovation, and lasting impact.
             </p>
           </div>
 
           {/* Right Grid */}
           <div className="grid gap-6 sm:grid-cols-2">
-            {[
+            {[ 
               {
                 title: 'Start Strong with Expert Support',
                 icon: '🙎‍♂️',
@@ -57,12 +56,14 @@ const Beliefs = () => {
             ].map((item, idx) => (
               <div
                 key={idx}
-                className="flex flex-col items-start gap-3 bg-white/10 border border-white/20 rounded-2xl p-5 hover:bg-[#7D0C0C]/80 hover:border-[#7D0C0C] transition-all duration-300"
+                className="group flex flex-col items-start gap-3 bg-white/20 border border-white/30 rounded-2xl p-6 shadow-xl hover:bg-[#FF7A00]/70 hover:border-[#FF7A00] transition-all duration-300 ease-in-out"
               >
-                <div className="text-3xl bg-white text-black rounded-full w-10 h-10 flex items-center justify-center shadow">
+                <div className="text-3xl bg-white text-black rounded-full w-12 h-12 flex items-center justify-center shadow-lg group-hover:bg-[#FF7A00] group-hover:text-white transition-transform duration-300">
                   {item.icon}
                 </div>
-                <h3 className="text-lg font-semibold text-white">{item.title}</h3>
+                <h3 className="text-xl font-semibold text-white group-hover:text-[#FF7A00] transition-colors duration-300">
+                  {item.title}
+                </h3>
                 <p className="text-sm text-gray-300">{item.desc}</p>
               </div>
             ))}
@@ -70,7 +71,7 @@ const Beliefs = () => {
         </div>
       </section>
     </div>
-  )
-}
+  );
+};
 
-export default Beliefs
+export default Beliefs;

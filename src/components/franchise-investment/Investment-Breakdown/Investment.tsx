@@ -169,51 +169,54 @@ const Investment = () => {
           </div>
         </div>
       </section>
-      <section className="relative bg-white py-24 px-4 sm:px-8 md:px-16 lg:px-24 overflow-hidden">
-        {/* Decorative side image */}
+    <section className="py-24 px-4 sm:px-8 md:px-16 lg:px-24 bg-[#F7F7F7] relative overflow-hidden">
+        {/* Decorative Side Image */}
         <div className="hidden md:block absolute top-0 left-0 w-1/4 h-full pointer-events-none">
           <Image
             src="/Investment/3d.webp"
-            alt="Fast Casual Restaurant Investment"
+            alt="Ongoing Investment Image"
             width={320}
             height={600}
-            className="h-full object-contain opacity-80"
+            className="h-full object-contain opacity-40"
             priority
           />
         </div>
 
-        <div className="relative z-10 max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-start">
+        <div className="relative z-10 max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-center">
           {/* Left Content */}
-          <div className="bg-white rounded-3xl p-10 shadow-xl border border-gray-100 max-w-xl mx-auto md:mx-0 transition-all duration-300 hover:shadow-2xl">
-            <h2 className="text-4xl sm:text-5xl font-extrabold bg-gradient-to-r from-[#a83232] via-[#7D0C0C] to-[#a83232] text-transparent bg-clip-text mb-6 leading-tight">
+          <div className="bg-white rounded-3xl p-10 shadow-xl border border-[#f0e0e0] transition-all duration-300 hover:shadow-2xl hover:border-[#d4c6c6]">
+            <h2 className="text-5xl font-extrabold bg-gradient-to-r from-[#d32f2f] via-[#7D0C0C] to-[#d32f2f] text-transparent bg-clip-text mb-6 leading-tight">
               Ongoing Investment
             </h2>
-            <p className="text-gray-700 text-base sm:text-lg leading-relaxed mb-6">
+            <p className="text-gray-700 text-lg sm:text-xl leading-relaxed mb-6">
               Our ongoing investment model is designed to support your success from day one.
               Enjoy access to industry-leading tools, powerful marketing strategies, and dedicated support from our expert team.
             </p>
 
-            <div className="flex items-center gap-4">
+            <div className="flex items-center gap-4 mt-6">
               <span className="inline-block w-2 h-2 bg-[#7D0C0C] rounded-full animate-ping"></span>
               <Link href="/contact">
-  <button className="bg-[#7D0C0C] cursor-pointer text-white px-6 py-3 rounded-full shadow-md font-semibold transition-transform duration-300 hover:bg-[#a51111] hover:scale-105">
-    Join Tabla Franchise
-  </button>
-</Link>
-
+                <button className="bg-[#7D0C0C] text-white px-6 py-3 rounded-full shadow-md font-semibold transition-transform duration-300 hover:bg-[#a51111] hover:scale-105">
+                  Join Tabla Franchise
+                </button>
+              </Link>
             </div>
           </div>
 
-          {/* Right Cards */}
+          {/* Right Content */}
           <div className="grid sm:grid-cols-2 gap-6">
             {cards.map((card, i) => (
               <div
                 key={i}
-                className="p-6 rounded-2xl bg-gradient-to-br from-[#fff9f8] to-[#fff3f1] border border-[#f4e3dd] shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 hover:scale-[1.02]"
+                className="p-6 rounded-2xl bg-white shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105 hover:translate-y-3"
               >
-                <div className="text-[#7D0C0C] text-3xl mb-3">{card.icon}</div>
-                <h4 className="text-lg font-bold text-gray-900 mb-1">{card.title}</h4>
-                <p className="text-sm text-[#a75b4e] mb-1 font-semibold">{card.subtitle}</p>
+                <div className="flex items-center justify-center mb-3">
+                  <div className="bg-gradient-to-tr from-yellow-400 to-orange-500 text-white p-3 rounded-full shadow-lg">
+                    {card.icon}
+                  </div>
+                </div>
+                <h4 className="text-xl font-semibold text-gray-900 mb-1">{card.title}</h4>
+                <p className="text-sm text-[#a75b4e] mb-2 font-semibold">{card.subtitle}</p>
                 <p className="text-sm text-gray-600">{card.desc}</p>
               </div>
             ))}

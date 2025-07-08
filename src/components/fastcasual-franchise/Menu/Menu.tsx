@@ -50,7 +50,7 @@ const MenuHighlightSection =() => {
           <div className="absolute inset-0 border-4 border-yellow-300 opacity-40 rounded-full" />
 
           <Image
-            src="/FastCasual/okok.webp"
+            src="/SVG/burger.webp"
             alt="Modern Indian restaurant franchise"
             fill
             className="object-contain z-10"
