@@ -70,7 +70,7 @@ export default function ModernIndian() {
           className="rounded-lg"
         />
         {/* Experience Badge */}
-       <div className="bg-green-500 text-white rounded-xl p-8 shadow-lg flex flex-col items-center justify-center  hover:scale-105 transition-transform duration-300">
+       <div className="bg-gray-800 text-white rounded-xl p-8 shadow-lg flex flex-col items-center justify-center  hover:scale-105 transition-transform duration-300">
   <span className="text-5xl font-extrabold">17+</span>
   <span className="text-sm font-medium mt-2 tracking-wide uppercase">Years Experience</span>
 </div>

@@ -1,9 +1,10 @@
-import React from 'react'
-import Link from 'next/link'
+import React from 'react';
+import Link from 'next/link';
+
 const CallToAction = () => {
   return (
     <div>
-        <section
+      <section
         className="relative bg-cover bg-center bg-no-repeat py-24 px-6 sm:px-10 md:px-16 xl:px-24"
         style={{ backgroundImage: "url('/FineDine/cocktail.webp')" }}
         aria-label="Call to Action - Franchise Video"
@@ -21,10 +22,9 @@ const CallToAction = () => {
             <p className="text-base sm:text-lg text-gray-200 max-w-xl">
               Bring the joy of fine dining to your area and create a legacy of unforgettable experiences.
             </p>
-            <Link href="/contact" legacyBehavior>
-              <a
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-white hover:bg-[#7D0C0C]
-                hover:text-white text-black font-semibold rounded-full shadow-md transition-transform duration-300 hover:scale-105"
+            <Link href="/contact">
+              <div
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-white hover:bg-[#7D0C0C] hover:text-white text-black font-semibold rounded-full shadow-md transition-transform duration-300 hover:scale-105"
                 role="button"
                 tabIndex={0}
               >
@@ -40,7 +40,7 @@ const CallToAction = () => {
                 >
                   <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
                 </svg>
-              </a>
+              </div>
             </Link>
           </div>
 
@@ -49,7 +49,7 @@ const CallToAction = () => {
             <div className="bg-white rounded-xl shadow-2xl ring-4 overflow-hidden w-full max-w-md">
               <div className="aspect-video">
                 <video
-                  src="https://res.cloudinary.com/dv1bullaf/video/upload/v1748289909/cq42ujlx9rlhcx9c5lza.mp4"
+                  src="https://res.cloudinary.com/dcqfpnls6/video/upload/v1752000099/copy_2763A544-F10D-48C1-8BC7-6279A1C7C4F0_zvtaax.mp4"
                   title="Fine-dining Indian restaurant franchise"
                   className="w-full h-full object-cover"
                   autoPlay
@@ -105,7 +105,7 @@ const CallToAction = () => {
         </div>
       </section>
     </div>
-  )
+  );
 }
 
-export default CallToAction
+export default CallToAction;

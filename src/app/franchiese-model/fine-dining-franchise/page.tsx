@@ -80,12 +80,15 @@ export default function FineDiningPage() {
     {/* Right Image Section */}
     <div className="md:col-span-5 flex justify-center md:justify-end">
       <div className="w-full max-w-[400px] md:max-w-full flex-shrink-0 relative shadow-xl rounded-3xl overflow-hidden transform transition-transform duration-300 hover:scale-105">
-        <Image
-          src="/FineDine/Crousel/01.webp"
-          alt="Fine Dining"
-          className="w-full h-auto object-cover rounded-3xl"
-        />
-      </div>
+  <Image
+    src="/FineDine/Crousel/01.webp"
+    alt="Fine Dining"
+    width={1200}
+    height={800} 
+    className="w-full h-auto object-cover rounded-3xl"
+  />
+</div>
+
     </div>
   </div>
 </section>
