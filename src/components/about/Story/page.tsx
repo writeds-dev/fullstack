@@ -37,7 +37,7 @@ const Story = () => {
           <div className="relative w-full aspect-[9/16]">
             <iframe
               className="w-full h-full object-cover rounded-3xl md:rounded-none sm:rounded-3xl"
-              src="https://player.vimeo.com/video/1099411520?title=0&byline=0&portrait=0&badge=0&autopause=0&player_id=0&app_id=58479"
+              src="https://res.cloudinary.com/dcqfpnls6/video/upload/v1752001103/Franchise_Video_3.2_1_1_vvhfny.mp4"
               frameBorder="0"
               allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
               title="Franchise Video"
