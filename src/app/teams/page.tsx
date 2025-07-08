@@ -1,5 +1,6 @@
 import React from 'react';
 import { Mail, Linkedin } from 'lucide-react'; 
+import Image from 'next/image';
 
 const teamMembers = [
   {
@@ -110,7 +111,7 @@ const TeamPage = () => {
               key={index}
               className="bg-white text-black rounded-lg shadow-xl overflow-hidden transition-transform transform hover:scale-105 hover:shadow-lg"
             >
-              <img src={member.image} alt={member.name} className="w-full h-64 object-cover" />
+              <Image src={member.image} alt={member.name} className="w-full h-64 object-cover" />
               <div className="p-6">
                 <h2 className="text-2xl font-semibold mb-2">{member.name}</h2>
                 <p className="text-xl text-gray-600 mb-4">{member.role}</p>
@@ -147,7 +148,7 @@ const TeamPage = () => {
         <div className="max-w-6xl mx-auto text-center">
           <h2 className="text-3xl font-semibold text-gray-800 mb-4">Want to Join Our Team?</h2>
           <p className="text-lg text-gray-600 mb-6">
-            We're always looking for talented individuals who share our passion for innovation and excellence. Explore our open positions and become part of our journey.
+            We are always looking for talented individuals who share our passion for innovation and excellence. Explore our open positions and become part of our journey.
           </p>
           <button className="bg-blue-600 text-white py-3 px-8 rounded-full text-lg bg-skyblue-300 cursor-pointer transition-all duration-300">
             View Open Positions
