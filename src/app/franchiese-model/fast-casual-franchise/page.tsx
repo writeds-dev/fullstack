@@ -1,10 +1,13 @@
+<<<<<<< HEAD
 
 import SchemaData from "../../../components/fastcasual-franchise/Schema/Schema";
+=======
+import Image from "next/image";
+>>>>>>> d56fc3d891d7338e18b8e01f5f3d6a7816f19c44
 import { Mail } from "lucide-react";
 import Link from "next/link";
 import Chooseus from "../../../components/fastcasual-franchise/Choose-us/Chooseus";
 import FastCasualFeatureSection from "../../../components/fastcasual-franchise/FastSection/FastSection";
-import Head from "next/head";
 import FastCasualSection from "../../../components/fastcasual-franchise/whyTabla/whyTabla";
 import MenuHighlightSection from "../../../components/fastcasual-franchise/Menu/Menu";
 import FAQHandbook from "../../../components/fastcasual-franchise/faq";
@@ -15,9 +18,9 @@ import Image from "next/image";
 export default function TablaFranchisePage() {
   return (
     <>
-    <Head>
+    {/* <Head>
       <SchemaData/>
-    </Head>
+    </Head> */}
     <main className="min-h-screen bg-gray-200 text-gray-900 font-sans">
       {/* Hero Section */}
       <div className="py-24 px-4 sm:px-6 lg:px-8 bg-[#0A0A0A]">

@@ -382,8 +382,17 @@ export default async function RootLayout({
   const headersList = await headers();
   const currentUrl = headersList.get("x-original-uri") || "/";  
 
+
+  console.log(currentUrl,"This is match ur l...");
+
   //current URL
   const matchedSchema = Schemas.find((schema) => schema.url === currentUrl);
+
+
+  // console.log(headersList, "This is url ...");
+
+  console.log(matchedSchema, "This is match");
+
   return (
     <html lang="en" className={poppins.variable}>
       <head>
@@ -401,6 +410,45 @@ export default async function RootLayout({
             `,
           }}
         />
+
+                {/* Insert Schema JSON-LD only if a match is found */
+              
+                
+                }
+                {matchedSchema ? (
+          <>
+            {matchedSchema.local_schema && (
+              <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{
+                  __html: JSON.stringify(matchedSchema.local_schema),
+                }}
+              />
+            )}
+            {matchedSchema.organization_schema && (
+              <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{
+                  __html: JSON.stringify(matchedSchema.organization_schema),
+                }}
+              />
+            )}
+          </>
+        ) : (
+          // Optional: Add default schema or handle missing schema gracefully
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify({
+                "@context": "https://schema.org",
+                "@type": "Organization",
+                "name": "Default Organization",
+                "url": "https://www.tablafranchise.com",
+                "logo": "https://www.tablafranchise.com/shared/logo-new.svg",
+              }),
+            }}
+          />
+        )}
       </head>
       <body
         className="font-sans"
@@ -460,42 +508,6 @@ export default async function RootLayout({
   `}
         </Script>
 
-
-        {/* Insert Schema JSON-LD only if a match is found */}
-        {matchedSchema ? (
-          <>
-            {matchedSchema.local_schema && (
-              <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{
-                  __html: JSON.stringify(matchedSchema.local_schema),
-                }}
-              />
-            )}
-            {matchedSchema.organization_schema && (
-              <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{
-                  __html: JSON.stringify(matchedSchema.organization_schema),
-                }}
-              />
-            )}
-          </>
-        ) : (
-          // Optional: Add default schema or handle missing schema gracefully
-          <script
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{
-              __html: JSON.stringify({
-                "@context": "https://schema.org",
-                "@type": "Organization",
-                "name": "Default Organization",
-                "url": "https://www.tablafranchise.com",
-                "logo": "https://www.tablafranchise.com/shared/logo-new.svg",
-              }),
-            }}
-          />
-        )}
         <PixelScripts />
         <PostHogProvider>
           <Layout>{children}</Layout>
