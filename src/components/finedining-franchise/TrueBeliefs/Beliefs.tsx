@@ -1,77 +1,98 @@
-import React from 'react';
+import { FC } from 'react'
+import { Star, Heart, TrendingUp,Users} from 'lucide-react'
 
-const Beliefs = () => {
+const Beliefs: FC = () => {
   return (
-    <div>
-      <section
-        className="relative text-white py-24 px-6 md:px-20 bg-cover bg-center overflow-hidden min-h-screen"
-        style={{ backgroundImage: "url('/FineDine/leafe.webp')" }}
-        aria-label="Our True Beliefs"
-      >
-        {/* Dark Overlay */}
-        <div className="absolute inset-0 bg-black/80  z-0" />
+    <div className="bg-gray-50 text-gray-900">
+      <div className="max-w-7xl mx-auto py-16 px-6 sm:px-6 lg:px-8">
+        {/* Title Section */}
+        <h2 className="text-4xl font-extrabold text-center text-gray-900">
+          What Tabla Franchise Believes in
+        </h2>
+        <p className="text-xl text-center mt-4 text-gray-600 mb-12">
+          Our core principles are designed to guide every franchisee <br /> on a journey of support, quality, innovation, and lasting impact.
+        </p>
 
-        <div className="relative max-w-7xl mx-auto grid md:grid-cols-2 items-start gap-16 z-10">
-          {/* Left Column */}
-          <div className="space-y-8">
-            <h2 className="text-4xl sm:text-5xl font-serif font-semibold leading-tight text-[#F3A847]">
-              What Tabla Franchise{' '}
-              <span className="italic font-bold text-[#F3A847] bg-white/10 px-3 py-1 rounded">
-                Believes in...
-              </span>
-            </h2>
-            <p className="text-lg text-gray-200 max-w-lg">
-              Our core principles are designed to guide every franchisee on a journey of support, quality, innovation, and lasting impact.
+        {/* Main Content Section */}
+        <div className="lg:flex items-center space-x-12 gap-16">
+          {/* Image Section */}
+          <div className="w-full lg:w-1/2 h-96 bg-gradient-to-br from-indigo-500 to-pink-500 rounded-xl shadow-2xl overflow-hidden relative">
+            <img 
+              src="/FineDine/Crousel/03.webp" 
+              alt="Franchise Image" 
+              className="object-cover w-full h-full"
+            />
+            {/* Overlay for the image */}
+            <div className="absolute inset-0 bg-black opacity-30"></div>
+          </div>
+
+          {/* Text Section */}
+          <div className="lg:w-1/2 mt-8 lg:mt-0 space-y-8">
+            <div>
+             <div className="bg-gradient-to-r from-red-800 to-red-800 p-8 rounded-lg shadow-lg max-w-4xl mx-auto mb-12">
+  <div className="flex items-center mb-6">
+    {/* Icon Section */}
+    <div className="w-14 h-14 bg-white rounded-full flex items-center justify-center text-red-600 shadow-lg mr-6">
+      <Users className="w-8 h-8" />
+    </div>
+    {/* Title Section */}
+    <h3 className="text-2xl font-semibold text-white">
+      Start Strong with Expert Support
+    </h3>
+  </div>
+  {/* Text Section */}
+  <p className="text-md text-white leading-relaxed">
+    We walk with you every step of the way, from hands-on training to personal onsite support that ensures your success.
+  </p>
+</div>
+</div>
+<div>
+              <h3 className="text-2xl font-semibold text-red-900">A Premium Brand for Guests to Trust</h3>
+              <p className="text-md text-gray-700">
+                Tabla is more than a name—it's a trusted symbol of excellence in modern Indian dining.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* Cards Section */}
+        <div className="mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+          {/* Card 1 */}
+          <div className="flex flex-col bg-white border border-gray-300 rounded-lg p-6 shadow-xl hover:shadow-2xl transition-all duration-300 ease-in-out transform hover:scale-105">
+            <div className="mb-4 text-4xl text-red-600">
+              <Star />
+            </div>
+            <h3 className="text-xl font-semibold text-gray-900">A Culinary Journey Like No Other</h3>
+            <p className="mt-2 text-gray-600 text-md">
+              Our diverse menu brings guests back again and again for unforgettable flavor journeys.
             </p>
           </div>
 
-          {/* Right Grid */}
-          <div className="grid gap-6 sm:grid-cols-2">
-            {[ 
-              {
-                title: 'Start Strong with Expert Support',
-                icon: '🙎‍♂️',
-                desc: 'We walk with you every step of the way, from hands-on training to personal onsite support.',
-              },
-              {
-                title: 'A Premium Brand for Guests to Trust',
-                icon: '👤',
-                desc: "Tabla is more than a name—it's a trusted symbol of excellence in modern Indian dining.",
-              },
-              {
-                title: 'A Culinary Journey Like No Other',
-                icon: '🌿',
-                desc: 'Our diverse menu brings guests back again and again for unforgettable flavor journeys.',
-              },
-              {
-                title: 'Create Moments that Matter',
-                icon: '✈️',
-                desc: 'You\'re not just serving food—you’re crafting meaningful moments for every guest.',
-              },
-              {
-                title: 'A Proven Path Plan for Growth',
-                icon: '⭐',
-                desc: 'Join a profitable model with a proven track record and thriving locations.',
-              },
-            ].map((item, idx) => (
-              <div
-                key={idx}
-                className="group flex flex-col items-start gap-3 bg-white/20 border border-white/30 rounded-2xl p-6 shadow-xl hover:bg-[#FF7A00]/70 hover:border-[#FF7A00] transition-all duration-300 ease-in-out"
-              >
-                <div className="text-3xl bg-white text-black rounded-full w-12 h-12 flex items-center justify-center shadow-lg group-hover:bg-[#FF7A00] group-hover:text-white transition-transform duration-300">
-                  {item.icon}
-                </div>
-                <h3 className="text-xl font-semibold text-white group-hover:text-[#FF7A00] transition-colors duration-300">
-                  {item.title}
-                </h3>
-                <p className="text-sm text-gray-300">{item.desc}</p>
-              </div>
-            ))}
+          {/* Card 2 */}
+          <div className="flex flex-col bg-white border border-gray-300 rounded-lg p-6 shadow-xl hover:shadow-2xl transition-all duration-300 ease-in-out transform hover:scale-105">
+            <div className="mb-4 text-xl text-red-600">
+              <Heart />
+            </div>
+            <h3 className="text-xl font-semibold text-gray-900">Create Moments that Matter</h3>
+            <p className="mt-2 text-gray-600 text-md">
+              You're not just serving food—you’re crafting meaningful moments for every guest.
+            </p>
+          </div>
+
+          {/* Card 3 */}
+          <div className="flex flex-col bg-white border border-gray-300 rounded-lg p-6 shadow-xl hover:shadow-2xl transition-all duration-300 ease-in-out transform hover:scale-105">
+            <div className="mb-4 text-xl text-red-600">
+              <TrendingUp />
+            </div>
+            <h3 className="text-xl font-semibold text-gray-900">A Proven Path Plan for Growth</h3>
+            <p className="mt-2 text-gray-600 text-md">
+              Join a profitable model with a proven track record and thriving locations.
+            </p>
           </div>
         </div>
-      </section>
+      </div>
     </div>
-  );
-};
+  )
+}
 
-export default Beliefs;
+export default Beliefs

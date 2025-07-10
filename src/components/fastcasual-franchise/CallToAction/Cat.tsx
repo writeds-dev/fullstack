@@ -1,112 +1,90 @@
-import React from 'react'
-import Link from 'next/link'
+import React from 'react';
+import Link from 'next/link';
+import Image from 'next/image';
 
 const CallToAction = () => {
   return (
     <div>
-        <section
-        className="relative bg-cover mb-2 bg-center bg-no-repeat py-24 px-6 sm:px-10 md:px-16 xl:px-24"
+      {/* Full-Screen Video Section */}
+      <section
+        className="relative bg-cover bg-center bg-no-repeat h-screen"
         style={{ backgroundImage: "url('/FineDine/bar.webp')" }}
         aria-label="Call to Action - Franchise Video"
       >
         {/* Overlay */}
         <div className="absolute inset-0 bg-[#5f0f0f]/80 backdrop-blur-sm" aria-hidden="true" />
 
-        {/* Content */}
-        <div className="relative max-w-7xl mx-auto grid md:grid-cols-2 items-center gap-14 z-10">
-          {/* Left Text */}
-          <div className="space-y-6 text-white">
-            <h2 className="text-4xl sm:text-5xl font-extrabold leading-tight drop-shadow-md">
-              Grab Your <span className="text-yellow-400">Opportunity</span>
-            </h2>
-            <p className="text-base sm:text-lg text-gray-200 max-w-xl">
-              Bring the joy of Fast Casual to your area and create a legacy of unforgettable experiences.
-            </p>
-            <Link href="/contact" legacyBehavior>
-              <a
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-white text-black font-semibold rounded-full shadow-md transition-transform duration-300 hover:scale-105"
-                role="button"
-                tabIndex={0}
-              >
-                Contact Us
-                <svg
-                  className="w-5 h-5"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth={2}
-                  viewBox="0 0 24 24"
-                  xmlns="http://www.w3.org/2000/svg"
-                  aria-hidden="true"
-                >
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
-                </svg>
-              </a>
-            </Link>
-          </div>
-
-          {/* Right Video Card */}
-          <div className="relative flex justify-center">
-            <div className="bg-white rounded-xl shadow-2xl ring-4 overflow-hidden w-full max-w-md">
-              <div className="aspect-video">
-                <iframe
-                  width="100%"
-                  height="100%"
-                  src="https://www.youtube.com/embed/V3cKLFpBamI?si=ff-XDlYfZuHOGbzF"
-                  title="YouTube video player"
-                  frameBorder="0"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                  referrerPolicy="strict-origin-when-cross-origin"
-                  allowFullScreen
-                  className="w-full h-full"
-                ></iframe>
-              </div>
-              <div className="p-6 text-center">
-                <h3 className="text-2xl font-semibold text-gray-800 mb-2">Tabla Franchise</h3>
-                <Link href="/contact" legacyBehavior>
-                  <a
-                    className="inline-flex items-center justify-center gap-2 px-6 py-2.5 bg-[#7D0C0C] hover:bg-[#5c0a0a] text-white font-medium rounded-full transition-transform duration-300 hover:scale-105"
-                    role="button"
-                    tabIndex={0}
-                  >
-                    Contact Us
-                    <svg
-                      className="w-5 h-5"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth={2}
-                      viewBox="0 0 24 24"
-                      xmlns="http://www.w3.org/2000/svg"
-                      aria-hidden="true"
-                    >
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
-                    </svg>
-                  </a>
-                </Link>
-              </div>
-
-              {/* Confirmation Tick (Optional) */}
-              <div className="absolute bottom-4 right-4 bg-green-500 rounded-full p-2 shadow-md">
-                <svg
-                  className="w-5 h-5 text-white"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth={2.5}
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
-                >
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                </svg>
-              </div>
-
-              <div id="video-caption" className="sr-only">
-                Video showing an overview of the Tabla Franchise opportunity.
-              </div>
+        {/* Full Screen Video */}
+        <div className="absolute inset-0 flex justify-center items-center">
+          <div className="w-full h-full">
+            <div className="relative w-full h-full">
+              <iframe
+                width="100%"
+                height="100%"
+                src="https://www.youtube.com/embed/V3cKLFpBamI?si=ff-XDlYfZuHOGbzF"
+                title="YouTube video player"
+                frameBorder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allowFullScreen
+                className="w-full h-full"
+              ></iframe>
             </div>
           </div>
         </div>
       </section>
-    </div>
-  )
-}
 
-export default CallToAction
+      {/* Text Section Below Video */}
+      <div className="bg-gray mt-10 py-16 px-8">
+      <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+        {/* Left section (Content) */}
+        <div className="space-y-6">
+          <h1 className="text-4xl font-extrabold text-gray-900 leading-tight mb-4">
+            Become a Part of the Tabla Franchise
+          </h1>
+          <p className="text-lg text-gray-700">
+            Join a global network of successful franchises. With Tabla's proven model, 
+            you'll be supported every step of the way to open your own franchise location.
+          </p>
+          <div className="flex gap-4">
+            <Link
+              href="/contact"
+              className="bg-red-800 text-white px-8 py-3 rounded-md text-lg font-semibold hover:bg-red-700 transition duration-300"
+            >
+              Explore Franchise Opportunities
+            </Link>
+          </div>
+          <div className="mt-6 text-sm text-gray-500">
+            <p>Have Questions? <span className="text-red-500">Call +1 (689) 698-9212</span></p>
+          </div>
+        </div>
+
+        {/* Right section (Image) */}
+        <div className="relative">
+          <div className="relative w-full h-96 overflow-hidden rounded-lg shadow-xl">
+            <Image
+              src="/Fastcasual/fastcasual-1.webp"  
+              alt="Franchise Location"
+              layout="fill"
+              objectFit="cover"
+              className="transform scale-105 transition duration-500 ease-in-out hover:scale-110"
+            />
+            <div className="absolute top-1/2 left-4/5 transform -translate-x-1/2 -translate-y-1/2 w-40 h-40 bg-white p-2 rounded-lg shadow-lg">
+              <Image
+                src="/Fastcasual/fastcasual-11.webp"  
+                alt="Franchise Location"
+                layout="intrinsic"
+                width={420}
+                height={340}
+                className="object-cover rounded-md"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    </div>
+  );
+};
+
+export default CallToAction;

@@ -1,6 +1,7 @@
 
 
 import Image from "next/image";
+import Link from "next/link";
 import {
   CheckCircle,
   ChefHat,
@@ -95,36 +96,66 @@ const FastCasualSection: FC = () => {
       </div>
 
       {/* Why Tabla Section */}
-      <div className="mt-24 max-w-6xl mx-auto text-center space-y-10 px-6">
-        <h3 className="text-4xl font-extrabold text-[#7D0C0C]">
-          Why Tabla Leads the Fast Casual Revolution
-        </h3>
-        <p className="text-gray-700 text-lg leading-relaxed max-w-3xl mx-auto">
-          With a rich legacy since 2008, Tabla delivers{" "}
-          <span className="text-[#7D0C0C] font-medium">authentic Indian fusion cuisine</span> through
-          two successful models — fast casual & fine dining. From vendor support to customer
-          experience, every detail is built to help franchisees succeed.
-        </p>
-
-        <div className="grid sm:grid-cols-2 lg:grid-cols-2 gap-8 text-left">
-          {features.map(({ icon, title, desc }, i) => (
-            <div
-              key={i}
-              className="group flex gap-5 items-start bg-white border border-gray-200 rounded-2xl p-6 shadow-sm hover:shadow-md transition duration-300"
-            >
-              <div className="w-14 h-14 flex items-center justify-center bg-yellow-100 rounded-full shadow-md">
-                {icon}
-              </div>
-              <div>
-                <h4 className="text-lg font-semibold text-gray-900 mb-1 group-hover:text-[#7D0C0C] transition">
-                  {title}
-                </h4>
-                <p className="text-gray-600 text-sm leading-relaxed">{desc}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
+    
+         <div className="bg-gray-50 py-20">
+           <div className="max-w-screen-xl mx-auto px-4">
+             {/* Heading */}
+             <h2 className="text-4xl font-bold text-gray-900 leading-tight text-center mb-8">
+               Why Tabla Leads the Fast Casual Revolution
+             </h2>
+             {/* Description */}
+             <p className="text-xl text-gray-600 text-center mb-12">
+               With a rich legacy <span className="font-bold text-black">since 2008,</span> Tabla delivers authentic Indian fusion cuisine through two successful models — fast casual & fine dining. From vendor support to customer experience, every detail is built to help franchisees succeed.
+             </p>
+     
+             {/* Stat cards */}
+             <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+               {/* Stat 1 */}
+               <div className="bg-white p-8 shadow-xl rounded-xl text-center">
+                 <h3 className="text-5xl font-semibold text-gray-900">01</h3>
+                 <p className="text-xl text-gray-600 mt-4">Chef-Independent Model</p>
+                 <p className="text-md text-gray-500 mt-2">
+                  Operations designed for ease and scalability without needing expert chefs.
+                 </p>
+               </div>
+     
+               {/* Stat 2 */}
+               <div className="bg-white p-8 shadow-xl rounded-xl text-center">
+                 <h3 className="text-5xl font-semibold text-gray-900">02</h3>
+                 <p className="text-xl text-gray-600 mt-4">Growth-Focused Support</p>
+                 <p className="text-md text-gray-500 mt-2">
+                  Ongoing training, marketing, and vendor relationships to maximize ROI.
+                 </p>
+               </div>
+     
+               {/* Stat 3 */}
+               <div className="bg-white p-8 shadow-xl rounded-xl text-center">
+                 <h3 className="text-5xl font-semibold text-gray-900">03</h3>
+                 <p className="text-xl text-gray-600 mt-4">Established Since 2008</p>
+                 <p className="text-md text-gray-500 mt-2">
+                  Strong brand identity built on quality, consistency, and trust.
+                 </p>
+               </div>
+               <div className="bg-white p-8 shadow-xl rounded-xl text-center">
+                 <h3 className="text-5xl font-semibold text-gray-900">04</h3>
+                 <p className="text-xl text-gray-600 mt-4">Two Franchise Models</p>
+                 <p className="text-md text-gray-500 mt-2">
+                 Choose between fast casual and fine dining — both backed by proven systems.
+                 </p>
+               </div>
+             </div>
+     
+             {/* Explore More Button */}
+             <div className="mt-12 text-center">
+               <Link
+                 href="/contact"
+                 className="inline-block bg-red-800 text-white text-lg font-medium py-4 px-8 rounded-full hover:bg-red-600 transition duration-300"
+               >
+                 Explore More
+               </Link>
+             </div>
+           </div>
+         </div>
     </section>
   );
 };

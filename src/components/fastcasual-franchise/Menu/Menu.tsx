@@ -1,92 +1,197 @@
-
+import { Soup,Pizza, Leaf } from 'lucide-react'; 
 import Image from "next/image";
-
 const menuFeatures = [
   {
-    icon: "🍲",
+    icon: <Soup className="w-8 h-8 text-[#FF6F61]" />, 
     title: "Build Your Own Bowl",
     desc: "Chicken Tikka and other fresh ingredients to customize your perfect meal.",
   },
   {
-    icon: "🌱",
+    icon: <Leaf className="w-8 h-8 text-[#FF6F61]" />, 
     title: "Vegan & Gluten-Free Options",
     desc: "Delight in wholesome dishes like Gajar Halwa, catering to all dietary needs.",
   },
 ];
+const menuFeatures2 = [
+  {
+    title: "Signature Pizza",
+    desc: "Our Signature Pizza is a delightful blend of perfectly crisped crust, rich tomato sauce,",
+    icon: <Pizza size={32} color="#FF6F61" />
+  },
+  {
+    title: "Veggie Supreme",
+    desc: "Packed with fresh vegetables and a medley of delicious toppings, this pizza is a favorite among those who love a healthy yet tasty bite.",
+    icon: <Leaf size={32} color="#FF6F61" />  // For veggies
+  },
+];
 
-const MenuHighlightSection =() => {
+const MenuHighlightSectionAlternateDesign = () => {
   return (
-    <section className="bg-gradient-to-br from-[#FFF8F3] via-[#FAF5F0] to-[#FFF] py-20 px-6 md:px-20">
-      <div className="max-w-7xl mx-auto flex flex-col-reverse md:flex-row items-center justify-between gap-16 md:gap-24">
-        {/* Left Text Block */}
+    <section className="py-20 px-6 md:px-20">
+      <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-16 md:gap-24">
+        {/* Left Content Block */}
         <div className="text-center md:text-left max-w-2xl">
-          <h2 className="text-4xl sm:text-5xl font-extrabold text-[#7D0C0C] leading-tight mb-6">
-            What’s on the Menu?
+          <h2 className="text-3xl sm:text-4xl font-bold text-red-800 leading-tight mb-4">
+            Explore Our Menu
           </h2>
-          <div className="w-24 h-1 bg-gradient-to-r from-yellow-400 to-yellow-500 rounded-full mx-auto md:mx-0 mb-8"></div>
+          <div className="w-16 h-1 bg-black rounded-full mx-auto md:mx-0 mb-8"></div>
 
-          <p className="text-gray-700 text-lg sm:text-xl leading-relaxed mb-10">
-            From sizzling Chicken Tikka Kebab to hearty Jeera Rice, Tabla serves Indian classics with a modern twist — fast, fresh, and packed with flavor.
+          <p className="text-gray-800 text-lg sm:text-xl leading-relaxed mb-10 text-center">
+            Experience Tabla’s rich fusion of traditional Indian flavors and modern culinary creativity. Enjoy our signature dishes with a twist!
           </p>
 
           {/* Feature Cards */}
-          <div className="grid sm:grid-cols-2 gap-8 text-left">
+          <div className="grid sm:grid-cols-2 md:grid-cols-2 gap-8 text-left">
             {menuFeatures.map(({ title, desc, icon }, i) => (
-              <div key={i} className="flex items-start gap-4">
-                <div className="text-2xl bg-yellow-100 text-[#7D0C0C] w-12 h-12 flex items-center justify-center rounded-full shadow-md">
+              <div
+                key={i}
+                className="flex items-start gap-4 bg-white p-6 rounded-2xl shadow-lg transition-all duration-300 ease-in-out hover:scale-105 hover:shadow-2xl border border-gray-300"
+              >
+                <div className="text-3xl  text-[#FF6F61] w-16 h-16 flex items-center justify-center">
                   {icon}
                 </div>
                 <div>
-                  <h4 className="text-lg font-bold text-gray-900 mb-1">{title}</h4>
-                  <p className="text-sm text-gray-600 leading-relaxed">{desc}</p>
+                  <h4 className="text-xl font-semibold text-gray-800 mb-2">{title}</h4>
+                  <p className="text-sm text-gray-600">{desc}</p>
                 </div>
               </div>
             ))}
           </div>
         </div>
 
-        {/* Right Image Visual */}
-        <div className="relative w-72 h-72 sm:w-96 sm:h-96 flex-shrink-0 rounded-full bg-[#7A1717] shadow-2xl flex items-center justify-center overflow-visible">
-          <div className="absolute inset-0 border-4 border-yellow-300 opacity-40 rounded-full" />
+        {/* Image Section */}
+       <div className="relative w-full sm:w-96 sm:h-96 flex-shrink-0 rounded-full shadow-2xl overflow-visible">
+  {/* Decorative circle around the image */}
+  <div className="absolute inset-0 rounded-full border-4 border-[#FF6F61] opacity-40 z-0"></div>
 
-          <Image
-            src="/SVG/burger.webp"
-            alt="Modern Indian restaurant franchise"
-            fill
-            className="object-contain z-10"
-            priority
-            sizes="(max-width: 768px) 18rem, 24rem"
-          />
+  {/* Burger Image */}
+  <Image
+    src="/SVG/burger.webp"
+    alt="Modern Indian restaurant franchise"
+    width={500}
+    height={500}
+    className="object-cover z-10"
+    priority
+  />
 
-          {/* Floating Decoratives */}
-          <div className="absolute top-4 left-[-20px] w-10 h-10 rotate-12">
-            <Image
-              src="/shared/pepper.webp"
-              alt="Quick service Indian food franchise"
-              fill
-              className="object-contain"
-            />
-          </div>
-          <div className="absolute top-12 right-[-15px] w-8 h-8 rotate-6">
-            <Image
-              src="/shared/2pizza.webp"
-              alt="Quick service Indian food franchise"
-              fill
-              className="object-contain"
-            />
-          </div>
-          <div className="absolute bottom-6 right-[-20px] w-10 h-10 rotate-12">
-            <Image
-              src="/shared/pepper.webp"
-              alt="Quick service Indian food franchise"
-              fill
-              className="object-contain"
-            />
-          </div>
+  {/* Floating Decorative Image 1 */}
+  <div className="absolute top-2 left-[-15px] w-16 h-16 z-20">
+    <Image
+      src="/shared/2pizza.webp" 
+      alt="Pepper Decorative"
+      width={64}
+      height={64}
+      className="object-contain transform rotate-45"
+    />
+  </div>
+
+  {/* Floating Decorative Image 2 */}
+  <div className="absolute top-10 right-[-20px] w-12 h-12 z-20">
+    <Image
+      src="/SVG/Pasta.png" 
+      alt="Spice Decorative"
+      width={48}
+      height={48}
+      className="object-contain transform rotate-45"
+    />
+  </div>
+
+  {/* Floating Decorative Image 3 */}
+  <div className="absolute bottom-4 left-[-20px] w-14 h-14 z-20">
+    <Image
+      src="/SVG/f-1.png"
+      alt="Sauce Decorative"
+      width={56}
+      height={56}
+      className="object-contain transform rotate-45"
+    />
+  </div>
+
+  {/* Floating Decorative Image 4 */}
+  <div className="absolute bottom-2 right-[-25px] w-16 h-16 z-20">
+    <Image
+      src="/SVG/f-2.png"  
+      alt="Herbs Decorative"
+      width={64}
+      height={64}
+      className="object-contain transform rotate-45"
+    />
+  </div>
+</div>
+
+
+      </div>
+
+      {/* Additional Content Block (Image before Content) */}
+      <div className="max-w-7xl mx-auto flex flex-col-reverse md:flex-row items-center justify-between gap-16 md:gap-24 mt-20">
+        {/* Image Section (Left) */}
+       <div className="relative w-full sm:w-96 sm:h-96 flex-shrink-0 rounded-xl overflow-hidden mb-16 md:mb-0">
+  <Image
+    src="/SVG/p-3.png"
+    alt="Modern Indian restaurant franchise"
+    width={600}
+    height={600}
+    className="object-cover"
+    priority
+  />
+
+
+
+  {/* Additional Decorative Image (Optional) */}
+  <div className="absolute bottom-4 right-4 z-10">
+    <Image
+      src="/SVG/f-4.png"
+      alt="Decorative floral element"
+      width={100}
+      height={100}
+      className="object-contain opacity-50"
+    />
+  </div>
+    <div className="absolute top-0 right-4 z-10">
+    <Image
+      src="/SVG/f-3.png"
+      alt="Decorative floral element"
+      width={100}
+      height={100}
+      className="object-contain opacity-50"
+    />
+  </div>
+</div>
+
+
+        {/* Content Block (Right) */}
+        <div className="text-center md:text-left max-w-2xl">
+  <h2 className="text-3xl sm:text-4xl font-bold text-red-800 leading-tight mb-4">
+    Explore Our Taste
+  </h2>
+  <div className="w-16 h-1 bg-black rounded-full mx-auto md:mx-0 mb-8"></div>
+
+  <p className="text-gray-800 text-lg sm:text-xl leading-relaxed mb-10">
+    Experience Tabla’s fusion of fast casual dining and gourmet flavors. Our pizzas are crafted with the finest ingredients, delivering both classic and innovative tastes with every slice.
+  </p>
+
+  {/* Feature Cards */}
+  <div className="grid sm:grid-cols-2 md:grid-cols-2 gap-8 text-left">
+    {menuFeatures2.map(({ title, desc, icon }, i) => (
+      <div
+        key={i}
+        className="flex items-start gap-4 bg-white p-6 rounded-2xl shadow-lg transition-all duration-300 ease-in-out hover:scale-105 hover:shadow-2xl border border-gray-300"
+      >
+        <div className="text-3xl text-[#FF6F61] w-16 h-16 flex items-center justify-center">
+          {icon}
         </div>
+        <div>
+          <h4 className="text-xl font-semibold text-gray-800 mb-2">{title}</h4>
+          <p className="text-sm text-gray-600">{desc}</p>
+        </div>
+      </div>
+    ))}
+  </div>
+</div>
+
       </div>
     </section>
   );
 };
 
-export default MenuHighlightSection;
+export default MenuHighlightSectionAlternateDesign;
