@@ -6,7 +6,6 @@ import Script from "next/script";
 import { Poppins } from "next/font/google";
 import { headers } from "next/headers"; 
 import type { Metadata } from "next";
-import Head from "next/head";
 
 const Schemas=[
 {

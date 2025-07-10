@@ -1,11 +1,8 @@
-
 import Image from "next/image";
-import SchemaData from "../../../components/fastcasual-franchise/Schema/Schema";
 import { Mail } from "lucide-react";
 import Link from "next/link";
 import Chooseus from "../../../components/fastcasual-franchise/Choose-us/Chooseus";
 import FastCasualFeatureSection from "../../../components/fastcasual-franchise/FastSection/FastSection";
-import Head from "next/head";
 import FastCasualSection from "../../../components/fastcasual-franchise/whyTabla/whyTabla";
 import MenuHighlightSection from "../../../components/fastcasual-franchise/Menu/Menu";
 import FAQHandbook from "../../../components/fastcasual-franchise/faq";
