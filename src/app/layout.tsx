@@ -6,6 +6,7 @@ import Script from "next/script";
 import { Poppins } from "next/font/google";
 import { headers } from "next/headers"; 
 import type { Metadata } from "next";
+import Head from "next/head";
 
 const Schemas=[
 {
@@ -382,8 +383,17 @@ export default async function RootLayout({
   const headersList = await headers();
   const currentUrl = headersList.get("x-original-uri") || "/";  
 
+
+  console.log(currentUrl,"This is match ur l...");
+
   //current URL
   const matchedSchema = Schemas.find((schema) => schema.url === currentUrl);
+
+
+  // console.log(headersList, "This is url ...");
+
+  console.log(matchedSchema, "This is match");
+
   return (
     <html lang="en" className={poppins.variable}>
       <head>
@@ -402,7 +412,10 @@ export default async function RootLayout({
           }}
         />
 
-                {/* Insert Schema JSON-LD only if a match is found */}
+                {/* Insert Schema JSON-LD only if a match is found */
+              
+                
+                }
                 {matchedSchema ? (
           <>
             {matchedSchema.local_schema && (

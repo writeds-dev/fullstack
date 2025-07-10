@@ -24,9 +24,9 @@ const images = [
 export default function TablaFranchisePage() {
   return (
     <>
-    <Head>
+    {/* <Head>
       <SchemaData/>
-    </Head>
+    </Head> */}
     <main className="min-h-screen bg-gray-200 text-gray-900 font-sans">
       {/* Hero Section */}
        <div
