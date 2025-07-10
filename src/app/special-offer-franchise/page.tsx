@@ -23,7 +23,7 @@ export default function Home() {
         <meta name="robots" content="noindex, nofollow" />
       </Head>
       
-      <HeroBanner />
+      <HeroBanner  {...heroData} />
       <About />
       <WhyChoose />
       <Invest />
@@ -41,3 +41,21 @@ export default function Home() {
     </>
   );
 }
+
+
+const heroData = {
+  backgroundImage: "/Home/ovideo.webp",
+  heading: "Modern",
+  highlightedWord: "Indian",
+  subtitle: "Looking to start your own Indian dining venture?",
+  description: "Tabla offers a proven, profitable franchise model with full support — let's build your success.",
+  phoneNumber: "689-698-9212",
+  awards: [
+    { src: "/shared/image-1.webp", alt: "Award 1" },
+    { src: "/shared/image-2.webp", alt: "Award 2" },
+    { src: "/shared/image-3.webp", alt: "Award 3" },
+    { src: "/shared/image-4.webp", alt: "Award 4" },
+    { src: "/shared/image-5.webp", alt: "Award 5" },
+    { src: "/shared/image-6.webp", alt: "Award 6" },
+  ],
+};
