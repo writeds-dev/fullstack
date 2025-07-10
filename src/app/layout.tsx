@@ -401,6 +401,42 @@ export default async function RootLayout({
             `,
           }}
         />
+
+                {/* Insert Schema JSON-LD only if a match is found */}
+                {matchedSchema ? (
+          <>
+            {matchedSchema.local_schema && (
+              <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{
+                  __html: JSON.stringify(matchedSchema.local_schema),
+                }}
+              />
+            )}
+            {matchedSchema.organization_schema && (
+              <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{
+                  __html: JSON.stringify(matchedSchema.organization_schema),
+                }}
+              />
+            )}
+          </>
+        ) : (
+          // Optional: Add default schema or handle missing schema gracefully
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify({
+                "@context": "https://schema.org",
+                "@type": "Organization",
+                "name": "Default Organization",
+                "url": "https://www.tablafranchise.com",
+                "logo": "https://www.tablafranchise.com/shared/logo-new.svg",
+              }),
+            }}
+          />
+        )}
       </head>
       <body
         className="font-sans"
@@ -460,42 +496,6 @@ export default async function RootLayout({
   `}
         </Script>
 
-
-        {/* Insert Schema JSON-LD only if a match is found */}
-        {matchedSchema ? (
-          <>
-            {matchedSchema.local_schema && (
-              <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{
-                  __html: JSON.stringify(matchedSchema.local_schema),
-                }}
-              />
-            )}
-            {matchedSchema.organization_schema && (
-              <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{
-                  __html: JSON.stringify(matchedSchema.organization_schema),
-                }}
-              />
-            )}
-          </>
-        ) : (
-          // Optional: Add default schema or handle missing schema gracefully
-          <script
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{
-              __html: JSON.stringify({
-                "@context": "https://schema.org",
-                "@type": "Organization",
-                "name": "Default Organization",
-                "url": "https://www.tablafranchise.com",
-                "logo": "https://www.tablafranchise.com/shared/logo-new.svg",
-              }),
-            }}
-          />
-        )}
         <PixelScripts />
         <PostHogProvider>
           <Layout>{children}</Layout>
