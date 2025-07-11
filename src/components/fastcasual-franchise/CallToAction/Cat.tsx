@@ -63,7 +63,7 @@ const CallToAction = () => {
           <div className="relative">
             <div className="relative w-full h-96 overflow-hidden rounded-lg shadow-xl">
               <Image
-                src="/Fastcasual/fastcasual-1.webp"  
+                src="/FastCasual/fastcasual-1.webp"  
                 alt="Franchise Location"
                 layout="fill"
                 objectFit="cover"
@@ -71,7 +71,7 @@ const CallToAction = () => {
               />
               <div className="absolute top-1/2 left-4/5 transform -translate-x-1/2 -translate-y-1/2 w-40 h-40 bg-white p-2 rounded-lg shadow-lg">
                 <Image
-                  src="/Fastcasual/fastcasual-11.webp"  
+                  src="/FastCasual/fastcasual-11.webp"  
                   alt="Franchise Location"
                   layout="intrinsic"
                   width={420}
