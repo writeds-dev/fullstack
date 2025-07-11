@@ -11,8 +11,8 @@ export default function TablaFranchise() {
             Become a Part of the Tabla Franchise
           </h1>
           <p className="text-lg text-gray-700">
-            Join a global network of successful franchises. With Tabla's proven model, 
-            you'll be supported every step of the way to open your own franchise location.
+            Join a global network of successful franchises. With Tabla&apos;s proven model, 
+            you&apos;ll be supported every step of the way to open your own franchise location.
           </p>
           <div className="flex gap-4">
             <Link

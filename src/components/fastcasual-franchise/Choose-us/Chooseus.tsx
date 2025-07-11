@@ -1,4 +1,3 @@
-// pages/index.js
 import Image from 'next/image';
 import { FaCheckCircle } from 'react-icons/fa'; 
 
@@ -12,49 +11,49 @@ export default function Home() {
             Why Choose Tabla Fast Casual?
           </h1>
           <p className="text-lg text-gray-600 mb-8 leading-relaxed">
-            At Tabla Fast Casual, we bring together the best of both worlds: high-quality food and a quick, convenient dining experience. Whether you're on-the-go or enjoying a relaxed meal with friends and family, our fast-casual model offers an elevated dining experience without the wait.
+            At Tabla Fast Casual, we bring together the best of both worlds: high-quality food and a quick, convenient dining experience. Whether you&apos;re on-the-go or enjoying a relaxed meal with friends and family, our fast-casual model offers an elevated dining experience without the wait.
           </p>
 
           <ul className="space-y-6 text-lg text-gray-600 mb-6">
-  <li className="flex items-start bg-gray-100 p-4 rounded-lg shadow-md hover:bg-purple-50 transition-colors duration-300">
-    <FaCheckCircle className="text-green-500 mr-4 mt-1 text-xl" />
-    <div>
-      <span className="font-semibold text-gray-800">Fresh & Flavorful:</span> 
-      <p>Chef-driven menu with a modern twist on traditional recipes.</p>
-    </div>
-  </li>
+            <li className="flex items-start bg-gray-100 p-4 rounded-lg shadow-md hover:bg-purple-50 transition-colors duration-300">
+              <FaCheckCircle className="text-green-500 mr-4 mt-1 text-xl" />
+              <div>
+                <span className="font-semibold text-gray-800">Fresh &amp; Flavorful:</span> 
+                <p>Chef-driven menu with a modern twist on traditional recipes.</p>
+              </div>
+            </li>
 
-  <li className="flex items-start bg-gray-100 p-4 rounded-lg shadow-md hover:bg-purple-50 transition-colors duration-300">
-    <FaCheckCircle className="text-green-500 mr-4 mt-1 text-xl" />
-    <div>
-      <span className="font-semibold text-gray-800">Diverse Influence:</span> 
-      <p>A menu that celebrates flavors from across India and beyond.</p>
-    </div>
-  </li>
+            <li className="flex items-start bg-gray-100 p-4 rounded-lg shadow-md hover:bg-purple-50 transition-colors duration-300">
+              <FaCheckCircle className="text-green-500 mr-4 mt-1 text-xl" />
+              <div>
+                <span className="font-semibold text-gray-800">Diverse Influence:</span> 
+                <p>A menu that celebrates flavors from across India and beyond.</p>
+              </div>
+            </li>
 
-  <li className="flex items-start bg-gray-100 p-4 rounded-lg shadow-md hover:bg-purple-50 transition-colors duration-300">
-    <FaCheckCircle className="text-green-500 mr-4 mt-1 text-xl" />
-    <div>
-      <span className="font-semibold text-gray-800">Live Cooking Experience:</span> 
-      <p>Guests enjoy watching their meals prepared in a vibrant, open kitchen.</p>
-    </div>
-  </li>
+            <li className="flex items-start bg-gray-100 p-4 rounded-lg shadow-md hover:bg-purple-50 transition-colors duration-300">
+              <FaCheckCircle className="text-green-500 mr-4 mt-1 text-xl" />
+              <div>
+                <span className="font-semibold text-gray-800">Live Cooking Experience:</span> 
+                <p>Guests enjoy watching their meals prepared in a vibrant, open kitchen.</p>
+              </div>
+            </li>
 
-  <li className="flex items-start bg-gray-100 p-4 rounded-lg shadow-md hover:bg-purple-50 transition-colors duration-300">
-    <FaCheckCircle className="text-green-500 mr-4 mt-1 text-xl" />
-    <div>
-      <span className="font-semibold text-gray-800">Efficient Model:</span> 
-      <p>Streamlined operations with lower startup costs and high profitability potential.</p>
-    </div>
-  </li>
-</ul>
+            <li className="flex items-start bg-gray-100 p-4 rounded-lg shadow-md hover:bg-purple-50 transition-colors duration-300">
+              <FaCheckCircle className="text-green-500 mr-4 mt-1 text-xl" />
+              <div>
+                <span className="font-semibold text-gray-800">Efficient Model:</span> 
+                <p>Streamlined operations with lower startup costs and high profitability potential.</p>
+              </div>
+            </li>
+          </ul>
         </div>
 
         {/* Right Section (Images) */}
         <div className="mt-8 md:mt-0 md:w-1/2 grid grid-cols-1 sm:grid-cols-2 gap-6">
           <div className="flex justify-center">
             <Image 
-              src="/FastCasual/diverse.webp" 
+              src="/SVG/fc-011.webp" 
               alt="Diverse Flavors" 
               width={284} 
               height={246} 
@@ -63,7 +62,7 @@ export default function Home() {
           </div>
           <div className="flex justify-center">
             <Image 
-              src="/FastCasual/live.webp" 
+              src="/SVG/fc-014.jpg" 
               alt="Live Cooking" 
               width={284} 
               height={246} 
@@ -72,7 +71,7 @@ export default function Home() {
           </div>
           <div className="flex justify-center">
             <Image 
-              src="/FastCasual/model.webp" 
+              src="/SVG/fc-013.jpg" 
               alt="Efficient Model" 
               width={284} 
               height={246} 
@@ -81,7 +80,7 @@ export default function Home() {
           </div>
           <div className="flex justify-center">
             <Image 
-              src="/FastCasual/fresh.webp" 
+              src="/SVG/fc-012.jpg" 
               alt="Fresh Ingredients" 
               width={284} 
               height={246} 

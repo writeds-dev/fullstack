@@ -12,14 +12,14 @@ const benefits = [
 
 const FineDiningSection = () => {
   return (
-    <section className="relative bg-white py-20 overflow-hidden">
+    <section className="relative bg-white text-2xl py-20 overflow-hidden">
       {/* === Decorative Elements === */}
       <Image
         src="/FineDine/Svg/d-1.png"
         alt="Decorative Leaf"
         width={244}
         height={244}
-        className="absolute top-0 left-0 w-24 sm:w-36 lg:w-44 opacity-30 rotate-[12deg] z-0 pointer-events-none"
+        className="absolute  top-0 left-0 w-24 sm:w-36 lg:w-44 opacity-30 rotate-[12deg] z-0 pointer-events-none"
       />
      <Image
   src="/FineDine/Svg/finedine-glass.png"
@@ -109,7 +109,7 @@ const FineDiningSection = () => {
           {/* Image Section */}
           <div className="relative w-full h-[300px] sm:h-[400px] lg:h-[500px] rounded-tl-[200px] lg:rounded-tl-[300px] overflow-hidden shadow-xl">
             <Image
-              src="/FineDine/Crousel/0.2.webp"
+              src="/FineDine/Crousel/03.webp"
               alt="Dining Setup"
               fill
               className="object-cover"

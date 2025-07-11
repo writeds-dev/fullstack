@@ -1,5 +1,15 @@
-import React from "react";
-import { Award, Building2, MapPin, Rocket, Sparkles, TrendingUp, Users } from "lucide-react";
+'use client'
+import React, { useEffect, useRef } from "react";
+import './index.scss'
+import {
+  Award,
+  Building2,
+  MapPin,
+  Rocket,
+  Sparkles,
+  TrendingUp,
+  Users,
+} from "lucide-react";
 
 interface TimelineEvent {
   year: string;
@@ -86,17 +96,36 @@ const events: TimelineEvent[] = [
 ];
 
 const labelIcons: Record<string, React.ReactNode> = {
-  "A Humble Beginning – Orlando, FL": <Building2 className="w-5 h-5 inline-block mr-2 text-blue-600" />,
-  "Answering the Call – Event Catering Begins": <TrendingUp className="w-5 h-5 inline-block mr-2 text-yellow-600" />,
-  "Coast to Coast – Serving the Nation": <MapPin className="w-5 h-5 inline-block mr-2 text-green-600" />,
-  "Second Location – Winter Park, FL": <Rocket className="w-5 h-5 inline-block mr-2 text-purple-600" />,
-  "Third Location – Lake Nona, FL": <Users className="w-5 h-5 inline-block mr-2 text-teal-600" />,
-  "Fourth Location – Oviedo, FL": <Award className="w-5 h-5 inline-block mr-2 text-orange-600" />,
-  "A New Era – Franchising Launch": <Building2 className="w-5 h-5 inline-block mr-2 text-blue-600" />,
-  "Multi-State Expansion": <TrendingUp className="w-5 h-5 inline-block mr-2 text-yellow-600" />,
+  "A Humble Beginning – Orlando, FL": <Building2 className="w-8 h-8 text-blue-600 mb-4" />,
+  "Answering the Call – Event Catering Begins": <TrendingUp className="w-8 h-8 text-yellow-600 mb-4" />,
+  "Coast to Coast – Serving the Nation": <MapPin className="w-8 h-8 text-green-600 mb-4" />,
+  "Second Location – Winter Park, FL": <Rocket className="w-8 h-8 text-purple-600 mb-4" />,
+  "Third Location – Lake Nona, FL": <Users className="w-8 h-8 text-teal-600 mb-4" />,
+  "Fourth Location – Oviedo, FL": <Award className="w-8 h-8 text-orange-600 mb-4" />,
+  "A New Era – Franchising Launch": <Building2 className="w-8 h-8 text-blue-600 mb-4" />,
+  "Multi-State Expansion": <TrendingUp className="w-8 h-8 text-yellow-600 mb-4" />,
 };
 
 const HorizontalTimeline: React.FC = () => {
+  const scrollRef = useRef<HTMLDivElement | null>(null);
+  useEffect(() => {
+    const interval = setInterval(() => {
+      if (scrollRef.current) {
+        const container = scrollRef.current;
+        const scrollAmount = 420; 
+        const maxScroll = container.scrollWidth - container.clientWidth;
+
+        if (container.scrollLeft >= maxScroll) {
+          container.scrollTo({ left: 0, behavior: "smooth" });
+        } else {
+          container.scrollBy({ left: scrollAmount, behavior: "smooth" });
+        }
+      }
+    }, 3500); 
+
+    return () => clearInterval(interval);
+  }, []);
+
   return (
     <section className="w-full bg-white px-5 py-16">
       <div className="max-w-5xl mx-auto text-center mb-14 px-4">
@@ -106,7 +135,10 @@ const HorizontalTimeline: React.FC = () => {
         <div className="h-1 w-24 bg-red-600 rounded-full mt-4 mx-auto" />
       </div>
 
-      <div className="overflow-x-auto scroll-smooth snap-x snap-mandatory px-4 scrollbar-hide">
+      <div
+        ref={scrollRef}
+        className="overflow-x-auto scroll-smooth snap-x snap-mandatory px-4 scrollbar-hide"
+      >
         <div className="relative flex gap-10 w-max pb-32">
           <div className="absolute top-[40px] left-0 right-0 h-[2px] bg-gradient-to-r from-orange-200 via-gray-300 to-orange-200 z-0" />
 
@@ -115,6 +147,9 @@ const HorizontalTimeline: React.FC = () => {
               key={idx}
               className="group snap-center relative bg-white z-10 rounded-2xl shadow-lg w-[85vw] sm:w-[400px] lg:w-[440px] px-6 pt-10 pb-16 transition-transform duration-300 hover:scale-[1.03] hover:shadow-2xl flex flex-col items-center"
             >
+              {/* Top Icon */}
+              <div>{labelIcons[event.label] || <Sparkles className="w-8 h-8 text-gray-500 mb-4" />}</div>
+
               {/* Label */}
               <span className={`text-sm px-3 py-1 rounded-full font-semibold mb-4 ${event.labelColor}`}>
                 {event.label}
@@ -122,9 +157,6 @@ const HorizontalTimeline: React.FC = () => {
 
               {/* Title */}
               <h4 className="text-lg font-bold text-gray-800 text-center mb-2 leading-snug relative">
-                {labelIcons[event.label] || (
-                  <Sparkles className="w-5 h-5 inline-block mr-2 text-gray-500" />
-                )}
                 {event.title}
                 <span className="block w-10 h-[2px] bg-orange-500 mt-2 mx-auto rounded-full" />
               </h4>
@@ -134,7 +166,7 @@ const HorizontalTimeline: React.FC = () => {
                 {event.description}
               </p>
 
-              {/* Year Badge with spinning dotted border (on hover) */}
+              {/* Year Badge */}
               <div className="absolute -bottom-8 left-1/2 transform -translate-x-1/2 z-20">
                 <div className="relative w-24 h-24 flex items-center justify-center">
                   <svg

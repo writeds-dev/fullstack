@@ -10,7 +10,7 @@ export default function Home() {
           Why Partner with Tabla Franchise?
         </h1>
         <p className="mt-6 text-lg text-gray-700 text-center mx-auto max-w-3xl">
-          As a Tabla Franchise partner, you'll benefit from a proven system, chef-driven menu, and full operational support tailored for success. Join us to be part of a thriving, innovative, and dynamic franchise community that offers unmatched growth potential.
+          As a Tabla Franchise partner, you&apos;ll benefit from a proven system, chef-driven menu, and full operational support tailored for success. Join us to be part of a thriving, innovative, and dynamic franchise community that offers unmatched growth potential.
         </p>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-10">
@@ -18,8 +18,8 @@ export default function Home() {
           <div className="flex flex-col justify-start items-stretch space-y-6">
             <ul className="space-y-6">
               {/* List Items */}
-              {[
-                { number: '01', title: 'Brand Identity', description: 'A well-established brand identity built on trust, taste, and tradition.' },
+              {[{
+                  number: '01', title: 'Brand Identity', description: 'A well-established brand identity built on trust, taste, and tradition.' },
                 { number: '02', title: 'Turnkey Setup', description: 'Complete restaurant setup assistance from day one.' },
                 { number: '03', title: 'Training & Ops', description: 'Comprehensive training and operational support at every step.' },
                 { number: '04', title: 'Marketing Support', description: 'Ongoing marketing, promotions, and national branding efforts.' },
@@ -35,7 +35,14 @@ export default function Home() {
                 </li>
               ))}
             </ul>
-            <img src="/FineDine/Crousel/03.webp" alt="finedine images" className="w-full mt-6 rounded-lg shadow-md" />
+            {/* Replace <img> with <Image> component */}
+            <Image 
+              src="/FineDine/Crousel/l-1.jpeg" 
+              alt="Fine dine image"
+              width={600} 
+              height={400} 
+              className="w-full mt-6 rounded-lg shadow-md" 
+            />
           </div>
 
           {/* Right Section (Image and Mission Cards with Icons) */}
@@ -50,8 +57,6 @@ export default function Home() {
               />
 
               {/* Fine Image Positioning */}
-             
-
               <div className="bottom-4 left-4 right-4 mt-5 bg-white bg-opacity-70 rounded-lg p-6">
                 <div className="flex flex-col md:flex-row space-x-0 md:space-x-4 space-y-4 md:space-y-0">
                   {/* Card 1: Chef-Curated Menu */}
@@ -76,15 +81,14 @@ export default function Home() {
                     </p>
                   </div>
                 </div>
-                
 
                 <div className="py-6">
                   <p className="text-gray-700">
-                    Whether you're an entrepreneur looking to invest in food & hospitality or an experienced restaurateur ready to expand, Tabla offers a franchise model that blends creativity, profitability, and operational consistency. Each Tabla location reflects our signature essence — elegant interiors, attentive service, and an inspired Indian menu with vegetarian, vegan, and non-vegetarian options. From luxury dine-in to elevated takeout, every experience is a celebration of flavor and culture.
+                    Whether you&apos;re an entrepreneur looking to invest in food & hospitality or an experienced restaurateur ready to expand, Tabla offers a franchise model that blends creativity, profitability, and operational consistency. Each Tabla location reflects our signature essence — elegant interiors, attentive service, and an inspired Indian menu with vegetarian, vegan, and non-vegetarian options. From luxury dine-in to elevated takeout, every experience is a celebration of flavor and culture.
                     <blockquote className="relative bg-gradient-to-r from-red-500 via-orange-500 to-yellow-400 p-8 text-white text-lg sm:text-xl md:text-xl italic font-thin rounded-lg shadow-lg mx-auto max-w-3xl my-10">
                       <div className="absolute inset-0 bg-opacity-25 bg-gray-800 rounded-lg"></div>
                       <p className="relative z-10">
-                        Don't miss your chance to lead a premium dining revolution. Join the Tabla Franchise family and grow with one of America's top Indian restaurant brands.
+                        Don&apos;t miss your chance to lead a premium dining revolution. Join the Tabla Franchise family and grow with one of America&apos;s top Indian restaurant brands.
                       </p>
                       <footer className="relative z-10 mt-6 text-sm text-right">
                         <cite>- Tabla Franchise</cite>

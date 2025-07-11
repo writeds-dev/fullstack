@@ -1,7 +1,10 @@
 
-
+import { FaCheckCircle } from 'react-icons/fa';
 import Image from "next/image";
-
+const benefits = [
+  "Proven Business Model",
+  "Access to Innovation",
+];
 export default function ModernIndian() {
   return (
     <section
@@ -9,79 +12,75 @@ export default function ModernIndian() {
       role="main"
       aria-label="Fast Casual Franchise and Commitment to Excellence"
     >
-      {/* Top Section */}
- <div className="text-white px-6 py-12 lg:px-24 flex flex-col lg:flex-row items-center justify-between gap-12">
-   <div className="max-w-4xl w-full mx-auto px-4 lg:px-0 text-white">
-  {/* Section Heading */}
-    <h2 className="text-3xl sm:text-xl lg:text-5xl font-extrabold text-[#7A1515] leading-tight mb-4">
-            Fast Casual <span className="text-black">Franchise</span>
-          </h2>
-
-  {/* Main Title */}
-  <h2 className="text-2xl lg:text-4xl lowercase font-extrabold leading-tight  text-black mb-6">
-    LEADING INDIAN RESTAURANT & <br />
-    CATERING FRANCHISE BRAND SINCE 2008
-  </h2>
-
-  {/* Subtitle */}
-  <p className="text-lg text-gray-800 leading-relaxed mb-10">
-  As part of our pre-opening support , we provide onboarding and training to ensure you launch your franchise confidently and successfully.
-  </p>
-
-  {/*Vision */}
- <div className="bg-[#111827] p-6 rounded-xl shadow-md border border-gray-700 max-w-3xl ">
-  <h3 className="text-xl font-semibold text-white mb-4">
-    What You’ll Get
-  </h3>
-  <ul className="space-y-4 text-gray-400">
-    <li className="flex items-start">
-      <span className="text-green-400 mr-3 mt-1">✓</span>
-      <span>Join us for <strong>2 weeks of initial training</strong> to set you up for success.</span>
-    </li>
-    <li className="flex items-start">
-      <span className="text-green-400 mr-3 mt-1">✓</span>
-      <span>Get <strong>on-site support</strong> at your Tabla location as you prepare to open.</span>
-    </li>
-  </ul>
-</div>
-
-</div>
-      {/* Left Images Section */}
-      <div className="grid grid-cols-2 gap-4 max-w-lg">
-        <Image
-          src="/FastCasual/fastcasual-11.webp"
-          alt="Image 1"
-          width={300}
-          height={200}
-          className="rounded-lg"
-        />
-        <Image
-          src="/FastCasual/fastcasual-1.webp"
-          alt="Image 2"
-          width={300}
-          height={200}
-          className="rounded-lg"
-        />
-        <Image
-          src="/FastCasual/fastcasual-12.webp"
-          alt="Image 3"
-          width={300}
-          height={200}
-          className="rounded-lg"
-        />
-        {/* Experience Badge */}
-       <div className="bg-gray-800 text-white rounded-xl p-8 shadow-lg flex flex-col items-center justify-center  hover:scale-105 transition-transform duration-300">
-  <span className="text-5xl font-extrabold">17+</span>
-  <span className="text-sm font-medium mt-2 tracking-wide uppercase">Years Experience</span>
-</div>
-
-      </div>
-
-      {/* Right Text Section */}
       
-    
+      {/* Top Section */}
+<section className="relative bg-white py-20 overflow-hidden">
+  <h2 className="text-4xl text-center lg:text-5xl font-extrabold text-[#7A1515] leading-tight mb-4">
+    Fast Casual <span className="text-black">Franchise</span>
+  </h2>
+        {/* Decorative Elements */}
+        <Image src="/SVG/f-1.png" alt="Decorative Leaf" width={244} height={244} className="absolute top-0 left-20 w-24 sm:w-36 lg:w-44 opacity-30 rotate-[12deg] z-0 pointer-events-none" />
+        <Image src="/SVG/f-2.png" alt="Floating Herb" width={200} height={200} className="absolute top-12 right-6 w-20 sm:w-28 md:w-36 lg:w-48 opacity-25 z-0 pointer-events-none hidden sm:block" />
+        <Image src="/SVG/f-3.png" alt="Decorative Chef" width={200} height={200} className="absolute bottom-10 mt-5 left-4 w-24 sm:w-32 md:w-40 lg:w-56 opacity-25 rotate-[10deg] z-0 pointer-events-none hidden sm:block" />
 
+        {/* Flex Layout for Image Left + Content Right */}
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-8 lg:px-16 flex flex-col lg:flex-row gap-12 items-center">
+          {/* Image Left */}
+          <div className="relative w-full lg:w-1/2 h-[300px] sm:h-[400px] lg:h-[500px] rounded-tr-[200px] lg:rounded-tr-[300px] overflow-hidden shadow-xl">
+            <Image src="/SVG/w-1.jpeg" alt="Dining Setup" fill className="object-cover" priority />
+          </div>
+
+          {/* Content Right */}
+       <div className="w-full lg:w-1/2 flex items-center justify-center flex-col text-center">
+  <p className="text-xl sm:text-2xl font-serif text-gray-800 mb-8">
+    Leading Indian Restaurant & Catering Franchise Brand Since 2008
+  </p>
+  <div>
+    <h2 className="text-3xl font-bold text-gray-800 mb-6">Reasons You Should Own a Franchise</h2>
+    <div className="bg-white rounded-xl shadow-lg p-6 sm:p-8 mb-8 border border-gray-100">
+      <p className="text-gray-800 text-lg mb-4">
+        As part of our <strong>pre-opening support</strong>, we provide onboarding and training to ensure you launch your franchise confidently and successfully.
+      </p>
+
+      <h3 className="text-xl font-bold text-green-700 mb-4 flex items-center gap-2">
+        <span className="text-green-500 text-2xl">✓</span>
+        What You’ll Get
+      </h3>
+
+      <ul className="space-y-3 text-gray-700 text-base sm:text-lg pl-6 list-disc marker:text-green-600">
+        <li>
+          <strong>2 weeks of initial training</strong> to set you up for success.
+        </li>
+        <li>
+          <strong>On-site support</strong> at your Tabla location as you prepare to open.
+        </li>
+      </ul>
     </div>
+
+    <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+      {benefits.map((title, index) => (
+        <div key={index} className="flex items-center gap-4 bg-gradient-to-br from-white to-gray-100 border border-gray-200 rounded-xl p-5 shadow-md hover:shadow-lg transition duration-300">
+          <div className="text-orange-600 text-2xl"><FaCheckCircle /></div>
+          <div className="text-lg font-semibold text-gray-800">{title}</div>
+        </div>
+      ))}
+    </div>
+  </div>
+</div>
+
+        </div>
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-16 py-12">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+          {['/SVG/fc-013.jpg', '/SVG/samosa-1.jpg', '/FastCasual/fc-6.webp', '/SVG/P-2.jpg'].map((src, index) => (
+            <div key={index} className="relative w-full aspect-square overflow-hidden shadow hover:shadow-md transition">
+              <Image src={src} alt={`Dish ${index + 1}`} fill className="object-cover h-64 w-64" />
+            </div>
+          ))}
+        </div>
+      </div>
+      </section>
+      {/* === Image Grid === */}
+      
 
       {/* Commitment Section */}
       

@@ -4,6 +4,9 @@ import {
 } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link'; 
+import FastCasualImageSlider from '../fastslider/page';
+import FineDiningImageSlider from '../fineslider/page';
+import './index.scss';
 
 function InfoItem({ icon, label, value }: { icon: React.ReactNode; label: string; value: string }) {
   return (
@@ -16,6 +19,27 @@ function InfoItem({ icon, label, value }: { icon: React.ReactNode; label: string
     </div>
   );
 }
+
+const images = [
+  "/Invest/i-1.jpg",
+  "/Invest/i-2.jpg",
+  "/Invest/i-3.jpg",
+  "/Invest/i-4.jpg",
+  "/Invest/i-5.jpg",
+  "/Invest/i-6.jpg",
+  "/Invest/i-7.jpg",
+];
+
+const images2 = [
+  "/InvestFine/f-1.jpg",
+  "/InvestFine/f-2.jpg",
+  "/InvestFine/f-3.jpg",
+  "/InvestFine/f-4.jpg",
+  "/InvestFine/f-5.jpg",
+];
+
+const extendedImages = [...images, images[0]];
+const extendedImages1 = [...images2, images2[0]];
 
 const cards = [
   {
@@ -66,18 +90,8 @@ const Investment = () => {
           {/* Fast Casual */}
           <div className="flex flex-col lg:flex-row items-center gap-14">
             {/* Image Section */}
-            <div
-              className="relative w-full lg:w-1/2 rounded-3xl overflow-hidden shadow-xl hover:shadow-2xl transition-transform duration-500 transform hover:scale-105 border border-yellow-300"
-              style={{ aspectRatio: '7 / 4.5', minHeight: '260px' }}
-            >
-              <Image
-                src="/Investment/fc01.webp"
-                alt="Franchise Furniture"
-                layout="fill"
-                objectFit="cover"
-                className="rounded-3xl"
-                priority
-              />
+            <div className="relative w-full sm:w-3/4 md:w-2/3 lg:w-1/2 h-[500px] sm:h-[500px] lg:h-[400px] overflow-hidden shadow-lg">
+              <FastCasualImageSlider images={extendedImages} duration={3000} />
             </div>
 
             {/* Info Card */}
@@ -117,19 +131,10 @@ const Investment = () => {
           {/* Fine Dining */}
           <div className="flex flex-col lg:flex-row-reverse items-center gap-14">
             {/* Image Section */}
-            <div
-              className="relative w-full lg:w-1/2 overflow-hidden rounded-3xl shadow-xl border border-red-300 transition-transform duration-500 hover:scale-105"
-              style={{ aspectRatio: '8 / 4.5', minHeight: '260px' }}
-            >
-              <Image
-                src="/Investment/finedine.webp"
-                alt="Startup Investment Franchise"
-                layout="fill"
-                objectFit="cover"
-                className="rounded-3xl"
-                priority
-              />
-            </div>
+           <div className="relative w-full sm:w-3/4 md:w-2/3 lg:w-1/2 h-[400px] sm:h-[500px] lg:h-[450px]  overflow-hidden shadow-lg">
+  <FineDiningImageSlider images={extendedImages1} duration={3000} />
+</div>
+
 
             {/* Info Card */}
             <div className="relative w-full lg:w-1/2 bg-white rounded-3xl shadow-lg border border-red-300 px-8 py-10 overflow-hidden transition-transform duration-300 hover:shadow-2xl">
@@ -169,7 +174,9 @@ const Investment = () => {
           </div>
         </div>
       </section>
-    <section className="py-24 px-4 sm:px-8 md:px-16 lg:px-24 bg-[#F7F7F7] relative overflow-hidden">
+
+      {/* Ongoing Investment Section */}
+      <section className="py-24 px-4 sm:px-8 md:px-16 lg:px-24 bg-[#F7F7F7] relative overflow-hidden">
         {/* Decorative Side Image */}
         <div className="hidden md:block absolute top-0 left-0 w-1/4 h-full pointer-events-none">
           <Image

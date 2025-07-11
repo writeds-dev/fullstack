@@ -1,5 +1,6 @@
 import { FC } from 'react'
-import { Star, Heart, TrendingUp,Users} from 'lucide-react'
+import { Star, Heart, TrendingUp, Users } from 'lucide-react'
+import Image from 'next/image'
 
 const Beliefs: FC = () => {
   return (
@@ -17,39 +18,39 @@ const Beliefs: FC = () => {
         <div className="lg:flex items-center space-x-12 gap-16">
           {/* Image Section */}
           <div className="w-full lg:w-1/2 h-96 bg-gradient-to-br from-indigo-500 to-pink-500 rounded-xl shadow-2xl overflow-hidden relative">
-            <img 
+            <Image
               src="/FineDine/Crousel/03.webp" 
               alt="Franchise Image" 
               className="object-cover w-full h-full"
+              width={600}
+              height={400}
             />
-            {/* Overlay for the image */}
-            <div className="absolute inset-0 bg-black opacity-30"></div>
           </div>
 
           {/* Text Section */}
           <div className="lg:w-1/2 mt-8 lg:mt-0 space-y-8">
             <div>
-             <div className="bg-gradient-to-r from-red-800 to-red-800 p-8 rounded-lg shadow-lg max-w-4xl mx-auto mb-12">
-  <div className="flex items-center mb-6">
-    {/* Icon Section */}
-    <div className="w-14 h-14 bg-white rounded-full flex items-center justify-center text-red-600 shadow-lg mr-6">
-      <Users className="w-8 h-8" />
-    </div>
-    {/* Title Section */}
-    <h3 className="text-2xl font-semibold text-white">
-      Start Strong with Expert Support
-    </h3>
-  </div>
-  {/* Text Section */}
-  <p className="text-md text-white leading-relaxed">
-    We walk with you every step of the way, from hands-on training to personal onsite support that ensures your success.
-  </p>
-</div>
-</div>
-<div>
+              <div className="bg-gradient-to-r from-red-800 to-red-800 p-8 rounded-lg shadow-lg max-w-4xl mx-auto mb-12">
+                <div className="flex items-center mb-6">
+                  {/* Icon Section */}
+                  <div className="w-14 h-14 bg-white rounded-full flex items-center justify-center text-red-600 shadow-lg mr-6">
+                    <Users className="w-8 h-8" />
+                  </div>
+                  {/* Title Section */}
+                  <h3 className="text-2xl font-semibold text-white">
+                    Start Strong with Expert Support
+                  </h3>
+                </div>
+                {/* Text Section */}
+                <p className="text-md text-white leading-relaxed">
+                  We walk with you every step of the way, from hands-on training to personal onsite support that ensures your success.
+                </p>
+              </div>
+            </div>
+            <div>
               <h3 className="text-2xl font-semibold text-red-900">A Premium Brand for Guests to Trust</h3>
               <p className="text-md text-gray-700">
-                Tabla is more than a name—it's a trusted symbol of excellence in modern Indian dining.
+                Tabla is more than a name— it is a trusted symbol of excellence in modern Indian dining.
               </p>
             </div>
           </div>
@@ -75,7 +76,7 @@ const Beliefs: FC = () => {
             </div>
             <h3 className="text-xl font-semibold text-gray-900">Create Moments that Matter</h3>
             <p className="mt-2 text-gray-600 text-md">
-              You're not just serving food—you’re crafting meaningful moments for every guest.
+              You&apos;re not just serving food—you&apos;re crafting meaningful moments for every guest.
             </p>
           </div>
 
@@ -92,7 +93,7 @@ const Beliefs: FC = () => {
         </div>
       </div>
     </div>
-  )
-}
+  );
+};
 
-export default Beliefs
+export default Beliefs;

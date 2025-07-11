@@ -1,14 +1,14 @@
 import Link from "next/link";
 import { CheckCircle } from "lucide-react";
 import Image from "next/image";
-import './index.scss'
+import './index.scss';
 
 const images = [
-  "/Home/fortworth.webp",
-  "/Home/Laknona.webp",
-  "/Home/orlando.webp",
-  "/Home/ovideo.webp",
-  "/Home/Schamburg.webp",
+  { src: "/Home/fortworth.webp"},
+  { src: "/Home/Laknona.webp" },
+  { src: "/Home/orlando.webp"},
+  { src: "/Home/ovideo.webp"},
+  { src: "/Home/Schamburg.webp"},
 ];
 
 const extendedImages = [...images, images[0]];
@@ -27,21 +27,27 @@ export default function WhyChooseUs() {
 
         {/* Grid Layout */}
         <div className="mt-16 grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
-          {/* Image Slider */}
-          <div className="relative w-full h-[400px] overflow-hidden rounded-xl shadow-lg">
-            <div className="image-slider">
-              {extendedImages.map((img, index) => (
-                <div key={index} className="w-full flex-shrink-0 h-[400px] relative">
-                  <Image
-                    src={img}
-                    alt={`Tabla Slide ${index + 1}`}
-                    fill
-                    className="object-cover rounded-xl"
-                    sizes="(max-width: 768px) 100vw, 50vw"
-                  />
+          
+          {/* Image Slider with Caption Below */}
+          <div className="relative w-full h-auto overflow-hidden rounded-xl shadow-lg">
+            <div className="image-slider space-y-10">
+              {extendedImages.map((item, index) => (
+                <div key={index} className="flex flex-col items-center">
+                  <div className="relative w-full h-[500px] rounded-xl overflow-hidden shadow-md">
+                    <Image
+                      src={item.src}
+                      alt={`Tabla Slide ${index + 1}`}
+                      fill
+                      className="object-cover"
+                      sizes="(max-width: 768px) 100vw, 50vw"
+                    />
+                  </div>
                 </div>
+                
               ))}
+              
             </div>
+            
           </div>
 
           {/* Content Section */}
@@ -54,7 +60,6 @@ export default function WhyChooseUs() {
                   <span className="block h-1 w-20 bg-red-900 rounded-full mt-2"></span>
                 </h3>
               </div>
-
               <p className="text-lg text-gray-700 leading-relaxed">
                 Partnering with Tabla Restaurant Franchise means more than just business — it&apos;s a step into
                 a legacy of modern Indian fine dining excellence. With proven systems, ongoing support, and
@@ -65,11 +70,11 @@ export default function WhyChooseUs() {
 
             {/* Benefits List */}
             <div>
-              <h4 className="text-xl sm:text-lg md:text-xl lg:text-xl font-semibold text-gray-800 mb-4 flex items-center gap-2">
+              <h4 className="text-xl font-semibold text-gray-800 mb-4 flex items-center gap-2">
                 Key Benefits
               </h4>
               <ul className="space-y-5">
-                {[ 
+                {[
                   {
                     title: "Strong Marketing & Tech Support",
                     description:

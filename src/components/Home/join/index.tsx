@@ -14,7 +14,10 @@ export default function Join() {
   const markers: Marker[] = [
     { id: 1, top: "65%", left: "45%", label: "FORT WORTH" },
     { id: 2, top: "45%", left: "62%", label: "Schaumburg" },
-    { id: 5, top: "70%", left: "78%", label: "WinterPark, Ovideo, LakeNona, Orlando Cafe" },
+    { id: 3, top: "70%", left: "78%", label: "WinterPark, Ovideo, LakeNona, Orlando Cafe" },
+    { id: 4, top: "45%", left: "82%",  label: "Coming Soon:Claremont ,FL" },
+    { id: 5, top: "35%", left: "90%",  label: "Coming Soon:Richmond ,FL" },
+    
   ];
   const [hovered, setHovered] = useState<number | null>(null);
 
