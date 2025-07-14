@@ -1,34 +1,47 @@
+// WhyChooseUs.tsx
+
 import Link from "next/link";
 import { CheckCircle } from "lucide-react";
 import Image from "next/image";
 import './index.scss';
 
-const images = [
-  { src: "/Home/fortworth.webp"},
-  { src: "/Home/Laknona.webp" },
-  { src: "/Home/orlando.webp"},
-  { src: "/Home/ovideo.webp"},
-  { src: "/Home/Schamburg.webp"},
-];
+export interface BenefitItem {
+  title: string;
+  description: string;
+}
 
-const extendedImages = [...images, images[0]];
+export interface ImageItem {
+  src: string;
+}
 
-export default function WhyChooseUs() {
+export interface WhyChooseUsProps {
+  sectionTagline: string;
+  headingLine1: string;
+  headingLine2: string;
+  introHeading: string;
+  introText: string;
+  benefitsHeading: string;
+  benefitsList: BenefitItem[];
+  ctaText: string;
+  ctaHref: string;
+  images: ImageItem[];
+}
+
+export default function WhyChooseUs(props: WhyChooseUsProps) {
+  const extendedImages = [...props.images, props.images[0]];
+
   return (
     <section className="bg-white py-16 px-4 sm:px-6 lg:px-12">
       <div className="max-w-7xl mx-auto text-center">
         <span className="text-sm sm:text-base font-semibold text-gray-600 uppercase tracking-wider">
-          Why Choose Us?
+          {props.sectionTagline}
         </span>
         <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-gray-900 mt-4 leading-tight">
-          <span className="text-red-700">Tabla — Your Indian Restaurant</span>
-          <span className="block">Franchise Partner in the U.S.</span>
+          <span className="text-red-700">{props.headingLine1}</span>
+          <span className="block">{props.headingLine2}</span>
         </h2>
 
-        {/* Grid Layout */}
         <div className="mt-16 grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
-          
-          {/* Image Slider with Caption Below */}
           <div className="relative w-full h-auto overflow-hidden rounded-xl shadow-lg">
             <div className="image-slider space-y-10">
               {extendedImages.map((item, index) => (
@@ -43,54 +56,29 @@ export default function WhyChooseUs() {
                     />
                   </div>
                 </div>
-                
               ))}
-              
             </div>
-            
           </div>
 
-          {/* Content Section */}
           <div className="space-y-8 text-left">
-            {/* Franchise Intro */}
             <div>
               <div className="mb-6">
                 <h3 className="text-3xl font-extrabold text-gray-900 tracking-tight relative inline-block">
-                  Why Franchise with Tabla?
+                  {props.introHeading}
                   <span className="block h-1 w-20 bg-red-900 rounded-full mt-2"></span>
                 </h3>
               </div>
               <p className="text-lg text-gray-700 leading-relaxed">
-                Partnering with Tabla Restaurant Franchise means more than just business — it&apos;s a step into
-                a legacy of modern Indian fine dining excellence. With proven systems, ongoing support, and
-                a beloved menu, you&apos;re investing in more than a brand — you&apos;re joining a family of growth,
-                flavor, and success.
+                {props.introText}
               </p>
             </div>
 
-            {/* Benefits List */}
             <div>
               <h4 className="text-xl font-semibold text-gray-800 mb-4 flex items-center gap-2">
-                Key Benefits
+                {props.benefitsHeading}
               </h4>
               <ul className="space-y-5">
-                {[
-                  {
-                    title: "Strong Marketing & Tech Support",
-                    description:
-                      "From digital marketing to reservation tech — we've got you covered.",
-                  },
-                  {
-                    title: "Proven Success Across the U.S.",
-                    description:
-                      "A fast-growing Indian brand with locations thriving nationwide.",
-                  },
-                  {
-                    title: "Franchise Support You Can Count On",
-                    description:
-                      "We guide you from setup to growth with ongoing mentorship.",
-                  },
-                ].map((item, index) => (
+                {props.benefitsList.map((item, index) => (
                   <li key={index} className="flex items-start gap-4">
                     <div className="pt-1 text-orange-600">
                       <CheckCircle className="w-6 h-6" />
@@ -104,13 +92,12 @@ export default function WhyChooseUs() {
               </ul>
             </div>
 
-            {/* CTA Button */}
             <div className="pt-4">
               <Link
-                href="#home-form"
+                href={props.ctaHref}
                 className="inline-block bg-orange-600 hover:bg-orange-700 text-white text-base font-semibold px-6 py-3 rounded-full shadow-md transition-all duration-300"
               >
-                Get Started
+                {props.ctaText}
               </Link>
             </div>
           </div>

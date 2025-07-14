@@ -1,7 +1,27 @@
-
 import Image from "next/image";
 
-export default function Invest() {
+export interface InvestContent {
+  heading: string;
+  subheading: string;
+  paragraph: string;
+  ctaText: string;
+  ctaHref: string;
+  image: {
+    src: string;
+    alt: string;
+    width: number;
+    height: number;
+  };
+}
+
+export default function Invest({
+  heading,
+  subheading,
+  paragraph,
+  ctaText,
+  ctaHref,
+  image,
+}: InvestContent) {
   return (
     <section
       className="relative py-16 sm:py-20 bg-green-900 text-white overflow-hidden"
@@ -14,55 +34,34 @@ export default function Invest() {
             id="invest-heading"
             className="text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight tracking-tight drop-shadow-md text-center md:text-left"
           >
-            <span className="block">Restaurant Franchise Opportunity</span>
-            <span className="block mt-2 text-orange-400">
-              with Tabla — Invest in a Trusted Brand
-            </span>
+            <span className="block">{heading}</span>
+            <span className="block mt-2 text-orange-400">{subheading}</span>
           </h2>
 
           <div className="bg-white/10 border border-white/20 backdrop-blur-md p-5 sm:p-6 md:p-8 rounded-2xl shadow-lg transition hover:shadow-2xl">
-            <p className="text-sm sm:text-base md:text-lg font-medium leading-relaxed tracking-wide text-white text-center md:text-left">
-              Ready to invest in a high-growth restaurant franchise?{" "}
-              <span className="font-semibold text-orange-300">Tabla</span> is a
-              leading premium dining brand in Central Florida, now expanding
-              across the U.S.
-              <br className="hidden sm:block my-2" />
-              Franchisees can choose from two flexible ownership models:{" "}
-              <strong className="text-white">Full-Service Fine Dining</strong>{" "}
-              or{" "}
-              <strong className="text-white">Fast Casual</strong> — both
-              offering authentic{" "}
-              <span className="text-orange-400 font-semibold">
-                Indian Fusion Cuisine
-              </span>{" "}
-              curated for modern diners.
-              <br className="hidden sm:block my-2" />
-              Join Tabla to bring a{" "}
-              <span className="text-orange-400 font-semibold">
-                top-tier culinary experience
-              </span>{" "}
-              to your local market — with full support and brand power.
+            <p className="text-sm sm:text-base md:text-lg font-medium leading-relaxed tracking-wide text-white text-center md:text-left whitespace-pre-line">
+              {paragraph}
             </p>
           </div>
 
           <div className="text-center md:text-left">
             <a
-              href="#home-form"
+              href={ctaHref}
               className="inline-block bg-orange-600 hover:bg-orange-700 text-white px-6 sm:px-8 py-3 rounded-full text-base sm:text-lg font-semibold shadow-md hover:shadow-orange-400/30 transition focus:outline-none focus:ring-4 focus:ring-orange-300"
               aria-label="Get started today with Tabla investment opportunity"
             >
-              Get Started Today
+              {ctaText}
             </a>
           </div>
         </div>
 
         {/* Right Image */}
-        <div className="w-full max-w-md sm:max-w-lg mx-auto md:mx-0 rounded-2xl overflow-hidden  transform hover:scale-105 transition duration-500">
+        <div className="w-full max-w-md sm:max-w-lg mx-auto md:mx-0 rounded-2xl overflow-hidden transform hover:scale-105 transition duration-500">
           <Image
-            src="/About/coins.png"
-            alt="Restaurant Franchise Investment"
-            width={1200}
-            height={600}
+            src={image.src}
+            alt={image.alt}
+            width={image.width}
+            height={image.height}
             className="object-cover w-full h-full"
             priority
           />
