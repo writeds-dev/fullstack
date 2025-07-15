@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useState } from "react";
 
+// Define the Marker and JoinContent types
 export interface Marker {
   id: number;
   top: string;
@@ -26,7 +27,7 @@ export interface JoinContent {
 }
 
 interface JoinProps {
-  content: JoinContent;
+  content: JoinContent;  // Dynamically pass content to this component
 }
 
 export default function Join({ content }: JoinProps) {

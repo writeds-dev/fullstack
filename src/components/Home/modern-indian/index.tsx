@@ -47,11 +47,11 @@ export default function ModernIndian() {
         What You’ll Get
       </h3>
 
-      <ul className="space-y-3 text-gray-700 text-base sm:text-lg pl-6 list-disc marker:text-green-600">
+      <ul className="space-y-3 text-gray-700 text-base sm:text-lg  list-disc marker:text-green-600">
         <li>
           <strong>2 weeks of initial training</strong> to set you up for success.
         </li>
-        <li>
+        <li className='mb-2 pl-0 mx-0'>
           <strong>On-site support</strong> at your Tabla location as you prepare to open.
         </li>
       </ul>
@@ -146,7 +146,7 @@ export default function ModernIndian() {
           >
             <div className="max-w-[600px] min-w-[280px] h-[280px]  shadow-2xl overflow-hidden">
               <Image
-                src="/Contact/customer.webp"
+                src="/FineDine/Home-3.webp"
                 alt="Fine dining customer enjoying a meal"
                 width={280}
                 height={280}
@@ -208,7 +208,7 @@ export default function ModernIndian() {
           <div className="flex justify-center items-center" aria-label="Fine Dine plate image">
             <div className="max-w-[600px] min-w-[280px] h-[280px]  shadow-2xl overflow-hidden">
               <Image
-                src="/Contact/plate.webp"
+                src="/FineDine/Home-2.webp"
                 alt="Fine dining plate with Indian cuisine"
                 width={280}
                 height={280}
@@ -255,7 +255,7 @@ export default function ModernIndian() {
           <div className="flex justify-center flex-shrink-0" aria-label="Fine Dine lemon image">
             <div className="max-w-[600px] min-w-[280px] h-[280px]  shadow-2xl overflow-hidden">
               <Image
-                src="/Contact/lemon.webp"
+                src="/About/customer.webp"
                 alt="Fine dining lemon garnish"
                 width={280}
                 height={280}

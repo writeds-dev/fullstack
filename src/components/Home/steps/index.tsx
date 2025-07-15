@@ -1,12 +1,14 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { LucideIcon } from "lucide-react";
 
+
+
+// Define types for steps and content
 export interface StepItem {
   title: string;
   desc: string;
-  icon: LucideIcon;
+  icon: React.ComponentType<React.SVGProps<SVGSVGElement>>; // Type for the icon as an SVG component
 }
 
 export interface StepsContent {
@@ -14,7 +16,7 @@ export interface StepsContent {
   heading: string;
   description: string;
   steps: StepItem[];
-  cta: {
+  cta?: { // Make CTA optional
     text: string;
     href: string;
   };
@@ -56,7 +58,7 @@ const Steps: React.FC<StepsContent> = ({
                 className="flex items-start gap-4 bg-gray-50 p-4 rounded-lg shadow-sm hover:shadow-md transition"
               >
                 <div className="p-3 bg-orange-100 text-orange-600 rounded-full">
-                  <step.icon className="w-6 h-6" />
+                  <step.icon className="w-6 h-6" /> {/* Render the icon properly as an SVG */}
                 </div>
                 <div>
                   <h4 className="font-semibold text-xl text-gray-800">{step.title}</h4>
@@ -66,13 +68,14 @@ const Steps: React.FC<StepsContent> = ({
             ))}
           </div>
 
-          <Link
-            href={cta.href}
-            scroll={true}
-            className="mt-10 inline-flex items-center gap-2 bg-orange-600 text-white font-bold  px-6 py-3 rounded-full shadow-md hover:bg-orange-700 hover:gap-3 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-orange-400"
-          >
-            {cta.text}
-          </Link>
+          {cta && (  // Check if CTA exists and render it
+            <Link
+              href={cta.href}
+              className="mt-10 inline-flex items-center gap-2 bg-orange-600 text-white font-bold px-6 py-3 rounded-full shadow-md hover:bg-orange-700 hover:gap-3 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-orange-400"
+            >
+              {cta.text}
+            </Link>
+          )}
         </div>
 
         {/* Right Column - Image */}

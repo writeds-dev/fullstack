@@ -1,33 +1,51 @@
+"use client";
 import Image from "next/image";
 import Link from "next/link";
-import { FinancialData } from "@/app/special-offer-franchise/page";
+import React from "react";
 
-interface Props {
-  content: FinancialData;
+// Define types for the data
+interface Feature {
+  title: string;
+  description: string | (() => string); // Either a string or a function returning a string
+  bg: string; // Background color class or value
 }
 
-export default function FinancialRequirement({ content }: Props) {
+interface FinancialData {
+  heading: string;
+  description: string;
+  image: {
+    src: string;
+    alt: string;
+    width: number;
+    height: number;
+  };
+  features: Feature[];
+  ctaText: string;
+  ctaHref: string;
+}
+
+interface Props {
+  content: FinancialData; 
+}
+
+const Requirement = ({ content }: Props) => {
   return (
     <section className="bg-white px-4 sm:px-6 lg:px-12 py-24">
       <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-14 items-center">
         {/* Left Content */}
         <div>
-          <h2 className="text-4xl sm:text-5xl font-bold text-gray-900 flex items-center gap-3 mb-6">
-            {content.subheadingIcon && (
-              <span className="shrink-0">{content.subheadingIcon()}</span>
-            )}
-            <span>{content.heading}</span>
+          <h2 className="text-4xl sm:text-5xl font-bold text-gray-900 mb-6">
+            {content.heading}
           </h2>
 
-          <p className="text-gray-700 text-lg leading-relaxed mb-8">
-            {content.description}
-          </p>
+          <p className="text-gray-700 text-lg leading-relaxed mb-8">{content.description}</p>
 
           <div className="relative rounded-xl overflow-hidden shadow-lg h-64 sm:h-72">
             <Image
               src={content.image.src}
               alt={content.image.alt}
-              fill
+              width={content.image.width}
+              height={content.image.height}
               className="object-cover"
               priority
             />
@@ -38,14 +56,9 @@ export default function FinancialRequirement({ content }: Props) {
         {/* Right Features */}
         <div className="space-y-8">
           {content.features.map((item, idx) => (
-            <div
-              key={idx}
-              className={`flex items-start gap-4 p-5 rounded-xl shadow-md ${
-                item.wrapperBg || "bg-gray-50"
-              }`}
-            >
+            <div key={idx} className="flex items-start gap-4 p-5 rounded-xl shadow-md bg-gray-50">
               <div className={`p-3 rounded-full shadow-md ${item.bg}`}>
-                {item.icon()}
+                {/* Add Icon or something visual here */}
               </div>
 
               <div>
@@ -53,7 +66,7 @@ export default function FinancialRequirement({ content }: Props) {
                 <div className="mt-1 text-sm sm:text-base text-black dark:text-black">
                   {typeof item.description === "string"
                     ? item.description
-                    : item.description()}
+                    : item.description()} {/* Dynamically render description */}
                 </div>
               </div>
             </div>
@@ -71,4 +84,6 @@ export default function FinancialRequirement({ content }: Props) {
       </div>
     </section>
   );
-}
+};
+
+export default Requirement;

@@ -1,5 +1,6 @@
-import Image from "next/image";
+import Image from 'next/image';
 
+// Define the InvestContent interface for type safety
 export interface InvestContent {
   heading: string;
   subheading: string;
@@ -7,21 +8,21 @@ export interface InvestContent {
   ctaText: string;
   ctaHref: string;
   image: {
-    src: string;
-    alt: string;
-    width: number;
-    height: number;
+    src: string; 
+    alt: string; 
+    width: number; 
+    height: number; 
   };
 }
 
-export default function Invest({
+const Invest = ({
   heading,
   subheading,
   paragraph,
   ctaText,
   ctaHref,
   image,
-}: InvestContent) {
+}: InvestContent) => {
   return (
     <section
       className="relative py-16 sm:py-20 bg-green-900 text-white overflow-hidden"
@@ -56,9 +57,9 @@ export default function Invest({
         </div>
 
         {/* Right Image */}
-        <div className="w-full max-w-md sm:max-w-lg mx-auto md:mx-0 rounded-2xl overflow-hidden transform hover:scale-105 transition duration-500">
+        <div className="w-full max-w-md sm:max-w-lg mx-auto md:mx-0 rounded-2xl overflow-hidden transform transition duration-500 hover:scale-105">
           <Image
-            src={image.src}
+            src={image.src}  // Ensure the image source is correct
             alt={image.alt}
             width={image.width}
             height={image.height}
@@ -69,4 +70,6 @@ export default function Invest({
       </div>
     </section>
   );
-}
+};
+
+export default Invest;

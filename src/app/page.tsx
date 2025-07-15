@@ -1,4 +1,3 @@
-
 import HeroBanner from "@/components/Home/home-banner";
 import About from "@/components/Home/about";
 import WhyChoose from "@/components/Home/why-choose";
@@ -8,31 +7,32 @@ import FineDining from "@/components/Home/fine-dining";
 import Awards from "@/components/Home/awards";
 import Steps from "@/components/Home/steps";
 import Join from "@/components/Home/join";
-import Requirements from "@/components/Home/requirements";
+import Requirement from "@/components/Home/requirements";
 import Founders from "@/components/Home/founders";
 import Faq from "@/components/Home/faq";
 import AccessibilityScript from "@/components/Home/accessibie";
 import SocialLinks from "@/components/Home/fixedLinks/page";
 import VideoSection from "@/components/Home/Video/page";
+
 export default async function Home() {
   return (
     <>
-      <HeroBanner  {...heroData} />
+      <HeroBanner {...heroData} />
       <About />
-      <WhyChoose {...whyChooseUs} />
-      <Invest {...investContent} />
+      <WhyChoose {...dynamicData} />
+      <Invest {...investmentData} />
       <FineDining />
       <ModernIndian />
       <Awards />
-      <Steps {...stepsContent} />
+      <Steps {...stepsData} />
       <Join content={joinContent} />
-      <Requirements content={financialContent} />
+      <Requirement content={pageContent} />
       <Founders />
       <VideoSection content={videoContent} />
       <Faq />
-<SocialLinks/>
- <AccessibilityScript />
-        </>
+      <SocialLinks />
+      <AccessibilityScript />
+    </>
   );
 }
 
@@ -52,31 +52,20 @@ const heroData = {
     { src: "/shared/image-6.webp", alt: "Award 6" },
   ],
 };
-export const whyChooseUs = {
-  sectionTagline: "Why Choose Us?",
-  headingLine1: "Tabla — Your Indian Restaurant",
-  headingLine2: "Franchise Partner in the U.S.",
-  introHeading: "Why Franchise with Tabla?",
-  introText: `Partnering with Tabla Restaurant Franchise means more than just business — it's a step into
-a legacy of modern Indian fine dining excellence. With proven systems, ongoing support, and
-a beloved menu, you're investing in more than a brand — you're joining a family of growth,
-flavor, and success.`,
-  benefitsHeading: "Key Benefits",
+// ----------------------------------------------------------------------------------------------
+const dynamicData = {
+  sectionTagline: "Discover Why Our Service is the Best",
+  headingLine1: "Your Trusted Partner",
+  headingLine2: "In Every Step of the Way",
+  introHeading: "Why Franchise with  Tabla?",
+  introText: "Partnering with Tabla Restaurant Franchise means more than just business — it's a step into a legacy of modern Indian fine dining excellence. With proven systems, ongoing support, and a beloved menu, you're investing in more than a brand — you're joining a family of growth, flavor, and success..",
+  benefitsHeading: "The Benefits of Franchise with Us",
   benefitsList: [
-    {
-      title: "Strong Marketing & Tech Support",
-      description: "From digital marketing to reservation tech — we've got you covered.",
-    },
-    {
-      title: "Proven Success Across the U.S.",
-      description: "A fast-growing Indian brand with locations thriving nationwide.",
-    },
-    {
-      title: "Franchise Support You Can Count On",
-      description: "We guide you from setup to growth with ongoing mentorship.",
-    },
+    { title: "Strong Marketing & Tech Support", description: "From digital marketing to reservation tech — we've got you covered." },
+    { title: "Proven Success Across the U.S.", description: "A fast-growing Indian brand with locations thriving nationwide." },
+    { title: "Franchise Support You Can Count On", description: "We guide you from setup to growth with ongoing mentorship." },
   ],
-  ctaText: "Get Started",
+  ctaText: "Get Started Today",
   ctaHref: "#home-form",
   images: [
     { src: "/Home/fortworth.webp" },
@@ -84,19 +73,14 @@ flavor, and success.`,
     { src: "/Home/orlando.webp" },
     { src: "/Home/ovideo.webp" },
     { src: "/Home/Schamburg.webp" },
-  ],
+  ]
 };
-
-export const investContent = {
+// ----------------------------------------------------------------------------------------------
+import { InvestContent } from '@/components/Home/invest';
+const investmentData: InvestContent = {
   heading: "Restaurant Franchise Opportunity",
   subheading: "with Tabla — Invest in a Trusted Brand",
-  paragraph: `Ready to invest in a high-growth restaurant franchise? Tabla is a
-  leading premium dining brand in Central Florida, now expanding across the U.S.
-  
-  Franchisees can choose from two flexible ownership models: Full-Service Fine Dining
-  or Fast Casual — both offering authentic Indian Fusion Cuisine curated for modern diners.
-  
-  Join Tabla to bring a top-tier culinary experience to your local market — with full support and brand power.`,
+  paragraph: `Ready to invest in a high-growth restaurant franchise? Tabla is a leading premium dining brand in Central Florida, now expanding across the U.S. Franchisees can choose from two flexible ownership models: Full-Service Fine Dining or Fast Casual — both offering authentic Indian Fusion Cuisine curated for modern diners. Join Tabla to bring a top-tier culinary experience to your local market — with full support and brand power.`,
   ctaText: "Get Started",
   ctaHref: "#home-form",
   image: {
@@ -106,172 +90,141 @@ export const investContent = {
     height: 600,
   },
 };
-
-// stepsData.ts
-
-import {
-  MessageSquare,
-  FileText,
-  MapPin,
-  CheckCircle,
-  Rocket,
-} from "lucide-react";
-
-export const stepsContent = {
-  sectionTagline: "Steps",
+// ----------------------------------------------------------------------------------------------
+import { LucideHome, LucideMapPin, LucideCheckCircle, LucideUserCheck } from "lucide-react";
+const stepsData = {
+  sectionTagline: "How it Works",
   heading: "Steps to Own a Tabla Franchise",
-  description: `Owning a Tabla franchise is more than a business decision — it is an opportunity to bring
-bold, modern Indian and Asian cuisine to your community. We have designed a streamlined,
-transparent, and supportive process to help you go from inquiry to grand opening with clarity
-and confidence.`,
+  description: "Owning a Tabla franchise is more than a business decision — it is an opportunity to bring bold, modern Indian and Asian cuisine to your community. We have designed a streamlined, transparent, and supportive process to help you go from inquiry to grand opening with clarity and confidence.",
   steps: [
     {
-      title: "Chat",
+      title: " Chat",
       desc: "Chat with our franchise team to get started.",
-      icon: MessageSquare,
+      icon: LucideHome, // Use appropriate icon
     },
     {
-      title: "Receive",
-      desc: "Get detailed documentation and the Franchise Kit.",
-      icon: FileText,
-    },
-    {
-      title: "Visit Us",
+      title: " Visit Us",
       desc: "Explore our concept and meet the Tabla team.",
-      icon: MapPin,
+      icon: LucideMapPin, // Use appropriate icon
+    },
+
+    {
+      title: " Receive",
+      desc: "Get detailed documentation and the Franchise Kit.",
+      icon: LucideUserCheck, // Use appropriate icon
     },
     {
-      title: "Approval",
-      desc: "Get reviewed and approved by our leadership team.",
-      icon: CheckCircle,
-    },
-    {
-      title: "Onboarding",
+      title: " Onboarding",
       desc: "Begin onboarding and launch planning.",
-      icon: Rocket,
+      icon: LucideUserCheck, // Use appropriate icon
+    },
+    {
+      title: " Approval",
+      desc: "Get reviewed and approved by our leadership team.",
+      icon: LucideCheckCircle, // Use appropriate icon
     },
   ],
   cta: {
-    text: "Get Started",
+    text: "Get Started Now",
     href: "#home-form",
   },
   image: {
-    src: "/Home/orlando.webp",
-    alt: "Tabla Fine Dining Franchise",
+    src: "/Home/ovideo.webp",
+    alt: "Investment Process",
     width: 1200,
-    height: 800,
+    height: 600,
   },
 };
-
-
-// join 
-export const joinContent = {
-  title: "We're Growing Quickly",
-  subtitle: "Ready to Join Us?",
-  description: "Fabulous opportunities available! We are aggressively expanding into the USA.",
+// ----------------------------------------------------------------------------------------------
+import { JoinContent } from "@/components/Home/join";
+const joinContent: JoinContent = {
+  title: "Join the Growth Movement",
+  subtitle: "We are expanding rapidly across the country",
+  description: "Join us and become a part of our fast-growing network of franchises.",
   ctaText: "Get Started",
   ctaHref: "#home-form",
   mapImage: {
     src: "/About/map.png",
-    alt: "Fine Dining Franchise",
-    width: 600,
-    height: 200,
+    alt: "Map showing growth locations",
+    width: 1200,
+    height: 800,
   },
   markers: [
-    { id: 1, top: "65%", left: "45%", label: "FORT WORTH" },
-    { id: 2, top: "45%", left: "62%", label: "Schaumburg" },
-    { id: 3, top: "70%", left: "78%", label: "WinterPark, Ovideo, LakeNona, Orlando Cafe" },
-    { id: 4, top: "45%", left: "82%", label: "Coming Soon: Claremont, FL" },
-    { id: 5, top: "35%", left: "90%", label: "Coming Soon: Richmond, FL" },
+    {
+      id: 1,
+      top: "60%",
+      left: "45%",
+      label: "FORT WORTH",
+    },
+    {
+      id: 2,
+      top: "67%",
+      left: "78%",
+      label: " WinterPark,Ovideo,LakeNona,OrlandoCafe",
+    },
+    {
+      id: 3,
+      top: "45%",
+      left: "62%",
+      label: "Schamburg",
+    },
+    {
+      id: 4,
+      top: "50%",
+      left: "82%",
+      label: " Location Soon: Claremont,FL",
+    },
+    {
+      id: 5,
+      top: "35%",
+      left: "90%",
+      label: "Location Soon: Richmond,FL",
+    },
   ],
 };
-
-import {  Leaf, User, Crown } from "lucide-react";
-import { ReactNode } from "react";
-
-export interface FinancialFeature {
-  icon: () => ReactNode;
-  bg: string;
-  wrapperBg?: string;
-  title: string;
-  description: string | (() => ReactNode);
-}
-
-export interface FinancialData {
-  heading: string;
-  subheadingIcon?: () => ReactNode;
-  description: string;
-  image: {
-    src: string;
-    alt: string;
-  };
-  features: FinancialFeature[];
-  ctaText: string;
-  ctaHref: string;
-}
-
-export const financialContent: FinancialData = {
-  heading: "Financial Requirement",
-  subheadingIcon: () => <Leaf className="w-9 h-9 text-green-700" />,
+// ----------------------------------------------------------------------------------------------
+// financialData.ts
+const pageContent = {
+  heading: "Franchise Financial Requirements",
   description:
     "To successfully launch and operate a Tabla Restaurant Franchise, it's essential to understand the financial commitment involved. Your investment not only secures the brand, systems, and support but also sets the foundation for long-term success.",
   image: {
-    src: "/SVG/r-2.webp",
-    alt: "Tabla Financial Investment",
+    src: "/Investment/intialcapital.webp",
+    alt: "Franchise Requirements",
+    width: 600,
+    height: 400,
   },
   features: [
     {
-      icon: () => <Leaf className="w-7 h-7 text-green-700" />,
-      bg: "bg-green-100",
       title: "Startup Investment",
-      description: () => (
-        <>
-          $185K to $400K for Fast Casual <br />
-          $324K to $629K for Fine Dining
-        </>
-      ),
+      description: "Ranges from $185K to $400K for Fast Casual, and $324K to $629K for Fine Dining.",
+      bg: "bg-blue-500", // background color for icon
     },
     {
-      icon: () => <CheckCircle className="w-7 h-7 text-emerald-800" />,
-      bg: "bg-white",
-      wrapperBg: "bg-white text-white",
       title: "Initial Franchise Fee",
-      description: () => (
-        <>
-          $36K for Fast Casual <br />
-          $45K for Fine Dining
-        </>
-      ),
+      description: "A one-time fee of $36K for Fast Casual and $45K for Fine Dining.",
+      bg: "bg-green-500",
     },
     {
-      icon: () => <User className="w-7 h-7 text-yellow-700" />,
-      bg: "bg-yellow-100",
       title: "Brand Development Fund",
-      description: "Contributing 2% of Gross Sales",
+      description: "Contributing 2% of Gross Sales.",
+      bg: "bg-yellow-500",
     },
     {
-      icon: () => <Crown className="w-7 h-7 text-red-700" />,
-      bg: "bg-red-100",
       title: "Ongoing Royalty",
-      description: "6% of Gross Sales for continued support and training",
+      description: "6% of Gross Sales for continued support and training.",
+      bg: "bg-red-500",
     },
-  ],
-  ctaText: "Get Started",
+  ], 
+   ctaText: "Apply Now",
   ctaHref: "#home-form",
 };
 
-// data/videoData.ts
 
-export interface VideoContent {
-  heading: string;
-  highlight: string;
-  description: string;
-  videoUrl: string;
-  ctaText: string;
-  ctaHref: string;
-}
-
-export const videoContent: VideoContent = {
+// ----------------------------------------------------------------------------------------------
+// Example content object that follows the updated VideoContent interface
+import  { VideoContent } from '@/components/Home/Video/page';
+const videoContent: VideoContent = {
   heading: "Discover the Tabla Franchise Opportunity",
   highlight: "Tabla Franchise",
   description:
@@ -280,4 +233,3 @@ export const videoContent: VideoContent = {
   ctaText: "Get Started",
   ctaHref: "#home-form",
 };
-
