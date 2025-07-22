@@ -81,7 +81,7 @@ const investmentData: InvestContent = {
   heading: "Restaurant Franchise Opportunity",
   subheading: "with Tabla — Invest in a Trusted Brand",
   paragraph: `Ready to invest in a high-growth restaurant franchise? Tabla is a leading premium dining brand in Central Florida, now expanding across the U.S. Franchisees can choose from two flexible ownership models: Full-Service Fine Dining or Fast Casual — both offering authentic Indian Fusion Cuisine curated for modern diners. Join Tabla to bring a top-tier culinary experience to your local market — with full support and brand power.`,
-  ctaText: "Own a Profitable Indian Restaurant",
+  ctaText: "Own an Authentic Indian Restaurant",
   ctaHref: "#home-form",
   image: {
     src: "/About/coins.png",
@@ -125,7 +125,7 @@ const stepsData = {
     },
   ],
   cta: {
-    text: "Own Your Profitable Tabla Franchise",
+    text: "Own Your Amazing Tabla Franchise",
     href: "#home-form",
   },
   image: {
@@ -216,7 +216,7 @@ const pageContent = {
       bg: "bg-red-500",
     },
   ], 
-  ctaText: "Own Your Profitable Tabla Franchise",
+  ctaText: "Own Your Amazing Tabla Franchise",
   ctaHref: "#home-form",
 };
 
