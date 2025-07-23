@@ -69,8 +69,6 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
     notFound();
   }
 
-  console.log(blog,"This is blog ...");
-
   const blogDetails = await axios.get(
     `https://api.tablacuisine.com/api/website/activity?pagination=true&type=BLOG&page=1&limit=6&website=TABLAFRANCHISE`
   );
@@ -221,12 +219,17 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
   );
 }
 
+type Props = {
+  params: Promise<{ slug: string }>;
+};
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+
+  const { slug } = await params; // ✅ Await the promise here
 
 
-export async function generateMetadata({ params }: BlogDetailPageProps ): Promise<Metadata> {
-  try {
-    const blogResponse = await axios.get(
-      `https://api.tablacuisine.com/api/website/activity/${params.slug}?website=TABLAFRANCHISE`
+  const blogResponse = await axios.get(
+      `https://api.tablacuisine.com/api/website/activity/${slug}?website=TABLAFRANCHISE`
     );
     const blog = blogResponse.data?.data;
 
@@ -236,8 +239,6 @@ export async function generateMetadata({ params }: BlogDetailPageProps ): Promis
         description: "The blog you're looking for does not exist.",
       };
     }
-
-    console.log(blog, "This is meta blog ...");
 
     return {
       title: blog.metaData?.title || blog.title,
@@ -255,10 +256,4 @@ export async function generateMetadata({ params }: BlogDetailPageProps ): Promis
         url: `https://yourdomain.com/blogs/${blog.urlSlug}`,
       },
     };
-  } catch (error) {
-    return {
-      title: "Error fetching blog",
-      description: "There was a problem retrieving this blog.",
-    };
-  }
 }

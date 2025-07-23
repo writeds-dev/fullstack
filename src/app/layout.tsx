@@ -5,7 +5,6 @@ import { PostHogProvider } from "@/components/Home/PostHogProvider";
 import Script from "next/script";
 import { Poppins } from "next/font/google";
 import { headers } from "next/headers"; 
-import type { Metadata } from "next";
 
 const Schemas=[
 {
