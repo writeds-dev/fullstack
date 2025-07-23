@@ -4,6 +4,7 @@ import Link from "next/link";
 import axios from "axios";
 import { notFound } from "next/navigation";
 import React from "react";
+import { Metadata } from "next";
 
 interface BlogImage {
   imageUrl: {
@@ -67,6 +68,8 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
   if (!blog) {
     notFound();
   }
+
+  console.log(blog,"This is blog ...");
 
   const blogDetails = await axios.get(
     `https://api.tablacuisine.com/api/website/activity?pagination=true&type=BLOG&page=1&limit=6&website=TABLAFRANCHISE`
@@ -216,4 +219,46 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
       </div>
     </>
   );
+}
+
+
+
+export async function generateMetadata({ params }: BlogDetailPageProps ): Promise<Metadata> {
+  try {
+    const blogResponse = await axios.get(
+      `https://api.tablacuisine.com/api/website/activity/${params.slug}?website=TABLAFRANCHISE`
+    );
+    const blog = blogResponse.data?.data;
+
+    if (!blog) {
+      return {
+        title: "Blog not found",
+        description: "The blog you're looking for does not exist.",
+      };
+    }
+
+    console.log(blog, "This is meta blog ...");
+
+    return {
+      title: blog.metaData?.title || blog.title,
+      description: blog.metaData?.description || blog.shortDescription,
+      keywords: blog.metaData?.keyword?.split(",") || [],
+      openGraph: {
+        title: blog.metaData?.title || blog.title,
+        description: blog.metaData?.description || blog.shortDescription,
+        images: [
+          {
+            url: blog.images?.imageUrl?.original || "",
+            alt: blog.images?.altText || "Blog Image",
+          },
+        ],
+        url: `https://yourdomain.com/blogs/${blog.urlSlug}`,
+      },
+    };
+  } catch (error) {
+    return {
+      title: "Error fetching blog",
+      description: "There was a problem retrieving this blog.",
+    };
+  }
 }
