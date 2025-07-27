@@ -765,6 +765,15 @@ export default async function RootLayout({
                 }}
               />
             )}
+
+          {matchedSchema.faq_schema && (
+              <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{
+                  __html: JSON.stringify(matchedSchema.faq_schema),
+                }}
+              />
+            )}
           </>
         ) : (
           // Optional: Add default schema or handle missing schema gracefully
