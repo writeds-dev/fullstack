@@ -1,8 +1,8 @@
 "use client";
 
 import axios from "axios";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useState } from "react";
+import {  useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
 import { useFormik } from "formik";
 import * as Yup from "yup";
 import { PhoneNumberUtil } from "google-libphonenumber";
@@ -27,9 +27,14 @@ export default function Form() {
   const [showSnackbar, setShowSnackbar] = useState(false);
   const [isSubmitForm, setSubmitForm] = useState(false);
 
-  const pathname = usePathname();
-  const searchParams = useSearchParams();
-  const currentUrl = `${pathname}?${searchParams?.toString()}`;
+  const [currentUrl, setCurrentUrl] = useState<string | null>(null);
+
+  useEffect(() => {
+    // This runs only on the client
+    const url = sessionStorage.getItem('initial_url');
+    setCurrentUrl(url);
+  }, []);
+
 
   const formik = useFormik({
     initialValues: {

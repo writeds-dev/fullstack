@@ -10,7 +10,7 @@ import Join from "@/components/Home/join";
 import Requirement from "@/components/Home/requirements";
 import Founders from "@/components/Home/founders";
 import Faq from "@/components/Home/faq";
-import AccessibilityScript from "@/components/Home/accessibie";
+import InitialUrl from "@/components/Home/initialUrl";
 import SocialLinks from "@/components/Home/fixedLinks/page";
 import VideoSection from "@/components/Home/Video/page";
 
@@ -31,7 +31,7 @@ export default async function Home() {
       <VideoSection content={videoContent} />
       <Faq />
       <SocialLinks />
-      <AccessibilityScript />
+      < InitialUrl/>
     </>
   );
 }

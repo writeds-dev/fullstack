@@ -714,16 +714,8 @@ export default async function RootLayout({
   const headersList = await headers();
   const currentUrl = headersList.get("x-original-uri") || "/";  
 
-
-  console.log(currentUrl,"This is match ur l...");
-
   //current URL
   const matchedSchema = Schemas.find((schema) => schema.url === currentUrl);
-
-
-  // console.log(headersList, "This is url ...");
-
-  console.log(matchedSchema, "This is match");
 
   return (
     <html lang="en" className={poppins.variable}>
