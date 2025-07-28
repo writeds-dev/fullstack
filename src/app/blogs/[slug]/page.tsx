@@ -4,6 +4,7 @@ import Link from "next/link";
 import axios from "axios";
 import { notFound } from "next/navigation";
 import React from "react";
+import { Metadata } from "next";
 
 interface BlogImage {
   imageUrl: {
@@ -216,4 +217,43 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
       </div>
     </>
   );
+}
+
+type Props = {
+  params: Promise<{ slug: string }>;
+};
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+
+  const { slug } = await params; // ✅ Await the promise here
+
+
+  const blogResponse = await axios.get(
+      `https://api.tablacuisine.com/api/website/activity/${slug}?website=TABLAFRANCHISE`
+    );
+    const blog = blogResponse.data?.data;
+
+    if (!blog) {
+      return {
+        title: "Blog not found",
+        description: "The blog you're looking for does not exist.",
+      };
+    }
+
+    return {
+      title: blog.metaData?.title || blog.title,
+      description: blog.metaData?.description || blog.shortDescription,
+      keywords: blog.metaData?.keyword?.split(",") || [],
+      openGraph: {
+        title: blog.metaData?.title || blog.title,
+        description: blog.metaData?.description || blog.shortDescription,
+        images: [
+          {
+            url: blog.images?.imageUrl?.original || "",
+            alt: blog.images?.altText || "Blog Image",
+          },
+        ],
+        url: `https://yourdomain.com/blogs/${blog.urlSlug}`,
+      },
+    };
 }

@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import { useFormik } from "formik";
 import * as Yup from "yup";
-import { useRouter, usePathname } from "next/navigation";
+import { useRouter } from "next/navigation";
 import SnackbarAlert from "@/shared/alert";
 import {
   TextField,
@@ -16,18 +16,17 @@ import {
 
 const FormClient = () => {
   const router = useRouter();
-  const pathname = usePathname();
-  const [searchParamsString, setSearchParamsString] = useState("");
   const [showSnackbar, setShowSnackbar] = useState(false);
   const [isSubmitForm, setSubmitForm] = useState(false);
+  const [currentUrl, setCurrentUrl] = useState<string | null>(null);
+
 
   useEffect(() => {
-    if (typeof window !== "undefined") {
-      setSearchParamsString(window.location.search || "");
-    }
+    // This runs only on the client
+    const url = sessionStorage.getItem('initial_url');
+    setCurrentUrl(url);
   }, []);
 
-  const currentUrl = `${pathname}${searchParamsString}`;
 
   const formik = useFormik({
     initialValues: {

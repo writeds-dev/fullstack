@@ -10,7 +10,7 @@ import Join from "@/components/Home/join";
 import Requirement from "@/components/Home/requirements";
 import Founders from "@/components/Home/founders";
 import Faq from "@/components/Home/faq";
-import AccessibilityScript from "@/components/Home/accessibie";
+import InitialUrl from "@/components/Home/initialUrl";
 import SocialLinks from "@/components/Home/fixedLinks/page";
 import VideoSection from "@/components/Home/Video/page";
 
@@ -31,7 +31,7 @@ export default async function Home() {
       <VideoSection content={videoContent} />
       <Faq />
       <SocialLinks />
-      <AccessibilityScript />
+      < InitialUrl/>
     </>
   );
 }
@@ -224,6 +224,7 @@ const pageContent = {
 // ----------------------------------------------------------------------------------------------
 // Example content object that follows the updated VideoContent interface
 import  { VideoContent } from '@/components/Home/Video/page';
+import { Metadata } from "next";
 const videoContent: VideoContent = {
   heading: "Discover the Tabla Franchise Opportunity",
   highlight: "Tabla Franchise",
@@ -232,4 +233,56 @@ const videoContent: VideoContent = {
   videoUrl: "https://player.vimeo.com/video/951267091?h=a3aa651a1a",
   ctaText: "Get Started",
   ctaHref: "#home-form",
+};
+
+
+export const metadata: Metadata = {
+  metadataBase: new URL("https://www.tablafranchise.com"),
+  title: {
+    default: "Indian Restaurant & Food Franchise Opportunity in USA | Tabla",
+    template: "%s | Tabla Franchise",
+  },
+  description:
+    "Start your journey with Tabla Franchise – a leading Indian restaurant franchise in the USA. Explore profitable food franchise opportunities today!",
+  keywords: [
+    "restaurant franchise",
+    "indian restaurant franchise in usa",
+    "indian restaurant franchise",
+    "indian food franchise in usa",
+    "food franchises",
+    "food franchise opportunities",
+    "best food franchises to own",
+    "indian franchise in usa",
+    "best restaurant franchises to own",
+    "tabla restaurant franchise",
+    "tabla franchise",
+    "buy a franchise",
+  ],
+  openGraph: {
+    title: "Indian Restaurant Franchise in USA | Tabla Franchise Opportunity",
+    description:
+      "Own a Tabla Indian Restaurant Franchise in USA. Explore the best food franchise opportunities with a proven brand. Buy a franchise & start your success today!",
+    url: "https://www.tablafranchise.com",
+    siteName: "Tabla Franchise",
+    images: [
+      {
+        url: "https://www.tablafranchise.com/shared/logo-new.svg",
+        width: 1200,
+        height: 630,
+        alt: "Tabla Franchise Logo",
+      },
+    ],
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Indian Restaurant Franchise in USA | Tabla Franchise Opportunity",
+    description:
+      "Own a Tabla Indian Restaurant Franchise in USA. Explore the best food franchise opportunities with a proven brand.",
+    images: ["https://www.tablafranchise.com/shared/logo-new.svg"],
+  },
+  robots: "index, follow",
+  alternates: {
+    canonical: "https://www.tablafranchise.com",
+  },
 };
