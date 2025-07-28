@@ -106,12 +106,12 @@ const FAQHandbook: React.FC = () => {
 
     <div className="bg-gray-100 p-8">
       <div className="max-w-7xl text-center mx-auto">
-        <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-black mb-6">
+        <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-black mb-6">
           Got{" "}
          <span className="text-red-800 hover:text-[#4A2C2A] transition-all duration-300 ease-in-out">
   Questions? <span className="text-gray-800">We&rsquo;ve Got Answers</span>
 </span>
-</h1>
+</h2>
 
 <p className="text-lg sm:text-xl text-[#4A2C2A] mb-8 font-medium leading-relaxed tracking-wide max-w-3xl mx-auto transition-all duration-300 ease-in-out hover:text-[#9B6E57]">
   Here&rsquo;s everything you need to know before you get started with Tabla Franchise.

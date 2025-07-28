@@ -1,4 +1,3 @@
-
 import Image from 'next/image';
 import Link from 'next/link';
 import {
@@ -50,12 +49,10 @@ const features = [
 ];
 
 const Feature = () => {
-
   return (
     <section
       className="py-20 px-6 bg-gradient-to-b from-white to-gray-100"
       aria-labelledby="why-choose-tabla-heading"
-      role="region"
     >
       <div className="text-center max-w-4xl mx-auto mb-16 relative">
         <h2
@@ -71,9 +68,9 @@ const Feature = () => {
         <div className="bg-gradient-to-br from-[#FFF7F3] to-[#FFFDF9] border border-[#FDEDD9] rounded-xl p-6 sm:p-8 max-w-4xl mx-auto shadow-md mt-10">
           <p className="text-lg sm:text-xl md:text-2xl text-gray-800 leading-relaxed font-semibold text-center sm:text-left">
             Step into a legacy where{' '}
-            <span className="text-[#7D0C0C] font-bold underline decoration-yellow-400">flavor</span>,{' '}
-            <span className="text-[#7D0C0C] font-bold underline decoration-yellow-400">culture</span>, and{' '}
-            <span className="text-[#7D0C0C] font-bold underline decoration-yellow-400">innovation</span>{' '}
+            <span className="text-[#7D0C0C] font-bold ">flavor</span>,{' '}
+            <span className="text-[#7D0C0C] font-bold ">culture</span>, and{' '}
+            <span className="text-[#7D0C0C] font-bold ">innovation</span>{' '}
             converge — delivering an extraordinary franchise experience you won’t want to miss.
           </p>
         </div>
@@ -82,21 +79,20 @@ const Feature = () => {
       <div
         className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 max-w-7xl mx-auto"
         role="list"
-        aria-label="Tabla features"
+        aria-label="Franchise benefits and features"
       >
         {features.map((item, i) => (
           <article
             key={i}
-            tabIndex={0}
             role="listitem"
             aria-labelledby={`feature-title-${i}`}
             aria-describedby={`feature-desc-${i}`}
-            className="bg-white rounded-3xl shadow-lg hover:shadow-2xl transition-shadow duration-300 cursor-pointer flex flex-col overflow-hidden group"
+            className="bg-white rounded-3xl shadow-lg hover:shadow-2xl transition-shadow duration-300 flex flex-col overflow-hidden group"
           >
             <div className="relative h-56">
               <Image
                 src={item.image}
-                alt={item.title}
+                alt={`${item.title} - Tabla Franchise`}
                 fill
                 className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
               />
@@ -108,8 +104,9 @@ const Feature = () => {
             <div className="p-6 flex flex-col flex-1">
               <h3
                 id={`feature-title-${i}`}
-                className="text-2xl font-extrabold text-gray-900 mb-3"
+                className="text-2xl font-extrabold text-gray-900 mb-3 flex items-center gap-2"
               >
+                {item.icon}
                 {item.title}
               </h3>
               <p
@@ -119,9 +116,9 @@ const Feature = () => {
                 {item.desc}
               </p>
 
-             <Link href="/contact">
-              <button
-                className="mt-6 self-start inline-flex items-center gap-2 font-semibold text-[#7D0C0C] hover:text-red-600 transition-colors"
+              <Link
+                href="/contact"
+                className="mt-6 inline-flex items-center gap-2 font-semibold text-[#7D0C0C] hover:text-red-600 transition-colors"
                 aria-label={`Learn more about ${item.title}`}
               >
                 Learn More
@@ -136,7 +133,6 @@ const Feature = () => {
                 >
                   <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
                 </svg>
-              </button>
               </Link>
             </div>
           </article>

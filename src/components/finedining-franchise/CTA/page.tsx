@@ -3,14 +3,14 @@ import Link from 'next/link';
 
 export default function TablaFranchise() {
   return (
-    <div className="bg-gray-50 py-16 px-8">
+    <div className="bg-white py-16 px-8">
       <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
         {/* Left section (Content) */}
         <div className="space-y-6">
-          <h1 className="text-4xl font-extrabold text-gray-900 leading-tight mb-4">
+          <h2 className="text-4xl font-extrabold text-black leading-tight mb-4">
             Become a Part of the Tabla Franchise
-          </h1>
-          <p className="text-lg text-gray-700">
+          </h2>
+          <p className="text-lg text-gray-900">
             Join a global network of successful franchises. With Tabla&apos;s proven model, 
             you&apos;ll be supported every step of the way to open your own franchise location.
           </p>
@@ -22,8 +22,8 @@ export default function TablaFranchise() {
               Explore Franchise Opportunities
             </Link>
           </div>
-          <div className="mt-6 text-sm text-gray-500">
-            <p>Have Questions? <span className="text-red-500">Call +1 (689) 698-9212</span></p>
+          <div className="mt-6 text-sm text-black">
+            <p>Have Questions? <span className="text-red-800">Call +1 (689) 698-9212</span></p>
           </div>
         </div>
 
@@ -31,7 +31,7 @@ export default function TablaFranchise() {
         <div className="relative">
           <div className="relative w-full h-96 overflow-hidden rounded-lg shadow-xl">
             <Image
-              src="/FineDine/Crousel/04.webp"  
+              src="/Home/ovideo.webp"  
               alt="Franchise Location"
               layout="fill"
               objectFit="cover"

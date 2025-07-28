@@ -21,7 +21,7 @@ export const metadata:Metadata = {
     'Get in touch with Tabla franchise',
   ],
   alternates: {
-    canonical: 'https://www.tablafranchise.com/contactUs',
+    canonical: 'https://www.tablafranchise.com/contact',
   },
   openGraph: {
     title: 'Contact Tabla Franchise | Start Your Journey',

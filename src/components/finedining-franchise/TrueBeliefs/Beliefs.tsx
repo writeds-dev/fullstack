@@ -7,10 +7,10 @@ const Beliefs: FC = () => {
     <div className="bg-gray-50 text-gray-900">
       <div className="max-w-7xl mx-auto py-16 px-6 sm:px-6 lg:px-8">
         {/* Title Section */}
-        <h2 className="text-4xl font-extrabold text-center text-gray-900">
+        <h2 className="text-4xl p-4 bg-white font-extrabold text-center text-gray-900">
           What Tabla Franchise Believes in
         </h2>
-        <p className="text-xl text-center mt-4 text-gray-600 mb-12">
+        <p className="text-xl text-center mt-4 text-black mb-12">
           Our core principles are designed to guide every franchisee <br /> on a journey of support, quality, innovation, and lasting impact.
         </p>
 
@@ -47,12 +47,13 @@ const Beliefs: FC = () => {
                 </p>
               </div>
             </div>
-            <div>
-              <h3 className="text-2xl font-semibold text-red-900">A Premium Brand for Guests to Trust</h3>
-              <p className="text-md text-gray-700">
-                Tabla is more than a name— it is a trusted symbol of excellence in modern Indian dining.
-              </p>
-            </div>
+    <div className="bg-white"> 
+  <h3 className="text-2xl font-semibold p-5 text-red-900">A Premium Brand for Guests to Trust</h3>
+  <p className="text-md p-5 text-black">
+    Tabla is more than a name— it is a trusted symbol of excellence in modern Indian dining.
+  </p>
+</div>
+
           </div>
         </div>
 

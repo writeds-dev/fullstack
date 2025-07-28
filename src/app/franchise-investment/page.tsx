@@ -1,4 +1,3 @@
-
 import Image from 'next/image';
 import Link from 'next/link';
 import InvestmentCTASection from '../../components/franchise-investment/CallToAction/CalltoAction';
@@ -10,14 +9,12 @@ import { Metadata } from 'next';
 export default function FranchiseDetails() {
   return (
     <>
-  
-
       <div className="font-sans text-gray-800 overflow-x-hidden">
         {/* Hero Section */}
         <section
           className="relative bg-black text-white h-screen py-16 sm:py-20 md:py-24 px-6 sm:px-12 md:px-20 lg:px-28 xl:px-36 overflow-hidden"
           aria-labelledby="franchise-heading"
-          role="region"
+          
         >
           {/* Background layers */}
           <div className="absolute inset-0 z-0">
@@ -60,7 +57,7 @@ export default function FranchiseDetails() {
               <Link
                 href="/contact"
                 className="relative inline-flex items-center justify-center px-12 py-4 mt-10 text-lg font-semibold text-[#892430] bg-white rounded-full shadow-lg group transition duration-300 hover:text-white hover:bg-gradient-to-r hover:from-[#b54e3c] hover:to-[#892430]"
-                aria-label="Contact us to learn more"
+                aria-label="Contact Now"
               >
                 <span className="absolute inset-0 bg-gradient-to-r from-[#b54e3c] to-[#892430] opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-full" />
                 <span className="relative z-10">Contact Now</span>
@@ -93,6 +90,7 @@ export default function FranchiseDetails() {
     </>
   );
 }
+
 export const metadata: Metadata = {
   title: 'Franchise Investment Opportunity | Launch a Profitable Franchise',
   description:

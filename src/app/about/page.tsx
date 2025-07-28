@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     "Tabla fine dining franchise opportunity",
   ],
   alternates: {
-    canonical: "https://www.tablafranchise.com/about-us",
+    canonical: "https://www.tablafranchise.com/about",
   },
   openGraph: {
     title: "About Us | Get to Know Tabla Franchise",
@@ -36,12 +36,12 @@ export const metadata: Metadata = {
 };
 
 const images = [
-  "/About/Lake-Nona.webp",
-  "/Investment/finedine.webp",
-  "/Investment/investment-banner.webp",
-  "/About/Winter-Park.webp",
-  "/FineDine/Crousel/05.webp",
-  "/FineDine/Crousel/03.webp",
+  { src: "/About/Lake-Nona.webp", alt: "Lake Nona location of Tabla restaurant" },
+  { src: "/Investment/finedine.webp", alt: "Fine Dining at Tabla" },
+  { src: "/Investment/investment-banner.webp", alt: "Investment opportunity banner for Tabla" },
+  { src: "/About/Winter-Park.webp", alt: "Winter Park location of Tabla restaurant" },
+  { src: "/FineDine/Crousel/05.webp", alt: "Fine dining setup at Tabla" },
+  { src: "/FineDine/Crousel/03.webp", alt: "Dishes served at Tabla restaurant" },
 ];
 
 const founders = [
@@ -73,7 +73,7 @@ export default function Aboutus() {
         <div className="absolute inset-0">
           <Image
             src="/About/orlando.webp"
-            alt="Tabla Ambience"
+            alt="Ambience of Tabla restaurant in Orlando"
             className="w-full h-full object-cover opacity-10"
             fill
             priority={false}
@@ -94,9 +94,9 @@ export default function Aboutus() {
             </p>
 
             <ul className="space-y-8 mt-10 text-gray-100 max-w-4xl mx-auto px-4 sm:px-0">
-              {[
+              {[ 
                 "What started in 2008 as a family-run restaurant in Orlando by Anshu and Nora Jain has grown into a beloved name across the U.S. Known for its flavorful Indian, Indo-Chinese, and Thai dishes.",
-                "Tabla mixes tradition with creativity in every bite. From comforting curries to fusion street food, Tabla serves up something for everyone.",
+                "Tabla mixes tradition with creativity in every bite. From comforting curries to fusion street food, Tabla serves up something for everyone."
               ].map((text, i) => (
                 <li key={i} className="flex items-start gap-4">
                   <div className="flex-shrink-0 mt-2 w-3 h-3 rounded-full bg-gradient-to-br from-[#7D0C0C] to-yellow-400 shadow-md"></div>
@@ -118,14 +118,14 @@ export default function Aboutus() {
 
           {/* Image Collage */}
           <div className="hidden md:grid grid-cols-2 sm:grid-cols-3 gap-6 lg:gap-8 relative">
-            {images.map((src, i) => (
+            {images.map((image, i) => (
               <div
                 key={i}
                 className="relative rounded-2xl overflow-hidden shadow-xl transform transition-transform duration-300 ease-in-out hover:scale-105"
               >
                 <Image
-                  src={src}
-                  alt={`Image ${i + 1}`}
+                  src={image.src}
+                  alt="franchise about us "
                   className="w-full h-full object-cover rounded-2xl"
                   width={300}
                   height={300}
@@ -156,7 +156,7 @@ export default function Aboutus() {
               <div className="flex-shrink-0 w-40 h-40 md:w-52 md:h-52 rounded-full overflow-hidden border-4 border-[#7D0C0C] shadow-lg mb-8 md:mb-0 md:mr-16">
                 <Image
                   src={`/${founder.image}`}
-                  alt={founder.name}
+                  alt={`Photo of ${founder.name}, ${founder.role}`}
                   width={208}
                   height={208}
                   className="object-cover w-full h-full"
@@ -170,11 +170,11 @@ export default function Aboutus() {
                 </span>
 
                 <h3 className="text-3xl md:text-5xl font-extrabold mb-4 text-[#4b0404] leading-tight">
-                  I’m <span className="underline decoration-red-600">{founder.name}</span>
+                  I’m <span className=" decoration-red-600">{founder.name}</span>
                 </h3>
 
                 <p className="text-lg sm:text-xl md:text-2xl font-semibold text-[#7D0C0C] tracking-tight mb-8 text-center md:text-left">
-                  Here to <span className="underline underline-offset-4 decoration-yellow-400">{founder.title}</span>
+                  Here to <span className=" decoration-yellow-400">{founder.title}</span>
                 </p>
 
                 <blockquote className="bg-gray-50 border-l-4 border-[#7D0C0C] p-6 rounded-xl shadow-sm max-w-3xl mx-auto text-gray-700 text-base md:text-lg font-medium leading-relaxed">

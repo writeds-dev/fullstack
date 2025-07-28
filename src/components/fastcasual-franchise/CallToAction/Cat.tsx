@@ -19,11 +19,8 @@ const CallToAction = () => {
           <div className="w-full h-full">
             <div className="relative w-full h-full">
               <iframe
-                width="100%"
-                height="100%"
                 src="https://www.youtube.com/embed/V3cKLFpBamI?si=ff-XDlYfZuHOGbzF"
                 title="YouTube video player"
-                frameBorder="0"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                 referrerPolicy="strict-origin-when-cross-origin"
                 allowFullScreen
@@ -35,14 +32,14 @@ const CallToAction = () => {
       </section>
 
       {/* Text Section Below Video */}
-      <div className="bg-gray mt-10 py-16 px-8">
+      <div className=" mt-10 py-16 px-8">
         <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
           {/* Left section (Content) */}
           <div className="space-y-6">
-            <h1 className="text-4xl font-extrabold text-gray-900 leading-tight mb-4">
+            <h2 className="text-4xl font-extrabold text-gray-900 leading-tight mb-4">
               Become a Part of the Tabla Franchise
-            </h1>
-            <p className="text-lg text-gray-700">
+            </h2>
+            <p className="text-lg text-black">
               Join a global network of successful franchises. With Tabla&apos;s proven model, 
               you&apos;ll be supported every step of the way to open your own franchise location.
             </p>
@@ -54,7 +51,7 @@ const CallToAction = () => {
                 Explore Franchise Opportunities
               </Link>
             </div>
-            <div className="mt-6 text-sm text-gray-500">
+            <div className="mt-6 text-md text-black">
               <p>Have Questions? <span className="text-red-500">Call +1 (689) 698-9212</span></p>
             </div>
           </div>

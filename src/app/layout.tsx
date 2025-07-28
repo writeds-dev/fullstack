@@ -193,6 +193,7 @@ const Schemas=[
       "https://www.youtube.com/@Tablacuisine"
     ]
   }
+  
 },
 // fine dine
 {
@@ -311,6 +312,122 @@ const Schemas=[
       "https://x.com/tablacuisine",
       "https://www.instagram.com/tablacuisine/",
       "https://www.youtube.com/@Tablacuisine"
+    ]
+  }
+},
+// faq schema fast casual 
+{
+  "url": "/franchiese-model/fast-casual-franchise/faq",
+  "faq_schema": {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What makes a fast casual franchise worth investing in?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The most attractive fast casual franchises offer easy-to-run operations, mass appeal, and strong growth potential. Tabla’s model checks all these boxes with its modern take on Indian cuisine served in a quick, efficient format designed for today’s consumer."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does Tabla Franchise offer a fast casual Asian franchise model?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, Tabla’s fast casual model brings together Indian, Thai, and Chinese flavors, offering a vibrant and diverse menu in a quick-serve environment. It’s ideal for urban, multicultural markets where bold, fresh flavors are in demand."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Are fast casual franchise opportunities profitable?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Absolutely. Fast casual restaurants typically run on lower labor costs and faster table turnover, making them lean and efficient. Tabla’s format is built to maximize volume without compromising on food quality."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What makes fast casual franchises different from fast food?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Unlike fast food, fast casual emphasizes fresh ingredients, made-to-order meals, and a more comfortable dine-in setup. Tabla offers the feel of a sit-down restaurant with the speed and convenience today’s diners expect."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How much does it cost to start a fast casual restaurant franchise?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The estimated initial investment is around $185,000, depending on the location and size. This includes setup, equipment, and initial marketing. Tabla’s offering is competitively priced, especially considering the brand positioning and support included."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is Tabla a good fast casual restaurant franchise for new owners?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Definitely. With complete training, marketing assistance, and a simple operating model, Tabla is a great opportunity for first-time entrepreneurs looking to enter the restaurant space with confidence."
+        }
+      }
+    ]
+  }
+},
+// finedine schema 
+{
+  "url": "/franchiese-model/fine-dining-franchise/faq",
+  "faq_schema": {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is a fine dining restaurant franchise?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A fine dining franchise offers a premium experience—upscale interiors, refined service, and a chef-driven menu. Tabla’s fine dining model delivers all of this with a contemporary Indian and Asian fusion twist."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does Tabla offer a fine dining format for franchising?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Our fine dining franchise model is designed for premium markets and includes curated Indian, Thai, and Indo-Chinese dishes, paired with a luxurious ambiance and high-end presentation."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How is fine dining different from casual or fast casual dining?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Fine dining focuses on the overall experience—carefully designed interiors, attentive service, and a thoughtfully crafted menu. Tabla’s fine dining format delivers an immersive journey that goes beyond just food."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is investing in an upscale dining franchise profitable?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It can be very rewarding. With higher average ticket sizes, repeat clientele, and a strong brand presence, Tabla’s fine dining outlets are built to perform well in the right markets. Operational efficiency is a key part of our model, even at the premium level."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What are the key features of Tabla’s fine dining franchise?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Signature décor, chef-led kitchens, a refined multi-cuisine menu, and a commitment to quality. We focus on consistency, presentation, and guest satisfaction to create a memorable experience across all locations."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I know if fine dining will work in my market?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "If your target location draws a well-traveled, affluent, or experience-seeking audience, a fine dining concept like Tabla’s can do exceptionally well. We help assess the location’s potential and fit before onboarding."
+        }
+      }
     ]
   }
 }
@@ -433,6 +550,14 @@ export default async function RootLayout({
                 }}
               />
             )}
+            {matchedSchema.faq_schema && (
+              <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{
+                  __html: JSON.stringify(matchedSchema.faq_schema),
+                }}
+              />
+            )}
           </>
         ) : (
           // Optional: Add default schema or handle missing schema gracefully
@@ -448,6 +573,7 @@ export default async function RootLayout({
               }),
             }}
           />
+          
         )}
       </head>
       <body
@@ -507,7 +633,6 @@ export default async function RootLayout({
     })();
   `}
         </Script>
-
         <PixelScripts />
         <PostHogProvider>
           <Layout>{children}</Layout>

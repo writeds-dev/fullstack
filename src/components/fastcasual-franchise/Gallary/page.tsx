@@ -7,7 +7,7 @@ const packages = [
   { image: '/FastCasual/fc-4.webp' },
   { image: '/FastCasual/fc-5.webp' },
   { image: '/FastCasual/fc-6.webp' },
-  { image: '/FastCasual/fc-8.webp' },
+  { image: '/Invest/i-6.jpg' },
 ];
 
 const Gallery = () => {
@@ -21,7 +21,7 @@ const Gallery = () => {
             </h2>
             <div className="w-20 h-1 bg-yellow-500 mt-3 rounded"></div>
           </div>
-         <p className="text-gray-600 text-lg max-w-md leading-relaxed">
+         <p className="text-black text-lg max-w-md leading-relaxed">
   Discover a curated selection of our best fast casual experiences, showcasing delicious dishes and vibrant moments. Dive into a world of flavor and ambiance through this visual journey.
 </p>
 

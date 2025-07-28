@@ -116,12 +116,6 @@ export default async function Blog() {
             <p className="mt-3 text-gray-600 dark:text-gray-400 line-clamp-3 group-hover:text-gray-300">
               {blog.shortDescription}
             </p>
-            <Link
-              href={`/blogs/${blog.urlSlug}`}
-              className="inline-block bg-white px-3 py-3 rounded-full mt-2 mt-4 text-sm font-semibold text-red-500 hover:underline"
-            >
-              Read More 
-            </Link>
           </div>
         </div>
       ))}

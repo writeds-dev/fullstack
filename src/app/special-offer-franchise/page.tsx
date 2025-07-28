@@ -19,7 +19,7 @@ export default async function Home() {
     <>
       <HeroBanner {...heroData} />
       <About />
-      <WhyChoose {...dynamicData} />
+      <WhyChoose {...dynamicData } />
       <Invest {...investmentData} />
       <FineDining />
       <ModernIndian />
@@ -53,6 +53,7 @@ const heroData = {
   ],
 };
 // ----------------------------------------------------------------------------------------------
+
 const dynamicData = {
   sectionTagline: "Discover Why Our Service is the Best",
   headingLine1: "Your Trusted Partner",

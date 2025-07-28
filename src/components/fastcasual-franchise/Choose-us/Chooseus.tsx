@@ -7,10 +7,10 @@ export default function Home() {
       <div className="flex flex-col md:flex-row justify-between items-center gap-12">
         {/* Left Section */}
         <div className="text-center md:text-left md:w-1/2">
-          <h1 className="text-4xl font-semibold text-gray-800 mb-6">
+          <h2 className="text-4xl font-semibold text-black mb-6">
             Why Choose Tabla Fast Casual?
-          </h1>
-          <p className="text-lg text-gray-600 mb-8 leading-relaxed">
+          </h2>
+          <p className="text-lg text-black mb-8 leading-relaxed">
             At Tabla Fast Casual, we bring together the best of both worlds: high-quality food and a quick, convenient dining experience. Whether you&apos;re on-the-go or enjoying a relaxed meal with friends and family, our fast-casual model offers an elevated dining experience without the wait.
           </p>
 
@@ -18,32 +18,32 @@ export default function Home() {
             <li className="flex items-start bg-gray-100 p-4 rounded-lg shadow-md hover:bg-purple-50 transition-colors duration-300">
               <FaCheckCircle className="text-green-500 mr-4 mt-1 text-xl" />
               <div>
-                <span className="font-semibold text-gray-800">Fresh &amp; Flavorful:</span> 
-                <p>Chef-driven menu with a modern twist on traditional recipes.</p>
+                <span className="font-semibold text-black">Fresh &amp; Flavorful:</span> 
+                <p className='text-black'>Chef-driven menu with a modern twist on traditional recipes.</p>
               </div>
             </li>
 
             <li className="flex items-start bg-gray-100 p-4 rounded-lg shadow-md hover:bg-purple-50 transition-colors duration-300">
               <FaCheckCircle className="text-green-500 mr-4 mt-1 text-xl" />
               <div>
-                <span className="font-semibold text-gray-800">Diverse Influence:</span> 
-                <p>A menu that celebrates flavors from across India and beyond.</p>
+                <span className="font-semibold text-black">Diverse Influence:</span> 
+                <p className='text-black'>A menu that celebrates flavors from across India and beyond.</p>
               </div>
             </li>
 
             <li className="flex items-start bg-gray-100 p-4 rounded-lg shadow-md hover:bg-purple-50 transition-colors duration-300">
               <FaCheckCircle className="text-green-500 mr-4 mt-1 text-xl" />
               <div>
-                <span className="font-semibold text-gray-800">Live Cooking Experience:</span> 
-                <p>Guests enjoy watching their meals prepared in a vibrant, open kitchen.</p>
+                <span className="font-semibold text-black">Live Cooking Experience:</span> 
+                <p className='text-black'>Guests enjoy watching their meals prepared in a vibrant, open kitchen.</p>
               </div>
             </li>
 
             <li className="flex items-start bg-gray-100 p-4 rounded-lg shadow-md hover:bg-purple-50 transition-colors duration-300">
               <FaCheckCircle className="text-green-500 mr-4 mt-1 text-xl" />
               <div>
-                <span className="font-semibold text-gray-800">Efficient Model:</span> 
-                <p>Streamlined operations with lower startup costs and high profitability potential.</p>
+                <span className="font-semibold text-black">Efficient Model:</span> 
+                <p className='text-black'>Streamlined operations with lower startup costs and high profitability potential.</p>
               </div>
             </li>
           </ul>

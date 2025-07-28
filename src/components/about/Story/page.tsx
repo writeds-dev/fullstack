@@ -1,4 +1,4 @@
-"use client";
+
 import React from "react";
 
 const Story = () => {
@@ -34,17 +34,18 @@ const Story = () => {
 
         {/* Video Section */}
         <div className="flex-1 w-full p-2 relative shadow-2xl overflow-hidden transform transition-transform duration-300 ease-in-out">
-          <div className="relative w-full aspect-[9/16]">
-            <iframe
-              className="w-full h-full object-cover rounded-3xl md:rounded-none sm:rounded-3xl"
-              src="https://res.cloudinary.com/dcqfpnls6/video/upload/v1752001103/Franchise_Video_3.2_1_1_vvhfny.mp4"
-              frameBorder="0"
-              allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
-              title="Franchise Video"
-              allowFullScreen
-            />
-          </div>
-        </div>
+  <div className="relative w-full aspect-[9/16]">
+    <iframe
+      className="w-full h-full object-cover rounded-3xl md:rounded-none sm:rounded-3xl"
+      src="https://res.cloudinary.com/dcqfpnls6/video/upload/v1752001103/Franchise_Video_3.2_1_1_vvhfny.mp4"
+      allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
+      title="Franchise Video"
+      allowFullScreen
+      style={{ border: 'none' }}  
+    />
+  </div>
+</div>
+
       </div>
 
       {/* Quote Section */}

@@ -103,7 +103,7 @@ const ChooseUs = () => {
                   {item.title}
                 </h4>
 
-                <p className="text-sm text-gray-600 leading-relaxed group-hover:text-gray-700 transition-colors duration-300">
+                <p className="text-lg text-gray-600 leading-relaxed group-hover:text-gray-700 transition-colors duration-300">
                   {item.desc}
                 </p>
 

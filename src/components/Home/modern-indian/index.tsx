@@ -27,7 +27,7 @@ export default function ModernIndian() {
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-8 lg:px-16 flex flex-col lg:flex-row gap-12 items-center">
           {/* Image Left */}
           <div className="relative w-full lg:w-1/2 h-[300px] sm:h-[400px] lg:h-[500px] rounded-tr-[200px] lg:rounded-tr-[300px] overflow-hidden shadow-xl">
-            <Image src="/SVG/w-1.jpeg" alt="Dining Setup" fill className="object-cover" priority />
+            <Image src="/FastCasual/fortworth.jpeg" alt="Dining Setup" fill className="object-cover" priority />
           </div>
 
           {/* Content Right */}
@@ -146,7 +146,7 @@ export default function ModernIndian() {
           >
             <div className="max-w-[600px] min-w-[280px] h-[280px]  shadow-2xl overflow-hidden">
               <Image
-                src="/FineDine/Home-3.webp"
+                src="/FastCasual/fastcasual-1.webp"
                 alt="Fine dining customer enjoying a meal"
                 width={280}
                 height={280}

@@ -54,11 +54,11 @@ const FAQHandbook: React.FC = () => {
           Got{" "}
           <span className="text-red-800 hover:text-[#4A2C2A] transition-all duration-300 ease-in-out">
             Questions?{" "}
-            <span className="text-gray-800">We&rsquo;ve Got Answers</span>
+            <span className="text-black">We&rsquo;ve Got Answers</span>
           </span>
         </h2>
 
-        <p className="text-lg sm:text-xl text-[#4A2C2A] mb-8 font-medium leading-relaxed tracking-wide max-w-3xl mx-auto transition-all duration-300 ease-in-out hover:text-[#9B6E57]">
+        <p className="text-lg sm:text-xl text-black mb-8 font-bold leading-relaxed tracking-wide max-w-3xl mx-auto transition-all duration-300 ease-in-out">
           Here&rsquo;s everything you need to know before you get started with
           Tabla Franchise.
         </p>
@@ -74,7 +74,7 @@ const FAQHandbook: React.FC = () => {
                   {faq.question}
                 </h3>
                 <button
-                  className="text-[#9B6E57] text-xl cursor-pointer focus:outline-none"
+                  className="text-[#9B6E57] text-xl cursor-pointer "
                   onClick={() => toggleFAQ(index)}
                   aria-label="Toggle FAQ answer"
                 >
@@ -87,7 +87,7 @@ const FAQHandbook: React.FC = () => {
               </div>
 
               <div
-                className={`mt-4 text-sm text-[#4A2C2A] transition-all duration-300 ease-in-out ${
+                className={`mt-4 text-md text-[#4A2C2A] transition-all duration-300 ease-in-out ${
                   openFAQ === index
                     ? "max-h-screen opacity-100"
                     : "max-h-0 opacity-0"

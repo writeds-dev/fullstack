@@ -6,7 +6,7 @@ export default function FastSection() {
       <div className="text-center mb-12">
         <h2 className="text-3xl lg:text-5xl font-extrabold text-gray-800">
           Fast <span className="h-1 w-1 text-red-800 underline">Casual</span> Dining</h2>
-        <p className="mt-4 text-lg text-gray-600 max-w-3xl mx-auto">
+        <p className="mt-4 text-lg text-black max-w-3xl mx-auto">
           Enjoy handcrafted meals delivered fast, blending the speed of fast food with the comfort and quality of casual dining.
           Perfect for those who crave both convenience and flavor.
         </p>
@@ -26,7 +26,7 @@ export default function FastSection() {
 
           </div>
           <h3 className="text-2xl font-semibold text-gray-800">Fast Casual Dining</h3>
-          <p className="mt-2 text-gray-600 text-lg">
+          <p className="mt-2 text-black text-lg">
             Quick service with a relaxed sit-down atmosphere, offering fresh, flavorful dishes for every taste.
           </p>
         </div>
@@ -38,7 +38,7 @@ export default function FastSection() {
   height={300} className="w-full h-40 object-cover rounded-lg transform hover:scale-110 duration-300" />
           </div>
           <h3 className="text-2xl font-semibold text-gray-800">Focused Menu</h3>
-          <p className="mt-2 text-gray-600 text-lg">
+          <p className="mt-2 text-black text-lg">
             High-quality Indian dishes with bold flavors, made using the finest ingredients and traditional recipes.
           </p>
         </div>
@@ -50,7 +50,7 @@ export default function FastSection() {
   height={300} className="w-full h-40 object-cover rounded-lg transform hover:scale-110 duration-300" />
           </div>
           <h3 className="text-2xl font-semibold text-gray-800">Pre-Order Trays</h3>
-          <p className="mt-2 text-gray-600 text-lg">
+          <p className="mt-2 text-black text-lg">
             Ideal for offices, parties, and events, providing fast, high-quality meals in bulk.
           </p>
         </div>
@@ -62,7 +62,7 @@ export default function FastSection() {
   height={300} className="w-full h-40 object-cover rounded-lg transform hover:scale-110 duration-300" />
           </div>
           <h3 className="text-2xl font-semibold text-gray-800">Healthy Side Options</h3>
-          <p className="mt-2 text-gray-600 text-lg">
+          <p className="mt-2 text-black text-lg">
             Fresh salads, grain bowls, and grilled options that complement your meal while maintaining a healthy lifestyle.
           </p>
         </div>

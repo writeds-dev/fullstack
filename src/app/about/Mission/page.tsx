@@ -1,7 +1,6 @@
 
 import Image from "next/image";
 import Values from "../../../components/mission/Values/page";
-import MissionSchemaData from "../../../components/mission/Schema/page";
 import CalltoAction from "../../../components/mission/CTA/page";
 import Link from "next/link";
 import { Metadata } from "next";
@@ -44,8 +43,6 @@ export default function Mission() {
   return (
     <>
 <div className="max-w-full mx-auto space-y-20 sm:space-y-24 font-sans bg-gradient-to-b from-gray-50 to-gray-100">
-{/* Hero Section */}
-<MissionSchemaData/>
 <section
           className="relative overflow-hidden py-12 px-4 sm:py-16 sm:px-6 md:py-20 md:px-12 bg-gray-700 shadow-lg text-gray-200 min-h-[100vh] flex items-center"
           style={{
@@ -56,7 +53,7 @@ export default function Mission() {
             backgroundBlendMode: "multiply",
           }}
           aria-label="Hero section showcasing the Tabla experience and invitation to join franchise"
-          role="region"
+          
         >
           {/* Dark blurred blobs */}
           <div
@@ -75,14 +72,14 @@ export default function Mission() {
           <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center gap-8 md:gap-16 relative z-10 w-full">
             {/* Left Text Content */}
             <div className="flex-1 max-w-full md:max-w-md space-y-6 text-center md:text-left">
-           <h2 className="text-center md:text-left text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-white mb-6">
+           <h1 className="text-center md:text-left text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-white mb-6">
   Bring the{" "}
   <span className="relative inline-block text-transparent bg-clip-text bg-gradient-to-r from-[#7D0C0C] via-[#B91C1C] to-[#F87171]">
     Tabla Experience
     <span className="absolute -bottom-1 left-0 w-full h-1 bg-yellow-400 rounded-full"></span>
   </span>{" "}
   to Your City
-</h2>
+</h1>
 
 
             <p className="text-gray-200 text-base sm:text-lg md:text-xl leading-relaxed max-w-xl mx-auto md:mx-0 font-medium tracking-wide">
@@ -96,7 +93,7 @@ export default function Mission() {
               <div className="flex justify-center md:justify-start items-center gap-4">
                 <Link
   href="/contact"
-  aria-label="Join Tabla franchise"
+  aria-label="Join Us"
   className="bg-[#7D0C0C] text-white cursor-pointer px-6 py-3 rounded-full text-lg font-semibold hover:bg-red-600 transition-shadow shadow-md flex items-center gap-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-400"
 >
   Join Us <span aria-hidden="true">&rarr;</span>
@@ -126,7 +123,6 @@ export default function Mission() {
                     width={60}
                     height={20}
                     className="object-contain grayscale hover:grayscale-0 transition"
-                    role="listitem"
                     loading="lazy"
                   />
                 ))}
@@ -155,7 +151,7 @@ export default function Mission() {
 <section
           className="relative px-4 sm:px-8 md:px-20 bg-[#F9FAFB] rounded-3xl shadow-xl overflow-hidden"
           aria-labelledby="focus-section-title"
-          role="region"
+          
         >
           <div className="relative z-10 max-w-7xl mx-auto">
             <div className="text-center mb-16 md:mb-20">
@@ -190,10 +186,9 @@ export default function Mission() {
                 <article
                   key={idx}
                   tabIndex={0}
-                  role="listitem"
                   aria-labelledby={`focus-title-${idx}`}
                   aria-describedby={`focus-desc-${idx}`}
-                  className="relative rounded-3xl bg-white shadow-lg border border-gray-200 overflow-hidden cursor-pointer focus:outline-none focus:ring-4 focus:ring-[#7D0C0C] transition duration-300 hover:shadow-2xl hover:scale-[1.04]"
+                  className="relative rounded-3xl bg-white shadow-lg border border-gray-200 overflow-hidden cursor-pointer focus:outline-2 focus:ring-4 focus:ring-[#7D0C0C] transition duration-300 hover:shadow-2xl hover:scale-[1.04]"
                 >
                   {/* Icon Circle */}
                   <div
@@ -259,7 +254,7 @@ export const metadata:Metadata = {
     'At Tabla Franchise, our mission is to bring authentic Indian cuisine to communities across the USA while empowering entrepreneurs through successful restaurant franchise opportunities.',
   keywords: ['mission tabla franchise'],
   alternates: {
-    canonical: 'https://www.tablafranchise.com/about-us/Mission',
+    canonical: 'https://www.tablafranchise.com/about/Mission',
   },
   openGraph: {
     title: 'Our Mission – Tabla Franchise',

@@ -36,7 +36,7 @@ const MenuHighlightSectionAlternateDesign = () => {
           </h2>
           <div className="w-16 h-1 bg-black rounded-full mx-auto md:mx-0 mb-8"></div>
 
-          <p className="text-gray-800 text-lg sm:text-xl leading-relaxed mb-10 text-center">
+          <p className="text-black text-lg sm:text-xl leading-relaxed mb-10 text-center">
             Experience Tabla’s rich fusion of traditional Indian flavors and modern culinary creativity. Enjoy our signature dishes with a twist!
           </p>
 
@@ -52,7 +52,7 @@ const MenuHighlightSectionAlternateDesign = () => {
                 </div>
                 <div>
                   <h4 className="text-xl font-semibold text-gray-800 mb-2">{title}</h4>
-                  <p className="text-sm text-gray-600">{desc}</p>
+                  <p className="text-md text-gray-600">{desc}</p>
                 </div>
               </div>
             ))}
@@ -166,7 +166,7 @@ const MenuHighlightSectionAlternateDesign = () => {
   </h2>
   <div className="w-16 h-1 bg-black rounded-full mx-auto md:mx-0 mb-8"></div>
 
-  <p className="text-gray-800 text-lg sm:text-xl leading-relaxed mb-10">
+  <p className="text-black text-lg sm:text-xl leading-relaxed mb-10">
     Experience Tabla’s fusion of fast casual dining and gourmet flavors. Our pizzas are crafted with the finest ingredients, delivering both classic and innovative tastes with every slice.
   </p>
 
@@ -182,7 +182,7 @@ const MenuHighlightSectionAlternateDesign = () => {
         </div>
         <div>
           <h4 className="text-xl font-semibold text-gray-800 mb-2">{title}</h4>
-          <p className="text-sm text-gray-600">{desc}</p>
+          <p className="text-md text-gray-600">{desc}</p>
         </div>
       </div>
     ))}
