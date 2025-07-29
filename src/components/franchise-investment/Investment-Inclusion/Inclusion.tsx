@@ -124,7 +124,7 @@ const InvestmentInclusionsSection: FC = () => {
               <h3 className="text-2xl font-semibold text-white">{item.title}</h3>
               {item.subtitle && <h4 className="text-[#f3704b] font-semibold">{item.subtitle}</h4>}
               {item.description && (
-                <p className="text-gray-300 text-base leading-relaxed">{item.description}</p>
+                <p className="text-gray-300 text-md leading-relaxed">{item.description}</p>
               )}
             </div>
           </div>

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useRef } from 'react';
+import React, { useRef, useState, useEffect } from 'react';
 import './index.scss';
 import {
   Award,
@@ -10,6 +10,8 @@ import {
   Sparkles,
   TrendingUp,
   Users,
+  ChevronLeft,
+  ChevronRight,
 } from 'lucide-react';
 
 interface TimelineEvent {
@@ -125,27 +127,82 @@ const labelIcons: Record<string, React.ReactNode> = {
 
 const HorizontalTimeline: React.FC = () => {
   const scrollRef = useRef<HTMLDivElement | null>(null);
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(true);
+
+  const scroll = (direction: 'left' | 'right') => {
+    if (scrollRef.current) {
+      const scrollAmount = 400;
+      scrollRef.current.scrollBy({
+        left: direction === 'left' ? -scrollAmount : scrollAmount,
+        behavior: 'smooth',
+      });
+    }
+  };
+
+  const handleScroll = () => {
+    if (scrollRef.current) {
+      const { scrollLeft, scrollWidth, clientWidth } = scrollRef.current;
+      setCanScrollLeft(scrollLeft > 0);
+      setCanScrollRight(scrollLeft + clientWidth < scrollWidth - 5);
+    }
+  };
+
+  useEffect(() => {
+    handleScroll();
+  }, []);
 
   return (
-    <section className="w-full bg-white px-5 py-16">
+    <section
+      className="w-full bg-white px-5 py-16 relative"
+      aria-labelledby="timeline-section"
+    >
       <div className="max-w-5xl mx-auto text-center mb-14 px-4">
-        <h2 className="text-4xl md:text-5xl font-extrabold text-gray-900">
+        <h2 id="timeline-section" className="text-4xl md:text-5xl font-extrabold text-gray-900">
           Growth & <span className="text-red-700">Awards</span>
         </h2>
         <div className="h-1 w-24 bg-red-600 rounded-full mt-4 mx-auto" />
       </div>
 
+      {/* Left Arrow */}
+      {canScrollLeft && (
+        <button
+          onClick={() => scroll('left')}
+          className="absolute left-2 top-1/2 transform -translate-y-1/2 bg-white shadow-lg p-3 rounded-full z-20 hover:scale-110 transition cursor-pointer"
+          aria-label="Scroll Left"
+          role="button"
+        >
+          <ChevronLeft className="w-6 h-6 text-red-600" />
+        </button>
+      )}
+
+      {/* Right Arrow */}
+      {canScrollRight && (
+        <button
+          onClick={() => scroll('right')}
+          className="absolute right-2 top-1/2 transform -translate-y-1/2 bg-white shadow-lg p-3 rounded-full z-20 hover:scale-110 transition cursor-pointer"
+          aria-label="Scroll Right"
+          role="button"
+        >
+          <ChevronRight className="w-6 h-6 text-red-600" />
+        </button>
+      )}
+
       <div
         ref={scrollRef}
+        onScroll={handleScroll}
         className="overflow-x-auto scroll-smooth snap-x snap-mandatory px-4 scrollbar-hide"
+        aria-live="polite"
+        role="region"
+        aria-labelledby="timeline-section"
       >
         <div className="relative flex gap-10 w-max pb-32">
-          <div className="absolute top-[40px] left-0 right-0 h-[2px] bg-gradient-to-r from-orange-200 via-gray-300 to-orange-200 z-0" />
-
           {events.map((event, idx) => (
             <div
               key={idx}
               className="group snap-center relative bg-white z-10 rounded-2xl shadow-lg w-[85vw] sm:w-[400px] lg:w-[440px] px-6 pt-10 pb-16 transition-transform duration-300 hover:scale-[1.03] hover:shadow-2xl flex flex-col items-center"
+              aria-labelledby={`event-${idx}`}
+              role="article"
             >
               {/* Top Icon */}
               <div>
@@ -156,13 +213,16 @@ const HorizontalTimeline: React.FC = () => {
 
               {/* Label */}
               <span
-                className={`text-sm px-3 py-1 rounded-full font-semibold mb-4 ${event.labelColor}`}
+                className={`text-md px-3 py-1 rounded-full font-semibold mb-4 ${event.labelColor}`}
               >
                 {event.label}
               </span>
 
               {/* Title */}
-              <h4 className="text-lg font-bold text-gray-800 text-center mb-2 leading-snug relative">
+              <h4
+                id={`event-${idx}`}
+                className="text-lg font-bold text-gray-800 text-center mb-2 leading-snug relative"
+              >
                 {event.title}
                 <span className="block w-10 h-[2px] bg-orange-500 mt-2 mx-auto rounded-full" />
               </h4>
@@ -178,6 +238,7 @@ const HorizontalTimeline: React.FC = () => {
                   <svg
                     className="absolute w-full h-full group-hover:animate-spin-slow"
                     viewBox="0 0 100 100"
+                    aria-hidden="true"
                   >
                     <circle
                       cx="50"

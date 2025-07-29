@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useState } from "react";
 
-// Define the Marker and JoinContent types
+
 export interface Marker {
   id: number;
   top: string;
@@ -27,7 +27,7 @@ export interface JoinContent {
 }
 
 interface JoinProps {
-  content: JoinContent;  // Dynamically pass content to this component
+  content: JoinContent; 
 }
 
 export default function Join({ content }: JoinProps) {
@@ -69,7 +69,8 @@ export default function Join({ content }: JoinProps) {
                 <div
                   id={`tooltip-${id}`}
                   role="tooltip"
-                  className="absolute bottom-full mb-2 left-1/2 transform -translate-x-1/2 bg-black text-white text-xs sm:text-sm rounded px-3 py-1 whitespace-nowrap z-20 shadow-lg pointer-events-none"
+                  aria-live="polite" // Ensures that the screen reader will announce the tooltip
+                  className="absolute bottom-full mb-2 left-1/2 transform -translate-x-1/2 bg-black text-white text-md sm:text-md rounded px-3 py-1 whitespace-nowrap z-20 shadow-lg pointer-events-none"
                 >
                   {label}
                 </div>

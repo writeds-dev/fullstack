@@ -55,16 +55,16 @@ export default function Founders() {
           >
             {/* Text Content */}
             <div className="w-full lg:w-1/2 space-y-6">
-              <h3 className="text-2xl font-bold text-gray-900">
+              <h3 className="text-2xl font-bold text-black">
                 {founder.name}
               </h3>
-              <p className="text-sm uppercase tracking-wider text-red-600 font-semibold">
+              <p className="text-lg uppercase tracking-wider text-red-600 font-semibold">
                 {founder.title}
               </p>
-              <p className={para}>{founder.description}</p>
+              <p className={para} text-black>{founder.description}</p>
              <blockquote className="relative p-6 bg-white border-l-8 border-red-600 shadow-md rounded-lg">
   <Quote className="absolute top-6 left-6 w-6 h-6 text-red-600 opacity-30" />
-  <p className="text-lg text-gray-800 font-medium italic pl-10">
+  <p className="text-lg text-black font-medium italic pl-10">
     {founder.quote}
   </p>
   <div className="mt-4 border-t border-dashed border-red-200 pt-2 text-sm text-gray-600 italic">

@@ -49,7 +49,7 @@ const Invest = ({
             <a
               href={ctaHref}
               className="inline-block bg-orange-600 hover:bg-orange-700 text-white px-6 sm:px-8 py-3 rounded-full text-base sm:text-lg font-semibold shadow-md hover:shadow-orange-400/30 transition focus:outline-none focus:ring-4 focus:ring-orange-300"
-              aria-label="Get started today with Tabla investment opportunity"
+              aria-label={`Learn more about the Tabla investment opportunity: ${ctaText}`} // More descriptive aria-label
             >
               {ctaText}
             </a>
@@ -59,12 +59,13 @@ const Invest = ({
         {/* Right Image */}
         <div className="w-full max-w-md sm:max-w-lg mx-auto md:mx-0 rounded-2xl overflow-hidden transform transition duration-500 hover:scale-105">
           <Image
-            src={image.src}  // Ensure the image source is correct
-            alt={image.alt}
+            src={image.src}
+            alt={image.alt} // Ensure alt is descriptive enough to explain the context of the image
             width={image.width}
             height={image.height}
             className="object-cover w-full h-full"
             priority
+            aria-describedby="invest-image-description" // Provide description for the image if needed
           />
         </div>
       </div>

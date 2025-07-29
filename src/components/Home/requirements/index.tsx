@@ -1,13 +1,11 @@
-"use client";
 import Image from "next/image";
 import Link from "next/link";
 import React from "react";
 
-// Define types for the data
 interface Feature {
   title: string;
-  description: string | (() => string); // Either a string or a function returning a string
-  bg: string; // Background color class or value
+  description: string | (() => string);
+  bg: string;
 }
 
 interface FinancialData {
@@ -25,22 +23,36 @@ interface FinancialData {
 }
 
 interface Props {
-  content: FinancialData; 
+  content: FinancialData;
 }
 
 const Requirement = ({ content }: Props) => {
   return (
-    <section className="bg-white px-4 sm:px-6 lg:px-12 py-24">
-      <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-14 items-center">
+    <section
+      className="bg-white px-4 sm:px-6 lg:px-12 py-24"
+      aria-labelledby="requirement-heading"
+    >
+      <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-14 items-start">
+        
         {/* Left Content */}
-        <div>
-          <h2 className="text-4xl sm:text-5xl font-bold text-gray-900 mb-6">
+        <article>
+          <h2
+            id="requirement-heading"
+            className="text-4xl sm:text-5xl font-bold text-black mb-6"
+            tabIndex={0} // Allow screen readers to focus on the heading
+          >
             {content.heading}
           </h2>
 
-          <p className="text-gray-700 text-lg leading-relaxed mb-8">{content.description}</p>
+          <p
+            className="text-gray-700 text-lg leading-relaxed mb-8"
+            id="requirement-description"
+            aria-describedby="requirement-description"
+          >
+            {content.description}
+          </p>
 
-          <div className="relative rounded-xl overflow-hidden shadow-lg h-64 sm:h-72">
+          <figure className="relative rounded-xl overflow-hidden shadow-lg h-64 sm:h-72">
             <Image
               src={content.image.src}
               alt={content.image.alt}
@@ -49,38 +61,54 @@ const Requirement = ({ content }: Props) => {
               className="object-cover"
               priority
             />
+            <figcaption className="sr-only">{content.image.alt}</figcaption>
             <div className="absolute inset-0 bg-black/20" />
-          </div>
-        </div>
+          </figure>
+        </article>
 
         {/* Right Features */}
-        <div className="space-y-8">
-          {content.features.map((item, idx) => (
-            <div key={idx} className="flex items-start gap-4 p-5 rounded-xl shadow-md bg-gray-50">
-              <div className={`p-3 rounded-full shadow-md ${item.bg}`}>
-                {/* Add Icon or something visual here */}
-              </div>
-
-              <div>
-                <h3 className="text-lg text-black font-semibold">{item.title}</h3>
-                <div className="mt-1 text-sm sm:text-base text-black dark:text-black">
-                  {typeof item.description === "string"
-                    ? item.description
-                    : item.description()} {/* Dynamically render description */}
+        <aside className="space-y-8">
+          <ul className="space-y-6">
+            {content.features.map((item, idx) => (
+              <li
+                key={idx}
+                className="flex items-start gap-4 p-5 rounded-xl shadow-md bg-white"
+                role="listitem"
+                aria-labelledby={`feature-${idx}`}
+              >
+                <div
+                  className={`p-3 rounded-full shadow-md ${item.bg}`}
+                  aria-hidden="true"
+                />
+                <div>
+                  <h3
+                    id={`feature-${idx}`}
+                    className="text-lg text-black font-semibold"
+                    tabIndex={0} 
+                  >
+                    {item.title}
+                  </h3>
+                  <p className="mt-1 text-lg sm:text-md text-black">
+                    {typeof item.description === "string"
+                      ? item.description
+                      : item.description()}
+                  </p>
                 </div>
-              </div>
-            </div>
-          ))}
+              </li>
+            ))}
+          </ul>
 
           <div className="pt-6">
             <Link
               href={content.ctaHref}
               className="inline-block bg-red-600 hover:bg-red-700 text-white px-6 py-3 text-base font-semibold rounded-lg transition duration-200 shadow-md"
+              role="link"
+              aria-label={`Go to ${content.ctaText}`}
             >
               {content.ctaText}
             </Link>
           </div>
-        </div>
+        </aside>
       </div>
     </section>
   );

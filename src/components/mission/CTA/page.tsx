@@ -30,12 +30,11 @@ const CalltoAction = () => {
            {/* {add the client button} */}
 <Link
   href="/contact"
-  className="mt-6 inline-block bg-[#7D0C0C] text-white px-6 py-3 rounded-full font-semibold hover:bg-[#5c0808] transition shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600"
+  className="mt-6 inline-block bg-[#7D0C0C] text-white px-6 py-3 rounded-full font-semibold hover:bg-red-800 "
   aria-label="Become a partner in Tabla franchise"
 >
   Become a Partner
 </Link>
-      
           </div>
         </div>
 

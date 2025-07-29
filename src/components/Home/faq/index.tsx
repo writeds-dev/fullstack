@@ -108,12 +108,12 @@ const FAQHandbook: React.FC = () => {
       <div className="max-w-7xl text-center mx-auto">
         <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-black mb-6">
           Got{" "}
-         <span className="text-red-800 hover:text-[#4A2C2A] transition-all duration-300 ease-in-out">
-  Questions? <span className="text-gray-800">We&rsquo;ve Got Answers</span>
+         <span className="text-red-800  transition-all duration-300 ease-in-out">
+  Questions? <span className="text-black">We&rsquo;ve Got Answers</span>
 </span>
 </h2>
 
-<p className="text-lg sm:text-xl text-[#4A2C2A] mb-8 font-medium leading-relaxed tracking-wide max-w-3xl mx-auto transition-all duration-300 ease-in-out hover:text-[#9B6E57]">
+<p className="text-lg sm:text-xl text-black mb-8 font-medium leading-relaxed tracking-wide max-w-3xl mx-auto transition-all duration-300 ease-in-out ">
   Here&rsquo;s everything you need to know before you get started with Tabla Franchise.
 </p>
 
@@ -125,9 +125,9 @@ const FAQHandbook: React.FC = () => {
               className="bg-white p-6 rounded-lg shadow-lg hover:shadow-xl transition-shadow duration-300 ease-in-out"
             >
               <div className="flex justify-between items-center">
-                <h3 className="font-semibold text-lg text-[#4A2C2A]">{faq.question}</h3>
+                <h3 className="font-semibold text-lg text-black">{faq.question}</h3>
                 <button
-                  className="text-[#9B6E57] text-xl cursor-pointer"
+                  className="text-black text-xl cursor-pointer"
                   onClick={() => toggleFAQ(index)}
                 >
                   {openFAQ === index ? "−" : "+"}
@@ -135,7 +135,7 @@ const FAQHandbook: React.FC = () => {
               </div>
 
               <div
-                className={`mt-4 text-sm text-[#4A2C2A] transition-all duration-300 ease-in-out ${
+                className={`mt-4 text-md text-black transition-all duration-300 ease-in-out ${
                   openFAQ === index ? "max-h-screen opacity-100" : "max-h-0 opacity-0"
                 } overflow-hidden`}
               >

@@ -71,15 +71,15 @@ const cards = [
 const Investment = () => {
   return (
     <div>
-      <section className="py-20 px-6 sm:px-12 md:px-20 bg-white relative overflow-hidden">
+      <section className="py-20 px-6 sm:px-12 md:px-20 bg-white relative overflow-hidden" aria-labelledby="investment-breakdown-heading">
         <div className="max-w-7xl mx-auto text-center px-4 sm:px-6 lg:px-8">
-          <h2 className="text-4xl sm:text-5xl font-extrabold text-[#7D0C0C] tracking-tight mb-6 relative">
+          <h2 id="investment-breakdown-heading" className="text-4xl sm:text-5xl font-extrabold text-[#7D0C0C] tracking-tight mb-6 relative">
             Investment Breakdown
             <span className="block mx-auto mt-3 w-20 h-1 bg-gradient-to-r from-yellow-400 to-orange-400 rounded-full" />
           </h2>
 
-          <div className="relative max-w-2xl mx-auto mt-6 text-gray-700">
-            <p className="text-base sm:text-lg leading-relaxed font-medium bg-[#FFF7ED] px-5 py-4 rounded-lg shadow-sm border-l-4 border-yellow-400">
+          <div className="relative max-w-2xl mx-auto mt-6 text-black">
+            <p className="text-lg sm:text-lg leading-relaxed font-medium bg-[#FFF7ED] px-5 py-4 rounded-lg shadow-sm border-l-4 border-yellow-400">
               <span className="absolute -left-3 top-4 w-2 h-2 bg-[#7D0C0C] rounded-full" />
               Choose a model that fits your goals — from quick-service concepts to premium dining spaces.
             </p>
@@ -95,20 +95,20 @@ const Investment = () => {
             </div>
 
             {/* Info Card */}
-            <div className="relative w-full lg:w-1/2 bg-white rounded-3xl border border-yellow-300 shadow-lg px-8 py-10 space-y-6 transition-transform duration-300 hover:shadow-2xl">
+            <div className="relative w-full lg:w-1/2 bg-white rounded-3xl border border-yellow-300 shadow-lg px-8 py-10 space-y-6 transition-transform duration-300 hover:shadow-2xl" aria-labelledby="fast-casual-heading">
               {/* Accent Bar */}
               <div className="absolute inset-y-0 left-0 w-1.5 bg-gradient-to-b from-yellow-400 to-orange-400 rounded-l-3xl" />
 
               {/* Title and Icon */}
               <div className="flex items-center gap-4 mb-4">
                 <div className="bg-gradient-to-tr from-yellow-400 to-orange-400 text-white p-3 rounded-full shadow-md">
-                  <Home size={22} />
+                  <Home size={22} aria-hidden="true" />
                 </div>
-                <h3 className="text-2xl font-bold text-gray-900">Fast Casual Restaurant</h3>
+                <h3 id="fast-casual-heading" className="text-2xl font-bold text-gray-900">Fast Casual Restaurant</h3>
               </div>
 
               {/* Investment Details */}
-              <ul className="space-y-5 text-gray-700 text-base leading-relaxed">
+              <ul className="space-y-5 text-black text-lg leading-relaxed">
                 <InfoItem
                   icon={<DollarSign className="text-yellow-500" />}
                   label="Startup Investment"
@@ -131,29 +131,28 @@ const Investment = () => {
           {/* Fine Dining */}
           <div className="flex flex-col lg:flex-row-reverse items-center gap-14">
             {/* Image Section */}
-           <div className="relative w-full sm:w-3/4 md:w-2/3 lg:w-1/2 h-[400px] sm:h-[500px] lg:h-[450px]  overflow-hidden shadow-lg">
-  <FineDiningImageSlider images={extendedImages1} duration={3000} />
-</div>
-
+            <div className="relative w-full sm:w-3/4 md:w-2/3 lg:w-1/2 h-[400px] sm:h-[500px] lg:h-[450px] overflow-hidden shadow-lg">
+              <FineDiningImageSlider images={extendedImages1} duration={3000} />
+            </div>
 
             {/* Info Card */}
-            <div className="relative w-full lg:w-1/2 bg-white rounded-3xl shadow-lg border border-red-300 px-8 py-10 overflow-hidden transition-transform duration-300 hover:shadow-2xl">
+            <div className="relative w-full lg:w-1/2 bg-white rounded-3xl shadow-lg border border-red-300 px-8 py-10 overflow-hidden transition-transform duration-300 hover:shadow-2xl" aria-labelledby="fine-dining-heading">
               {/* Accent Gradient Bar */}
               <div className="absolute inset-y-0 left-0 w-1.5 bg-gradient-to-b from-red-500 to-yellow-300 rounded-l-3xl" />
 
               {/* Title + Icon */}
               <div className="flex items-center gap-4 mb-4">
                 <div className="bg-gradient-to-tr from-red-400 to-yellow-400 text-white p-3 rounded-full shadow-md">
-                  <Wine size={22} />
+                  <Wine size={22} aria-hidden="true" />
                 </div>
                 <div>
-                  <h3 className="text-2xl font-bold text-gray-900">Fine Dining Restaurant</h3>
-                  <p className="text-sm text-gray-500">Elegant & Elevated Experiences</p>
+                  <h3 id="fine-dining-heading" className="text-2xl font-bold text-gray-900">Fine Dining Restaurant</h3>
+                  <p className="text-md text-gray-500">Elegant & Elevated Experiences</p>
                 </div>
               </div>
 
               {/* Investment Details */}
-              <ul className="space-y-5 text-gray-700 text-base leading-relaxed">
+              <ul className="space-y-5 text-gray-700 text-xl leading-relaxed">
                 <InfoItem
                   icon={<DollarSign className="text-red-400" />}
                   label="Startup Investment"
@@ -203,7 +202,10 @@ const Investment = () => {
             <div className="flex items-center gap-4 mt-6">
               <span className="inline-block w-2 h-2 bg-[#7D0C0C] rounded-full animate-ping"></span>
               <Link href="/contact">
-                <button className="bg-[#7D0C0C] text-white px-6 py-3 rounded-full shadow-md font-semibold transition-transform duration-300 hover:bg-[#a51111] hover:scale-105">
+                <button
+                  className="bg-[#7D0C0C] text-white px-6 py-3 rounded-full shadow-md font-semibold transition-transform duration-300 hover:bg-[#a51111] hover:scale- cursor-pointer"
+                  aria-label="Join Tabla Franchise"
+                >
                   Join Tabla Franchise
                 </button>
               </Link>
@@ -216,15 +218,16 @@ const Investment = () => {
               <div
                 key={i}
                 className="p-6 rounded-2xl bg-white shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105 hover:translate-y-3"
+                aria-labelledby={`${card.title.toLowerCase().replace(/\s+/g, '-')}-heading`}
               >
                 <div className="flex items-center justify-center mb-3">
                   <div className="bg-gradient-to-tr from-yellow-400 to-orange-500 text-white p-3 rounded-full shadow-lg">
                     {card.icon}
                   </div>
                 </div>
-                <h4 className="text-xl font-semibold text-gray-900 mb-1">{card.title}</h4>
-                <p className="text-sm text-[#a75b4e] mb-2 font-semibold">{card.subtitle}</p>
-                <p className="text-sm text-gray-600">{card.desc}</p>
+                <h4 id={`${card.title.toLowerCase().replace(/\s+/g, '-')}-heading`} className="text-xl font-semibold text-gray-900 mb-1">{card.title}</h4>
+                <p className="text-md text-[#a75b4e] mb-2 font-semibold">{card.subtitle}</p>
+                <p className="text-md text-gray-600">{card.desc}</p>
               </div>
             ))}
           </div>

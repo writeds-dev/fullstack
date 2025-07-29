@@ -1,10 +1,11 @@
-
 import { FaCheckCircle } from 'react-icons/fa';
 import Image from "next/image";
+
 const benefits = [
   "Proven Business Model",
   "Access to Innovation",
 ];
+
 export default function ModernIndian() {
   return (
     <section
@@ -12,12 +13,12 @@ export default function ModernIndian() {
       role="main"
       aria-label="Fast Casual Franchise and Commitment to Excellence"
     >
-      
       {/* Top Section */}
-<section className="relative bg-white py-20 overflow-hidden">
-  <h2 className="text-4xl text-center lg:text-5xl font-extrabold text-[#7A1515] leading-tight mb-4">
-    Fast Casual <span className="text-black">Franchise</span>
-  </h2>
+      <section className="relative bg-white py-20 overflow-hidden" aria-labelledby="fast-casual-franchise-heading">
+        <h2 id="fast-casual-franchise-heading" className="text-4xl text-center lg:text-5xl font-extrabold text-[#7A1515] leading-tight mb-4">
+          Fast Casual <span className="text-black">Franchise</span>
+        </h2>
+        
         {/* Decorative Elements */}
         <Image src="/SVG/f-1.png" alt="Decorative Leaf" width={244} height={244} className="absolute top-0 left-20 w-24 sm:w-36 lg:w-44 opacity-30 rotate-[12deg] z-0 pointer-events-none" />
         <Image src="/SVG/f-2.png" alt="Floating Herb" width={200} height={200} className="absolute top-12 right-6 w-20 sm:w-28 md:w-36 lg:w-48 opacity-25 z-0 pointer-events-none hidden sm:block" />
@@ -27,80 +28,70 @@ export default function ModernIndian() {
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-8 lg:px-16 flex flex-col lg:flex-row gap-12 items-center">
           {/* Image Left */}
           <div className="relative w-full lg:w-1/2 h-[300px] sm:h-[400px] lg:h-[500px] rounded-tr-[200px] lg:rounded-tr-[300px] overflow-hidden shadow-xl">
-            <Image src="/FastCasual/fortworth.jpeg" alt="Dining Setup" fill className="object-cover" priority />
+            <Image src="/FastCasual/fortworth.jpeg" alt="Dining Setup with traditional Indian decor" fill className="object-cover" priority />
           </div>
 
           {/* Content Right */}
-       <div className="w-full lg:w-1/2 flex items-center justify-center flex-col text-center">
-  <p className="text-xl sm:text-2xl font-serif text-gray-800 mb-8">
-    Leading Indian Restaurant & Catering Franchise Brand Since 2008
-  </p>
-  <div>
-    <h2 className="text-3xl font-bold text-gray-800 mb-6">Reasons You Should Own a Franchise</h2>
-    <div className="bg-white rounded-xl shadow-lg p-6 sm:p-8 mb-8 border border-gray-100">
-      <p className="text-gray-800 text-lg mb-4">
-        As part of our <strong>pre-opening support</strong>, we provide onboarding and training to ensure you launch your franchise confidently and successfully.
-      </p>
+          <div className="w-full lg:w-1/2 flex items-center justify-center flex-col text-center">
+            <p className="text-xl sm:text-2xl font-serif text-gray-800 mb-8">
+              Leading Indian Restaurant & Catering Franchise Brand Since 2008
+            </p>
+            <div>
+              <h2 className="text-3xl font-bold text-gray-800 mb-6">Reasons You Should Own a Franchise</h2>
+              <div className="bg-white rounded-xl shadow-lg p-6 sm:p-8 mb-8 border border-gray-100">
+                <p className="text-gray-800 text-lg mb-4">
+                  As part of our <strong>pre-opening support</strong>, we provide onboarding and training to ensure you launch your franchise confidently and successfully.
+                </p>
 
-      <h3 className="text-xl font-bold text-green-700 mb-4 flex items-center gap-2">
-        <span className="text-green-500 text-2xl">✓</span>
-        What You’ll Get
-      </h3>
+                <h3 className="text-xl font-bold text-green-700 mb-4 flex items-center gap-2">
+                  <span className="text-green-500 text-2xl">✓</span>
+                  What You’ll Get
+                </h3>
+                <ul className="space-y-3 text-gray-700 text-base sm:text-lg  list-disc marker:text-green-600">
+                  <li>
+                    <strong>2 weeks of initial training</strong> to set you up for success.
+                  </li>
+                  <li className='mb-2 pl-0 mx-0'>
+                    <strong>On-site support</strong> at your Tabla location as you prepare to open.
+                  </li>
+                </ul>
+              </div>
 
-      <ul className="space-y-3 text-gray-700 text-base sm:text-lg  list-disc marker:text-green-600">
-        <li>
-          <strong>2 weeks of initial training</strong> to set you up for success.
-        </li>
-        <li className='mb-2 pl-0 mx-0'>
-          <strong>On-site support</strong> at your Tabla location as you prepare to open.
-        </li>
-      </ul>
-    </div>
-
-    <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-      {benefits.map((title, index) => (
-        <div key={index} className="flex items-center gap-4 bg-gradient-to-br from-white to-gray-100 border border-gray-200 rounded-xl p-5 shadow-md hover:shadow-lg transition duration-300">
-          <div className="text-orange-600 text-2xl"><FaCheckCircle /></div>
-          <div className="text-lg font-semibold text-gray-800">{title}</div>
-        </div>
-      ))}
-    </div>
-  </div>
-</div>
-
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                {benefits.map((title, index) => (
+                  <div key={index} className="flex items-center gap-4 bg-gradient-to-br from-white to-gray-100 border border-gray-200 rounded-xl p-5 shadow-md hover:shadow-lg transition duration-300">
+                    <div className="text-orange-600 text-2xl" aria-hidden="true"><FaCheckCircle /></div>
+                    <div className="text-lg font-semibold text-gray-800">{title}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
         </div>
         <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-16 py-12">
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-          {['/SVG/fc-013.jpg', '/SVG/samosa-1.jpg', '/FastCasual/fc-6.webp', '/SVG/P-2.jpg'].map((src, index) => (
-            <div key={index} className="relative w-full aspect-square overflow-hidden shadow hover:shadow-md transition">
-              <Image src={src} alt={`Dish ${index + 1}`} fill className="object-cover h-64 w-64" />
-            </div>
-          ))}
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+            {['/SVG/fc-013.jpg', '/SVG/samosa-1.jpg', '/FastCasual/fc-6.webp', '/SVG/P-2.jpg'].map((src, index) => (
+              <div key={index} className="relative w-full aspect-square overflow-hidden shadow hover:shadow-md transition">
+                <Image src={src} alt={`Dish ${index + 1}`} fill className="object-cover h-64 w-64" />
+              </div>
+            ))}
+          </div>
         </div>
-      </div>
       </section>
-      {/* === Image Grid === */}
-      
 
       {/* Commitment Section */}
-      
-      <div
-        className="commitment-area relative max-w-6xl mx-auto px-4 sm:px-6 py-12"
-        aria-labelledby="commitment-heading"
-      >
-
-         <div className="max-w-6xl mx-auto px-4 sm:px-6 relative mb-10">
-        {/* Heading with underline accent */}
-        <h2
-          id="awards-heading"
-          className="text-4xl xl:text-5xl text-red-800 font-extrabold text-center pb-4 leading-tight relative"
-        >
-          Our Commitment to{" "}
-          <span className="text-black relative z-10">Excellence</span>
+      <div className="commitment-area relative max-w-6xl mx-auto px-4 sm:px-6 py-12" aria-labelledby="commitment-heading">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 relative mb-10">
+          {/* Heading with underline accent */}
+          <h2
+            id="commitment-heading"
+            className="text-4xl xl:text-5xl text-red-800 font-extrabold text-center pb-4 leading-tight relative"
+          >
+            Our Commitment to{" "}
+            <span className="text-black relative z-10">Excellence</span>
           </h2>
           <span className="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-24 h-1 bg-red-700 rounded-full mt-4" aria-hidden="true" />
-        
-      </div>
+        </div>
 
         {/* Three Columns */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-10 mb-20 items-center">
@@ -112,22 +103,15 @@ export default function ModernIndian() {
             <div className="w-16 h-16 mb-5">
               <Image
                 src="https://www.tablafranchise.com/shared/focus.svg"
-                alt=""
+                alt="Focus icon representing the franchise's core objectives"
                 width={64}
                 height={64}
                 className="mx-auto"
                 aria-hidden="true"
               />
             </div>
-            <div
-              className="
-                      bg-white   rounded-lg shadow-xl   p-6   w-full  transition-transform duration-300 ease-in-out   hover:scale-[1.05] hover:shadow-xl      
-              "
-            >
-              <h3
-                id="focus-heading"
-                className="font-semibold text-red-800 text-2xl mb-6 border-b-4 border-red-800 pb-3"
-              >
+            <div className="bg-white rounded-lg shadow-xl p-6 w-full transition-transform duration-300 ease-in-out hover:scale-[1.05] hover:shadow-xl">
+              <h3 id="focus-heading" className="font-semibold text-red-800 text-2xl mb-6 border-b-4 border-red-800 pb-3">
                 Our Focus
               </h3>
               <ul className="list-disc list-outside space-y-4 text-gray-800 text-lg pl-6">
@@ -144,7 +128,7 @@ export default function ModernIndian() {
             className="flex justify-center flex-shrink-0"
             aria-label="Fine Dine customer image"
           >
-            <div className="max-w-[600px] min-w-[280px] h-[280px]  shadow-2xl overflow-hidden">
+            <div className="max-w-[600px] min-w-[280px] h-[280px] shadow-2xl overflow-hidden">
               <Image
                 src="/FastCasual/fastcasual-1.webp"
                 alt="Fine dining customer enjoying a meal"
@@ -164,22 +148,15 @@ export default function ModernIndian() {
             <div className="w-16 h-16 mb-5">
               <Image
                 src="https://www.tablafranchise.com/shared/values.svg"
-                alt=""
+                alt="Core values icon"
                 width={64}
                 height={64}
                 className="mx-auto"
                 aria-hidden="true"
               />
             </div>
-            <div
-              className="
-                      bg-white   rounded-lg shadow-xl   p-6   w-full  transition-transform duration-300 ease-in-out   hover:scale-[1.05] hover:shadow-xl      
-              "
-            >
-              <h3
-                id="core-values-heading"
-                className="font-semibold text-red-800 text-2xl mb-6 border-b-4 border-red-800 pb-3"
-              >
+            <div className="bg-white rounded-lg shadow-xl p-6 w-full transition-transform duration-300 ease-in-out hover:scale-[1.05] hover:shadow-xl">
+              <h3 id="core-values-heading" className="font-semibold text-red-800 text-2xl mb-6 border-b-4 border-red-800 pb-3">
                 Core Values
               </h3>
               <ul className="grid grid-cols-2 gap-x-8 gap-y-2 text-gray-800 text-lg list-disc list-outside pl-6">
@@ -206,7 +183,7 @@ export default function ModernIndian() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-10 mb-5 items-center">
           {/* Left Image */}
           <div className="flex justify-center items-center" aria-label="Fine Dine plate image">
-            <div className="max-w-[600px] min-w-[280px] h-[280px]  shadow-2xl overflow-hidden">
+            <div className="max-w-[600px] min-w-[280px] h-[280px] shadow-2xl overflow-hidden">
               <Image
                 src="/FineDine/Home-2.webp"
                 alt="Fine dining plate with Indian cuisine"
@@ -226,22 +203,15 @@ export default function ModernIndian() {
             <div className="w-16 h-16 mb-5">
               <Image
                 src="https://www.tablafranchise.com/shared/mission.svg"
-                alt=""
+                alt="Mission icon"
                 width={64}
                 height={64}
                 className="mx-auto"
                 aria-hidden="true"
               />
             </div>
-            <div
-              className="
-                   bg-white   rounded-lg shadow-xl   p-6   w-full  transition-transform duration-300 ease-in-out   hover:scale-[1.05] hover:shadow-xl         
-              "
-            >
-              <h3
-                id="mission-heading"
-                className="font-semibold text-red-800 text-2xl mb-6 border-b-4 border-red-800 pb-3"
-              >
+            <div className="bg-white rounded-lg shadow-xl p-6 w-full transition-transform duration-300 ease-in-out hover:scale-[1.05] hover:shadow-xl">
+              <h3 id="mission-heading" className="font-semibold text-red-800 text-2xl mb-6 border-b-4 border-red-800 pb-3">
                 Mission
               </h3>
               <p className="text-lg leading-relaxed text-black">
@@ -253,7 +223,7 @@ export default function ModernIndian() {
 
           {/* Right Image */}
           <div className="flex justify-center flex-shrink-0" aria-label="Fine Dine lemon image">
-            <div className="max-w-[600px] min-w-[280px] h-[280px]  shadow-2xl overflow-hidden">
+            <div className="max-w-[600px] min-w-[280px] h-[280px] shadow-2xl overflow-hidden">
               <Image
                 src="/About/customer.webp"
                 alt="Fine dining lemon garnish"
@@ -272,34 +242,34 @@ export default function ModernIndian() {
         className="vision-area max-w-6xl mx-auto px-4 sm:px-6"
         aria-labelledby="vision-heading"
       >
-        <div className=" bg-yellow-50 border-l-8 border-yellow-400 p-5 rounded-md shadow-md">
-        <h2
-          id="vision-heading"
-          className="flex items-center text-2xl font-bold text-yellow-800 mb-4 gap-3"
-        >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            className="h-7 w-7 text-yellow-600 flex-shrink-0"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-            strokeWidth={2}
-            aria-hidden="true"
+        <div className="bg-yellow-50 border-l-8 border-yellow-400 p-5 rounded-md shadow-md">
+          <h2
+            id="vision-heading"
+            className="flex items-center text-2xl font-bold text-yellow-800 mb-4 gap-3"
           >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              d="M12 2a7 7 0 00-7 7c0 3.866 3 6 3 6v3a1 1 0 001 1h6a1 1 0 001-1v-3s3-2.134 3-6a7 7 0 00-7-7z"
-            />
-            <path strokeLinecap="round" strokeLinejoin="round" d="M9 21h6" />
-          </svg>
-          Vision
-        </h2>
-        <p className="text-yellow-900 leading-relaxed text-lg">
-          To be the catalyst that propels the revolution of Indian food and
-          provide a profitable enterprise for our franchises where they can
-          maximize their ROI.
-        </p>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              className="h-7 w-7 text-yellow-600 flex-shrink-0"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              strokeWidth={2}
+              aria-hidden="true"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M12 2a7 7 0 00-7 7c0 3.866 3 6 3 6v3a1 1 0 001 1h6a1 1 0 001-1v-3s3-2.134 3-6a7 7 0 00-7-7z"
+              />
+              <path strokeLinecap="round" strokeLinejoin="round" d="M9 21h6" />
+            </svg>
+            Vision
+          </h2>
+          <p className="text-yellow-900 leading-relaxed text-lg">
+            To be the catalyst that propels the revolution of Indian food and
+            provide a profitable enterprise for our franchises where they can
+            maximize their ROI.
+          </p>
         </div>
       </div>
     </section>

@@ -110,9 +110,9 @@ export default async function Blog() {
           </Link>
 
           <div className="p-6 text-left">
-            <h3 className="text-2xl font-semibold text-gray-900 dark:text-white group-hover:text-red-500 transition-colors duration-300">
+            <h1 className="text-2xl font-semibold text-gray-900 dark:text-white group-hover:text-red-500 transition-colors duration-300">
               <Link href={`/blogs/${blog.urlSlug}`}>{blog.title}</Link>
-            </h3>
+            </h1>
             <p className="mt-3 text-gray-600 dark:text-gray-400 line-clamp-3 group-hover:text-gray-300">
               {blog.shortDescription}
             </p>
