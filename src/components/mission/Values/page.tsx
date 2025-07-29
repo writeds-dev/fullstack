@@ -1,4 +1,3 @@
-
 import React from 'react';
 import {
   Search,
@@ -16,7 +15,7 @@ const cards = [
     id: 1,
     title: 'Guest Friendliness',
     Icon: Search,
-    desc: 'We prioritize our guests in our every action and decision ',
+    desc: 'We prioritize our guests in our every action and decision.',
     color: 'text-red-500',
     bgColor: 'bg-red-100',
   },
@@ -24,7 +23,7 @@ const cards = [
     id: 2,
     title: 'Hospitality',
     Icon: Calendar,
-    desc: 'We aim to welcome everyone with warmth, care, and respect ',
+    desc: 'We aim to welcome everyone with warmth, care, and respect.',
     color: 'text-purple-500',
     bgColor: 'bg-purple-100',
   },
@@ -40,7 +39,7 @@ const cards = [
     id: 4,
     title: 'Creative',
     Icon: MapPin,
-    desc: 'Our talented kitchen staff strive to innovate and bring new flavors to the table. ',
+    desc: 'Our talented kitchen staff strive to innovate and bring new flavors to the table.',
     color: 'text-teal-500',
     bgColor: 'bg-teal-100',
   },
@@ -82,7 +81,7 @@ const Values = () => {
   return (
     <section className="relative bg-gradient-to-b from-white via-[#fff8f2] to-white py-24 px-6 sm:px-10 lg:px-20 overflow-hidden">
       <div className="max-w-7xl mx-auto text-center">
-        <h2 className="text-4xl sm:text-5xl font-extrabold text-[#7D0C0C] mb-6">
+        <h2 className="text-4xl sm:text-5xl font-extrabold text-[#7D0C0C] mb-6" id="core-values">
           Our Core Values
         </h2>
         <div className="w-24 h-1 mx-auto bg-gradient-to-r from-yellow-400 via-orange-500 to-red-500 rounded-full mb-12" />
@@ -91,15 +90,27 @@ const Values = () => {
             <div
               key={id}
               className="relative bg-white rounded-2xl shadow-lg p-6 text-left border border-gray-100 hover:shadow-xl transition-all duration-300 group"
+              role="listitem"
+              aria-labelledby={`card-title-${id}`}
+              aria-describedby={`card-desc-${id}`}
             >
-              <div className={`w-14 h-14 mb-4 flex items-center justify-center rounded-full ${bgColor} ${color} shadow-md`}>
+              <div
+                className={`w-14 h-14 mb-4 flex items-center justify-center rounded-full ${bgColor} ${color} shadow-md`}
+                aria-hidden="true"
+              >
                 <Icon className="w-7 h-7" />
               </div>
-              <h3 className="text-2xl font-extrabold text-gray-900 mb-2 tracking-tight relative transition-all duration-300 group-hover:text-[#7D0C0C] group-hover:tracking-wider">
+              <h3
+                id={`card-title-${id}`}
+                className="text-2xl font-extrabold text-gray-900 mb-2 tracking-tight relative transition-all duration-300 group-hover:text-[#7D0C0C] group-hover:tracking-wider"
+              >
                 {title}
                 <span className="block w-10 h-1 bg-gradient-to-r from-yellow-400 to-orange-500 rounded-full mt-2" aria-hidden="true" />
               </h3>
-              <p className="text-base text-gray-700 leading-relaxed tracking-wide font-medium transition-colors duration-300 group-hover:text-[#7D0C0C]">
+              <p
+                id={`card-desc-${id}`}
+                className="text-base text-gray-700 leading-relaxed tracking-wide font-medium transition-colors duration-300 group-hover:text-[#7D0C0C]"
+              >
                 {desc}
               </p>
               <div className="absolute bottom-0 left-6 w-0 h-1 bg-gradient-to-r from-yellow-400 to-red-400 rounded-full transition-all duration-500 group-hover:w-1/2" />

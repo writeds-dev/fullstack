@@ -1,5 +1,4 @@
 "use client";
-
 import React, { useState } from "react";
 
 interface FAQ {
@@ -58,8 +57,9 @@ const FAQHandbook: React.FC = () => {
           </span>
         </h2>
 
-        <p className="text-lg sm:text-xl text-black mb-8 font-medium leading-relaxed tracking-wide max-w-3xl mx-auto transition-all duration-300 ease-in-out ">
-          Here&rsquo;s everything you need to know before you get started with Tabla’s fast casual franchise.
+        <p className="text-lg sm:text-xl text-black mb-8 font-medium leading-relaxed tracking-wide max-w-3xl mx-auto transition-all duration-300 ease-in-out">
+          Here&rsquo;s everything you need to know before you get started with
+          Tabla’s fast casual franchise.
         </p>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
@@ -73,18 +73,18 @@ const FAQHandbook: React.FC = () => {
                   {faq.question}
                 </h3>
                 <button
-                  className="text-black text-xl cursor-pointer"
+                  className="text-black text-xl cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#9B6E57] focus:ring-offset-2"
                   onClick={() => toggleFAQ(index)}
-                  aria-label="Toggle FAQ answer"
+                  aria-label={`Toggle FAQ answer for ${faq.question}`}
                 >
                   {openFAQ === index ? "−" : "+"}
                 </button>
               </div>
 
               <div
-                className={`mt-4 text-md text-black transition-all duration-300 ease-in-out ${
-                  openFAQ === index ? "max-h-screen opacity-100" : "max-h-0 opacity-0"
-                } overflow-hidden`}
+                className={`mt-4 text-md text-black transition-all duration-300 ease-in-out overflow-hidden ${
+                  openFAQ === index ? "max-h-[500px] opacity-100" : "max-h-0 opacity-0"
+                }`}
               >
                 {faq.answer}
               </div>

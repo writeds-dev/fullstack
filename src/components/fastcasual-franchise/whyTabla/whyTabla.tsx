@@ -54,7 +54,8 @@ const FastCasualNewDesign = () => {
           </p>
           <Link
             href="/contact"
-            className="mt-6 bg-yellow-500 text-black font-semibold py-3 px-8 rounded-full hover:bg-yellow-400 transition"
+            className="mt-6 bg-yellow-500 text-black font-semibold py-3 px-8 rounded-full hover:bg-yellow-400 transition focus:outline-none focus:ring-2 focus:ring-yellow-400"
+            aria-label="Get started with Tabla franchise"
           >
             Get Started
           </Link>
@@ -83,35 +84,35 @@ const FastCasualNewDesign = () => {
             </div>
 
             {/* Image Collage */}
-           <div className="relative grid grid-cols-2 gap-4">
-  <div className="relative overflow-hidden shadow-lg">
-    <Image
-      src="/Invest/i-3.jpg"
-      alt="Indian food franchise"
-      width={400}
-      height={256}
-      className="object-cover"
-    />
-  </div>
-  <div className="relative  overflow-hidden shadow-lg">
-    <Image
-      src="/Invest/i-2.jpg"
-      alt="Tabla Franchise"
-      width={400}
-      height={256}
-      className="object-cover"
-    />
-  </div>
-  <div className="relative h-64 rounded-xl overflow-hidden shadow-lg col-span-2">
-    <Image
-      src="/FastCasual/fortworth.jpeg"
-      alt="Indian Fast Casual USA"
-      width={800}
-      height={256}
-      className="object-cover"
-    />
-  </div>
-</div>
+            <div className="relative grid grid-cols-2 gap-4">
+              <div className="relative overflow-hidden shadow-lg">
+                <Image
+                  src="/Invest/i-3.jpg"
+                  alt="Delicious Indian cuisine from the Tabla Fast Casual franchise"
+                  width={400}
+                  height={256}
+                  className="object-cover"
+                />
+              </div>
+              <div className="relative overflow-hidden shadow-lg">
+                <Image
+                  src="/Invest/i-2.jpg"
+                  alt="Vibrant and modern ambiance at Tabla Fast Casual restaurant"
+                  width={400}
+                  height={256}
+                  className="object-cover"
+                />
+              </div>
+              <div className="relative h-64 rounded-xl overflow-hidden shadow-lg col-span-2">
+                <Image
+                  src="/FastCasual/fortworth.jpeg"
+                  alt="Indian Fast Casual USA - A modern and welcoming environment"
+                  width={800}
+                  height={256}
+                  className="object-cover"
+                />
+              </div>
+            </div>
 
           </div>
         </div>

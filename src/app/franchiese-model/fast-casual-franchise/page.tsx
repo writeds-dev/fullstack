@@ -9,6 +9,7 @@ import CallToAction from "../../../components/fastcasual-franchise/CallToAction/
 import Gallery from "@/components/fastcasual-franchise/Gallary/page";
 import { Metadata } from "next";
 import ImageSlider from "@/components/fastcasual-franchise/ImageSlider/page";
+
 export default function TablaFranchisePage() {
   const imageUrls = [
     "/FastCasual/Schaumberg.jpeg",
@@ -27,14 +28,15 @@ export default function TablaFranchisePage() {
               <h1 className="text-4xl sm:text-5xl font-extrabold text-white leading-tight tracking-tight">
                 Indian Fast Casual Franchise - Own a Trending Food Business in the USA
               </h1>
-              <p className="text-lg sm:text-xl text-white">
+              <p className="text-lg sm:text-xl text-gray-200">
                 Provide an informal setting for lovers of Indian and Asian cuisine in your community. For entrepreneurs, Tabla is providing a fast-casual franchise opportunity to serve them authentic, flavorful, and fresh Indian food.
               </p>
 
               {/* Contact Us Link */}
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-3 bg-white text-red-800 font-semibold px-6 py-3 rounded-lg shadow-lg hover:bg-red-200 hover:text-red-700 transition-all duration-300 ease-in-out"
+                className="inline-flex items-center gap-3 bg-white text-red-800 font-semibold px-6 py-3 rounded-lg shadow-lg hover:bg-red-200 hover:text-red-700 transition-all duration-300 ease-in-out focus:outline-none focus:ring-2 focus:ring-[#7D0C0C] focus:ring-offset-2"
+                aria-label="Become a partner in Tabla franchise"
               >
                 <Mail className="text-red-800 transition-all duration-300 ease-in-out hover:text-red-700" />
                 Contact Us
@@ -42,7 +44,7 @@ export default function TablaFranchisePage() {
             </div>
             
             {/* Image Slider */}
-           <ImageSlider imageUrls={imageUrls} />
+            <ImageSlider imageUrls={imageUrls} />
           </div>
         </div>
 

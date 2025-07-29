@@ -48,9 +48,9 @@ export default function FranchiseDetails() {
               style={{ backgroundColor: '#FFFFFFB3' }}
             >
               Join a brand that blends{' '}
-              <strong className="text-yellow-300">tradition</strong>,{' '}
-              <strong className="text-yellow-300">innovation</strong>, and{' '}
-              <strong className="text-yellow-300">community</strong>. Choose your option – a cozy{' '}
+              <strong className="text-yellow-400">tradition</strong>,{' '}
+              <strong className="text-yellow-400">innovation</strong>, and{' '}
+              <strong className="text-yellow-400">community</strong>. Choose your option – a cozy{' '}
               <span className="italic text-yellow-200">Fast Casual</span> place or an elegant{' '}
               <span className="italic text-yellow-200">Fine Dining</span> experience.
             </p>

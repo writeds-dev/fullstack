@@ -1,4 +1,4 @@
-"use client"
+"use client";
 import React, { useState } from "react";
 import { FiChevronDown, FiChevronUp } from "react-icons/fi"; // Importing better toggle icons
 
@@ -74,7 +74,7 @@ const FAQHandbook: React.FC = () => {
                   {faq.question}
                 </h3>
                 <button
-                  className="text-[#9B6E57] text-xl cursor-pointer "
+                  className="text-[#9B6E57] text-xl cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#9B6E57] focus:ring-offset-2"
                   onClick={() => toggleFAQ(index)}
                   aria-label="Toggle FAQ answer"
                 >
@@ -89,7 +89,7 @@ const FAQHandbook: React.FC = () => {
               <div
                 className={`mt-4 text-md text-[#4A2C2A] transition-all duration-300 ease-in-out ${
                   openFAQ === index
-                    ? "max-h-screen opacity-100"
+                    ? "max-h-[500px] opacity-100" // Set a reasonable max-height for smooth transitions
                     : "max-h-0 opacity-0"
                 } overflow-hidden`}
               >

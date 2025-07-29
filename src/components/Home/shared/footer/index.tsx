@@ -53,7 +53,7 @@ export default function Footer() {
               href="https://www.instagram.com/tablacuisine/"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Instagram"
+              aria-label="Visit Tablacuisine on Instagram (opens in a new window)"
               className="text-pink-500 hover:text-pink-600"
             >
               <FaInstagram size={24} />
@@ -62,7 +62,7 @@ export default function Footer() {
               href="https://www.facebook.com/Tablacuisine"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Facebook"
+              aria-label="Visit Tablacuisine on Facebook (opens in a new window)"
               className="text-blue-600 hover:text-blue-700"
             >
               <FaFacebook size={24} />
@@ -71,7 +71,7 @@ export default function Footer() {
               href="https://x.com/tablacuisine"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Twitter"
+              aria-label="Visit Tablacuisine on Twitter (opens in a new window)"
               className="text-black hover:text-black"
             >
               <BsTwitterX size={24} />
@@ -80,7 +80,7 @@ export default function Footer() {
               href="https://www.youtube.com/@Tablacuisine"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="YouTube"
+              aria-label="Visit Tablacuisine on YouTube (opens in a new window)"
               className="text-red-600 hover:text-red-700"
             >
               <FaYoutube size={24} />
@@ -109,7 +109,7 @@ export default function Footer() {
         </p>
 
         <p className="mt-4">
-         We comply with all franchise laws. We are not offering franchises in HI, IN, ND, RI, SD, or WA until we are registered, as required by law.
+          We comply with all franchise laws. We are not offering franchises in HI, IN, ND, RI, SD, or WA until we are registered, as required by law.
         </p>
       </div>
     </footer>

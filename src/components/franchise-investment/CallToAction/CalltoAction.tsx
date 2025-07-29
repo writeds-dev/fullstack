@@ -16,6 +16,7 @@ export default function InvestmentCTASection() {
           className="object-cover opacity-30"
           sizes="100vw"
           priority
+          aria-describedby="cta-image-description"
         />
         <div className="absolute inset-0 bg-[#892430]/80 mix-blend-multiply" />
       </div>
@@ -30,7 +31,7 @@ export default function InvestmentCTASection() {
         </h2>
 
         {/* Description Text */}
-        <p className="text-lg opacity-90 mb-6">
+        <p id="cta-description" className="text-lg opacity-90 mb-6">
           Ready to take the first step? Contact us today to schedule a consultation and start your Tabla journey!
         </p>
 
@@ -39,6 +40,7 @@ export default function InvestmentCTASection() {
           <button
             className="inline-flex items-center cursor-pointer gap-2 px-6 py-3 sm:px-8 sm:py-4 bg-[#7D0C0C] hover:bg-[#600808] text-white text-sm sm:text-base font-semibold rounded-full shadow-lg transition-transform duration-300 hover:scale-105"
             aria-label="Contact Us"
+            title="Click to contact us for more information about franchise investment"
           >
             <Mail size={20} aria-hidden="true" />
             Contact Us

@@ -15,7 +15,7 @@ export default function Home() {
           </p>
 
           <ul className="space-y-6 text-lg text-gray-600 mb-6">
-            <li className="flex items-start bg-gray-100 p-4 rounded-lg shadow-md hover:bg-purple-50 transition-colors duration-300">
+            <li className="flex items-start bg-gray-100 p-4 rounded-lg shadow-md hover:bg-purple-50 transition-colors duration-300 focus:ring-2 focus:ring-[#7D0C0C] focus:ring-offset-2">
               <FaCheckCircle className="text-green-500 mr-4 mt-1 text-xl" />
               <div>
                 <span className="font-semibold text-black">Fresh &amp; Flavorful:</span> 
@@ -23,7 +23,7 @@ export default function Home() {
               </div>
             </li>
 
-            <li className="flex items-start bg-gray-100 p-4 rounded-lg shadow-md hover:bg-purple-50 transition-colors duration-300">
+            <li className="flex items-start bg-gray-100 p-4 rounded-lg shadow-md hover:bg-purple-50 transition-colors duration-300 focus:ring-2 focus:ring-[#7D0C0C] focus:ring-offset-2">
               <FaCheckCircle className="text-green-500 mr-4 mt-1 text-xl" />
               <div>
                 <span className="font-semibold text-black">Diverse Influence:</span> 
@@ -31,7 +31,7 @@ export default function Home() {
               </div>
             </li>
 
-            <li className="flex items-start bg-gray-100 p-4 rounded-lg shadow-md hover:bg-purple-50 transition-colors duration-300">
+            <li className="flex items-start bg-gray-100 p-4 rounded-lg shadow-md hover:bg-purple-50 transition-colors duration-300 focus:ring-2 focus:ring-[#7D0C0C] focus:ring-offset-2">
               <FaCheckCircle className="text-green-500 mr-4 mt-1 text-xl" />
               <div>
                 <span className="font-semibold text-black">Live Cooking Experience:</span> 
@@ -39,7 +39,7 @@ export default function Home() {
               </div>
             </li>
 
-            <li className="flex items-start bg-gray-100 p-4 rounded-lg shadow-md hover:bg-purple-50 transition-colors duration-300">
+            <li className="flex items-start bg-gray-100 p-4 rounded-lg shadow-md hover:bg-purple-50 transition-colors duration-300 focus:ring-2 focus:ring-[#7D0C0C] focus:ring-offset-2">
               <FaCheckCircle className="text-green-500 mr-4 mt-1 text-xl" />
               <div>
                 <span className="font-semibold text-black">Efficient Model:</span> 
@@ -54,7 +54,7 @@ export default function Home() {
           <div className="flex justify-center">
             <Image 
               src="/SVG/fc-011.webp" 
-              alt="Diverse Flavors" 
+              alt="A diverse array of flavorful dishes served at Tabla Fast Casual" 
               width={284} 
               height={246} 
               className="w-full h-auto rounded-lg shadow-lg"
@@ -63,7 +63,7 @@ export default function Home() {
           <div className="flex justify-center">
             <Image 
               src="/SVG/fc-014.jpg" 
-              alt="Live Cooking" 
+              alt="Live cooking experience at Tabla Fast Casual restaurant" 
               width={284} 
               height={246} 
               className="w-full h-auto rounded-lg shadow-lg"
@@ -72,7 +72,7 @@ export default function Home() {
           <div className="flex justify-center">
             <Image 
               src="/SVG/fc-013.jpg" 
-              alt="Efficient Model" 
+              alt="Efficient restaurant model with streamlined operations" 
               width={284} 
               height={246} 
               className="w-full h-auto rounded-lg shadow-lg"
@@ -81,7 +81,7 @@ export default function Home() {
           <div className="flex justify-center">
             <Image 
               src="/SVG/fc-012.jpg" 
-              alt="Fresh Ingredients" 
+              alt="Fresh ingredients used in Tabla's menu" 
               width={284} 
               height={246} 
               className="w-full h-auto rounded-lg shadow-lg"

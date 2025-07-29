@@ -1,4 +1,3 @@
-
 import Image from "next/image";
 import { FC, ReactNode } from "react";
 import {
@@ -82,9 +81,9 @@ const InvestmentInclusionsSection: FC = () => {
   ];
 
   return (
-    <section className="bg-[#0f121a] py-20 px-4 sm:px-8 md:px-16 space-y-14">
+    <section className="bg-[#0f121a] py-20 px-4 sm:px-8 md:px-16 space-y-14" aria-labelledby="investment-inclusions-heading">
       <div className="max-w-5xl mx-auto text-center">
-        <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-[#f3704b] via-[#ff9068] to-[#f3704b] leading-tight mb-4">
+        <h2 id="investment-inclusions-heading" className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-[#f3704b] via-[#ff9068] to-[#f3704b] leading-tight mb-4">
           What&apos;s Included in Your Initial Startup Investment?
         </h2>
         <div className="w-16 h-1 mx-auto bg-gradient-to-r from-[#f3704b] to-[#ff9068] rounded-full" />
@@ -98,6 +97,7 @@ const InvestmentInclusionsSection: FC = () => {
           <div
             key={idx}
             className="flex flex-col lg:flex-row items-center gap-8 bg-[#1c2330] p-6 md:p-8 rounded-2xl border border-gray-700 shadow-xl relative z-10"
+            aria-labelledby={`inclusion-item-${idx}-heading`}
           >
             <div className="absolute -top-6 left-6 bg-[#f3704b] text-white w-10 h-10 rounded-full flex items-center justify-center font-bold shadow-md border-4 border-[#0f121a] text-sm z-20">
               {idx + 1}
@@ -112,6 +112,7 @@ const InvestmentInclusionsSection: FC = () => {
                   height={340}
                   className="w-full h-48 md:h-60 object-cover"
                   sizes="(max-width: 768px) 100vw, 33vw"
+                  aria-describedby={`inclusion-item-${idx}-description`}
                 />
               ) : (
                 <div className="flex items-center justify-center h-48 md:h-60 bg-gradient-to-br from-[#b54e3c] to-[#892430] text-white text-5xl">
@@ -121,10 +122,10 @@ const InvestmentInclusionsSection: FC = () => {
             </div>
 
             <div className="flex-1 text-left space-y-3 w-full lg:w-2/3">
-              <h3 className="text-2xl font-semibold text-white">{item.title}</h3>
+              <h3 id={`inclusion-item-${idx}-heading`} className="text-2xl font-semibold text-white">{item.title}</h3>
               {item.subtitle && <h4 className="text-[#f3704b] font-semibold">{item.subtitle}</h4>}
               {item.description && (
-                <p className="text-gray-300 text-md leading-relaxed">{item.description}</p>
+                <p id={`inclusion-item-${idx}-description`} className="text-gray-300 text-md leading-relaxed">{item.description}</p>
               )}
             </div>
           </div>

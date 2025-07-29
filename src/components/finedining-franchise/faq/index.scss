@@ -1,6 +1,4 @@
-.MuiAccordion-gutters {
-    margin-bottom: .5rem;
-}
-.css-1f1pi2l-MuiButtonBase-root-MuiAccordionSummary-root.Mui-expanded{
-    background-color: #f7f7f7;
+:focus {
+  outline: 3px solid rgb(155, 110, 87); /* Apply a visible solid outline */
+  outline-offset: 2px; /* Optional: Add some spacing around the outline */
 }
