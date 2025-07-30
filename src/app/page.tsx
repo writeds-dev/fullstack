@@ -68,11 +68,11 @@ const dynamicData = {
   ctaText: "Get Started Today",
   ctaHref: "#home-form",
   images: [
-    { src: "/Home/fortworth.webp" },
-    { src: "/Home/Laknona.webp" },
-    { src: "/Home/orlando.webp" },
-    { src: "/Home/ovideo.webp" },
-    { src: "/Home/Schamburg.webp" },
+    { src: "/Home/fortworth.webp" ,alt:"Restaurant Franchise USA " },
+    { src: "/Home/Laknona.webp" , alt:"Restaurant Franchise USA"},
+    { src: "/Home/orlando.webp", alt:"Restaurant Franchise USA"},
+    { src: "/Home/ovideo.webp" , alt:"Restaurant Franchise USA "},
+    { src: "/Home/Schamburg.webp" , alt:"Restaurant Franchise USA "},
   ]
 };
 // ----------------------------------------------------------------------------------------------

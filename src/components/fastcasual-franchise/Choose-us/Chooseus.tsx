@@ -54,7 +54,7 @@ export default function Home() {
           <div className="flex justify-center">
             <Image 
               src="/SVG/fc-011.webp" 
-              alt="A diverse array of flavorful dishes served at Tabla Fast Casual" 
+              alt=" best fast casual franchise" 
               width={284} 
               height={246} 
               className="w-full h-auto rounded-lg shadow-lg"
@@ -63,7 +63,7 @@ export default function Home() {
           <div className="flex justify-center">
             <Image 
               src="/SVG/fc-014.jpg" 
-              alt="Live cooking experience at Tabla Fast Casual restaurant" 
+              alt="best food franchise to own " 
               width={284} 
               height={246} 
               className="w-full h-auto rounded-lg shadow-lg"
@@ -72,7 +72,7 @@ export default function Home() {
           <div className="flex justify-center">
             <Image 
               src="/SVG/fc-013.jpg" 
-              alt="Efficient restaurant model with streamlined operations" 
+              alt="fast food franchise" 
               width={284} 
               height={246} 
               className="w-full h-auto rounded-lg shadow-lg"
@@ -81,7 +81,7 @@ export default function Home() {
           <div className="flex justify-center">
             <Image 
               src="/SVG/fc-012.jpg" 
-              alt="Fresh ingredients used in Tabla's menu" 
+              alt="best food franchise to own " 
               width={284} 
               height={246} 
               className="w-full h-auto rounded-lg shadow-lg"

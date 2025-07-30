@@ -7,50 +7,32 @@ const benefits = [
   "Brand Recognition",
   "Marketing Power",
   "Networking and Community",
-  "Operational Guidance",
 ];
 
 const FineDiningSection = () => {
   return (
-    <section className="relative bg-white text-2xl py-20 overflow-hidden" aria-labelledby="fine-dining-franchise-section">
-      {/* === Decorative Elements === */}
-      <Image
-        src="/FineDine/Svg/d-1.png"
-        alt=""
-        width={244}
-        height={244}
-        className="absolute top-0 left-0 w-24 sm:w-36 lg:w-44 opacity-30 rotate-[12deg] z-0 pointer-events-none"
-       
-      />
-      <Image
-        src="/FineDine/Svg/finedine-glass.png"
-        alt=""
-        width={200}
-        height={200}
-        className="absolute top-12 right-6 w-20 sm:w-28 md:w-36 lg:w-48 opacity-25 z-0 pointer-events-none hidden sm:block"
-        
-      />
-      <Image
-        src="/FineDine/Svg/finedine-chef.png"
-        alt=""
-        width={200}
-        height={200}
-        className="absolute bottom-10 left-4 w-24 sm:w-32 md:w-40 lg:w-56 opacity-25 rotate-[10deg] z-0 pointer-events-none hidden sm:block"
-      />
+    <section className="relative bg-white py-20 overflow-hidden" aria-labelledby="fast-casual-franchise-heading">
+      <h2 id="fast-casual-franchise-heading" className="text-4xl text-center lg:text-5xl font-extrabold text-[#7A1515] leading-tight mb-4">
+        Fine Dining <span className="text-black">Franchise</span>
+      </h2>
 
-      {/* === Main Content === */}
-      <div className="relative z-10 max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-start px-4 sm:px-8 lg:px-16">
-        
-        {/* === Left Content === */}
-        <div>
-          <h2 id="fine-dining-franchise-section" className="text-4xl lg:text-5xl font-extrabold text-[#7A1515] leading-tight mb-4">
-            Fine Dining <span className="text-black">Franchise</span>
-          </h2>
+      {/* Decorative Elements */}
+      <div className="absolute top-0 left-20 w-24 sm:w-36 lg:w-44 opacity-30 rotate-[12deg] z-0 pointer-events-none">
+        <Image src="/SVG/2.png" alt="Decorative Image 1" width={244} height={244} />
+      </div>
+      <div className="absolute top-12 right-6 w-20 sm:w-28 md:w-36 lg:w-48 opacity-25 z-0 pointer-events-none hidden sm:block">
+        <Image src="/SVG/f-2.png" alt="Decorative Image 2" width={200} height={200} />
+      </div>
+    
+      {/* Flex Layout for Image Left + Content Right */}
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-8 lg:px-16 flex flex-col lg:flex-row gap-12 items-center">
+        {/* Content Right */}
+        <div className="w-full lg:w-1/2 flex items-center justify-center flex-col text-center">
           <p className="text-xl sm:text-2xl font-serif text-gray-800 mb-8">
-            Leading Indian Restaurant & Catering Brand Since 2008
+            Leading Indian Restaurant & Catering Franchise Brand Since 2008
           </p>
 
-          {/* Support Card */}
+          {/* Pre-Opening Support */}
           <div className="bg-gradient-to-br from-white to-gray-50/80 backdrop-blur-lg rounded-3xl shadow-xl border border-gray-200 p-6 sm:p-8 lg:p-10 mb-8">
             <h3 className="text-2xl sm:text-3xl font-extrabold text-green-800 mb-6">
               Pre-Opening Support & Training
@@ -59,8 +41,7 @@ const FineDiningSection = () => {
               <li className="flex items-start gap-4 bg-white p-4 rounded-xl border border-gray-100 shadow-sm hover:shadow-md transition" role="listitem">
                 <FiBookOpen className="text-orange-600 text-2xl mt-1" aria-hidden="true" />
                 <p className="text-gray-800 text-base sm:text-lg">
-                  Join us for <strong>3 weeks</strong> of comprehensive training covering operations,
-                  team setup, and guest service.
+                  Join us for <strong>3 weeks</strong> of comprehensive training covering operations, team setup, and guest service.
                 </p>
               </li>
               <li className="flex items-start gap-4 bg-white p-4 rounded-xl border border-gray-100 shadow-sm hover:shadow-md transition" role="listitem">
@@ -71,50 +52,40 @@ const FineDiningSection = () => {
               </li>
             </ul>
           </div>
-
-          {/* Image Grid */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4" aria-label="Image Gallery of Fine Dining Dishes">
-            {['/FineDine/Full-Dine.webp', '/FineDine/Home-3.webp', '/FineDine/Home-2.webp', '/FineDine/Home-1.webp'].map((src, index) => (
-              <div key={index} className="relative w-full aspect-square rounded-xl overflow-hidden shadow hover:shadow-md transition">
-                <Image src={src} alt={`Dish ${index + 1} showcasing fine dining options`} fill className="object-cover" />
-              </div>
-            ))}
-          </div>
         </div>
 
-        {/* === Right Side: Cards + Main Image === */}
-        <div className="space-y-8 w-full mt-5">
-          <div>
-            <h2 className="text-3xl font-bold text-gray-800 mb-6 text-center lg:text-left" id="franchise-reasons">
-              Reasons You Should Own a Franchise
-            </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-              {benefits.map((title, index) => (
-                <div
-                  key={index}
-                  className="flex items-center gap-4 bg-gradient-to-br from-white to-gray-100 border border-gray-200 rounded-xl p-5 shadow-md hover:shadow-lg transition duration-300"
-                >
-                  <div className="text-orange-600 text-2xl" aria-hidden="true">
-                    <FaCheckCircle />
-                  </div>
-                  <div className="text-lg font-semibold text-gray-800">
-                    {title}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
+        {/* Image Left */}
+        <div className="relative w-full lg:w-1/2 h-[300px] sm:h-[400px] lg:h-[500px] rounded-tl-[200px] lg:rounded-tl-[200px] overflow-hidden shadow-xl">
+          <Image src="/FineDine/Crousel/03.webp" alt="Dining Setup with traditional Indian decor" layout="fill" className="object-cover" priority />
+        </div>
+      </div>
 
-          {/* Image Section */}
-          <div className="relative w-full h-[300px] sm:h-[400px] lg:h-[500px] rounded-tl-[200px] lg:rounded-tl-[300px] overflow-hidden shadow-xl">
-            <Image
-              src="/FineDine/Crousel/03.webp"
-              alt="Fine dining setup showcasing dishes in a restaurant"
-              fill
-              className="object-cover"
-              priority
-            />
-          </div>
+      {/* Reasons to Own a Franchise Section */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-16 py-12">
+        <h2 className="text-3xl font-bold text-gray-800 mb-6 text-center lg:text-left">
+          Reasons You Should Own a Franchise
+        </h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {benefits.map((benefit, index) => (
+            <div
+              key={index}
+              className="flex items-center gap-4 bg-gradient-to-br from-white to-gray-100 border border-gray-200 rounded-xl p-5 shadow-md hover:shadow-lg transition duration-300"
+            >
+              <FaCheckCircle className="text-green-600 text-2xl" aria-hidden="true" />
+              <p className="text-lg font-semibold text-gray-800">{benefit}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Image Gallery Section */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-16 ">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+          {['/FineDine/Full-Dine.webp', '/FineDine/fd-4.jpg', '/FineDine/fd-2.jpg', '/FineDine/fd-3.jpg'].map((src, index) => (
+            <div key={index} className="relative w-full aspect-square overflow-hidden shadow hover:shadow-md transition">
+              <Image src={src} alt={`Dish ${index + 1}`} layout="fill" className="object-cover h-64 w-64" />
+            </div>
+          ))}
         </div>
       </div>
     </section>

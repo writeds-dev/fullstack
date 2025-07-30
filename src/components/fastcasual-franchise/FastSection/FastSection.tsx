@@ -19,7 +19,7 @@ export default function FastSection() {
           <div className="mb-6">
             <Image
               src="/shared/FastCasual.webp"
-              alt="Freshly prepared fast casual meal served in a vibrant setting"
+              alt="fast casual resturant franchise"
               width={500}
               height={300}
               className="w-full h-40 object-cover rounded-lg transform hover:scale-110 duration-300"
@@ -36,7 +36,7 @@ export default function FastSection() {
           <div className="mb-6">
             <Image
               src="/FastCasual/menuu.webp"
-              alt="Menu with diverse Indian and Asian inspired dishes"
+              alt="fast casual franchise"
               width={500}
               height={300}
               className="w-full h-40 object-cover rounded-lg transform hover:scale-110 duration-300"
@@ -53,7 +53,7 @@ export default function FastSection() {
           <div className="mb-6">
             <Image
               src="/shared/lunch.webp"
-              alt="Group of people enjoying a lunch tray from Tabla"
+              alt="fast casual resturant franchise"
               width={500}
               height={300}
               className="w-full h-40 object-cover rounded-lg transform hover:scale-110 duration-300"
@@ -70,7 +70,7 @@ export default function FastSection() {
           <div className="mb-6">
             <Image
               src="/FastCasual/fc-10.png"
-              alt="Fresh salads and healthy sides offered at Tabla"
+              alt="fast food franchise"
               width={500}
               height={300}
               className="w-full h-40 object-cover rounded-lg transform hover:scale-110 duration-300"
