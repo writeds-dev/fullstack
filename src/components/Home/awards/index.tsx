@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useRef } from 'react';
+import React, { useRef, useState, useEffect } from 'react';
 import './index.scss';
 import {
   Award,
@@ -127,6 +127,8 @@ const labelIcons: Record<string, React.ReactNode> = {
 
 const HorizontalTimeline: React.FC = () => {
   const scrollRef = useRef<HTMLDivElement | null>(null);
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(true);
 
   const scroll = (direction: 'left' | 'right') => {
     if (scrollRef.current) {
@@ -138,8 +140,23 @@ const HorizontalTimeline: React.FC = () => {
     }
   };
 
+  const handleScroll = () => {
+    if (scrollRef.current) {
+      const { scrollLeft, scrollWidth, clientWidth } = scrollRef.current;
+      setCanScrollLeft(scrollLeft > 0);
+      setCanScrollRight(scrollLeft + clientWidth < scrollWidth - 5);
+    }
+  };
+
+  useEffect(() => {
+    handleScroll();
+  }, []);
+
   return (
-    <section className="w-full bg-white px-5 py-16 relative" aria-labelledby="timeline-section">
+    <section
+      className="w-full bg-white  py-16 relative"
+      aria-labelledby="timeline-section"
+    >
       <div className="max-w-5xl mx-auto text-center mb-14 px-4">
         <h2 id="timeline-section" className="text-4xl md:text-5xl font-extrabold text-gray-900">
           Growth & <span className="text-red-700">Awards</span>
@@ -147,9 +164,33 @@ const HorizontalTimeline: React.FC = () => {
         <div className="h-1 w-24 bg-red-600 rounded-full mt-4 mx-auto" />
       </div>
 
-      {/* Scrollable Timeline */}
+      {/* Left Arrow */}
+      {canScrollLeft && (
+        <button
+          onClick={() => scroll('left')}
+          className="absolute left-2 top-1/2 transform -translate-y-1/2 bg-red-800 text-white p-4 rounded-full shadow-lg z-20 hover:scale-110 hover:shadow-2xl transition-all duration-300 cursor-pointer"
+          aria-label="Scroll Left"
+          role="button"
+        >
+          <ChevronLeft className="w-8 h-8" />
+        </button>
+      )}
+
+      {/* Right Arrow */}
+      {canScrollRight && (
+        <button
+          onClick={() => scroll('right')}
+          className="absolute right-2 top-1/2 transform -translate-y-1/2 bg-red-800 text-white p-4 rounded-full shadow-lg z-20 hover:scale-110 hover:shadow-2xl transition-all duration-300 cursor-pointer"
+          aria-label="Scroll Right"
+          role="button"
+        >
+          <ChevronRight className="w-8 h-8" />
+        </button>
+      )}
+
       <div
         ref={scrollRef}
+        onScroll={handleScroll}
         className="overflow-x-auto scroll-smooth snap-x snap-mandatory px-4 scrollbar-hide"
         aria-live="polite"
         role="region"
@@ -219,27 +260,6 @@ const HorizontalTimeline: React.FC = () => {
             </div>
           ))}
         </div>
-      </div>
-
-      {/* Always Visible Arrows Below Cards */}
-      <div className="flex justify-between items-center mt-8 px-8">
-        <button
-          onClick={() => scroll('left')}
-          className="bg-white shadow-lg p-3 rounded-full hover:scale-110 transition cursor-pointer"
-          aria-label="Scroll Left"
-          role="button"
-        >
-          <ChevronLeft className="w-6 h-6 text-red-600" />
-        </button>
-
-        <button
-          onClick={() => scroll('right')}
-          className="bg-white shadow-lg p-3 rounded-full hover:scale-110 transition cursor-pointer"
-          aria-label="Scroll Right"
-          role="button"
-        >
-          <ChevronRight className="w-6 h-6 text-red-600" />
-        </button>
       </div>
     </section>
   );

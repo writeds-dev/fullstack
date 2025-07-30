@@ -1,6 +1,8 @@
 import { FaCheckCircle } from 'react-icons/fa';
 import Image from "next/image";
 
+import { FiBookOpen, FiMapPin } from 'react-icons/fi';
+
 const benefits = [
   "Proven Business Model",
   "Access to Innovation",
@@ -38,25 +40,26 @@ export default function ModernIndian() {
             </p>
             <div>
               <h2 className="text-3xl font-bold text-gray-800 mb-6">Reasons You Should Own a Franchise</h2>
-              <div className="bg-white rounded-xl shadow-lg p-6 sm:p-8 mb-8 border border-gray-100">
-                <p className="text-gray-800 text-lg mb-4">
-                  As part of our <strong>pre-opening support</strong>, we provide onboarding and training to ensure you launch your franchise confidently and successfully.
-                </p>
+               <div className="bg-gradient-to-br from-white to-gray-50/80 backdrop-blur-lg rounded-3xl shadow-xl border border-gray-200 p-6 sm:p-8 lg:p-10 mb-8">
+                         <h3 className="text-md sm:text-xl font-extrabold text-green-800 mb-6">
+As part of our pre-opening support, we provide onboarding and training to ensure you launch your franchise confidently and successfully.
 
-<h3 className="text-xl font-bold text-green-700 mb-4 flex items-center gap-2">
-  <span className="text-green-500 text-2xl">✓</span>
-  What You’ll Get
-</h3>
-<ul className="space-y-3 text-gray-700 text-base sm:text-lg list-disc marker:text-green-600">
-  <li>
-    <strong>2 weeks of initial training</strong> to set you up for success.
-  </li>
-  <li className="mb-2 pl-0 mx-0">
-    <strong>On-site support</strong> at your Tabla location as you prepare to open.
-  </li>
-</ul>
-
-              </div>
+                         </h3>
+                         <ul className="space-y-5">
+                           <li className="flex items-start gap-4 bg-white p-4 rounded-xl border border-gray-100 shadow-sm hover:shadow-md transition" role="listitem">
+                             <FiBookOpen className="text-orange-600 text-2xl mt-1" aria-hidden="true" />
+                             <p className="text-gray-800 text-base sm:text-lg">
+                               2 weeks of initial training to set you up for success. guest service.
+                             </p>
+                           </li>
+                           <li className="flex items-start gap-4 bg-white p-4 rounded-xl border border-gray-100 shadow-sm hover:shadow-md transition" role="listitem">
+                             <FiMapPin className="text-orange-700 text-2xl mt-1" aria-hidden="true" />
+                             <p className="text-gray-800 text-base sm:text-lg">
+                              On-site support at your Tabla location as you prepare to open.
+                             </p>
+                           </li>
+                         </ul>
+                       </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 {benefits.map((title, index) => (

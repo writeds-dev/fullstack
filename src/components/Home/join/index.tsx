@@ -80,18 +80,18 @@ export default function Join({ content }: JoinProps) {
 
         {/* Info Section */}
         <div className="space-y-6 text-center md:text-left z-10 px-4 sm:px-0 content-order">
-          <h2 className="text-4xl xl:text-5xl font-extrabold text-white leading-tight">
+          <h2 className="text-4xl xl:text-5xl font-extrabold text-white ml-5 leading-tight">
             {content.title}
           </h2>
-          <h3 className="text-3xl sm:text-4xl font-extrabold text-white leading-tight">
+          <h3 className="text-3xl sm:text-4xl font-extrabold ml-5 text-white leading-tight">
             {content.subtitle.split(" ").slice(0, -1).join(" ")}{" "}
             <span className="text-lime-500">{content.subtitle.split(" ").slice(-1)}</span>
           </h3>
-          <p className="text-lg sm:text-xl text-white font-normal mx-auto md:mx-0 leading-relaxed">
+          <p className="text-lg sm:text-xl text-white ml-5 font-normal mx-auto md:mx-0 leading-relaxed">
             {content.description}
           </p>
 
-          <div className="mt-8">
+          <div className="mt-8 ml-5">
             <a
               href={content.ctaHref}
               className="inline-block bg-green-900 text-white px-8 py-3 rounded-lg text-lg font-semibold shadow-md hover:bg-green-800 transition"
