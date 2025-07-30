@@ -225,7 +225,7 @@ const Investment = () => {
                     {card.icon}
                   </div>
                 </div>
-                <h4 id={`${card.title.toLowerCase().replace(/\s+/g, '-')}-heading`} className="text-xl font-semibold text-gray-900 mb-1">{card.title}</h4>
+                <h3 id={`${card.title.toLowerCase().replace(/\s+/g, '-')}-heading`} className="text-xl font-semibold text-gray-900 mb-1">{card.title}</h3>
                 <p className="text-lg text-[#a75b4e] mb-2 font-semibold">{card.subtitle}</p>
                 <p className="text-lg text-gray-600">{card.desc}</p>
               </div>

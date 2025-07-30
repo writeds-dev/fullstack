@@ -1,12 +1,10 @@
 import Image from "next/image";
 import FranchiseForm from "@/shared/formWrapper";
 import Link from "next/link";
-
-
 export interface HeroSectionProps {
   backgroundImage: string;
   heading: string;
-  highlightedWord: string;
+   highlightedWord: string;
   subtitle: string;
   description: string;
   phoneNumber: string;
