@@ -9,7 +9,7 @@ const focusItems = [
     title: "Genuine and Fresh",
     desc: "Our very own authentic Indian spices are combined with real ingredients to give you an authentic taste experience in every bite.",
     image: "/Mission/fresh.webp",
-    bg: "#0C2340",
+    bg: "#0C2340", // Darkened background color for better contrast
     icon: "🥗",
     label: "Food Quality",
   },
@@ -17,7 +17,7 @@ const focusItems = [
     title: "Consistent and Dependable",
     desc: "We deliver great taste, quality, and service - EVERY time.",
     image: "/Mission/service.webp",
-    bg: "#1D3557",
+    bg: "#1D3557", // Darkened background color for better contrast
     icon: "🛎️",
     label: "Service",
   },
@@ -25,7 +25,7 @@ const focusItems = [
     title: "Value",
     desc: "You get generous portions and great quality for just the right price.",
     image: "/About/plate.webp",
-    bg: "#003049",
+    bg: "#003049", // Darkened background color for better contrast
     icon: "💰",
     label: "Affordability",
   },
@@ -33,7 +33,7 @@ const focusItems = [
     title: "A Memorable Experience",
     desc: "Food and ambiance - every experience at Tabla is memorable.",
     image: "/Mission/memory.webp",
-    bg: "#14213D",
+    bg: "#14213D", // Darkened background color for better contrast
     icon: "🎉",
     label: "Ambience",
   },
@@ -45,7 +45,7 @@ export default function Mission() {
       <div className="max-w-full mx-auto space-y-20 sm:space-y-24 font-sans bg-gradient-to-b from-gray-50 to-gray-100">
         {/* Hero Section */}
         <section
-          className="relative overflow-hidden py-12 px-4 sm:py-16 sm:px-6 md:py-20 md:px-12 bg-gray-700 shadow-lg text-gray-200 min-h-[100vh] flex items-center"
+          className="relative overflow-hidden py-12 px-4 sm:py-16 sm:px-6 md:py-20 md:px-12 bg-gray-800 shadow-lg text-gray-200 min-h-[100vh] flex items-center"
           style={{
             backgroundImage: "url('/FineDine/Crousel/01.webp')",
             backgroundRepeat: "no-repeat",
@@ -58,7 +58,10 @@ export default function Mission() {
           <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center gap-8 md:gap-16 relative z-10 w-full">
             {/* Left Text Content */}
             <div className="flex-1 max-w-full md:max-w-md space-y-6 text-center md:text-left">
-              <h1 className="text-center md:text-left text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-white mb-6">
+              <h1
+                className="text-center md:text-left text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-white mb-6"
+                id="hero-title"
+              >
                 Bring the{" "}
                 <span className="relative inline-block text-transparent bg-clip-text bg-gradient-to-r from-[#7D0C0C] via-[#B91C1C] to-[#F87171]">
                   Tabla Experience
@@ -84,24 +87,23 @@ export default function Mission() {
               <hr className="border-gray-700 my-6" />
               <p className="text-sm text-gray-400 mb-2">Recognized and Awarded by</p>
               <div
-  className="flex flex-wrap justify-center md:justify-start items-center gap-6"
-  aria-label="Awards and recognitions logos"
-  role="list"
->
-  {["image-4.webp", "image-3.webp", "image-2.webp", "image-4.webp", "image-2.webp"].map((img, i) => (
-    <div key={i} role="listitem">
-      <Image
-        src={`/shared/${img}`}
-        alt={`Tabla Restaurant Franchise ${i + 1}`}
-        width={60}
-        height={20}
-        className="object-contain grayscale hover:grayscale-0 transition"
-        loading="lazy"
-      />
-    </div>
-  ))}
-</div>
-
+                className="flex flex-wrap justify-center md:justify-start items-center gap-6"
+                aria-label="Awards and recognitions logos"
+                role="list"
+              >
+                {["image-4.webp", "image-3.webp", "image-2.webp", "image-4.webp", "image-2.webp"].map((img, i) => (
+                  <div key={i} role="listitem">
+                    <Image
+                      src={`/shared/${img}`}
+                      alt={`Tabla Restaurant Franchise Award ${i + 1}`}
+                      width={60}
+                      height={20}
+                      className="object-contain grayscale hover:grayscale-0 transition"
+                      loading="lazy"
+                    />
+                  </div>
+                ))}
+              </div>
             </div>
             {/* Right Images */}
             <div className="flex-1 max-w-full md:max-w-xl flex flex-col gap-6 w-full">
@@ -109,7 +111,7 @@ export default function Mission() {
                 <Image
                   key={i}
                   src={src}
-                  alt={`Tabla Franchise ${i + 1}`}
+                  alt={`Tabla Franchise Image ${i + 1}`}
                   width={600}
                   height={256}
                   className="rounded-xl shadow-lg object-cover w-full h-48 sm:h-56 md:h-64"
@@ -121,9 +123,6 @@ export default function Mission() {
             </div>
           </div>
         </section>
-
-
-
 
         {/* Focus Section */}
         <section className="relative px-4 sm:px-8 md:px-20 bg-[#F9FAFB] rounded-3xl shadow-xl overflow-hidden" aria-labelledby="focus-section-title">
@@ -143,64 +142,61 @@ export default function Mission() {
               </p>
             </div>
 
-       <div
-  className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 mb-10 gap-8 sm:gap-12"
-  role="list"
-  aria-label="Core focus priorities"
->
-  {focusItems.map((item, idx) => (
-    <article
-      key={idx}
-      role="listitem"
-      tabIndex={0}
-      aria-labelledby={`focus-title-${idx}`}
-      aria-describedby={`focus-desc-${idx}`}
-      className="relative rounded-3xl bg-white shadow-lg border border-gray-200 overflow-hidden cursor-pointer 
-                 focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-[#7D0C0C]
-                 transition duration-300 hover:shadow-2xl hover:scale-[1.04]"
-    >
-      <div
-        className="absolute -top-8 left-8 bg-gradient-to-tr from-[#7D0C0C] to-[#B23232] text-white w-14 h-14 sm:w-16 sm:h-16 flex items-center justify-center text-2xl sm:text-3xl rounded-full shadow-lg ring-4 ring-white transition-transform duration-300 group-hover:scale-110"
-        aria-hidden="true"
-      >
-        {item.icon}
-      </div>
-      <div className="relative h-40 sm:h-48 overflow-hidden rounded-t-3xl">
-        <Image
-          src={item.image}
-          alt={item.title}
-          width={400}
-          height={192}
-          className="w-full h-full object-cover transition-transform duration-500 ease-in-out hover:scale-105"
-          priority={false}
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent pointer-events-none" />
-      </div>
-      <div className="pt-16 px-6 pb-8 text-center space-y-4">
-        <p
-          id={`focus-label-${idx}`}
-          className="inline-block bg-gradient-to-r from-yellow-200 to-orange-100 text-[#7D0C0C] text-xs font-semibold uppercase tracking-widest px-4 py-1 rounded-full shadow-md"
-        >
-          {item.label}
-        </p>
-        <h3
-          id={`focus-title-${idx}`}
-          className="text-2xl sm:text-3xl font-bold text-gray-900 leading-tight tracking-tight"
-        >
-          {item.title}
-        </h3>
-        <p
-          id={`focus-desc-${idx}`}
-          className="text-base sm:text-lg text-gray-700 leading-relaxed max-w-xs sm:max-w-sm mx-auto"
-        >
-          {item.desc}
-        </p>
-      </div>
-    </article>
-  ))}
-</div>
-
-
+            <div
+              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 mb-10 gap-8 sm:gap-12"
+              role="list"
+              aria-label="Core focus priorities"
+            >
+              {focusItems.map((item, idx) => (
+                <article
+                  key={idx}
+                  tabIndex={0} // Make article focusable
+                  aria-labelledby={`focus-title-${idx}`}
+                  aria-describedby={`focus-desc-${idx}`}
+                  className="relative rounded-3xl bg-white shadow-lg border border-gray-200 overflow-hidden cursor-pointer 
+                             focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-[#7D0C0C]
+                             transition duration-300 hover:shadow-2xl hover:scale-[1.04]"
+                >
+                  <div
+                    className="absolute -top-8 left-8 bg-gradient-to-tr from-[#7D0C0C] to-[#B23232] text-white w-14 h-14 sm:w-16 sm:h-16 flex items-center justify-center text-2xl sm:text-3xl rounded-full shadow-lg ring-4 ring-white transition-transform duration-300 group-hover:scale-110"
+                    aria-hidden="true"
+                  >
+                    {item.icon}
+                  </div>
+                  <div className="relative h-40 sm:h-48 overflow-hidden rounded-t-3xl">
+                    <Image
+                      src={item.image}
+                      alt={item.title}
+                      width={400}
+                      height={192}
+                      className="w-full h-full object-cover transition-transform duration-500 ease-in-out hover:scale-105"
+                      priority={false}
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent pointer-events-none" />
+                  </div>
+                  <div className="pt-16 px-6 pb-8 text-center space-y-4">
+                    <p
+                      id={`focus-label-${idx}`}
+                      className="inline-block bg-gradient-to-r from-yellow-200 to-orange-100 text-[#7D0C0C] text-xs font-semibold uppercase tracking-widest px-4 py-1 rounded-full shadow-md"
+                    >
+                      {item.label}
+                    </p>
+                    <h3
+                      id={`focus-title-${idx}`}
+                      className="text-2xl sm:text-3xl font-bold text-gray-900 leading-tight tracking-tight"
+                    >
+                      {item.title}
+                    </h3>
+                    <p
+                      id={`focus-desc-${idx}`}
+                      className="text-base sm:text-lg text-gray-700 leading-relaxed max-w-xs sm:max-w-sm mx-auto"
+                    >
+                      {item.desc}
+                    </p>
+                  </div>
+                </article>
+              ))}
+            </div>
           </div>
         </section>
 

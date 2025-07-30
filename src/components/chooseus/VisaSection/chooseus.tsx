@@ -12,7 +12,7 @@ export default function E2VisaSection() {
       <div className="absolute inset-0 z-0">
         <Image
           src="/shared/watercolor.webp"
-          alt=""
+          alt="Watercolor background"
           aria-hidden="true"
           fill
           className="object-cover brightness-50"

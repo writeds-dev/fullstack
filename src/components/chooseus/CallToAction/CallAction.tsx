@@ -5,7 +5,7 @@ import { FaCheckCircle } from 'react-icons/fa';
 const CallToAction = () => {
   return (
     <section
-      className="relative bg-black  py-28 px-6 text-white font-sans overflow-hidden"
+      className="relative bg-black py-28 px-6 text-white font-sans overflow-hidden"
       aria-labelledby="cta-heading"
     >
       {/* Animated gradient orbs */}
@@ -18,9 +18,7 @@ const CallToAction = () => {
           className="text-4xl md:text-6xl font-extrabold leading-tight mb-6 tracking-tight"
         >
           Build Your Future with{' '}
-          <span className="text-yellow-400 ">
-            Tabla Franchise
-          </span>
+          <span className="text-yellow-400 ">Tabla Franchise</span>
         </h2>
 
         <p className="text-lg md:text-xl text-gray-300 mb-10 max-w-3xl mx-auto leading-relaxed">
@@ -40,9 +38,19 @@ const CallToAction = () => {
             <div
               key={idx}
               className="flex items-center gap-3 bg-white/5 backdrop-blur-lg border border-white/10 rounded-xl py-4 px-5 hover:bg-white/10 transition"
+              role="listitem"
+              aria-labelledby={`benefit-${idx}`}
             >
-              <FaCheckCircle className="text-yellow-400 text-xl flex-shrink-0" />
-              <span className="text-base text-gray-200">{benefit}</span>
+              <FaCheckCircle
+                className="text-yellow-400 text-xl flex-shrink-0"
+                aria-hidden="true"
+              />
+              <span
+                id={`benefit-${idx}`}
+                className="text-base text-gray-200"
+              >
+                {benefit}
+              </span>
             </div>
           ))}
         </div>

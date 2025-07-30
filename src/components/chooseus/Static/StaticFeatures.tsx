@@ -78,13 +78,12 @@ const Feature = () => {
 
       <div
         className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 max-w-7xl mx-auto"
-        role="list"
-        aria-label="Franchise benefits and features"
+        role="region"
+        aria-labelledby="features-list"
       >
         {features.map((item, i) => (
           <article
             key={i}
-            role="listitem"
             aria-labelledby={`feature-title-${i}`}
             aria-describedby={`feature-desc-${i}`}
             className="bg-white rounded-3xl shadow-lg hover:shadow-2xl transition-shadow duration-300 flex flex-col overflow-hidden group"
@@ -95,6 +94,8 @@ const Feature = () => {
                 alt={`${item.title} - Tabla Franchise`}
                 fill
                 className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                aria-describedby={`feature-desc-${i}`}
+                priority
               />
               <div
                 aria-hidden="true"
