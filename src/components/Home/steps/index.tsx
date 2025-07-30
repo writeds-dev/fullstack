@@ -62,19 +62,20 @@ const Steps: React.FC<StepsContent> = ({
                 </div>
                 <div>
                   <h4 className="font-semibold text-xl text-black">{step.title}</h4>
-                  <p className="text-lg text-black">{step.desc}</p>
+                  <p className="text-lg text-gray-900">{step.desc}</p>
+
                 </div>
               </div>
             ))}
           </div>
 
           {cta && ( 
-            <Link
-              href={cta.href}
-              className="mt-10 inline-flex items-center gap-2 bg-orange-600 text-white font-bold px-6 py-3 rounded-full shadow-md hover:bg-orange-700 hover:gap-3 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-orange-400"
-            >
-              {cta.text}
-            </Link>
+         <Link
+  href={cta.href}
+  className="mt-10 inline-flex items-center gap-2 bg-orange-600 text-white font-bold px-6 py-3 rounded-full shadow-md hover:bg-orange-700 hover:gap-3 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-orange-400 focus:ring-offset-2"
+>
+  {cta.text}
+</Link>
           )}
         </div>
 

@@ -76,7 +76,7 @@ export default function WhyChooseUs({
                   <div className="relative w-full h-[450px] rounded-xl overflow-hidden">
                     <Image
                       src={item.src}
-                      alt={`Franchise business benefit image ${index + 1} showing [specific feature or benefit]`} // Descriptive alt text
+                      alt={`Franchise business benefit image ${index + 1} showing [specific feature or benefit]`} 
                       fill
                       className="object-cover"
                       sizes="(max-width: 768px) 100vw, 50vw"
@@ -102,17 +102,18 @@ export default function WhyChooseUs({
               <h4 id="benefits-heading" className="text-xl font-semibold text-gray-800 mb-4 flex items-center gap-2">
                 {benefitsHeading}
               </h4>
-              <ul className="space-y-5" aria-describedby="benefits-description">
-                {benefitsList.map((item, index) => (
-                  <li key={index} className="flex items-start gap-3">
-                    <CheckCircle className="w-6 h-6 text-orange-600 mt-1" />
-                    <div>
-                      <p className="text-lg font-semibold text-gray-900">{item.title}</p>
-                      <p className="text-base text-gray-600">{item.description}</p>
-                    </div>
-                  </li>
-                ))}
-              </ul>
+             <ul className="space-y-5" aria-describedby="benefits-description">
+  {benefitsList.map((item, index) => (
+    <li key={index} className="flex items-start gap-3">
+      <CheckCircle className="w-6 h-6 text-orange-600 mt-1" />
+      <div>
+        <p className="text-lg font-semibold text-gray-900">{item.title}</p>
+        <p className="text-base text-gray-600">{item.description}</p>
+      </div>
+    </li>
+  ))}
+</ul>
+
             </section>
 
             {/* CTA */}

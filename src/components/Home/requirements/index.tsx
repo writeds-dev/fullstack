@@ -68,45 +68,44 @@ const Requirement = ({ content }: Props) => {
 
         {/* Right Features */}
         <aside className="space-y-8">
-          <ul className="space-y-6">
-            {content.features.map((item, idx) => (
-              <li
-                key={idx}
-                className="flex items-start gap-4 p-5 rounded-xl shadow-md bg-white"
-                role="listitem"
-                aria-labelledby={`feature-${idx}`}
-              >
-                <div
-                  className={`p-3 rounded-full shadow-md ${item.bg}`}
-                  aria-hidden="true"
-                />
-                <div>
-                  <h3
-                    id={`feature-${idx}`}
-                    className="text-lg text-black font-semibold"
-                    tabIndex={0} 
-                  >
-                    {item.title}
-                  </h3>
-                  <p className="mt-1 text-lg sm:text-md text-black">
-                    {typeof item.description === "string"
-                      ? item.description
-                      : item.description()}
-                  </p>
-                </div>
-              </li>
-            ))}
-          </ul>
+        <ul className="space-y-6">
+  {content.features.map((item, idx) => (
+    <li
+      key={idx}
+      className="flex items-start gap-4 p-5 rounded-xl shadow-md bg-white"
+      aria-labelledby={`feature-${idx}`}
+    >
+      <div
+        className={`p-3 rounded-full shadow-md ${item.bg}`}
+        aria-hidden="true"
+      />
+      <div>
+        <h3
+          id={`feature-${idx}`}
+          className="text-lg text-black font-semibold"
+          tabIndex={0}
+        >
+          {item.title}
+        </h3>
+        <p className="mt-1 text-lg sm:text-md text-black">
+          {typeof item.description === "string"
+            ? item.description
+            : item.description()}
+        </p>
+      </div>
+    </li>
+  ))}
+</ul>
+
 
           <div className="pt-6">
-            <Link
-              href={content.ctaHref}
-              className="inline-block bg-red-600 hover:bg-red-700 text-white px-6 py-3 text-base font-semibold rounded-lg transition duration-200 shadow-md"
-              role="link"
-              aria-label={`Go to ${content.ctaText}`}
-            >
-              {content.ctaText}
-            </Link>
+           <Link
+  href={content.ctaHref}
+  className="inline-block bg-red-600 hover:bg-red-700 text-white px-6 py-3 text-base font-semibold rounded-lg transition duration-200 shadow-md"
+  aria-label={`Go to ${content.ctaText}`}
+>
+  {content.ctaText}
+</Link>
           </div>
         </aside>
       </div>

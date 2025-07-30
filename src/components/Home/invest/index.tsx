@@ -36,13 +36,15 @@ const Invest = ({
             className="text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight tracking-tight drop-shadow-md text-center md:text-left"
           >
             <span className="block">{heading}</span>
-            <span className="block mt-2 text-orange-400">{subheading}</span>
+         <span className="block mt-2 text-white">{subheading}</span>
+
           </h2>
 
           <div className="bg-white/10 border border-white/20 backdrop-blur-md p-5 sm:p-6 md:p-8 rounded-2xl shadow-lg transition hover:shadow-2xl">
-            <p className="text-sm sm:text-base md:text-lg font-medium leading-relaxed tracking-wide text-white text-center md:text-left whitespace-pre-line">
-              {paragraph}
-            </p>
+          <p className="text-sm sm:text-base p-5 md:text-lg font-medium leading-relaxed tracking-wide text-white text-center md:text-left whitespace-pre-line bg-gray-800">
+  {paragraph}
+</p>
+
           </div>
 
           <div className="text-center md:text-left">

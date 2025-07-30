@@ -84,40 +84,60 @@ const Values = () => {
         <h2 className="text-4xl sm:text-5xl font-extrabold text-[#7D0C0C] mb-6" id="core-values">
           Our Core Values
         </h2>
-        <div className="w-24 h-1 mx-auto bg-gradient-to-r from-yellow-400 via-orange-500 to-red-500 rounded-full mb-12" />
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-          {cards.map(({ id, title, Icon, desc, color, bgColor }) => (
-            <div
-              key={id}
-              className="relative bg-white rounded-2xl shadow-lg p-6 text-left border border-gray-100 hover:shadow-xl transition-all duration-300 group"
-              role="listitem"
-              aria-labelledby={`card-title-${id}`}
-              aria-describedby={`card-desc-${id}`}
-            >
-              <div
-                className={`w-14 h-14 mb-4 flex items-center justify-center rounded-full ${bgColor} ${color} shadow-md`}
-                aria-hidden="true"
-              >
-                <Icon className="w-7 h-7" />
-              </div>
-              <h3
-                id={`card-title-${id}`}
-                className="text-2xl font-extrabold text-gray-900 mb-2 tracking-tight relative transition-all duration-300 group-hover:text-[#7D0C0C] group-hover:tracking-wider"
-              >
-                {title}
-                <span className="block w-10 h-1 bg-gradient-to-r from-yellow-400 to-orange-500 rounded-full mt-2" aria-hidden="true" />
-              </h3>
-              <p
-                id={`card-desc-${id}`}
-                className="text-base text-gray-700 leading-relaxed tracking-wide font-medium transition-colors duration-300 group-hover:text-[#7D0C0C]"
-              >
-                {desc}
-              </p>
-              <div className="absolute bottom-0 left-6 w-0 h-1 bg-gradient-to-r from-yellow-400 to-red-400 rounded-full transition-all duration-500 group-hover:w-1/2" />
-            </div>
-          ))}
-        </div>
+      <div className="w-24 h-1 mx-auto bg-gradient-to-r from-yellow-400 via-orange-500 to-red-500 rounded-full mb-12" />
+
+<div
+  className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8"
+  role="list"
+  aria-label="Key features"
+>
+  {cards.map(({ id, title, Icon, desc, color, bgColor }) => (
+    <div
+      key={id}
+      role="listitem"
+      aria-labelledby={`card-title-${id}`}
+      aria-describedby={`card-desc-${id}`}
+      className="relative bg-white rounded-2xl shadow-lg p-6 text-left border border-gray-100 
+                 hover:shadow-xl transition-all duration-300 group 
+                 focus-within:outline-4 focus-within:outline-offset-4 focus-within:outline-[#7D0C0C]"
+      tabIndex={0} 
+    >
+      {/* Icon */}
+      <div
+        className={`w-14 h-14 mb-4 flex items-center justify-center rounded-full ${bgColor} ${color} shadow-md`}
+        aria-hidden="true"
+      >
+        <Icon className="w-7 h-7" />
       </div>
+
+      {/* Title */}
+      <h3
+        id={`card-title-${id}`}
+        className="text-2xl font-extrabold text-gray-900 mb-2 tracking-tight relative 
+                   transition-all duration-300 group-hover:text-[#7D0C0C] group-hover:tracking-wider"
+      >
+        {title}
+        <span
+          className="block w-10 h-1 bg-gradient-to-r from-yellow-400 to-orange-500 rounded-full mt-2"
+          aria-hidden="true"
+        />
+      </h3>
+
+      {/* Description */}
+      <p
+        id={`card-desc-${id}`}
+        className="text-base text-gray-700 leading-relaxed tracking-wide font-medium 
+                   transition-colors duration-300 group-hover:text-[#7D0C0C] "
+      >
+        {desc}
+      </p>
+
+      {/* Hover Bar */}
+      <div className="absolute bottom-0 left-6 w-0 h-1 bg-gradient-to-r from-yellow-400 to-red-400 rounded-full transition-all duration-500 group-hover:w-1/2" />
+    </div>
+  ))}
+</div>
+</div>
     </section>
   );
 };

@@ -3,7 +3,6 @@
 import Image from "next/image";
 import { useState } from "react";
 
-
 export interface Marker {
   id: number;
   top: string;
@@ -27,7 +26,7 @@ export interface JoinContent {
 }
 
 interface JoinProps {
-  content: JoinContent; 
+  content: JoinContent;
 }
 
 export default function Join({ content }: JoinProps) {
@@ -54,22 +53,22 @@ export default function Join({ content }: JoinProps) {
           {content.markers.map(({ id, top, left, label }) => (
             <button
               key={id}
-              className="absolute cursor-pointer focus:outline-none focus:ring-2 focus:ring-lime-500 focus:ring-offset-2 rounded-full"
+              className="absolute cursor-pointer focus-visible:outline-2 focus-visible:outline-lime-500 focus-visible:ring-2 focus-visible:ring-lime-500 focus-visible:ring-offset-2 rounded-full"
               style={{ top, left, transform: "translate(-50%, -50%)" }}
               onMouseEnter={() => setHovered(id)}
               onMouseLeave={() => setHovered(null)}
               onFocus={() => setHovered(id)}
               onBlur={() => setHovered(null)}
-              aria-describedby={`tooltip-${id}`}
+              aria-describedby={`tooltip-${id}`}  // Ensure tooltip exists with matching ID
               aria-label={label}
               type="button"
             >
               <span className="w-5 h-5 bg-lime-500 rounded-full border-2 border-white shadow-lg inline-block" />
               {hovered === id && (
                 <div
-                  id={`tooltip-${id}`}
+                  id={`tooltip-${id}`} // Ensure tooltips with this ID exist
                   role="tooltip"
-                  aria-live="polite" // Ensures that the screen reader will announce the tooltip
+                  aria-live="polite"
                   className="absolute bottom-full mb-2 left-1/2 transform -translate-x-1/2 bg-black text-white text-md sm:text-md rounded px-3 py-1 whitespace-nowrap z-20 shadow-lg pointer-events-none"
                 >
                   {label}

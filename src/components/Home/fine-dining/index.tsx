@@ -16,27 +16,26 @@ const FineDiningSection = () => {
       {/* === Decorative Elements === */}
       <Image
         src="/FineDine/Svg/d-1.png"
-        alt="Decorative leaf design for section"
+        alt=""
         width={244}
         height={244}
         className="absolute top-0 left-0 w-24 sm:w-36 lg:w-44 opacity-30 rotate-[12deg] z-0 pointer-events-none"
-        role="presentation"
+       
       />
       <Image
         src="/FineDine/Svg/finedine-glass.png"
-        alt="Floating herb graphic"
+        alt=""
         width={200}
         height={200}
         className="absolute top-12 right-6 w-20 sm:w-28 md:w-36 lg:w-48 opacity-25 z-0 pointer-events-none hidden sm:block"
-        role="presentation"
+        
       />
       <Image
         src="/FineDine/Svg/finedine-chef.png"
-        alt="Chef graphic"
+        alt=""
         width={200}
         height={200}
         className="absolute bottom-10 left-4 w-24 sm:w-32 md:w-40 lg:w-56 opacity-25 rotate-[10deg] z-0 pointer-events-none hidden sm:block"
-        role="presentation"
       />
 
       {/* === Main Content === */}

@@ -195,19 +195,20 @@ export default function Form() {
           }}
         >
           <div>
-            <h2
-              style={{
-                color: "#9B1B1B",
-                fontWeight: "700",
-                fontSize: "25px",
-                textTransform: "uppercase",
-                textAlign: "center",
-                letterSpacing: "0.08em",
-                marginBottom: 12,
-              }}
-            >
-              Take the first step
-            </h2>
+           <h2
+  style={{
+    color: "#000000", 
+    fontWeight: "700",
+    fontSize: "25px",
+    textTransform: "uppercase",
+    textAlign: "center",
+    letterSpacing: "0.08em",
+    marginBottom: 12,
+  }}
+>
+  Take the first step
+</h2>
+
             <div
               style={{
                 width: 60,
@@ -221,50 +222,99 @@ export default function Form() {
 
           {/* Responsive two-column grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <TextField
-              label="Name"
-              variant="outlined"
-              fullWidth
-              {...formik.getFieldProps("name")}
-              error={formik.touched.name && Boolean(formik.errors.name)}
-              helperText={formik.touched.name && formik.errors.name}
-              size="small"
-            />
-            <TextField
-              label="Email"
-              variant="outlined"
-              fullWidth
-              {...formik.getFieldProps("email")}
-              error={formik.touched.email && Boolean(formik.errors.email)}
-              helperText={formik.touched.email && formik.errors.email}
-              size="small"
-            />
-            <TextField
-              label="Phone Number"
-              variant="outlined"
-              fullWidth
-              {...formik.getFieldProps("phone")}
-              error={formik.touched.phone && Boolean(formik.errors.phone)}
-              helperText={formik.touched.phone && formik.errors.phone}
-              size="small"
-            />
-            <TextField
-              label="Location"
-              variant="outlined"
-              fullWidth
-              {...formik.getFieldProps("location")}
-              error={formik.touched.location && Boolean(formik.errors.location)}
-              helperText={formik.touched.location && formik.errors.location}
-              size="small"
-            />
+<TextField
+  label="Name"
+  variant="outlined"
+  fullWidth
+  {...formik.getFieldProps("name")}
+  error={formik.touched.name && Boolean(formik.errors.name)}
+  helperText={formik.touched.name && formik.errors.name}
+  size="small"
+  sx={{
+    '& .MuiInputLabel-root': {
+      color: 'rgb(0, 0, 0)', 
+    },
+    '& .MuiOutlinedInput-root': {
+      backgroundColor: 'rgb(255, 255, 255)', 
+    },
+    '& .MuiInputBase-input': {
+      color: 'rgb(0, 0, 0)', 
+    }
+  }}
+/>
+<TextField
+  label="Email"
+  variant="outlined"
+  fullWidth
+  {...formik.getFieldProps("email")}
+  error={formik.touched.email && Boolean(formik.errors.email)}
+  helperText={formik.touched.email && formik.errors.email}
+  size="small"
+  sx={{
+    '& .MuiInputLabel-root': {
+      color: 'rgb(0, 0, 0)', 
+    },
+    '& .MuiOutlinedInput-root': {
+      backgroundColor: 'rgb(255, 255, 255)', 
+    },
+    '& .MuiInputBase-input': {
+      color: 'rgb(0, 0, 0)', 
+    }
+  }}
+/>
+
+<TextField
+  label="Phone Number"
+  variant="outlined"
+  fullWidth
+  {...formik.getFieldProps("phone")}
+  error={formik.touched.phone && Boolean(formik.errors.phone)}
+  helperText={formik.touched.phone && formik.errors.phone}
+  size="small"
+  sx={{
+    '& .MuiInputLabel-root': {
+      color: 'rgb(0, 0, 0)', 
+    },
+    '& .MuiOutlinedInput-root': {
+      backgroundColor: 'rgb(255, 255, 255)', 
+    },
+    '& .MuiInputBase-input': {
+      color: 'rgb(0, 0, 0)', 
+    }
+  }}
+/>
+ <TextField
+  label="Location"
+  variant="outlined"
+  fullWidth
+  {...formik.getFieldProps("location")}
+  error={formik.touched.location && Boolean(formik.errors.location)}
+  helperText={formik.touched.location && formik.errors.location}
+  size="small"
+  sx={{
+    '& .MuiInputLabel-root': {
+      color: 'rgb(0, 0, 0)', 
+    },
+    '& .MuiOutlinedInput-root': {
+      backgroundColor: 'rgb(255, 255, 255)',
+    },
+    '& .MuiInputBase-input': {
+      color: 'rgb(0, 0, 0)', 
+    }
+  }}
+/>
+
           </div>
 
           {/* Full width selects with smaller spacing */}
           <div className="grid grid-cols-1 gap-4 mt-3">
             <FormControl fullWidth size="small">
-              <InputLabel id="restaurant-exp-label">
-                Do You have Restaurant Management Experience?
-              </InputLabel>
+              <InputLabel 
+  id="funds-label" 
+  style={{ color: 'rgb(64, 64, 64)' }} // Darker text color for better contrast
+>
+ Do You have Restaurant Management Experience?
+</InputLabel>
               <Select
                 labelId="restaurant-exp-label"
                 id="restaurant-exp-select"
@@ -282,9 +332,13 @@ export default function Form() {
             </FormControl>
 
             <FormControl fullWidth size="small">
-              <InputLabel id="funds-label">
-                Funds available for investment
-              </InputLabel>
+            <InputLabel 
+  id="funds-label" 
+  style={{ color: 'rgb(64, 64, 64)' }} // Darker text color for better contrast
+>
+  Funds available for investment
+</InputLabel>
+
               <Select
                 labelId="funds-label"
                 id="funds-select"

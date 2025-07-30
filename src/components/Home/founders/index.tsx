@@ -30,18 +30,19 @@ export default function Founders() {
   return (
     <section
       id="founders"
-      className="bg-gray-50 py-20"
+      className="bg-white py-20"
       aria-labelledby="founders-heading"
     >
       <div className="max-w-6xl mx-auto px-4 space-y-24">
         {/* Section Heading */}
         <div className="text-center relative">
           <h2
-            id="founders-heading"
-            className="text-4xl lg:text-5xl font-extrabold text-red-800"
-          >
-            Meet Our <span className="text-black">Founders</span>
-          </h2>
+  id="founders-heading"
+  className="text-4xl lg:text-5xl font-extrabold text-red-800 bg-white"
+>
+  Meet Our <span className="text-black">Founders</span>
+</h2>
+
           <div className="mt-4 w-24 h-1 bg-red-600 mx-auto rounded-full" />
         </div>
 
@@ -55,13 +56,15 @@ export default function Founders() {
           >
             {/* Text Content */}
             <div className="w-full lg:w-1/2 space-y-6">
-              <h3 className="text-2xl font-bold text-black">
-                {founder.name}
-              </h3>
-              <p className="text-lg uppercase tracking-wider text-red-600 font-semibold">
-                {founder.title}
-              </p>
-              <p className={para} text-black>{founder.description}</p>
+             <h3 className="text-2xl font-bold text-black bg-white">
+  {founder.name}
+</h3>
+
+            <p className="text-lg uppercase tracking-wider text-red-600 font-semibold bg-white">
+  {founder.title}
+</p>
+
+<p className={`${para} text-black`}>{founder.description}</p>
              <blockquote className="relative p-6 bg-white border-l-8 border-red-600 shadow-md rounded-lg">
   <Quote className="absolute top-6 left-6 w-6 h-6 text-red-600 opacity-30" />
   <p className="text-lg text-black font-medium italic pl-10">

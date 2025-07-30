@@ -20,9 +20,9 @@ export default function ModernIndian() {
         </h2>
         
         {/* Decorative Elements */}
-        <Image src="/SVG/f-1.png" alt="Decorative Leaf" width={244} height={244} className="absolute top-0 left-20 w-24 sm:w-36 lg:w-44 opacity-30 rotate-[12deg] z-0 pointer-events-none" />
-        <Image src="/SVG/f-2.png" alt="Floating Herb" width={200} height={200} className="absolute top-12 right-6 w-20 sm:w-28 md:w-36 lg:w-48 opacity-25 z-0 pointer-events-none hidden sm:block" />
-        <Image src="/SVG/f-3.png" alt="Decorative Chef" width={200} height={200} className="absolute bottom-10 mt-5 left-4 w-24 sm:w-32 md:w-40 lg:w-56 opacity-25 rotate-[10deg] z-0 pointer-events-none hidden sm:block" />
+        <Image src="/SVG/f-1.png" alt="" width={244} height={244} className="absolute top-0 left-20 w-24 sm:w-36 lg:w-44 opacity-30 rotate-[12deg] z-0 pointer-events-none" />
+        <Image src="/SVG/f-2.png" alt="" width={200} height={200} className="absolute top-12 right-6 w-20 sm:w-28 md:w-36 lg:w-48 opacity-25 z-0 pointer-events-none hidden sm:block" />
+        <Image src="/SVG/f-3.png" alt="" width={200} height={200} className="absolute bottom-10 mt-5 left-4 w-24 sm:w-32 md:w-40 lg:w-56 opacity-25 rotate-[10deg] z-0 pointer-events-none hidden sm:block" />
 
         {/* Flex Layout for Image Left + Content Right */}
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-8 lg:px-16 flex flex-col lg:flex-row gap-12 items-center">
@@ -43,18 +43,19 @@ export default function ModernIndian() {
                   As part of our <strong>pre-opening support</strong>, we provide onboarding and training to ensure you launch your franchise confidently and successfully.
                 </p>
 
-                <h3 className="text-xl font-bold text-green-700 mb-4 flex items-center gap-2">
-                  <span className="text-green-500 text-2xl">✓</span>
-                  What You’ll Get
-                </h3>
-                <ul className="space-y-3 text-gray-700 text-base sm:text-lg  list-disc marker:text-green-600">
-                  <li>
-                    <strong>2 weeks of initial training</strong> to set you up for success.
-                  </li>
-                  <li className='mb-2 pl-0 mx-0'>
-                    <strong>On-site support</strong> at your Tabla location as you prepare to open.
-                  </li>
-                </ul>
+<h3 className="text-xl font-bold text-green-700 mb-4 flex items-center gap-2">
+  <span className="text-green-500 text-2xl">✓</span>
+  What You’ll Get
+</h3>
+<ul className="space-y-3 text-gray-700 text-base sm:text-lg list-disc marker:text-green-600">
+  <li>
+    <strong>2 weeks of initial training</strong> to set you up for success.
+  </li>
+  <li className="mb-2 pl-0 mx-0">
+    <strong>On-site support</strong> at your Tabla location as you prepare to open.
+  </li>
+</ul>
+
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
@@ -81,164 +82,174 @@ export default function ModernIndian() {
 
       {/* Commitment Section */}
       <div className="commitment-area relative max-w-6xl mx-auto px-4 sm:px-6 py-12" aria-labelledby="commitment-heading">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 relative mb-10">
-          {/* Heading with underline accent */}
-          <h2
-            id="commitment-heading"
-            className="text-4xl xl:text-5xl text-red-800 font-extrabold text-center pb-4 leading-tight relative"
-          >
-            Our Commitment to{" "}
-            <span className="text-black relative z-10">Excellence</span>
-          </h2>
-          <span className="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-24 h-1 bg-red-700 rounded-full mt-4" aria-hidden="true" />
-        </div>
+  <div className="max-w-6xl mx-auto px-4 sm:px-6 relative mb-10">
+    {/* Heading with underline accent */}
+    <h2
+      id="commitment-heading"
+      className="text-4xl xl:text-5xl text-red-800 font-extrabold text-center pb-4 leading-tight relative"
+    >
+      Our Commitment to{" "}
+      <span className="text-black relative z-10">Excellence</span>
+    </h2>
+    <span className="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-24 h-1 bg-red-700 rounded-full mt-4" aria-hidden="true" />
+  </div>
 
-        {/* Three Columns */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-10 mb-20 items-center">
-          {/* Focus */}
-          <div
-            className="flex flex-col items-center"
-            aria-labelledby="focus-heading"
-          >
-            <div className="w-16 h-16 mb-5">
-              <Image
-                src="https://www.tablafranchise.com/shared/focus.svg"
-                alt="Focus icon representing the franchise's core objectives"
-                width={64}
-                height={64}
-                className="mx-auto"
-                aria-hidden="true"
-              />
-            </div>
-            <div className="bg-white rounded-lg shadow-xl p-6 w-full transition-transform duration-300 ease-in-out hover:scale-[1.05] hover:shadow-xl">
-              <h3 id="focus-heading" className="font-semibold text-red-800 text-2xl mb-6 border-b-4 border-red-800 pb-3">
-                Our Focus
-              </h3>
-              <ul className="list-disc list-outside space-y-4 text-gray-800 text-lg pl-6">
-                <li className="mb-2">Authentic & Fresh</li>
-                <li className="mb-2">Consistent & Reliable</li>
-                <li className="mb-2">Value for Money</li>
-                <li className="mb-2">Memorable Experience</li>
-              </ul>
-            </div>
-          </div>
-
-          {/* Center Image */}
-          <div
-            className="flex justify-center flex-shrink-0"
-            aria-label="Fine Dine customer image"
-          >
-            <div className="max-w-[600px] min-w-[280px] h-[280px] shadow-2xl overflow-hidden">
-              <Image
-                src="/FastCasual/fastcasual-1.webp"
-                alt="Fine dining customer enjoying a meal"
-                width={280}
-                height={280}
-                className="object-cover w-full h-full comm-img"
-                priority
-              />
-            </div>
-          </div>
-
-          {/* Core Values */}
-          <div
-            className="flex flex-col items-center"
-            aria-labelledby="core-values-heading"
-          >
-            <div className="w-16 h-16 mb-5">
-              <Image
-                src="https://www.tablafranchise.com/shared/values.svg"
-                alt="Core values icon"
-                width={64}
-                height={64}
-                className="mx-auto"
-                aria-hidden="true"
-              />
-            </div>
-            <div className="bg-white rounded-lg shadow-xl p-6 w-full transition-transform duration-300 ease-in-out hover:scale-[1.05] hover:shadow-xl">
-              <h3 id="core-values-heading" className="font-semibold text-red-800 text-2xl mb-6 border-b-4 border-red-800 pb-3">
-                Core Values
-              </h3>
-              <ul className="grid grid-cols-2 gap-x-8 gap-y-2 text-gray-800 text-lg list-disc list-outside pl-6">
-                {[
-                  "Guest Friendly",
-                  "Integrity",
-                  "Committed",
-                  "Authenticity",
-                  "Hospitality",
-                  "Creative",
-                  "Team Work",
-                  "Eco Friendly",
-                ].map((item) => (
-                  <li key={item} className="whitespace-pre-line">
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        {/* Bottom Row */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-10 mb-5 items-center">
-          {/* Left Image */}
-          <div className="flex justify-center items-center" aria-label="Fine Dine plate image">
-            <div className="max-w-[600px] min-w-[280px] h-[280px] shadow-2xl overflow-hidden">
-              <Image
-                src="/FineDine/Home-2.webp"
-                alt="Fine dining plate with Indian cuisine"
-                width={280}
-                height={280}
-                className="object-cover w-full h-full comm-img"
-                priority
-              />
-            </div>
-          </div>
-
-          {/* Mission */}
-          <div
-            className="flex flex-col items-center mx-auto"
-            aria-labelledby="mission-heading"
-          >
-            <div className="w-16 h-16 mb-5">
-              <Image
-                src="https://www.tablafranchise.com/shared/mission.svg"
-                alt="Mission icon"
-                width={64}
-                height={64}
-                className="mx-auto"
-                aria-hidden="true"
-              />
-            </div>
-            <div className="bg-white rounded-lg shadow-xl p-6 w-full transition-transform duration-300 ease-in-out hover:scale-[1.05] hover:shadow-xl">
-              <h3 id="mission-heading" className="font-semibold text-red-800 text-2xl mb-6 border-b-4 border-red-800 pb-3">
-                Mission
-              </h3>
-              <p className="text-lg leading-relaxed text-black">
-                Elevating Indian & South Asian Cuisines and creating convenient access
-                in local communities.
-              </p>
-            </div>
-          </div>
-
-          {/* Right Image */}
-          <div className="flex justify-center flex-shrink-0" aria-label="Fine Dine lemon image">
-            <div className="max-w-[600px] min-w-[280px] h-[280px] shadow-2xl overflow-hidden">
-              <Image
-                src="/About/customer.webp"
-                alt="Fine dining lemon garnish"
-                width={280}
-                height={280}
-                className="object-cover w-full h-full comm-img"
-                priority
-              />
-            </div>
-          </div>
-        </div>
+  {/* Three Columns */}
+  <div className="grid grid-cols-1 md:grid-cols-3 gap-10 mb-20 items-center">
+    {/* Focus */}
+    <div
+      className="flex flex-col items-center"
+      role="region"  
+      aria-labelledby="focus-heading"  
+    >
+      <div className="w-16 h-16 mb-5">
+        <Image
+          src="https://www.tablafranchise.com/shared/focus.svg"
+          alt="Focus icon representing the franchise's core objectives"
+          width={64}
+          height={64}
+          className="mx-auto"
+          aria-hidden="true"
+        />
       </div>
+      <div className="bg-white rounded-lg shadow-xl p-6 w-full transition-transform duration-300 ease-in-out hover:scale-[1.05] hover:shadow-xl">
+        <h3 id="focus-heading" className="font-semibold text-red-800 text-2xl mb-6 border-b-4 border-red-800 pb-3">
+          Our Focus
+        </h3>
+        <ul className="list-disc list-outside space-y-4 text-gray-800 text-lg pl-6">
+          <li className="mb-2">Authentic & Fresh</li>
+          <li className="mb-2">Consistent & Reliable</li>
+          <li className="mb-2">Value for Money</li>
+          <li className="mb-2">Memorable Experience</li>
+        </ul>
+      </div>
+    </div>
 
-      {/* Vision Section */}
+    {/* Center Image */}
+    <div
+      className="flex justify-center flex-shrink-0"
+      role="img"
+      aria-label="Fine Dine customer image" 
+    >
+      <div className="max-w-[600px] min-w-[280px] h-[280px] shadow-2xl overflow-hidden">
+        <Image
+          src="/FastCasual/fastcasual-1.webp"
+          alt="Fine dining customer enjoying a meal"
+          width={280}
+          height={280}
+          className="object-cover w-full h-full comm-img"
+          priority
+        />
+      </div>
+    </div>
+
+    {/* Core Values */}
+    <div
+      className="flex flex-col items-center"
+      role="region"
+      aria-labelledby="core-values-heading"
+    >
+      <div className="w-16 h-16 mb-5">
+        <Image
+          src="https://www.tablafranchise.com/shared/values.svg"
+          alt="Core values icon"
+          width={64}
+          height={64}
+          className="mx-auto"
+          aria-hidden="true"
+        />
+      </div>
+      <div className="bg-white rounded-lg shadow-xl p-6 w-full transition-transform duration-300 ease-in-out hover:scale-[1.05] hover:shadow-xl">
+        <h3 id="core-values-heading" className="font-semibold text-red-800 text-2xl mb-6 border-b-4 border-red-800 pb-3">
+          Core Values
+        </h3>
+        <ul className="grid grid-cols-2 gap-x-8 gap-y-2 text-gray-800 text-lg list-disc list-outside pl-6">
+          {[
+            "Guest Friendly",
+            "Integrity",
+            "Committed",
+            "Authenticity",
+            "Hospitality",
+            "Creative",
+            "Team Work",
+            "Eco Friendly",
+          ].map((item) => (
+            <li key={item} className="whitespace-pre-line">
+              {item}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  {/* Bottom Row */}
+  <div className="grid grid-cols-1 md:grid-cols-3 gap-10 mb-5 items-center">
+    {/* Left Image */}
+    <div className="flex justify-center items-center" role="img" aria-label="Fine Dine plate image">
+      <div className="max-w-[600px] min-w-[280px] h-[280px] shadow-2xl overflow-hidden">
+        <Image
+          src="/FineDine/Home-2.webp"
+          alt="Fine dining plate with Indian cuisine"
+          width={280}
+          height={280}
+          className="object-cover w-full h-full comm-img"
+          priority
+        />
+      </div>
+    </div>
+
+    {/* Mission */}
+    <div
+      className="flex flex-col items-center mx-auto"
+      role="region"
+      aria-labelledby="mission-heading"
+    >
+      <div className="w-16 h-16 mb-5">
+        <Image
+          src="https://www.tablafranchise.com/shared/mission.svg"
+          alt="Mission icon"
+          width={64}
+          height={64}
+          className="mx-auto"
+          aria-hidden="true"
+        />
+      </div>
+      <h3 id="mission-heading" className="sr-only">Mission</h3> {/* Hidden for accessibility */}
       <div
+        className="bg-white rounded-lg shadow-xl p-6 w-full transition-transform duration-300 ease-in-out hover:scale-[1.05] hover:shadow-xl"
+        role="region"
+        aria-labelledby="mission-heading"
+      >
+        <h3 className="font-semibold text-red-800 text-2xl mb-6 border-b-4 border-red-800 pb-3">
+          Mission
+        </h3>
+        <p className="text-lg leading-relaxed text-black">
+          Elevating Indian & South Asian Cuisines and creating convenient access
+          in local communities.
+        </p>
+      </div>
+    </div>
+
+    {/* Right Image */}
+    <div className="flex justify-center flex-shrink-0" role="img" aria-label="Fine Dine lemon image">
+      <div className="max-w-[600px] min-w-[280px] h-[280px] shadow-2xl overflow-hidden">
+        <Image
+          src="/About/customer.webp"
+          alt="Fine dining lemon garnish"
+          width={280}
+          height={280}
+          className="object-cover w-full h-full comm-img"
+          priority
+        />
+      </div>
+    </div>
+  </div>
+</div>
+
+
+{/* Vision Section */}
+    <div
         className="vision-area max-w-6xl mx-auto px-4 sm:px-6"
         aria-labelledby="vision-heading"
       >
@@ -265,11 +276,10 @@ export default function ModernIndian() {
             </svg>
             Vision
           </h2>
-          <p className="text-yellow-900 leading-relaxed text-lg">
-            To be the catalyst that propels the revolution of Indian food and
-            provide a profitable enterprise for our franchises where they can
-            maximize their ROI.
-          </p>
+         <p className="text-black leading-relaxed text-lg">
+  To be the catalyst that propels the revolution of Indian food and provide a profitable enterprise for our franchises where they can maximize their ROI.
+</p>
+
         </div>
       </div>
     </section>

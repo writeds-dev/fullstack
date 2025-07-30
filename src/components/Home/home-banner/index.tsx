@@ -1,7 +1,7 @@
 import Image from "next/image";
 import FranchiseForm from "@/shared/formWrapper";
 import Link from "next/link";
-import { PhoneCall } from "lucide-react";
+
 
 export interface HeroSectionProps {
   backgroundImage: string;
@@ -40,24 +40,33 @@ export default function HeroSection({
           
           {/* Left Content */}
           <section className="space-y-6 text-center md:text-left">
-            <h1 id="hero-heading" className="text-4xl sm:text-5xl font-extrabold leading-tight">
-              {heading}{" "}
-              <span className="text-lime-300">{highlightedWord}</span>{" "}
-              <span className="text-yellow-400">Franchise</span>
-            </h1>
+          <h1 id="hero-heading" className="text-4xl sm:text-5xl font-extrabold leading-tight">
+  {heading}{" "}
+  <span className="text-white">{highlightedWord}</span>{" "}  
+  <span className="text-yellow-600">Franchise</span> 
+</h1>
 
-            <p className="text-lg sm:text-xl text-gray-200 leading-relaxed">
-              {subtitle}{" "}
-              <strong className="text-white">{description}</strong>
-            </p>
 
-            <Link
-              href={`tel:${phoneNumber}`}
-              className="inline-flex items-center gap-3 px-6 py-4 rounded-full bg-lime-400 text-black font-semibold text-lg shadow-lg hover:scale-105 transition"
-              aria-label={`Click to call ${phoneNumber}`}
-            >
-              <PhoneCall className="w-6 h-6" />
-              <span className="text-xl">{phoneNumber}</span>
+       <p className="text-lg sm:text-xl text-gray-200 leading-relaxed">
+  {subtitle}{" "}
+  {description.split("important phrase or keyword").map((part, index, arr) => (
+    <>
+      {part}
+      {index < arr.length - 1 && (
+        <span className="font-bold text-white">important phrase or keyword</span> 
+      )}
+    </>
+  ))}
+</p>
+
+
+
+        <Link
+  href={`tel:${phoneNumber}`}
+  className="inline-flex items-center gap-3 px-6 py-4 rounded-full bg-lime-400 text-gray-800 font-semibold text-lg shadow-lg hover:scale-105 transition"
+  aria-label={`Click to call ${phoneNumber}`}
+>
+  Call {phoneNumber}
             </Link>
           </section>
 
