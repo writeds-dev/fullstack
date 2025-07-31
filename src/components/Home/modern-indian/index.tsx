@@ -192,7 +192,7 @@ As part of our pre-opening support, we provide onboarding and training to ensure
     <div className="flex justify-center items-center" role="img" aria-label="Fine Dine plate image">
       <div className="max-w-[600px] min-w-[280px] h-[280px] shadow-2xl overflow-hidden">
         <Image
-          src="/FineDine/Home-2.webp"
+          src="/About/plate.webp"
           alt="Fine dining restaurant franchise"
           width={280}
           height={280}

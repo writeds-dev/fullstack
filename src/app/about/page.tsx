@@ -121,7 +121,7 @@ export default function Aboutus() {
             {images.map((image, i) => (
               <div
                 key={i}
-                className="relative rounded-2xl overflow-hidden shadow-xl transform transition-transform duration-300 ease-in-out hover:scale-105"
+                className="relative rounded-2xl  -hidden shadow-xl transform transition-transform duration-300 ease-in-out hover:scale-105"
               >
                 <Image
                   src={image.src}

@@ -84,7 +84,7 @@ const investmentData: InvestContent = {
   ctaText: "Get Started",
   ctaHref: "#home-form",
   image: {
-    src: "/About/coins.png",
+    src: "/About/coins.webp",
     alt: "Restaurant Franchise Investment",
     width: 1200,
     height: 600,
