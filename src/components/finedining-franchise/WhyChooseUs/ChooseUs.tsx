@@ -61,7 +61,7 @@ const ChooseUs = () => {
             <div className="relative rounded-3xl overflow-hidden shadow-xl">
               <Image
                 src="/FineDine/finedine.webp"
-                alt="Premium Indian food franchise opportunity"
+                alt="Gourmet food franchise USA"
                 width={800}
                 height={600}
                 className="object-cover w-full h-96"

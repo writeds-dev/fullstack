@@ -76,7 +76,7 @@ As part of our pre-opening support, we provide onboarding and training to ensure
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
             {['/SVG/fc-013.jpg', '/SVG/samosa-1.jpg', '/FastCasual/fc-6.webp', '/SVG/P-2.jpg'].map((src, index) => (
               <div key={index} className="relative w-full aspect-square overflow-hidden shadow hover:shadow-md transition">
-                <Image src={src} alt={`Dish ${index + 1}`} fill className="object-cover h-64 w-64" />
+                <Image src={src} alt={`fine dining restaurant franchise`} fill className="object-cover h-64 w-64" />
               </div>
             ))}
           </div>
@@ -137,7 +137,7 @@ As part of our pre-opening support, we provide onboarding and training to ensure
       <div className="max-w-[600px] min-w-[280px] h-[280px] shadow-2xl overflow-hidden">
         <Image
           src="/FastCasual/fastcasual-1.webp"
-          alt="Fine dining customer enjoying a meal"
+          alt="tabla restaurant franchise"
           width={280}
           height={280}
           className="object-cover w-full h-full comm-img"
@@ -193,7 +193,7 @@ As part of our pre-opening support, we provide onboarding and training to ensure
       <div className="max-w-[600px] min-w-[280px] h-[280px] shadow-2xl overflow-hidden">
         <Image
           src="/FineDine/Home-2.webp"
-          alt="Fine dining plate with Indian cuisine"
+          alt="Fine dining restaurant franchise"
           width={280}
           height={280}
           className="object-cover w-full h-full comm-img"
@@ -239,7 +239,7 @@ As part of our pre-opening support, we provide onboarding and training to ensure
       <div className="max-w-[600px] min-w-[280px] h-[280px] shadow-2xl overflow-hidden">
         <Image
           src="/About/customer.webp"
-          alt="Fine dining lemon garnish"
+          alt="affordable restaurant franchise"
           width={280}
           height={280}
           className="object-cover w-full h-full comm-img"

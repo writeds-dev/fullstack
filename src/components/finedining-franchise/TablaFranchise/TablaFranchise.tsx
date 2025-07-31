@@ -38,7 +38,7 @@ export default function Home() {
             {/* Replace <img> with <Image> component */}
             <Image 
               src="/FineDine/Crousel/l-1.jpeg" 
-              alt="Fine dine image"
+              alt="Fine dining  franchise USA"
               width={600} 
               height={400} 
               className="w-full mt-6 rounded-lg shadow-md" 
@@ -50,7 +50,7 @@ export default function Home() {
             <div className="relative">
               <Image
                 src="/Home/orlando.webp"
-                alt="tabla franchise"
+                alt=" best fine dining franchise in America"
                 width={600}
                 height={400}
                 className="w-full h-auto object-cover rounded-lg shadow-lg"

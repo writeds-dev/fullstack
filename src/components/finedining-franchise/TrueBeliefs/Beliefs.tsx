@@ -20,7 +20,7 @@ const Beliefs: FC = () => {
           <div className="w-full lg:w-1/2 h-96 bg-gradient-to-br from-indigo-500 to-pink-500 rounded-xl shadow-2xl overflow-hidden relative">
             <Image
               src="/FineDine/Crousel/03.webp" 
-              alt="Franchise Image" 
+              alt="Premimum restaurant franchise opportunities" 
               className="object-cover w-full h-full"
               width={600}
               height={400}

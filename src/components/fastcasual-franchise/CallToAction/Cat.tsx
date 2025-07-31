@@ -63,7 +63,7 @@ const CallToAction = () => {
             <div className="relative w-full h-96 overflow-hidden rounded-lg shadow-xl">
               <Image
                 src="/FastCasual/fastcasual-1.webp"
-                alt="Franchise location showcasing modern Indian cuisine"
+                alt=" fast food franchise"
                 layout="fill"
                 objectFit="cover"
                 className="transform scale-105 transition duration-500 ease-in-out hover:scale-110"
@@ -73,7 +73,7 @@ const CallToAction = () => {
               <div className="absolute top-1/2 left-4/5 transform -translate-x-1/2 -translate-y-1/2 w-40 h-40 bg-white p-2 rounded-lg shadow-lg">
                 <Image
                   src="/FastCasual/fastcasual-11.webp"
-                  alt="Franchise location interior showcasing authentic Indian food"
+                  alt=" fast casual restaurant franchise"
                   layout="intrinsic"
                   width={420}
                   height={340}

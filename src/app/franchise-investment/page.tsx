@@ -18,7 +18,7 @@ export default function FranchiseDetails() {
         <div className="absolute inset-0 z-0">
           <Image
             src="/Investment/investment-banner.webp"
-            alt="Franchise investment background with financial visuals"
+            alt="best food franchises to own "
             fill
             className="object-cover object-center opacity-40"
             sizes="100vw"
@@ -81,13 +81,10 @@ export default function FranchiseDetails() {
           <InvestmentTags />
         </div>
       </section>
-
       {/* Investment Breakdown */}
       <Investment />
-
       {/* What's Included */}
       <InvestmentInclusionsSection />
-
       {/* Call to Action */}
       <InvestmentCTASection />
     </div>

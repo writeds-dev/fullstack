@@ -10,6 +10,7 @@ interface InclusionItem {
   subtitle?: string;
   description?: string;
   img?: string;
+  alt?: string; // Added alt prop!
   icon?: ReactNode;
 }
 
@@ -21,6 +22,7 @@ const InvestmentInclusionsSection: FC = () => {
       subtitle: 'Building and Renovations',
       description: 'Build your unit and leasehold improvements to meet the standards set by Tabla from a brand and operational perspective.',
       img: '/Investment/construct.webp',
+      alt: 'Construction workers renovating a restaurant interior for Tabla Franchise',
     },
     {
       icon: <Sofa />,
@@ -28,13 +30,14 @@ const InvestmentInclusionsSection: FC = () => {
       subtitle: 'Office and Store Setup',
       description: 'Furniture and equipment needed to fully furnish the space.',
       img: '/Investment/Furniture.webp',
+      alt: 'Modern restaurant furniture and fixtures setup for Tabla Franchise',
     },
     {
-      icon: <Package />,
-      title: 'Initial Inventory',
+      icon: <Package />, title: 'Initial Inventory',
       subtitle: 'Stock and Supplies',
       description: 'Article items necessary for unit operations including ingredients, packaging, etc.',
       img: '/Investment/inventory.webp',
+      alt: 'Restaurant inventory including ingredients and supplies on shelves',
     },
     {
       icon: <PartyPopper />,
@@ -42,6 +45,7 @@ const InvestmentInclusionsSection: FC = () => {
       subtitle: 'Launch Campaign',
       description: 'Targeted local and social media campaigns to create hype and drive traffic on opening day.',
       img: '/Investment/opening.webp',
+      alt: 'Grand opening celebration with balloons and a crowd at Tabla restaurant',
     },
     {
       icon: <DollarSign />,
@@ -49,6 +53,7 @@ const InvestmentInclusionsSection: FC = () => {
       subtitle: 'Operational Funds',
       description: 'Payment of initial costs for payroll, inventory, utilities, and operating costs before revenue starts generating.',
       img: '/Investment/intialcapital.webp',
+      alt: 'Financial capital funds and payroll planning at restaurant office',
     },
     {
       icon: <Flag />,
@@ -56,6 +61,7 @@ const InvestmentInclusionsSection: FC = () => {
       subtitle: 'Brand Visibility',
       description: 'Branded indoor and outdoor signage to increase visibility while enhancing our brand.',
       img: '/Investment/signage.webp',
+      alt: 'Outdoor signage of Tabla Franchise on restaurant building',
     },
     {
       icon: <Monitor />,
@@ -63,6 +69,7 @@ const InvestmentInclusionsSection: FC = () => {
       subtitle: 'Technology Setup',
       description: 'Modern point-of-sale and inventory management and reservations software to function seamlessly on a daily basis.',
       img: '/Investment/software.webp',
+      alt: 'Restaurant POS system and reservation software on screen',
     },
     {
       icon: <UserCheck />,
@@ -70,6 +77,7 @@ const InvestmentInclusionsSection: FC = () => {
       subtitle: 'Onsite Support',
       description: 'Onsite training and support for the opening and staff training prior to the launch.',
       img: '/Investment/support.webp',
+      alt: 'Trainer conducting staff training at Tabla Franchise restaurant',
     },
     {
       icon: <FileText />,
@@ -77,6 +85,7 @@ const InvestmentInclusionsSection: FC = () => {
       subtitle: 'Operations Manuals',
       description: 'In place to ensure that the food quality and customer experience is consistent.',
       img: '/Investment/operation.webp',
+      alt: 'Printed operations manual and SOP documents for Tabla Franchise',
     },
   ];
 
@@ -107,7 +116,7 @@ const InvestmentInclusionsSection: FC = () => {
               {item.img ? (
                 <Image
                   src={item.img}
-                  alt={item.title}
+                  alt={item.alt || item.title}
                   width={600}
                   height={340}
                   className="w-full h-48 md:h-60 object-cover"

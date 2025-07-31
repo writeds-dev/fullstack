@@ -70,7 +70,7 @@ const MenuHighlightSectionAlternateDesign = () => {
           {/* Burger Image */}
           <Image
             src="/SVG/burger.webp"
-            alt="A delicious burger representing modern Indian fusion cuisine"
+            alt=" fast casual franchise"
             width={500}
             height={500}
             className="object-cover z-10"
@@ -81,7 +81,7 @@ const MenuHighlightSectionAlternateDesign = () => {
           <div className="absolute top-2 left-[-15px] w-16 h-16 z-20">
             <Image
               src="/shared/2pizza.webp"
-              alt="Decorative pizza icon"
+              alt=""
               width={64}
               height={64}
               className="object-contain transform rotate-45"
@@ -92,7 +92,7 @@ const MenuHighlightSectionAlternateDesign = () => {
           <div className="absolute top-10 right-[-20px] w-12 h-12 z-20">
             <Image
               src="/SVG/Pasta.png"
-              alt="Decorative pasta element"
+              alt=""
               width={48}
               height={48}
               className="object-contain transform rotate-45"
@@ -103,7 +103,7 @@ const MenuHighlightSectionAlternateDesign = () => {
           <div className="absolute bottom-4 left-[-20px] w-14 h-14 z-20">
             <Image
               src="/SVG/f-1.png"
-              alt="Decorative sauce element"
+              alt=""
               width={56}
               height={56}
               className="object-contain transform rotate-45"
@@ -114,7 +114,7 @@ const MenuHighlightSectionAlternateDesign = () => {
           <div className="absolute bottom-2 right-[-25px] w-16 h-16 z-20">
             <Image
               src="/SVG/f-2.png"
-              alt="Decorative herb element"
+              alt=""
               width={64}
               height={64}
               className="object-contain transform rotate-45"
@@ -130,7 +130,7 @@ const MenuHighlightSectionAlternateDesign = () => {
         <div className="relative w-full sm:w-96 sm:h-96 flex-shrink-0 rounded-xl overflow-hidden mb-16 md:mb-0">
           <Image
             src="/SVG/p-3.png"
-            alt="Authentic Indian restaurant franchise serving fresh pizzas"
+            alt="fast casual resturant franchise"
             width={600}
             height={600}
             className="object-cover"
@@ -141,7 +141,7 @@ const MenuHighlightSectionAlternateDesign = () => {
           <div className="absolute bottom-4 right-4 z-10">
             <Image
               src="/SVG/f-4.png"
-              alt="Decorative floral element"
+              alt=""
               width={100}
               height={100}
               className="object-contain opacity-50"
@@ -150,7 +150,7 @@ const MenuHighlightSectionAlternateDesign = () => {
           <div className="absolute top-0 right-4 z-10">
             <Image
               src="/SVG/f-3.png"
-              alt="Decorative floral element"
+              alt=""
               width={100}
               height={100}
               className="object-contain opacity-50"

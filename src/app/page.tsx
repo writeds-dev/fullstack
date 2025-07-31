@@ -190,7 +190,7 @@ const pageContent = {
     "To successfully launch and operate a Tabla Restaurant Franchise, it's essential to understand the financial commitment involved. Your investment not only secures the brand, systems, and support but also sets the foundation for long-term success.",
   image: {
     src: "/Investment/intialcapital.webp",
-    alt: "Franchise Requirements",
+    alt: "best food franchise to own",
     width: 600,
     height: 400,
   },

@@ -18,10 +18,10 @@ const FineDiningSection = () => {
 
       {/* Decorative Elements */}
       <div className="absolute top-0 left-20 w-24 sm:w-36 lg:w-44 opacity-30 rotate-[12deg] z-0 pointer-events-none">
-        <Image src="/SVG/2.png" alt="Decorative Image 1" width={244} height={244} />
+        <Image src="/SVG/2.png" alt="" width={244} height={244} />
       </div>
       <div className="absolute top-12 right-6 w-20 sm:w-28 md:w-36 lg:w-48 opacity-25 z-0 pointer-events-none hidden sm:block">
-        <Image src="/SVG/f-2.png" alt="Decorative Image 2" width={200} height={200} />
+        <Image src="/SVG/f-2.png" alt="" width={200} height={200} />
       </div>
     
       {/* Flex Layout for Image Left + Content Right */}
@@ -56,7 +56,7 @@ const FineDiningSection = () => {
 
         {/* Image Left */}
         <div className="relative w-full lg:w-1/2 h-[300px] sm:h-[400px] lg:h-[500px] rounded-tl-[200px] lg:rounded-tl-[200px] overflow-hidden shadow-xl">
-          <Image src="/FineDine/Crousel/03.webp" alt="Dining Setup with traditional Indian decor" layout="fill" className="object-cover" priority />
+          <Image src="/FineDine/Crousel/03.webp" alt="Food Franchise Opportunities" layout="fill" className="object-cover" priority />
         </div>
       </div>
 
@@ -83,7 +83,7 @@ const FineDiningSection = () => {
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
           {['/FineDine/Full-Dine.webp', '/FineDine/fd-4.jpg', '/FineDine/fd-2.jpg', '/FineDine/fd-3.jpg'].map((src, index) => (
             <div key={index} className="relative w-full aspect-square overflow-hidden shadow hover:shadow-md transition">
-              <Image src={src} alt={`Dish ${index + 1}`} layout="fill" className="object-cover h-64 w-64" />
+              <Image src={src} alt={`Indian food Franchise`} layout="fill" className="object-cover h-64 w-64" />
             </div>
           ))}
         </div>

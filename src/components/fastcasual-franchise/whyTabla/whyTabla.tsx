@@ -88,7 +88,7 @@ const FastCasualNewDesign = () => {
               <div className="relative overflow-hidden shadow-lg">
                 <Image
                   src="/Invest/i-3.jpg"
-                  alt="Delicious Indian cuisine from the Tabla Fast Casual franchise"
+                  alt="best fast casual frachises"
                   width={400}
                   height={256}
                   className="object-cover"
@@ -97,7 +97,7 @@ const FastCasualNewDesign = () => {
               <div className="relative overflow-hidden shadow-lg">
                 <Image
                   src="/Invest/i-2.jpg"
-                  alt="Vibrant and modern ambiance at Tabla Fast Casual restaurant"
+                  alt="fast casual resturant franchise"
                   width={400}
                   height={256}
                   className="object-cover"
@@ -106,7 +106,7 @@ const FastCasualNewDesign = () => {
               <div className="relative h-64 rounded-xl overflow-hidden shadow-lg col-span-2">
                 <Image
                   src="/FastCasual/fortworth.jpeg"
-                  alt="Indian Fast Casual USA - A modern and welcoming environment"
+                  alt="fast casual franchise"
                   width={800}
                   height={256}
                   className="object-cover"
