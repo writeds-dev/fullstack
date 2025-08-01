@@ -89,7 +89,7 @@ export default function Aboutus() {
                 src="/FineDine/Crousel/03.webp"
                 width={600}
                 height={600}
-                alt="Image 1"
+                alt=" food franchise opportunity"
                 className="w-full h-full object-cover rounded-xl"
               />
             </div>
@@ -98,7 +98,7 @@ export default function Aboutus() {
                 src="/FineDine/Crousel/01.webp" 
                 width={600} 
                 height={600} 
-                alt="Image 2" 
+                alt="food industry franchise" 
                 className="w-full h-full object-cover rounded-xl" 
               />
             </div>

@@ -98,13 +98,13 @@ const Values = () => {
               className="relative bg-white rounded-2xl shadow-lg p-6 text-left border border-gray-100 
                          hover:shadow-xl transition-all duration-300 group 
                          focus-within:outline-4 focus-within:outline-offset-4 focus-within:outline-[#7D0C0C]"
-              tabIndex={0} // Make the entire card focusable
-              aria-label={`Card for ${title} core value`} // Descriptive label for screen readers
+              tabIndex={0} 
+              aria-label={`Card for ${title} core value`} 
             >
               {/* Icon */}
               <div
                 className={`w-14 h-14 mb-4 flex items-center justify-center rounded-full ${bgColor} ${color} shadow-md`}
-                aria-hidden="true" // The icon is purely decorative
+                aria-hidden="true" 
               >
                 <Icon className="w-7 h-7" />
               </div>
@@ -141,8 +141,8 @@ const Values = () => {
         <div className="lg:w-2/5 mb-8 lg:mb-0 lg:ml-12">
           <Image
             src="/Home/Laknona.webp" 
-            alt="Core values illustration"
-            className="w-full h-[400px] object-cover rounded-lg shadow-lg" // Increased height
+            alt=" popullar restaurant franchise"
+            className="w-full h-[400px] object-cover rounded-lg shadow-lg" 
           />
         </div>
       </div>
@@ -153,7 +153,7 @@ const Values = () => {
         <div className="lg:w-2/5 mb-8 lg:mb-0 lg:mr-12">
           <Image
             src="/Home/Schamburg.webp" // Replace with your image path
-            alt="Core values illustration"
+            alt="restaurant franchise for sale"
             className="w-full h-[400px] object-cover rounded-lg shadow-lg" // Increased height
           />
         </div>
@@ -169,13 +169,13 @@ const Values = () => {
               className="relative bg-white rounded-2xl shadow-lg p-6 text-left border border-gray-100 
                          hover:shadow-xl transition-all duration-300 group 
                          focus-within:outline-4 focus-within:outline-offset-4 focus-within:outline-[#7D0C0C]"
-              tabIndex={0} // Make the entire card focusable
-              aria-label={`Card for ${title} core value`} // Descriptive label for screen readers
+              tabIndex={0} 
+              aria-label={`Card for ${title} core value`} 
             >
               {/* Icon */}
               <div
                 className={`w-14 h-14 mb-4 flex items-center justify-center rounded-full ${bgColor} ${color} shadow-md`}
-                aria-hidden="true" // The icon is purely decorative
+                aria-hidden="true" 
               >
                 <Icon className="w-7 h-7" />
               </div>
