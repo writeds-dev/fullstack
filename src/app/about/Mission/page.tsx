@@ -98,7 +98,7 @@ export default function Mission() {
 
       {/* Exterior Card */}
       <div className="bg-white p-6 rounded-lg shadow-lg overflow-hidden">
-        <Image src="/Mission/Service.webp" alt="Exterior" className="w-full h-56 object-cover rounded-md" />
+        <Image src="/Mission/service.webp" alt="Exterior" className="w-full h-56 object-cover rounded-md" />
         <div className="mt-4">
           <h3 className="text-2xl text-red-800 font-semibold">Consistent and Dependable</h3>
           <p className="text-black mt-2">
