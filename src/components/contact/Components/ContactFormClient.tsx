@@ -33,7 +33,7 @@ export default function ContactForm() {
         </section>
 
         {/* Contact Container */}
-        <div className="max-w-6xl mx-auto bg-white rounded-3xl shadow-lg grid grid-cols-1 md:grid-cols-2 overflow-hidden">
+        <div className="max-w-6xl mx-auto bg-white  shadow-lg grid grid-cols-1 md:grid-cols-2 overflow-hidden">
           {/* Left Info Panel */}
           <aside
             className="bg-gradient-to-b from-red-900 to-red-700 p-10 text-white flex flex-col justify-between"

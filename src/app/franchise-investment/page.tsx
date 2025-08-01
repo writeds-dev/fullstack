@@ -1,86 +1,46 @@
-import Image from 'next/image';
+import { Mail } from 'lucide-react';
 import Link from 'next/link';
 import InvestmentCTASection from '../../components/franchise-investment/CallToAction/CalltoAction';
 import Investment from '../../components/franchise-investment/Investment-Breakdown/Investment';
 import InvestmentInclusionsSection from '../../components/franchise-investment/Investment-Inclusion/Inclusion';
-import InvestmentTags from '../../components/franchise-investment/Tags/InvestmentTags';
+import ImageSlider from '@/components/franchise-investment/ImageSlider/pages';
 import { Metadata } from 'next';
 
+const imageUrls = [
+  '/Investment/signage.webp',
+  '/Investment/intialcapital.webp',
+];
 export default function FranchiseDetails() {
   return (
     <div className="font-sans text-gray-800 overflow-x-hidden">
       {/* Hero Section */}
-      <section
-        className="relative bg-black text-white h-screen py-16 sm:py-20 md:py-24 px-6 sm:px-12 md:px-20 lg:px-28 xl:px-36 overflow-hidden"
-        aria-labelledby="franchise-heading"
-      >
-        {/* Background layers */}
-        <div className="absolute inset-0 z-0">
-          <Image
-            src="/Investment/investment-banner.webp"
-            alt="best food franchises to own "
-            fill
-            className="object-cover object-center opacity-40"
-            sizes="100vw"
-            priority
-          />
-          <div className="absolute inset-0 bg-black/60" aria-hidden="true" />
-          <div className="absolute inset-0 bg-pattern opacity-10" aria-hidden="true" />
-        </div>
-
-        {/* Hero Content */}
-        <div className="relative z-10 max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-          <div className="space-y-8 py-12 px-4 sm:px-6 md:px-0 max-w-3xl mx-auto md:mx-0 text-center md:text-left">
-            <h1
-              id="franchise-heading"
-              className="text-4xl sm:text-5xl font-extrabold font-serif leading-tight drop-shadow-xl"
-            >
-              <span className="block text-white text-3xl md:text-5xl tracking-tight transition-all hover:tracking-widest hover:text-yellow-400">
-                Tabla Franchise Investment
-              </span>
-              <span className="block mt-6 text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-snug text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 via-yellow-300 to-yellow-500 drop-shadow-lg">
-                Be a Part of Tabla’s Growing Legacy
-              </span>
-            </h1>
-
-            <p
-              className="mt-6 text-lg sm:text-xl font-medium text-white/90 leading-relaxed bg-white/5 backdrop-blur-sm px-6 py-4 rounded-xl shadow-md border border-white/10"
-              style={{ backgroundColor: '#FFFFFFB3' }}
-            >
-              Join a brand that blends{' '}
-              <strong className="text-yellow-400">tradition</strong>,{' '}
-              <strong className="text-yellow-400">innovation</strong>, and{' '}
-              <strong className="text-yellow-400">community</strong>. Choose your option – a cozy{' '}
-              <span className="italic text-yellow-200">Fast Casual</span> place or an elegant{' '}
-              <span className="italic text-yellow-200">Fine Dining</span> experience.
-            </p>
-
-            <Link
-              href="/contact"
-              className="relative inline-flex items-center justify-center px-12 py-4 mt-10 text-lg font-semibold text-[#892430] bg-white rounded-full shadow-lg group transition duration-300 hover:text-white hover:bg-gradient-to-r hover:from-[#b54e3c] hover:to-[#892430]"
-              aria-label="Contact us to learn more about franchise investment opportunities"
-            >
-              <span
-                className="absolute inset-0 bg-gradient-to-r from-[#b54e3c] to-[#892430] opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-full"
-                aria-hidden="true"
-              />
-              <span className="relative z-10">Contact Now</span>
-              <span
-                className="absolute rounded-full bg-white opacity-20 w-0 h-0 group-hover:w-44 group-hover:h-44 transition-all duration-500 ease-out"
-                style={{
-                  top: '50%',
-                  left: '50%',
-                  transform: 'translate(-50%, -50%)',
-                }}
-                aria-hidden="true"
-              />
-            </Link>
-          </div>
-
-          {/* Investment Tags */}
-          <InvestmentTags />
-        </div>
-      </section>
+        <div className="py-24 px-4 sm:px-6 lg:px-8 bg-black">
+                <div className="max-w-7xl min-h-[500px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                  {/* Left Section: Text Content */}
+                  <div className="space-y-6 z-10">
+                    <h1 className="text-4xl sm:text-5xl font-extrabold text-white leading-tight tracking-tight">
+                      Tabla Franchise Investment
+                    </h1>
+                    <p className="text-lg sm:text-xl text-white">
+                     Be a Part of Tabla&apos;s Growing Legacy Join a brand that blends tradition, innovation, and community. Choose your option – a cozy Fast Casual place or an elegant Fine Dining experience.
+                    </p>
+      
+                    {/* Contact Us Link */}
+                    <Link
+                      href="/contact"
+                      className="inline-flex items-center gap-3 bg-white text-red-800 font-semibold px-6 py-3 rounded-lg shadow-lg hover:bg-red-200 hover:text-red-700 transition-all duration-300 ease-in-out"
+                    >
+                      <Mail className="text-red-800 transition-all duration-300 ease-in-out hover:text-red-700" />
+                      Contact Us
+                    </Link>
+                  </div>
+      
+                  {/* Image Slider */}
+                  <ImageSlider imageUrls={imageUrls} />
+                </div>
+              </div>
+      
+     
       {/* Investment Breakdown */}
       <Investment />
       {/* What's Included */}

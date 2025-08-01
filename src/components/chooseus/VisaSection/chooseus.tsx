@@ -1,75 +1,44 @@
-import Image from "next/image";
-import Link from "next/link";
-import { Mail } from "lucide-react";
+import Image from 'next/image';
+import Link from 'next/link';
 
-export default function E2VisaSection() {
+export default function TablaFranchise() {
   return (
-    <section
-      className="relative overflow-hidden py-20 px-6 sm:py-24 sm:px-10 md:px-20 bg-gray-900 text-gray-100"
-      aria-labelledby="e2-visa-heading"
-    >
-      {/* Background Image */}
-      <div className="absolute inset-0 z-0">
-        <Image
-          src="/shared/watercolor.webp"
-          alt="Watercolor background"
-          aria-hidden="true"
-          fill
-          className="object-cover brightness-50"
-          priority={false}
-        />
-        <div className="absolute inset-0 bg-black opacity-50" aria-hidden="true" />
-      </div>
-
-      {/* Content */}
-      <div className="relative z-10 max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 items-center gap-10 md:gap-16">
-        {/* Text Section */}
-        <div className="bg-gray-800 bg-opacity-80 rounded-3xl p-8 sm:p-10 md:p-12 shadow-2xl space-y-6 sm:space-y-8">
-          <h2
-            id="e2-visa-heading"
-            className="text-3xl sm:text-4xl md:text-5xl font-extrabold leading-tight"
-          >
-            Franchise with <span className="text-red-600">Tabla</span>
-            <br />
-            &amp; Unlock Your{" "}
-            <span className="text-yellow-400 underline decoration-yellow-400 decoration-2">
-              E2 Visa
-            </span>{" "}
-            Path
+    <div className="bg-white py-16 px-8">
+      <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+        {/* Left section (Content) */}
+        <div className="space-y-6">
+          <h2 className="text-4xl font-extrabold text-black leading-tight mb-4">
+          Franchise with Tabla & Unlock your E2 Visa Path
           </h2>
-
-          <p className="text-base sm:text-lg md:text-xl leading-relaxed text-gray-300 max-w-full sm:max-w-lg">
-            Invest in more than a restaurant — invest in your future. Tabla offers a
-            powerful platform for qualified investors to pursue the{" "}
-            <span className="text-red-600 font-semibold">E2 Visa</span>, helping you and
-            your family build a life in the U.S. through a proven business model.
+          <p className="text-lg text-gray-900">
+           Invest in more than a restaurant — invest in your future. Tabla offers a powerful platform for qualified investors to pursue the E2 Visa, helping you and your family build a life in the U.S. through a proven business model.
           </p>
-
-          <Link
-            href="/contact"
-            className="inline-flex items-center justify-center gap-3 bg-[#7D0C0C] hover:bg-[#5a0909] text-white px-14 py-4 rounded-full text-lg font-semibold shadow-xl transition-transform duration-300 ease-in-out hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow-400"
-            aria-label="Contact Tabla team to explore E2 Visa Franchise opportunities"
-          >
-            <Mail className="w-6 h-6" aria-hidden="true" />
-            Explore Franchise
-          </Link>
+          <div className="flex gap-4">
+            <Link
+              href="/contact"
+              className="bg-red-800 text-white px-8 py-3 rounded-md text-lg font-semibold hover:bg-red-700 transition duration-300"
+            >
+              Explore Franchise Opportunities
+            </Link>
+          </div>
+          <div className="mt-6 text-sm text-black">
+            <p>Have Questions? <span className="text-red-800">Call +1 (689) 698-9212</span></p>
+          </div>
         </div>
 
-        {/* Image Section */}
-        <div
-          className="relative rounded-3xl overflow-hidden shadow-2xl border border-gray-700 max-w-full w-full sm:w-[450px] md:w-full mx-auto"
-        >
-          <Image
-            src="/shared/flight.webp"
-            alt="Airplane representing the E2 Visa franchise opportunity with Tabla"
-            width={800}
-            height={450}
-            className="rounded-3xl object-cover"
-            priority={false}
-            sizes="(max-width: 640px) 100vw, (max-width: 768px) 80vw, 800px"
-          />
+        {/* Right section (Image) */}
+        <div className="relative">
+          <div className="relative w-full h-96 overflow-hidden rounded-lg shadow-xl">
+            <Image
+              src="/shared/flight.webp"  
+              alt="Fine dining franchise USA"
+              layout="fill"
+              objectFit="cover"
+              className="transform scale-105 transition duration-500 ease-in-out hover:scale-110"
+            />
+          </div>
         </div>
       </div>
-    </section>
+    </div>
   );
 }

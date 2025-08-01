@@ -51,29 +51,26 @@ const features = [
 const Feature = () => {
   return (
     <section
-      className="py-20 px-6 bg-gradient-to-b from-white to-gray-100"
+      className="py-20 px-6 "
       aria-labelledby="why-choose-tabla-heading"
     >
       <div className="text-center max-w-4xl mx-auto mb-16 relative">
         <h2
           id="why-choose-tabla-heading"
-          className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-gray-900 tracking-tight leading-snug relative inline-block"
+          className="text-4xl sm:text-5xl md:text-5xl font-extrabold text-gray-900 tracking-tight leading-snug relative inline-block"
         >
           Experience the <span className="text-[#7D0C0C]">Tabla</span> Advantage
-          <span
-            className="absolute left-1/2 -bottom-3 w-40 h-1.5 bg-gradient-to-r from-red-500 via-yellow-400 to-red-500 rounded-full shadow-lg transform -translate-x-1/2"
-            aria-hidden="true"
-          />
         </h2>
-        <div className="bg-gradient-to-br from-[#FFF7F3] to-[#FFFDF9] border border-[#FDEDD9] rounded-xl p-6 sm:p-8 max-w-4xl mx-auto shadow-md mt-10">
-          <p className="text-lg sm:text-xl md:text-2xl text-gray-800 leading-relaxed font-semibold text-center sm:text-left">
-            Step into a legacy where{' '}
-            <span className="text-[#7D0C0C] font-bold ">flavor</span>,{' '}
-            <span className="text-[#7D0C0C] font-bold ">culture</span>, and{' '}
-            <span className="text-[#7D0C0C] font-bold ">innovation</span>{' '}
-            converge — delivering an extraordinary franchise experience you won’t want to miss.
-          </p>
-        </div>
+       <div className="bg-gradient-to-br from-[#FFF7F3] to-[#FFFDF9] border border-[#FDEDD9] rounded-xl p-6 sm:p-8 max-w-4xl mx-auto shadow-lg mt-10">
+  <p className="text-lg sm:text-xl md:text-2xl text-gray-800 leading-relaxed  text-center sm:text-left">
+    Step into a legacy where 
+    <span className="text-[#7D0C0C] font-bold">flavor</span>, 
+    <span className="text-[#7D0C0C] font-bold">culture</span>, and 
+    <span className="text-[#7D0C0C] font-bold">innovation</span> 
+    converge — delivering an extraordinary franchise experience you won’t want to miss.
+  </p>
+</div>
+
       </div>
 
       <div
@@ -86,7 +83,7 @@ const Feature = () => {
             key={i}
             aria-labelledby={`feature-title-${i}`}
             aria-describedby={`feature-desc-${i}`}
-            className="bg-white rounded-3xl shadow-lg hover:shadow-2xl transition-shadow duration-300 flex flex-col overflow-hidden group"
+            className="bg-white  shadow-lg hover:shadow-2xl transition-shadow duration-300 flex flex-col overflow-hidden group"
           >
             <div className="relative h-56">
               <Image

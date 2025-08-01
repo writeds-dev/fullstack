@@ -5,23 +5,23 @@ import { FaCheckCircle } from 'react-icons/fa';
 const CallToAction = () => {
   return (
     <section
-      className="relative bg-black py-28 px-6 text-white font-sans overflow-hidden"
+      className="relative py-28 px-6 text-white font-sans overflow-hidden"
       aria-labelledby="cta-heading"
     >
       {/* Animated gradient orbs */}
       <div className="" />
       <div className="" />
 
-      <div className="relative z-10 max-w-6xl bg-black mx-auto text-center">
+      <div className="relative z-10 max-w-6xl  mx-auto text-center">
         <h2
           id="cta-heading"
-          className="text-4xl md:text-6xl font-extrabold leading-tight mb-6 tracking-tight"
+          className="text-4xl text-black md:text-6xl font-extrabold leading-tight mb-6 tracking-tight"
         >
           Build Your Future with{' '}
-          <span className="text-yellow-400 ">Tabla Franchise</span>
+          <span className="text-red-800 ">Tabla Franchise</span>
         </h2>
 
-        <p className="text-lg md:text-xl text-gray-300 mb-10 max-w-3xl mx-auto leading-relaxed">
+        <p className="text-lg md:text-xl mb-10 max-w-3xl mx-auto leading-relaxed text-black">
           Partner with a leading Indian fine-dining franchise. Get access to a proven business
           model, strong brand identity, and complete operational support to grow your restaurant
           business with confidence.
@@ -35,23 +35,24 @@ const CallToAction = () => {
             'Strong brand & marketing assistance',
             'Proven model with multi-state success',
           ].map((benefit, idx) => (
-            <div
-              key={idx}
-              className="flex items-center gap-3 bg-white/5 backdrop-blur-lg border border-white/10 rounded-xl py-4 px-5 hover:bg-white/10 transition"
-              role="listitem"
-              aria-labelledby={`benefit-${idx}`}
-            >
-              <FaCheckCircle
-                className="text-yellow-400 text-xl flex-shrink-0"
-                aria-hidden="true"
-              />
-              <span
-                id={`benefit-${idx}`}
-                className="text-base text-gray-200"
-              >
-                {benefit}
-              </span>
-            </div>
+         <div
+  key={idx}
+  className="flex items-center gap-4 bg-white p-4 rounded-lg shadow-lg hover:shadow-2xl transition-shadow duration-300 ease-in-out"
+  role="listitem"
+  aria-labelledby={`benefit-${idx}`}
+>
+  <FaCheckCircle
+    className="text-yellow-500 text-2xl flex-shrink-0"
+    aria-hidden="true"
+  />
+  <span
+    id={`benefit-${idx}`}
+    className="text-lg font-medium text-gray-800"
+  >
+    {benefit}
+  </span>
+</div>
+
           ))}
         </div>
 

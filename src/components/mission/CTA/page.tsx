@@ -3,50 +3,11 @@ import Link from 'next/link';
 
 const CalltoAction = () => {
   return (
-    <section
-      className="relative bg-white text-black py-12 px-4 sm:py-16 sm:px-6 md:py-20 md:px-20 rounded-3xl shadow-lg border border-gray-200 max-w-7xl mx-auto"
-      aria-label="Call to action to join the Tabla franchise"
-    >
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-14 items-center">
-        {/* Text & Image Block */}
-        <section
-          className="space-y-6 relative p-6 sm:p-12 rounded-xl bg-cover bg-left"
-          style={{ backgroundImage: "url('/Mission/chose.webp')" }}
-          aria-labelledby="cta-text"
-          role="region"
-        >
-          <div
-            className="absolute inset-0 bg-white/80 rounded-xl pointer-events-none"
-            aria-hidden="true"
-          />
-          <div className="relative z-10 max-w-md mx-auto md:mx-0">
-            <h2
-              id="cta-text"
-              className="text-2xl sm:text-3xl md:text-4xl font-bold leading-tight text-[#7D0C0C]"
-            >
-              Join the <span className="font-bold">Tabla</span> <span>Franchise</span>
-            </h2>
-            <p className="text-base sm:text-lg text-gray-700 leading-relaxed mt-4">
-              Be part of a growing brand that&apos;s redefining Indian dining across the
-              country. Partner with us and bring Tabla to your city.
-            </p>
-
-            {/* Call to Action Button */}
-            <Link
-              href="/contact"
-              className="mt-6 inline-block bg-[#7D0C0C] text-white px-6 py-3 rounded-full font-semibold hover:bg-red-800 
-                         focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-yellow-400"
-              aria-label="Become a partner in Tabla franchise"
-            >
-              Become a Partner
-            </Link>
-          </div>
-        </section>
-
+    <>
+      <section className="relative w-full h-screen  text-white">
         {/* Video Block */}
         <section
-          className="rounded-xl overflow-hidden border border-gray-200 shadow-md relative"
-          style={{ paddingBottom: '56.25%' }}
+          className="relative w-full h-full overflow-hidden"
           aria-labelledby="video-heading"
           role="region"
         >
@@ -69,8 +30,30 @@ const CalltoAction = () => {
             Promotional video about joining the Tabla franchise, autoplaying muted in loop.
           </p>
         </section>
-      </div>
-    </section>
+      </section>
+
+      {/* CTA Text Block After Video */}
+      <section className="relative py-16 bg-gray-100 text-center">
+        <div className="max-w-2xl mx-auto px-6 sm:px-12">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#7D0C0C] mb-6">
+            Join the <span className="font-bold">Tabla</span> <span>Franchise</span>
+          </h2>
+          <p className="text-lg sm:text-xl text-gray-700 leading-relaxed mb-8">
+            Be part of a growing brand that&apos;s redefining Indian dining across the
+            country. Partner with us and bring Tabla to your city.
+          </p>
+
+          {/* Call to Action Button */}
+          <Link
+            href="/contact"
+            className="inline-block bg-[#7D0C0C] text-white px-8 py-4 rounded-full font-semibold text-xl shadow-lg hover:bg-red-800 hover:shadow-2xl transition duration-300 ease-in-out transform hover:scale-105 focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-yellow-400"
+            aria-label="Become a partner in Tabla franchise"
+          >
+            Become a Partner
+          </Link>
+        </div>
+      </section>
+    </>
   );
 };
 

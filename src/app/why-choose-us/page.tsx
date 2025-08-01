@@ -11,90 +11,64 @@ export default function Chooseus() {
     <>
       <main className="min-h-screen bg-white text-gray-800 font-sans">
         {/* ✅ Hero Section */}
-        <header
-          className="relative w-full min-h-screen flex items-center justify-center overflow-hidden"
-          aria-labelledby="hero-title"
-          role="banner"
-        >
-          <div className="absolute inset-0">
-            <Image
-              src="/FineDine/Crousel/03.webp"
-              alt="Dining area with elegant setup"
-              fill
-              className="object-cover object-center brightness-75"
-              priority
-            />
-            <div
-              className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-black/80"
-              aria-hidden="true"
-            />
-          </div>
+       <div className="bg-gradient-to-r from-black to-black mt-10 py-20 px-8">
+  <div className="max-w-screen-xl mx-auto flex items-center justify-between">
+    <div className="space-y-6 max-w-lg text-white">
+      {/* New Heading */}
+      <h1 className="text-5xl font-extrabold tracking-tight leading-tight">
+       We&apos;re Here to Help
+      </h1>
 
-          {/* Main Content */}
-          <div className="relative z-10 max-w-7xl w-full px-4 md:px-12 grid grid-cols-1 md:grid-cols-2 items-center gap-16 py-24">
-            <div className="max-w-3xl mx-auto text-center md:text-left">
-              <h1
-                id="hero-title"
-                className="text-4xl md:text-5xl font-extrabold text-white leading-tight"
-              >
-                We&apos;re Here to Help
-                <span className="block w-24 h-1 bg-white rounded-full mt-3 mx-auto md:mx-0 shadow-md" />
-              </h1>
+      {/* New Description */}
+      <p className="text-lg lg:text-xl text-gray-300">
+        Have a question about our menu, reservations, franchise, or events? Our team at Tabla is happy to assist. Call us, message us, or stop by — we&apos;re always here to help you enjoy the best dining experience.
+      </p>
 
-              <p className="mt-8 text-base sm:text-lg md:text-xl text-gray-100 font-medium leading-relaxed tracking-wide bg-[#7D0C0C]/10 p-6 rounded-xl border-l-4 border-yellow-400 shadow-sm">
-                Have a question about our menu, reservations, franchise, or
-                events?{" "}
-                <span className="text-yellow-300 font-semibold">
-                  Our team at Tabla is happy to assist.
-                </span>{" "}
-                Call us, message us, or stop by — we&apos;re always here to help
-                you enjoy the best dining experience.
-              </p>
+      {/* Updated List */}
+   
 
-              <div className="mt-10">
-                <Link
-                  href="/contact"
-                  className="inline-flex items-center justify-center gap-3 bg-[#7D0C0C] hover:bg-[#5a0909] text-white px-14 py-4 rounded-full text-lg font-semibold shadow-xl transition-transform duration-300 ease-in-out hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow-400"
-                  aria-label="Contact Tabla team"
-                >
-                  <Mail className="w-6 h-6" aria-hidden="true" />
-                  Contact Us
-                </Link>
-              </div>
-            </div>
 
-            {/* Hero Image Section */}
-            <div className="relative flex justify-center items-center" aria-hidden="true">
-              <div className="relative w-72 h-72 md:w-96 md:h-96 overflow-hidden shadow-2xl border-[6px] border-white/10 rounded-3xl">
-                <Image
-                  src="/FineDine/Crousel/01.webp"
-                  alt="Restaurant interior"
-                  fill
-                  className="object-cover object-center rounded-3xl"
-                  priority
-                />
-              </div>
+      {/* Updated Button */}
+      <div className="space-x-4 mt-6">
+      <Link href="/contact">
+        <button className="bg-red-600 text-white cursor-pointer py-3 px-8 rounded-md font-semibold flex items-center space-x-3 transform hover:scale-105 transition-all ease-in-out duration-300">
+          <Mail className="h-5 w-5" /> {/* Lucide Icon */}
+          <span>Contact Us</span>
+        </button>
+      </Link>
+    </div>
+    </div>
 
-              <div className="hidden sm:absolute -top-8 -right-8 w-28 h-28 overflow-hidden border-4 border-white shadow-xl rounded-2xl">
-                <Image
-                  src="/shared/winter01.webp"
-                  alt="Dish with spices and garnish"
-                  fill
-                  className="object-cover object-center rounded-2xl"
-                />
-              </div>
+    {/* Images */}
+  <div className="w-full flex justify-center py-8">
+  <div className="grid grid-cols-1 md:grid-cols-2 gap-8 w-full max-w-screen-xl px-6">
+    
+    {/* Image 1 */}
+    <div className="overflow-hidden rounded-xl shadow-xl transform transition-all hover:scale-105 hover:shadow-2xl">
+      <Image 
+        src="/FineDine/Crousel/0.2.webp"
+        width={600}
+        height={600}
+        alt="Image 1"
+        className="w-full h-full object-cover rounded-xl transition-transform duration-300 ease-in-out"
+      />
+    </div>
+    
+    {/* Image 2 */}
+    <div className="overflow-hidden rounded-xl shadow-xl transform transition-all hover:scale-105 hover:shadow-2xl">
+      <Image 
+        src="/FineDine/Crousel/l-1.jpeg" 
+        width={600} 
+        height={600} 
+        alt="Image 2" 
+        className="w-full h-full object-cover rounded-xl transition-transform duration-300 ease-in-out" 
+      />
+    </div>
+  </div>
+</div>
 
-              <div className="hidden sm:absolute -bottom-8 -left-8 w-24 h-24 overflow-hidden border-4 border-white shadow-xl rounded-2xl">
-                <Image
-                  src="/shared/winter02.webp"
-                  alt="Plated Indian dish"
-                  fill
-                  className="object-cover object-center rounded-2xl"
-                />
-              </div>
-            </div>
-          </div>
-        </header>
+  </div>
+</div>
 
         {/* ✅ Why Choose Tabla Section */}
         <Feature />
