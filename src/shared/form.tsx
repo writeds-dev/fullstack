@@ -86,7 +86,7 @@ export default function Form() {
             restaurantManagementExperience:
               values.restaurantManagementExperience,
             fundsAvailable: values.fundsAvailable,
-            url: currentUrl,
+            url: currentUrl || "https://www.tablafranchise.com",
           },
         };
 
