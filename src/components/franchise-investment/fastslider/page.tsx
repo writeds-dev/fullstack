@@ -4,57 +4,80 @@ import Image from 'next/image';
 
 interface ImageSliderProps {
   images: string[];
-  duration?: number; // Duration for each slide transition in ms
+  duration?: number;
 }
 
 const FastCasualImageSlider: React.FC<ImageSliderProps> = ({ images, duration = 3000 }) => {
-  const [currentSlide, setCurrentSlide] = useState(0); // Current active slide
-  const [fadeIn, setFadeIn] = useState(true); // Control fade-in/fade-out effect
+  const [currentSlide, setCurrentSlide] = useState(0);
+  const [slideDirection, setSlideDirection] = useState<'next' | 'prev'>('next');
+  const [animating, setAnimating] = useState(false);
 
-  // Change slide every 'duration' ms
+  // Auto slide
   useEffect(() => {
     const interval = setInterval(() => {
-      setFadeIn(false); // Trigger fade-out
-
-      setTimeout(() => {
-        setCurrentSlide((prevIndex) => (prevIndex + 1) % images.length);
-        setFadeIn(true); // Trigger fade-in after slide change
-      }, 500); // Delay before changing the slide to allow fade-out effect
+      setSlideDirection('next');
+      handleChange((currentSlide + 1) % images.length, 'next');
     }, duration);
+    return () => clearInterval(interval);
+    // eslint-disable-next-line
+  }, [currentSlide, images.length, duration]);
 
-    return () => clearInterval(interval); // Cleanup on unmount
-  }, [images.length, duration]);
+  // Slide change handler
+  function handleChange(index: number, direction: 'next' | 'prev') {
+    if (animating || index === currentSlide) return;
+    setSlideDirection(direction);
+    setAnimating(true);
+    setTimeout(() => {
+      setCurrentSlide(index);
+      setAnimating(false);
+    }, 400); // Animation duration
+  }
 
   return (
-    <div className="relative w-full h-[500px]">
-      <div
-        className={`w-full h-full absolute top-0 left-0 transition-opacity duration-1000 ease-in-out ${fadeIn ? 'opacity-100' : 'opacity-0'}`}
-      >
-        <Image
-          src={images[currentSlide]}
-          alt={`Fast Casual Slide ${currentSlide + 1}`}
-          layout="fill"
-          objectFit="cover"
-          className="transition-opacity duration-500 ease-in-out"
-        />
+    <div className="relative w-full h-[500px] overflow-hidden">
+      <div className="w-full h-full relative">
+        {images.map((img, idx) => (
+          <div
+            key={img}
+            className={`
+              absolute top-0 left-0 w-full h-full transition-transform duration-500 ease-in-out
+              ${idx === currentSlide
+                ? 'z-20'
+                : 'z-10 pointer-events-none'}
+              ${
+                idx === currentSlide
+                  ? 'translate-x-0'
+                  : slideDirection === 'next'
+                  ? 'translate-x-full'
+                  : '-translate-x-full'
+              }
+            `}
+            style={{ transition: animating ? 'transform 0.5s cubic-bezier(.4,0,.2,1)' : 'none' }}
+          >
+            <Image
+              src={img}
+              alt={`Slide ${idx + 1}`}
+              fill
+              className="object-cover"
+              sizes="100vw"
+              priority={idx === currentSlide}
+            />
+          </div>
+        ))}
       </div>
 
       {/* Dots Navigation */}
-      <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex space-x-2">
-        {images.map((_, index) => (
-          <div
-            key={index}
-            className={`w-3 h-3 rounded-full cursor-pointer bg-white opacity-50 ${
-              currentSlide === index ? 'opacity-100' : ''
+      <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex space-x-2 z-30">
+        {images.map((_, idx) => (
+          <button
+            key={idx}
+            aria-label={`Go to slide ${idx + 1}`}
+            className={`w-3 h-3 rounded-full bg-white opacity-60 ring-2 ring-transparent ${
+              currentSlide === idx ? 'opacity-100 ring-[#E50914]' : ''
             }`}
-            onClick={() => {
-              setFadeIn(false); // Trigger fade-out effect when manually changing slide
-              setTimeout(() => {
-                setCurrentSlide(index);
-                setFadeIn(true); // Trigger fade-in after slide change
-              }, 500); // Add delay to sync with fade effect
-            }}
-          ></div>
+            onClick={() => handleChange(idx, idx > currentSlide ? 'next' : 'prev')}
+            disabled={animating}
+          />
         ))}
       </div>
     </div>

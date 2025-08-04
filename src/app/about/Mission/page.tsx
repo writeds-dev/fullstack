@@ -87,7 +87,7 @@ export default function Mission() {
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
       {/* Interior Card */}
       <div className="bg-white p-6 rounded-lg shadow-lg overflow-hidden">
-        <Image src="/Mission/fresh.webp" alt="restaurant franchise " className="w-full h-56 object-cover rounded-md" />
+        <Image src="/Mission/fresh.webp" alt="restaurant franchise " width={500} height={300} className="w-full h-56 object-cover rounded-md" />  
         <div className="mt-4">
           <h3 className="text-2xl text-red-800 font-semibold">Genuine and Fresh</h3>
           <p className="text-black mt-2">
@@ -98,7 +98,7 @@ export default function Mission() {
 
       {/* Exterior Card */}
       <div className="bg-white p-6 rounded-lg shadow-lg overflow-hidden">
-        <Image src="/Mission/service.webp" alt="restaurant franchise for sale" className="w-full h-56 object-cover rounded-md" />
+        <Image src="/Mission/service.webp" alt="restaurant franchise for sale" width={500} height={300} className="w-full h-56 object-cover rounded-md" />
         <div className="mt-4">
           <h3 className="text-2xl text-red-800 font-semibold">Consistent and Dependable</h3>
           <p className="text-black mt-2">
@@ -109,7 +109,7 @@ export default function Mission() {
 
       {/* Planning Card */}
       <div className="bg-white p-6 rounded-lg shadow-lg overflow-hidden">
-        <Image src="/Mission/Paneer.webp" alt="restaurant franchise cost" className="w-full h-56 object-cover rounded-md" />
+        <Image src="/Mission/Paneer.webp" alt="restaurant franchise cost" width={500} height={300} className="w-full h-56 object-cover rounded-md" />
         <div className="mt-4">
           <h3 className="text-2xl text-red-800 font-semibold">Value</h3>
           <p className="text-black mt-2">
@@ -119,7 +119,7 @@ export default function Mission() {
       </div>
       {/* {new card } */}
        <div className="bg-white p-6 rounded-lg shadow-lg overflow-hidden">
-        <Image src="/Mission/memory.webp" alt="restaurant franchise cost" className="w-full h-56 object-cover rounded-md" />
+        <Image src="/Mission/memory.webp" alt="restaurant franchise cost" width={500} height={300} className="w-full h-56 object-cover rounded-md" />
         <div className="mt-4">
           <h3 className="text-2xl font-semibold text-red-800">A Memorable Experience</h3>
           <p className="text-black mt-2">

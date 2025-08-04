@@ -1,13 +1,13 @@
 import Image from 'next/image';
 import { FaCheckCircle } from 'react-icons/fa'; 
 
-export default function Home() {
+export default function  Home() {
   return (
     <div className="container mx-auto px-6 py-12">
       <div className="flex flex-col md:flex-row justify-between items-center gap-12">
         {/* Left Section */}
         <div className="text-center md:text-left md:w-1/2">
-          <h2 className="text-4xl font-semibold text-black mb-6">
+          <h2 className="text-4xl font-semibold text-[#111827] mb-6">
             Why Choose Tabla Fast Casual?
           </h2>
           <p className="text-lg text-black mb-8 leading-relaxed">

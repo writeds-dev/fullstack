@@ -141,9 +141,10 @@ const Values = () => {
         <div className="lg:w-2/5 mb-8 lg:mb-0 lg:ml-12">
           <Image
             src="/Home/Laknona.webp" 
+            width={500}
+            height={300}
             alt=" popullar restaurant franchise"
-            className="w-full h-[400px] object-cover rounded-lg shadow-lg" 
-          />
+            className="w-full h-[400px] object-cover rounded-lg shadow-lg" />
         </div>
       </div>
 
@@ -153,6 +154,8 @@ const Values = () => {
         <div className="lg:w-2/5 mb-8 lg:mb-0 lg:mr-12">
           <Image
             src="/Home/Schamburg.webp" // Replace with your image path
+            width={500}
+            height={300}
             alt="restaurant franchise for sale"
             className="w-full h-[400px] object-cover rounded-lg shadow-lg" // Increased height
           />

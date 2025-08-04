@@ -34,13 +34,14 @@ export default function TablaFranchisePage() {
 
               {/* Contact Us Link */}
               <Link
-                href="/contact"
-                className="inline-flex items-center gap-3 bg-white text-red-800 font-semibold px-6 py-3 rounded-lg shadow-lg hover:bg-red-200 hover:text-red-700 transition-all duration-300 ease-in-out focus:outline-none focus:ring-2 focus:ring-[#7D0C0C] focus:ring-offset-2"
-                aria-label="Become a partner in Tabla franchise"
-              >
-                <Mail className="text-red-800 transition-all duration-300 ease-in-out hover:text-red-700" />
-                Contact Us
-              </Link>
+  href="/contact"
+  className="inline-flex items-center gap-3 bg-white text-red-800 font-semibold px-6 py-3 rounded-lg shadow-lg hover:bg-red-200 hover:text-red-700 transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7D0C0C] focus-visible:ring-offset-2"
+>
+   <Mail className="text-red-800 transition-all duration-300 ease-in-out hover:text-red-700" />
+  Contact Us
+</Link>
+
+
             </div>
             
             {/* Image Slider */}
