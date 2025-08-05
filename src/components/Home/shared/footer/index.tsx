@@ -41,7 +41,7 @@ export default function Footer() {
                 +1 (689) 698-9212
               </Link>
             </li>
-            <li>Tabla Franchising LLC, 5829 Grand National Drive, Orlando, FL 32819</li>
+            <li>5829 Grand National Dr, Suite F, Orlando, FL, FL 32819, United States</li>
           </ul>
         </div>
 
