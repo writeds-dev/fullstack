@@ -28,7 +28,7 @@ const events: TimelineEvent[] = [
     year: '2008',
     title: 'First Restaurant in Orlando, FL',
     description:
-      "Founders Anshu & Nora Jain opened what is called Tabla Indian Cuisine. It was much more than a mere restaurant—really a warm invitation into the world of true Indian hospitality.",
+      "Founders Anshu and Nora Jain opened Tabla Indian Cuisine as more than just a restaurant—it is a heartfelt invitation into the warmth, flavors, and traditions of true Indian hospitality.",
     label: 'A Humble Beginning – Orlando, FL',
     date: '2008',
     labelColor: 'bg-blue-200 text-blue-800',
