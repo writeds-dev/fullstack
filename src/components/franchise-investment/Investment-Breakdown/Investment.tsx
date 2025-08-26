@@ -202,14 +202,11 @@ const Investment = () => {
 
             <div className="flex items-center gap-4 mt-6">
               <span className="inline-block w-2 h-2 bg-[#7D0C0C] rounded-full animate-ping"></span>
-              <Link href="/contact">
-                <button
-                  className="bg-[#7D0C0C] text-white px-6 py-3 rounded-full shadow-md font-semibold transition-transform duration-300 hover:bg-[#a51111] hover:scale- cursor-pointer"
-                  aria-label="Join Tabla Franchise"
-                >
-                  Join Tabla Franchise
-                </button>
-              </Link>
+               <Link href="/contact" passHref>
+  <div role="link" className="bg-red-600 text-white cursor-pointer py-3 px-8 w-[8rem] rounded-md font-semibold transform hover:scale-105 transition-all ease-in-out duration-300">
+    Join  Tabla Franchise
+  </div>
+</Link>
             </div>
           </div>
 

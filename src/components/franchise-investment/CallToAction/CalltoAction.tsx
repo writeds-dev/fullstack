@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { Mail } from 'lucide-react';
+
 
 export default function InvestmentCTASection() {
   return (
@@ -36,16 +36,11 @@ export default function InvestmentCTASection() {
         </p>
 
         {/* Contact Button */}
-        <Link href="/contact" passHref>
-          <button
-            className="inline-flex items-center cursor-pointer gap-2 px-6 py-3 sm:px-8 sm:py-4 bg-[#7D0C0C] hover:bg-[#600808] text-white text-sm sm:text-base font-semibold rounded-full shadow-lg transition-transform duration-300 hover:scale-105"
-            aria-label="Contact Us"
-            title="Click to contact us for more information about franchise investment"
-          >
-            <Mail size={20} aria-hidden="true" />
-            Contact Us
-          </button>
-        </Link>
+         <Link href="/contact" passHref>
+  <div role="link" className="bg-red-600 text-white cursor-pointer py-3 px-8 w-[8rem] rounded-md font-semibold transform hover:scale-105 transition-all ease-in-out duration-300">
+    Contact Us
+  </div>
+</Link>
       </div>
     </section>
   );

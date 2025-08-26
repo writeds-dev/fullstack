@@ -18,7 +18,7 @@ export default function TablaFranchisePage() {
 
   return (
     <>
-      <main className="min-h-screen bg-gray-200 text-gray-900 font-sans">
+      <div className="min-h-screen bg-gray-200 text-gray-900 font-sans">
         {/* Hero Section */}
         <div className="py-24 px-4 sm:px-6 lg:px-8 bg-[#0A0A0A]">
           {/* Main content area */}
@@ -57,7 +57,7 @@ export default function TablaFranchisePage() {
         <MenuHighlightSection />
         <CallToAction />
         <FAQHandbook />
-      </main>
+      </div>
     </>
   );
 }

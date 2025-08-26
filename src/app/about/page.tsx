@@ -59,7 +59,7 @@ const founders = [
 
 export default function Aboutus() {
   return (
-    <main className="text-black overflow-x-hidden font-sans">
+    <div className="text-black overflow-x-hidden font-sans">
       {/* Hero Section */}
       <div className="bg-gradient-to-r from-black to-black mt-10 py-20 px-8">
         <div className="max-w-screen-xl mx-auto flex items-center justify-between">
@@ -75,11 +75,11 @@ export default function Aboutus() {
               <li>Tabla mixes tradition with creativity in every bite. From comforting curries to fusion street food, Tabla serves up something for everyone.</li>
             </ul>
             <div className="space-x-4 mt-6">
-  <Link href="/contact">
-    <button className="bg-red-600 text-white cursor-pointer py-3 px-8 rounded-md font-semibold transform hover:scale-105 transition-all ease-in-out duration-300">
-      Get Started
-    </button>
-  </Link>
+ <Link href="/contact" passHref>
+  <div  className="bg-red-600 text-white cursor-pointer py-3 px-8 w-[8rem] rounded-md font-semibold transform hover:scale-105 transition-all ease-in-out duration-300">
+    Get Started
+  </div>
+</Link>
 </div>
           </div>
 
@@ -161,6 +161,6 @@ export default function Aboutus() {
 
       {/* Vision Section */}
       <Vision />
-    </main>
+    </div>
   );
 }

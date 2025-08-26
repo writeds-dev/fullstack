@@ -33,7 +33,7 @@ export default function HeroSection({
       />
       <div className="absolute inset-0 bg-gradient-to-b from-black/40 to-black/90 -z-10" />
 
-      <main className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 w-full">
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 w-full">
         <div className="grid md:grid-cols-2 gap-12 items-center">
           
           {/* Left Content */}
@@ -96,7 +96,7 @@ export default function HeroSection({
             </div>
           </section>
         )}
-      </main>
+      </div>
     </header>
   );
 }
