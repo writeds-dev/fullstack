@@ -107,6 +107,7 @@ const InvestmentInclusionsSection: FC = () => {
             key={idx}
             className="flex flex-col lg:flex-row items-center gap-8 bg-[#1c2330] p-6 md:p-8 rounded-2xl border border-gray-700 shadow-xl relative z-10"
             aria-labelledby={`inclusion-item-${idx}-heading`}
+            role="region" // Added role="region" for accessibility
           >
             <div className="absolute -top-6 left-6 bg-[#f3704b] text-white w-10 h-10 rounded-full flex items-center justify-center font-bold shadow-md border-4 border-[#0f121a] text-sm z-20">
               {idx + 1}
