@@ -204,7 +204,7 @@ const Investment = () => {
               <span className="inline-block w-2 h-2 bg-[#7D0C0C] rounded-full animate-ping"></span>
                <Link href="/contact" passHref>
   <div role="link" className="bg-red-600 text-white cursor-pointer py-3 px-8 w-[8rem] rounded-md font-semibold transform hover:scale-105 transition-all ease-in-out duration-300">
-    Join  Tabla Franchise
+    Join Us
   </div>
 </Link>
             </div>
