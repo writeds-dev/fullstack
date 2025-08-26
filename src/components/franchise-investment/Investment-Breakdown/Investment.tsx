@@ -94,7 +94,7 @@ const Investment = () => {
       </div>
 
       {/* Info Card */}
-      <div className="relative w-full lg:w-1/2 bg-white p-5 border border-yellow-300 shadow-lg px-8 py-10 space-y-6 transition-transform duration-300 hover:shadow-2xl h-[500px] sm:h-[500px] lg:h-[400px]" aria-labelledby="fast-casual-heading">
+      <div className="relative w-full lg:w-1/2 bg-white p-5 border border-yellow-300 shadow-lg px-8 py-10 space-y-6 transition-transform duration-300 hover:shadow-2xl h-[500px] sm:h-[500px] lg:h-[400px]" aria-labelledby="fast-casual-heading " role='region'>
         {/* Accent Bar */}
         <div/>
 
@@ -136,7 +136,7 @@ const Investment = () => {
       </div>
 
       {/* Info Card */}
-      <div className="relative w-full lg:w-1/2 bg-white shadow-lg border border-red-300 px-8 py-10 overflow-hidden transition-transform duration-300 hover:shadow-2xl h-[500px] sm:h-[500px] lg:h-[400px]" aria-labelledby="fine-dining-heading">
+      <div className="relative w-full lg:w-1/2 bg-white shadow-lg border border-red-300 px-8 py-10 overflow-hidden transition-transform duration-300 hover:shadow-2xl h-[500px] sm:h-[500px] lg:h-[400px]" role='region' aria-labelledby="fine-dining-heading">
         {/* Accent Gradient Bar */}
         <div/>
 
@@ -216,7 +216,7 @@ const Investment = () => {
               <div
                 key={i}
                 className="p-6 rounded-2xl bg-white shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105 hover:translate-y-3"
-                aria-labelledby={`${card.title.toLowerCase().replace(/\s+/g, '-')}-heading`}
+                aria-labelledby={`${card.title.toLowerCase().replace(/\s+/g, '-')}-heading`} role='region'
               >
                 <div className="flex items-center justify-center mb-3">
                   <div className="bg-gradient-to-tr from-yellow-400 to-orange-500 text-white p-3 rounded-full shadow-lg">

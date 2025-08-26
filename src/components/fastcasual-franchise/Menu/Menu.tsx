@@ -43,7 +43,7 @@ const MenuHighlightSectionAlternateDesign = () => {
           </p>
 
           {/* Feature Cards */}
-          <div className="grid sm:grid-cols-2 md:grid-cols-2 gap-8 text-left">
+          <div role='region' className="grid sm:grid-cols-2 md:grid-cols-2 gap-8 text-left">
             {menuFeatures.map(({ title, desc, icon }, i) => (
               <div
                 key={i}
@@ -170,7 +170,7 @@ const MenuHighlightSectionAlternateDesign = () => {
           </p>
 
           {/* Feature Cards */}
-          <div className="grid sm:grid-cols-2 md:grid-cols-2 gap-8 text-left">
+          <div role='region' className="grid sm:grid-cols-2 md:grid-cols-2 gap-8 text-left">
             {menuFeatures2.map(({ title, desc, icon }, i) => (
               <div
                 key={i}

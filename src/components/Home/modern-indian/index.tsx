@@ -84,7 +84,7 @@ As part of our pre-opening support, we provide onboarding and training to ensure
       </section>
 
       {/* Commitment Section */}
-      <div className="commitment-area relative max-w-6xl mx-auto px-4 sm:px-6 py-12" aria-labelledby="commitment-heading">
+      <div role='region' className="commitment-area relative max-w-6xl mx-auto px-4 sm:px-6 py-12" aria-labelledby="commitment-heading">
   <div className="max-w-6xl mx-auto px-4 sm:px-6 relative mb-10">
     {/* Heading with underline accent */}
     <h2
@@ -253,8 +253,8 @@ As part of our pre-opening support, we provide onboarding and training to ensure
 
 {/* Vision Section */}
     <div
-        className="vision-area max-w-6xl mx-auto px-4 sm:px-6"
-        aria-labelledby="vision-heading"
+          role='region' className="vision-area max-w-6xl mx-auto px-4 sm:px-6"
+        aria-labelledby="vision-heading "
       >
         <div className="bg-yellow-50 border-l-8 border-yellow-400 p-5 rounded-md shadow-md">
           <h2
