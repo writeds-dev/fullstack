@@ -72,108 +72,107 @@ const Investment = () => {
   return (
     <div>
       <section className="py-20 px-6 sm:px-12 md:px-20 bg-white relative overflow-hidden" aria-labelledby="investment-breakdown-heading">
-  <div className="max-w-7xl mx-auto text-center px-4 sm:px-6 lg:px-8">
-    <h2 id="investment-breakdown-heading" className="text-4xl sm:text-5xl font-extrabold text-[#7D0C0C] tracking-tight mb-6 relative">
-      Investment Breakdown
-      <span className="block mx-auto mt-3 w-20 h-1 bg-gradient-to-r from-yellow-400 to-orange-400 rounded-full" />
-    </h2>
+        <div className="max-w-7xl mx-auto text-center px-4 sm:px-6 lg:px-8">
+          <h2 id="investment-breakdown-heading" className="text-4xl sm:text-5xl font-extrabold text-[#7D0C0C] tracking-tight mb-6 relative">
+            Investment Breakdown
+            <span className="block mx-auto mt-3 w-20 h-1 bg-gradient-to-r from-yellow-400 to-orange-400 rounded-full" />
+          </h2>
 
-    <div className="relative max-w-2xl mx-auto mt-6 text-black">
-      <p className="text-lg sm:text-lg leading-relaxed font-medium bg-[#FFF7ED] px-5 py-4  shadow-sm border-l-4 border-yellow-400">
-        Choose a model that fits your goals — from quick-service concepts to premium dining spaces.
-      </p>
-    </div>
-  </div>
-
-  <div className="mt-20 space-y-28">
-    {/* Fast Casual */}
-    <div className="flex flex-col lg:flex-row items-center gap-14">
-      {/* Image Section */}
-      <div className="relative w-full sm:w-3/4 md:w-2/3 lg:w-1/2 h-[500px] sm:h-[500px] lg:h-[400px] overflow-hidden shadow-lg">
-        <FastCasualImageSlider images={extendedImages} duration={3000} />
-      </div>
-
-      {/* Info Card */}
-      <div className="relative w-full lg:w-1/2 bg-white p-5 border border-yellow-300 shadow-lg px-8 py-10 space-y-6 transition-transform duration-300 hover:shadow-2xl h-[500px] sm:h-[500px] lg:h-[400px]" aria-labelledby="fast-casual-heading " role='region'>
-        {/* Accent Bar */}
-        <div/>
-
-        {/* Title and Icon */}
-        <div className="flex items-center gap-4 mb-4">
-          <div className="bg-gradient-to-tr from-yellow-400 to-orange-400 text-white p-3 rounded-full shadow-md">
-            <Home size={22} aria-hidden="true" />
-          </div>
-          <h3 id="fast-casual-heading" className="text-2xl lg:text-3xl font-bold text-gray-900">Fast Casual Restaurant</h3>
-        </div>
-
-        {/* Investment Details */}
-      <ul className="space-y-6 text-black text-3xl lg:text-3xl leading-relaxed">
-  <InfoItem 
-    icon={<DollarSign className="text-yellow-500 text-3xl" />}
-    label="Startup Investment"
-    value="$185,000 – $400,000"
-  />
-  <InfoItem
-    icon={<FileText className="text-yellow-500 text-3xl" />}
-    label="Franchise Fee"
-    value="$36,000"
-  />
-  <InfoItem
-    icon={<Star className="text-yellow-500 text-3xl" />}
-    label="Why This Model"
-    value="Perfect for entrepreneurs seeking high-efficiency and lower-cost entry into the Indian cuisine market."
-  />
-</ul>
-
-      </div>
-    </div>
-
-    {/* Fine Dining */}
-    <div className="flex flex-col lg:flex-row-reverse items-center gap-14">
-      {/* Image Section */}
-      <div className="relative w-full sm:w-3/4 md:w-2/3 lg:w-1/2 h-[500px] sm:h-[500px] lg:h-[400px] overflow-hidden shadow-lg">
-        <FineDiningImageSlider images={extendedImages1} duration={3000} />
-      </div>
-
-      {/* Info Card */}
-      <div className="relative w-full lg:w-1/2 bg-white shadow-lg border border-red-300 px-8 py-10 overflow-hidden transition-transform duration-300 hover:shadow-2xl h-[500px] sm:h-[500px] lg:h-[400px]" role='region' aria-labelledby="fine-dining-heading">
-        {/* Accent Gradient Bar */}
-        <div/>
-
-        {/* Title + Icon */}
-        <div className="flex items-center gap-4 mb-4">
-          <div className="bg-gradient-to-tr from-red-400 to-yellow-400 text-white p-3 rounded-full shadow-md">
-            <Wine size={22} aria-hidden="true" />
-          </div>
-          <div>
-            <h3 id="fine-dining-heading" className="text-lg lg:text-3xl font-bold text-gray-900">Fine Dining Restaurant</h3>
-            <p className="text-md text-gray-500">Elegant & Elevated Experiences</p>
+          <div className="relative max-w-2xl mx-auto mt-6 text-black">
+            <p className="text-lg sm:text-lg leading-relaxed font-medium bg-[#FFF7ED] px-5 py-4  shadow-sm border-l-4 border-yellow-400">
+              Choose a model that fits your goals — from quick-service concepts to premium dining spaces.
+            </p>
           </div>
         </div>
 
-        {/* Investment Details */}
-        <ul className="space-y-5 text-gray-700 text-xl leading-relaxed">
-          <InfoItem
-            icon={<DollarSign className="text-red-400" />}
-            label="Startup Investment"
-            value="$324,000 – $629,000"
-          />
-          <InfoItem
-            icon={<FileText className="text-red-400" />}
-            label="Franchise Fee"
-            value="$45,000"
-          />
-          <InfoItem
-            icon={<Star className="text-red-400" />}
-            label="Why This Model"
-            value="Perfect for owners looking to create a high-end Indian dining experience with elevated ambiance and revenue."
-          />
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
+        <div className="mt-20 space-y-28">
+          {/* Fast Casual */}
+          <div className="flex flex-col lg:flex-row items-center gap-14">
+            {/* Image Section */}
+            <div className="relative w-full sm:w-3/4 md:w-2/3 lg:w-1/2 h-[500px] sm:h-[500px] lg:h-[400px] overflow-hidden shadow-lg">
+              <FastCasualImageSlider images={extendedImages} duration={3000} />
+            </div>
 
+            {/* Info Card */}
+            <div className="relative w-full lg:w-1/2 bg-white p-5 border border-yellow-300 shadow-lg px-8 py-10 space-y-6 transition-transform duration-300 hover:shadow-2xl h-[500px] sm:h-[500px] lg:h-[400px]" aria-labelledby="fast-casual-heading" role="region">
+              {/* Accent Bar */}
+              <div />
+
+              {/* Title and Icon */}
+              <div className="flex items-center gap-4 mb-4">
+                <div className="bg-gradient-to-tr from-yellow-400 to-orange-400 text-white p-3 rounded-full shadow-md">
+                  <Home size={22} aria-hidden="true" />
+                </div>
+                <h3 id="fast-casual-heading" className="text-2xl lg:text-3xl font-bold text-gray-900">Fast Casual Restaurant</h3>
+              </div>
+
+              {/* Investment Details */}
+              <ul className="space-y-6 text-black text-3xl lg:text-3xl leading-relaxed">
+                <InfoItem 
+                  icon={<DollarSign className="text-yellow-500 text-3xl" />}
+                  label="Startup Investment"
+                  value="$185,000 – $400,000"
+                />
+                <InfoItem
+                  icon={<FileText className="text-yellow-500 text-3xl" />}
+                  label="Franchise Fee"
+                  value="$36,000"
+                />
+                <InfoItem
+                  icon={<Star className="text-yellow-500 text-3xl" />}
+                  label="Why This Model"
+                  value="Perfect for entrepreneurs seeking high-efficiency and lower-cost entry into the Indian cuisine market."
+                />
+              </ul>
+
+            </div>
+          </div>
+
+          {/* Fine Dining */}
+          <div className="flex flex-col lg:flex-row-reverse items-center gap-14">
+            {/* Image Section */}
+            <div className="relative w-full sm:w-3/4 md:w-2/3 lg:w-1/2 h-[500px] sm:h-[500px] lg:h-[400px] overflow-hidden shadow-lg">
+              <FineDiningImageSlider images={extendedImages1} duration={3000} />
+            </div>
+
+            {/* Info Card */}
+            <div className="relative w-full lg:w-1/2 bg-white shadow-lg border border-red-300 px-8 py-10 overflow-hidden transition-transform duration-300 hover:shadow-2xl h-[500px] sm:h-[500px] lg:h-[400px]" role="region" aria-labelledby="fine-dining-heading">
+              {/* Accent Gradient Bar */}
+              <div />
+
+              {/* Title + Icon */}
+              <div className="flex items-center gap-4 mb-4">
+                <div className="bg-gradient-to-tr from-red-400 to-yellow-400 text-white p-3 rounded-full shadow-md">
+                  <Wine size={22} aria-hidden="true" />
+                </div>
+                <div>
+                  <h3 id="fine-dining-heading" className="text-lg lg:text-3xl font-bold text-gray-900">Fine Dining Restaurant</h3>
+                  <p className="text-md text-gray-500">Elegant & Elevated Experiences</p>
+                </div>
+              </div>
+
+              {/* Investment Details */}
+              <ul className="space-y-5 text-gray-700 text-xl leading-relaxed">
+                <InfoItem
+                  icon={<DollarSign className="text-red-400" />}
+                  label="Startup Investment"
+                  value="$324,000 – $629,000"
+                />
+                <InfoItem
+                  icon={<FileText className="text-red-400" />}
+                  label="Franchise Fee"
+                  value="$45,000"
+                />
+                <InfoItem
+                  icon={<Star className="text-red-400" />}
+                  label="Why This Model"
+                  value="Perfect for owners looking to create a high-end Indian dining experience with elevated ambiance and revenue."
+                />
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* Ongoing Investment Section */}
       <section className="py-24 px-4 sm:px-8 md:px-16 lg:px-24 bg-[#F7F7F7] relative overflow-hidden">
@@ -202,11 +201,11 @@ const Investment = () => {
 
             <div className="flex items-center gap-4 mt-6">
               <span className="inline-block w-2 h-2 bg-[#7D0C0C] rounded-full animate-ping"></span>
-               <Link href="/contact" passHref>
-  <div role="link" className="bg-red-600 text-white cursor-pointer py-3 px-8 w-[8rem] rounded-md font-semibold transform hover:scale-105 transition-all ease-in-out duration-300">
-    Join Us
-  </div>
-</Link>
+              <Link href="/contact" passHref>
+                <div role="link" className="bg-red-600 text-white cursor-pointer py-3 px-8 w-[8rem] rounded-md font-semibold transform hover:scale-105 transition-all ease-in-out duration-300">
+                  Join Us
+                </div>
+              </Link>
             </div>
           </div>
 
@@ -216,7 +215,7 @@ const Investment = () => {
               <div
                 key={i}
                 className="p-6 rounded-2xl bg-white shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105 hover:translate-y-3"
-                aria-labelledby={`${card.title.toLowerCase().replace(/\s+/g, '-')}-heading`} role='region'
+                aria-labelledby={`${card.title.toLowerCase().replace(/\s+/g, '-')}-heading`} role="region"
               >
                 <div className="flex items-center justify-center mb-3">
                   <div className="bg-gradient-to-tr from-yellow-400 to-orange-500 text-white p-3 rounded-full shadow-lg">

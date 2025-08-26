@@ -10,7 +10,8 @@ const Awards = () => {
           <div
             key={i}
             className="w-full h-32 sm:h-40 lg:h-56 rounded-lg shadow-2xl transform transition-all hover:scale-105 hover:shadow-2xl hover:border-4 hover:border-[#7D0C0C] p-4"
-            aria-label={`Award logo ${i + 1}`}
+            role="img" // Add the role of 'img'
+            aria-label={`Award logo ${i + 1}`} // Keep the aria-label to describe the image
           >
             <div className="flex justify-center items-center h-full rounded-lg">
               <Image
