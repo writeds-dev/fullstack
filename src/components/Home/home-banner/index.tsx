@@ -25,7 +25,7 @@ export default function HeroSection({
       {/* Background */}
       <Image
         src={backgroundImage}
-        alt="" // Decorative image
+        alt="" 
         fill
         priority
         sizes="100vw"
