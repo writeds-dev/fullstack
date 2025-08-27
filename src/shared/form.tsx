@@ -250,7 +250,10 @@ export default function Form() {
             <FormControl fullWidth size="small">
               <InputLabel 
   id="funds-label" 
-  style={{ color: 'rgb(64, 64, 64)' }} // Darker text color for better contrast
+  style={{
+     color: "black",
+     fontWeight: "200",
+   backgroundColor:"#FFFFFF" }} 
 >
  Do You have Restaurant Management Experience?
 </InputLabel>
@@ -273,7 +276,10 @@ export default function Form() {
             <FormControl fullWidth size="small">
             <InputLabel 
   id="funds-label" 
-  style={{ color: 'rgb(64, 64, 64)' }} // Darker text color for better contrast
+  style={{
+     color: "black",
+     fontWeight: "200",
+   backgroundColor:"#FFFFFF" }} 
 >
   Funds available for investment
 </InputLabel>
@@ -304,6 +310,7 @@ export default function Form() {
               mt: 3,
               backgroundColor: "#9B1B1B",
               borderRadius: 4,
+              color:"#FFFFFF",
               height: 48,
               fontWeight: "bold",
               fontSize: "16px",
