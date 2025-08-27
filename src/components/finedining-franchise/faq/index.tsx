@@ -1,12 +1,11 @@
 "use client";
 import React, { useState } from "react";
-import { FiChevronDown, FiChevronUp } from "react-icons/fi"; // Importing better toggle icons
+import { FiChevronDown, FiChevronUp } from "react-icons/fi";
 
 interface FAQ {
   question: string;
   answer: string;
 }
-
 const faqs: FAQ[] = [
   {
     question: "What is a fine dining restaurant franchise?",
@@ -53,14 +52,11 @@ const FAQHandbook: React.FC = () => {
         <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-black mb-6">
           Got{" "}
           <span className="text-red-800 hover:text-[#4A2C2A] transition-all duration-300 ease-in-out">
-            Questions?{" "}
-            <span className="text-black">We&rsquo;ve Got Answers</span>
+            Questions? <span className="text-black">We&rsquo;ve Got Answers</span>
           </span>
         </h2>
-
         <p className="text-lg sm:text-xl text-black mb-8 font-bold leading-relaxed tracking-wide max-w-3xl mx-auto transition-all duration-300 ease-in-out">
-          Here&rsquo;s everything you need to know before you get started with
-          Tabla Franchise.
+          Here&rsquo;s everything you need to know before you get started with Tabla Franchise.
         </p>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
@@ -70,29 +66,31 @@ const FAQHandbook: React.FC = () => {
               className="bg-white p-6 rounded-lg shadow-lg hover:shadow-xl transition-shadow duration-300 ease-in-out"
             >
               <div className="flex justify-between items-center">
-                <h3 className="font-semibold text-lg text-[#4A2C2A]">
+                <h3 className="font-semibold text-lg text-[#4A2C2A]" id={`faq-question-${index}`}>
                   {faq.question}
                 </h3>
-          <button
-  className="text-red-800 text-xl cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#9B6E57] focus:ring-offset-2"
-  onClick={() => toggleFAQ(index)}
-  aria-expanded={openFAQ === index ? "true" : "false"}
-  aria-controls={`faq-content-${index}`}  
->
-  {openFAQ === index ? (
-    <FiChevronUp className="text-xl" />
-  ) : (
-    <FiChevronDown className="text-xl" />
-  )}
-</button>
-
+                <button
+                  className="text-red-800 text-xl cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#9B6E57] focus-visible:ring-offset-2 rounded"
+                  onClick={() => toggleFAQ(index)}
+                  aria-expanded={openFAQ === index ? "true" : "false"}
+                  aria-controls={`faq-content-${index}`}
+                  aria-labelledby={`faq-question-${index}`}
+                  type="button"
+                >
+                  {openFAQ === index ? (
+                    <FiChevronUp className="text-xl" />
+                  ) : (
+                    <FiChevronDown className="text-xl" />
+                  )}
+                </button>
               </div>
-
               <div
+                id={`faq-content-${index}`}
+                role="region"
+                aria-labelledby={`faq-question-${index}`}
+                tabIndex={-1}
                 className={`mt-4 text-md text-[#4A2C2A] transition-all duration-300 ease-in-out ${
-                  openFAQ === index
-                    ? "max-h-[500px] opacity-100"
-                    : "max-h-0 opacity-0"
+                  openFAQ === index ? "max-h-[500px] opacity-100" : "max-h-0 opacity-0"
                 } overflow-hidden`}
               >
                 {faq.answer}
