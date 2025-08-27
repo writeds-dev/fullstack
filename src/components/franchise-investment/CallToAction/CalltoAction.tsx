@@ -36,11 +36,14 @@ export default function InvestmentCTASection() {
         </p>
 
         {/* Contact Button */}
-         <Link href="/contact" passHref>
-  <div role="link" className="bg-red-600 text-white cursor-pointer py-3 px-8 w-[8rem] rounded-md font-semibold transform hover:scale-105 transition-all ease-in-out duration-300">
-    Contact Us
-  </div>
-</Link>
+        <div className="flex justify-center items-center">
+  <Link href="/contact" passHref>
+    <div role="link" className="bg-red-800 flex justify-center text-white cursor-pointer py-5 px-10 w-[10rem] text-lg rounded-lg font-semibold transform hover:scale-105 transition-all ease-in-out duration-300">
+      Contact
+    </div>
+  </Link>
+</div>
+
       </div>
     </section>
   );
