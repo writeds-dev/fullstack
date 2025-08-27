@@ -21,7 +21,7 @@ export default function HeroSection({
   awards,
 }: HeroSectionProps) {
   return (
-    <header id="home" className="relative text-white p-5 min-h-screen flex items-center">
+    <header id="home" aria-labelledby="hero-heading" className="relative text-white p-5 min-h-screen flex items-center">
       {/* Background */}
       <Image
         src={backgroundImage}
