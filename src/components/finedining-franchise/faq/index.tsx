@@ -73,23 +73,25 @@ const FAQHandbook: React.FC = () => {
                 <h3 className="font-semibold text-lg text-[#4A2C2A]">
                   {faq.question}
                 </h3>
-                <button
-                  className="text-[#9B6E57] text-xl cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#9B6E57] focus:ring-offset-2"
-                  onClick={() => toggleFAQ(index)}
-                  aria-label="Toggle FAQ answer"
-                >
-                  {openFAQ === index ? (
-                    <FiChevronUp className="text-xl" />
-                  ) : (
-                    <FiChevronDown className="text-xl" />
-                  )}
-                </button>
+          <button
+  className="text-red-800 text-xl cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#9B6E57] focus:ring-offset-2"
+  onClick={() => toggleFAQ(index)}
+  aria-expanded={openFAQ === index ? "true" : "false"}
+  aria-controls={`faq-content-${index}`}  
+>
+  {openFAQ === index ? (
+    <FiChevronUp className="text-xl" />
+  ) : (
+    <FiChevronDown className="text-xl" />
+  )}
+</button>
+
               </div>
 
               <div
                 className={`mt-4 text-md text-[#4A2C2A] transition-all duration-300 ease-in-out ${
                   openFAQ === index
-                    ? "max-h-[500px] opacity-100" // Set a reasonable max-height for smooth transitions
+                    ? "max-h-[500px] opacity-100"
                     : "max-h-0 opacity-0"
                 } overflow-hidden`}
               >
