@@ -177,9 +177,5 @@ body {
   cursor: pointer !important;
 }
 
-@layer components {
-  button:focus {
-    @apply focus:outline-none focus:ring-2 focus:ring-blue-500;
-  }
-}
+
 
