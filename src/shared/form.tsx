@@ -199,6 +199,7 @@ export default function Form() {
               style={{
                 color: "#9B1B1B",
                 fontWeight: "700",
+                backgroundColor:"#FFFFFF",
                 fontSize: "25px",
                 textTransform: "uppercase",
                 textAlign: "center",
@@ -221,24 +222,7 @@ export default function Form() {
 
           {/* Responsive two-column grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <TextField
-              label="Name"
-              variant="outlined"
-              fullWidth
-              {...formik.getFieldProps("name")}
-              error={formik.touched.name && Boolean(formik.errors.name)}
-              helperText={formik.touched.name && formik.errors.name}
-              size="small"
-            />
-            <TextField
-              label="Email"
-              variant="outlined"
-              fullWidth
-              {...formik.getFieldProps("email")}
-              error={formik.touched.email && Boolean(formik.errors.email)}
-              helperText={formik.touched.email && formik.errors.email}
-              size="small"
-            />
+             
             <TextField
               label="Phone Number"
               variant="outlined"
@@ -247,6 +231,7 @@ export default function Form() {
               error={formik.touched.phone && Boolean(formik.errors.phone)}
               helperText={formik.touched.phone && formik.errors.phone}
               size="small"
+              className="text-black bg-white"
             />
             <TextField
               label="Location"
@@ -256,6 +241,7 @@ export default function Form() {
               error={formik.touched.location && Boolean(formik.errors.location)}
               helperText={formik.touched.location && formik.errors.location}
               size="small"
+               className="text-black bg-white"
             />
           </div>
 
