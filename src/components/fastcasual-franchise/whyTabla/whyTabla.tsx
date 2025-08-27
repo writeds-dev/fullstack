@@ -53,12 +53,13 @@ const FastCasualNewDesign = () => {
             than competitors, with nationwide availability and turnkey operations.
           </p>
           <Link
-            href="/contact"
-            className="mt-6 bg-yellow-500 text-black font-semibold py-3 px-8 rounded-full hover:bg-yellow-400 transition focus:outline-none focus:ring-2 focus:ring-yellow-400"
-            aria-label="Get started with Tabla franchise"
-          >
-            Get Started
-          </Link>
+  href="/contact"
+  className="mt-6 bg-yellow-500 text-black font-semibold py-3 px-8 rounded-full hover:bg-yellow-400 transition focus:outline-none focus:ring-4 focus:ring-yellow-500 focus:ring-offset-2"
+  aria-label="Get started with Tabla franchise"
+>
+  Get Started
+</Link>
+
         </div>
       </div>
 

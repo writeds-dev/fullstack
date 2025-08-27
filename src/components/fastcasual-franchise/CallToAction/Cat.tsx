@@ -45,13 +45,14 @@ const CallToAction = () => {
               you&apos;ll be supported every step of the way to open your own franchise location.
             </p>
             <div className="flex gap-4">
-              <Link
-                href="/contact"
-                className="bg-red-800 text-white px-8 py-3 rounded-md text-lg font-semibold hover:bg-red-700 transition duration-300 focus:outline-none focus:ring-2 focus:ring-red-800 focus:ring-offset-2"
-                aria-label="Explore franchise opportunities"
-              >
-                Explore Franchise Opportunities
-              </Link>
+             <Link
+  href="/contact"
+  className="bg-red-800 text-white px-8 py-3 rounded-md text-lg font-semibold hover:bg-red-700 transition duration-300 focus:outline-none focus:ring-4 focus:ring-red-800 focus:ring-offset-2"
+  aria-label="Explore franchise opportunities"
+>
+  Explore Franchise Opportunities
+</Link>
+
             </div>
             <div className="mt-6 text-md text-black">
               <p>Have Questions? <span className="text-red-500">Call +1 (689) 698-9212</span></p>

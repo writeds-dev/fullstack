@@ -48,13 +48,14 @@ const CalltoAction = () => {
     </p>
 
     {/* Call to Action Button */}
-  <Link
+ <Link
   href="/contact"
-  className="inline-block bg-[#7D0C0C] text-white px-8 py-4 rounded-full font-semibold text-xl shadow-lg hover:bg-red-800 hover:shadow-2xl transition duration-300 ease-in-out transform hover:scale-105 focus-visible:ring-4 focus-visible:ring-[#7D0C0C] focus-visible:ring-offset-2 focus:outline-none"
+  className="inline-block bg-[#7D0C0C] text-white px-8 py-4 rounded-full font-semibold text-xl shadow-lg hover:bg-red-800 hover:shadow-2xl transition duration-300 ease-in-out transform hover:scale-105 focus-visible:ring-4 focus-visible:ring-[#7D0C0C] focus-visible:ring-offset-2 focus:outline-none focus-visible:outline-2 focus-visible:outline-[#7D0C0C]"
   aria-label="Become a partner in Tabla franchise"
 >
   Become a Partner
 </Link>
+
 
   </div>
 </section>

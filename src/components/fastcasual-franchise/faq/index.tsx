@@ -72,13 +72,14 @@ const FAQHandbook: React.FC = () => {
                 <h3 className="font-semibold text-lg text-[#4A2C2A]">
                   {faq.question}
                 </h3>
-                <button
-                  className="text-black text-xl cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#9B6E57] focus:ring-offset-2"
-                  onClick={() => toggleFAQ(index)}
-                  aria-label={`Toggle FAQ answer for ${faq.question}`}
-                >
-                  {openFAQ === index ? "−" : "+"}
-                </button>
+               <button
+  className="text-black text-xl cursor-pointer focus:outline-none focus:ring-4 focus:ring-[#9B6E57] focus:ring-offset-2"
+  onClick={() => toggleFAQ(index)}
+  aria-label={`Toggle FAQ answer for ${faq.question}`}
+>
+  {openFAQ === index ? "−" : "+"}
+</button>
+
               </div>
 
               <div

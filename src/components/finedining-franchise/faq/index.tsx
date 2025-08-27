@@ -73,11 +73,11 @@ const FAQHandbook: React.FC = () => {
                 <h3 className="font-semibold text-lg text-[#4A2C2A]">
                   {faq.question}
                 </h3>
-      <button
+          <button
   className="text-red-800 text-xl cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#9B6E57] focus:ring-offset-2"
   onClick={() => toggleFAQ(index)}
   aria-expanded={openFAQ === index ? "true" : "false"}
-  aria-controls={`faq-content-${index}`}
+  aria-controls={`faq-content-${index}`}  
 >
   {openFAQ === index ? (
     <FiChevronUp className="text-xl" />
@@ -85,8 +85,6 @@ const FAQHandbook: React.FC = () => {
     <FiChevronDown className="text-xl" />
   )}
 </button>
-
-
 
               </div>
 
