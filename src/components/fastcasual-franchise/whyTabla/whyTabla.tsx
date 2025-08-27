@@ -46,10 +46,10 @@ const FastCasualNewDesign = () => {
         />
         <div className="absolute inset-0 bg-black/60 flex flex-col justify-center items-center text-center text-white px-6">
           <h2 className="text-5xl font-extrabold leading-tight mb-4">
-            Franchise Opportunities You <span className="text-yellow-400">Can’t Miss</span>
+            Franchise Opportunities You <span className="text-white">Can’t Miss</span>
           </h2>
           <p className="max-w-2xl text-xl">
-            A proven fast casual model generating <span className="text-yellow-400 font-bold">1.8x more sales</span> 
+            A proven fast casual model generating <span className="text-white font-bold">1.8x more sales</span> 
             than competitors, with nationwide availability and turnkey operations.
           </p>
           <Link
