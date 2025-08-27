@@ -105,7 +105,7 @@ const InvestmentInclusionsSection: FC = () => {
         {inclusions.map((item, idx) => (
           <div
             key={idx}
-            className="flex flex-col lg:flex-row items-center gap-8 bg-[#1c2330] p-6 md:p-8 rounded-2xl border border-gray-700 shadow-xl relative z-10"
+            className="flex flex-col lg:flex-row items-center gap-8 bg-[#1C2330] p-6 md:p-8 rounded-2xl border border-gray-700 shadow-xl relative z-10"
             aria-labelledby={`inclusion-item-${idx}-heading`}
             role="region" 
           >
@@ -133,7 +133,7 @@ const InvestmentInclusionsSection: FC = () => {
 
             <div className="flex-1 text-left space-y-3 w-full lg:w-2/3">
               <h3 id={`inclusion-item-${idx}-heading`} className="text-2xl font-semibold text-white">{item.title}</h3>
-              {item.subtitle && <h4 className="text-[#f3704b] font-semibold">{item.subtitle}</h4>}
+              {item.subtitle && <h4 className="text-[#FFFFFF] font-semibold">{item.subtitle}</h4>}
               {item.description && (
                 <p id={`inclusion-item-${idx}-description`} className="text-white text-md leading-relaxed">{item.description}</p>
               )}
