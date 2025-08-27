@@ -250,10 +250,7 @@ export default function Form() {
             <FormControl fullWidth size="small">
               <InputLabel 
   id="funds-label" 
-  style={{
-     color: "black",
-     fontWeight: "200",
-   backgroundColor:"#FFFFFF" }} 
+  className="text-black bg-white "
 >
  Do You have Restaurant Management Experience?
 </InputLabel>
@@ -276,10 +273,7 @@ export default function Form() {
             <FormControl fullWidth size="small">
             <InputLabel 
   id="funds-label" 
-  style={{
-     color: "black",
-     fontWeight: "200",
-   backgroundColor:"#FFFFFF" }} 
+  className="text-black bg-white"
 >
   Funds available for investment
 </InputLabel>
@@ -306,6 +300,7 @@ export default function Form() {
             disabled={isSubmitForm}
             type="submit"
             variant="contained"
+            className="text-white"
             sx={{
               mt: 3,
               backgroundColor: "#9B1B1B",
@@ -314,9 +309,6 @@ export default function Form() {
               height: 48,
               fontWeight: "bold",
               fontSize: "16px",
-              "&:hover": {
-                backgroundColor: "#7a1515",
-              },
             }}
           >
             Submit
