@@ -4,7 +4,7 @@ import Link from 'next/link';
 const CalltoAction = () => {
   return (
     <>
-      <section className="relative w-full h-screen text-white">
+      <section className="relative bg-white w-full h-screen text-white">
         {/* Video Block */}
         <section
           className="relative w-full h-full overflow-hidden"
@@ -33,8 +33,8 @@ const CalltoAction = () => {
       </section>
 
       {/* CTA Text Block After Video */}
-      <section className="relative py-16 bg-gray-100 text-center" aria-labelledby="cta-heading">
-  <div className="max-w-2xl mx-auto px-6 sm:px-12">
+      <section className="relative bg-white py-16 bg-gray-100 text-center" aria-labelledby="cta-heading">
+  <div className="max-w-2xl  mx-auto px-6 sm:px-12">
     {/* Heading with ID for screen readers */}
     <h2
       id="cta-heading"

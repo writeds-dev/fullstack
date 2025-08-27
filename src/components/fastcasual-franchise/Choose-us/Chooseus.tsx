@@ -3,8 +3,8 @@ import { FaCheckCircle } from 'react-icons/fa';
 
 export default function  Home() {
   return (
-    <div className="container mx-auto px-6 py-12">
-      <div className="flex flex-col md:flex-row justify-between items-center gap-12">
+    <div className=" bg-white mx-auto px-6 py-12">
+      <div className="flex flex-col md:flex-row bg-white justify-between items-center gap-12">
         {/* Left Section */}
         <div className="text-center md:text-left md:w-1/2">
           <h2 className="text-4xl font-semibold text-[#111827] mb-6">
