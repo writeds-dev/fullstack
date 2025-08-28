@@ -296,23 +296,28 @@ export default function Form() {
             </FormControl>
           </div>
 
-          <Button
-            disabled={isSubmitForm}
-            type="submit"
-            variant="contained"
-            className="text-white"
-            sx={{
-              mt: 3,
-              backgroundColor: "#9B1B1B",
-              borderRadius: 4,
-              color:"#FFFFFF",
-              height: 48,
-              fontWeight: "bold",
-              fontSize: "16px",
-            }}
-          >
-            Submit
-          </Button>
+       <Button
+  disabled={isSubmitForm}
+  type="submit"
+  variant="contained"
+  className="text-white"
+  sx={{
+    mt: 3,
+    backgroundColor: "#9B1B1B",   // keep your brand red
+    borderRadius: 4,
+    color: "#FFFFFF",
+    height: 48,
+    fontWeight: "bold",
+    fontSize: "19px",             // ≥14pt bold (~18.66px)
+    lineHeight: 1.4,
+    "&:hover": {
+      backgroundColor: "#7A1616"  // darker hover, still AAA
+    }
+  }}
+>
+  Submit
+</Button>
+
         </Box>
       </LocalizationProvider>
 
