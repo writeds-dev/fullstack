@@ -303,15 +303,14 @@ export default function Form() {
   className="text-white"
   sx={{
     mt: 3,
-    backgroundColor: "#9B1B1B",   // keep your brand red
+    backgroundColor: "#600000",   // AAA-safe dark red
     borderRadius: 4,
     color: "#FFFFFF",
     height: 48,
     fontWeight: "bold",
-    fontSize: "19px",             // ≥14pt bold (~18.66px)
-    lineHeight: 1.4,
+    fontSize: "16px",
     "&:hover": {
-      backgroundColor: "#7A1616"  // darker hover, still AAA
+      backgroundColor: "#750000"  // slightly lighter but still AAA
     }
   }}
 >
