@@ -105,18 +105,14 @@ export default function Aboutus() {
           </div>
         </div>
       </div>
-
       {/* Our Story Section */}
       <Story />
-    
-
       {/* Founders Section */}
       <section id="founders" className="max-w-8xl mx-auto px-6 sm:px-10 lg:px-32  bg-white text-gray-900 font-sans">
         <h2 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-center text-[#7D0C0C] mb-12 sm:mb-16 tracking-tight leading-tight relative">
           <span className="relative z-10">Our Founders</span>
           <span className="absolute left-1/2 transform -translate-x-1/2 bottom-0 w-16 h-1 bg-[#7D0C0C] rounded-full mb-1"></span>
         </h2>
-
         <div className="flex flex-col gap-20">
           {founders.map((founder) => (
             <article
