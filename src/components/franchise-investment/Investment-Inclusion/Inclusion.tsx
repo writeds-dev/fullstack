@@ -96,7 +96,7 @@ const InvestmentInclusionsSection: FC = () => {
           What&apos;s Included in Your Initial Startup Investment?
         </h2>
         <div className="w-16 h-1 mx-auto bg-gradient-to-r from-[#f3704b] to-[#ff9068] rounded-full" />
-        <p className="text-gray-400 text-base sm:text-lg mt-4 max-w-2xl mx-auto">
+        <p className="text-white text-base sm:text-lg mt-4 max-w-2xl mx-auto">
           Here&apos;s a detailed breakdown of the essential components you&apos;ll receive when you invest in a Tabla Franchise.
         </p>
       </div>
@@ -105,10 +105,11 @@ const InvestmentInclusionsSection: FC = () => {
         {inclusions.map((item, idx) => (
           <div
             key={idx}
-            className="flex flex-col lg:flex-row items-center gap-8 bg-[#1c2330] p-6 md:p-8 rounded-2xl border border-gray-700 shadow-xl relative z-10"
+            className="flex flex-col lg:flex-row items-center gap-8 bg-[#1C2330] p-6 md:p-8 rounded-2xl border border-gray-700 shadow-xl relative z-10"
             aria-labelledby={`inclusion-item-${idx}-heading`}
+            role="region" 
           >
-            <div className="absolute -top-6 left-6 bg-[#f3704b] text-white w-10 h-10 rounded-full flex items-center justify-center font-bold shadow-md border-4 border-[#0f121a] text-sm z-20">
+            <div className="absolute -top-6 left-6 bg-white text-black w-10 h-10 rounded-full flex items-center justify-center font-bold shadow-md border-4 border-[#0f121a] text-sm z-20">
               {idx + 1}
             </div>
 
@@ -132,9 +133,9 @@ const InvestmentInclusionsSection: FC = () => {
 
             <div className="flex-1 text-left space-y-3 w-full lg:w-2/3">
               <h3 id={`inclusion-item-${idx}-heading`} className="text-2xl font-semibold text-white">{item.title}</h3>
-              {item.subtitle && <h4 className="text-[#f3704b] font-semibold">{item.subtitle}</h4>}
+              {item.subtitle && <h4 className="text-[#FFFFFF] font-semibold">{item.subtitle}</h4>}
               {item.description && (
-                <p id={`inclusion-item-${idx}-description`} className="text-gray-300 text-md leading-relaxed">{item.description}</p>
+                <p id={`inclusion-item-${idx}-description`} className="text-white text-md leading-relaxed">{item.description}</p>
               )}
             </div>
           </div>

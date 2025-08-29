@@ -31,7 +31,7 @@ export default function TablaFranchise() {
           <div className="relative w-full h-96 overflow-hidden rounded-lg shadow-xl">
             <Image
               src="/shared/flight.webp"  
-              alt="Fine dining franchise USA"
+              alt="most profitable  restaurant franchise"
               layout="fill"
               objectFit="cover"
               className="transform scale-105 transition duration-500 ease-in-out hover:scale-110"

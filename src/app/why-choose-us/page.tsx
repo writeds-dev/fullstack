@@ -49,7 +49,7 @@ export default function Chooseus() {
         src="/FineDine/Crousel/0.2.webp"
         width={600}
         height={600}
-        alt="Image 1"
+        alt=" most profitable fast food franchise to own"
         className="w-full h-full object-cover rounded-xl transition-transform duration-300 ease-in-out"
       />
     </div>
@@ -60,7 +60,7 @@ export default function Chooseus() {
         src="/FineDine/Crousel/l-1.jpeg" 
         width={600} 
         height={600} 
-        alt="Image 2" 
+        alt="restaurant franchise for sale" 
         className="w-full h-full object-cover rounded-xl transition-transform duration-300 ease-in-out" 
       />
     </div>

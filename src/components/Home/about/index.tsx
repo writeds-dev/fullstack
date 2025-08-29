@@ -39,7 +39,7 @@ export default function About() {
           {features.map(({ icon, title }) => (
             <li
               key={title}
-              className="bg-white/70 backdrop-blur-md border border-gray-200 rounded-2xl p-6 text-center shadow-md hover:shadow-xl hover:border-red-400 transition-all duration-300"
+              className="bg-white backdrop-blur-md border border-gray-200 rounded-2xl p-6 text-center shadow-md hover:shadow-xl hover:border-red-400 transition-all duration-300"
             >
               <div className="w-16 h-16 mx-auto mb-4 flex items-center justify-center rounded-full bg-red-100 shadow-sm">
                 <Image
@@ -47,10 +47,9 @@ export default function About() {
                   alt={title + ' icon'}
                   width={48}
                   height={48}
-                  className="object-contain"
-                />
+                  className="object-contain" />
               </div>
-              <p className="text-lg font-semibold text-gray-800">{title}</p>
+              <p className="text-lg font-semibold text-[#111827]">{title}</p>
             </li>
           ))}
         </ul>

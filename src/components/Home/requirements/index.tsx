@@ -39,7 +39,6 @@ const Requirement = ({ content }: Props) => {
           <h2
             id="requirement-heading"
             className="text-4xl sm:text-5xl font-bold text-black mb-6"
-            tabIndex={0} // Allow screen readers to focus on the heading
           >
             {content.heading}
           </h2>

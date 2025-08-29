@@ -64,9 +64,9 @@ const Feature = () => {
        <div className="bg-gradient-to-br from-[#FFF7F3] to-[#FFFDF9] border border-[#FDEDD9] rounded-xl p-6 sm:p-8 max-w-4xl mx-auto shadow-lg mt-10">
   <p className="text-lg sm:text-xl md:text-2xl text-gray-800 leading-relaxed  text-center sm:text-left">
     Step into a legacy where 
-    <span className="text-[#7D0C0C] font-bold">flavor</span>, 
+    <span className="text-[#7D0C0C] font-bold"> flavor</span>, 
     <span className="text-[#7D0C0C] font-bold">culture</span>, and 
-    <span className="text-[#7D0C0C] font-bold">innovation</span> 
+    <span className="text-[#7D0C0C] font-bold"> innovation </span> 
     converge — delivering an extraordinary franchise experience you won’t want to miss.
   </p>
 </div>

@@ -34,9 +34,9 @@ const FineDiningSection = () => {
 
           {/* Pre-Opening Support */}
           <div className="bg-gradient-to-br from-white to-gray-50/80 backdrop-blur-lg rounded-3xl shadow-xl border border-gray-200 p-6 sm:p-8 lg:p-10 mb-8">
-            <h3 className="text-2xl sm:text-3xl font-extrabold text-green-800 mb-6">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-green-800 mb-6">
               Pre-Opening Support & Training
-            </h3>
+            </h2>
             <ul className="space-y-5">
               <li className="flex items-start gap-4 bg-white p-4 rounded-xl border border-gray-100 shadow-sm hover:shadow-md transition" role="listitem">
                 <FiBookOpen className="text-orange-600 text-2xl mt-1" aria-hidden="true" />

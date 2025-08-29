@@ -43,11 +43,12 @@ const MenuHighlightSectionAlternateDesign = () => {
           </p>
 
           {/* Feature Cards */}
-          <div className="grid sm:grid-cols-2 md:grid-cols-2 gap-8 text-left">
+          <div role="region" className="grid sm:grid-cols-2 md:grid-cols-2 gap-8 text-left">
             {menuFeatures.map(({ title, desc, icon }, i) => (
               <div
                 key={i}
                 className="flex items-start gap-4 bg-white p-6 rounded-2xl shadow-lg transition-all duration-300 ease-in-out hover:scale-105 hover:shadow-2xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#FF6F61] focus:ring-offset-2"
+                role="region" // Adding role="region" here
                 aria-labelledby={`feature-${i}`}
               >
                 <div className="text-3xl text-[#FF6F61] w-16 h-16 flex items-center justify-center">
@@ -170,11 +171,12 @@ const MenuHighlightSectionAlternateDesign = () => {
           </p>
 
           {/* Feature Cards */}
-          <div className="grid sm:grid-cols-2 md:grid-cols-2 gap-8 text-left">
+          <div role="region" className="grid sm:grid-cols-2 md:grid-cols-2 gap-8 text-left">
             {menuFeatures2.map(({ title, desc, icon }, i) => (
               <div
                 key={i}
                 className="flex items-start gap-4 bg-white p-6 rounded-2xl shadow-lg transition-all duration-300 ease-in-out hover:scale-105 hover:shadow-2xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#FF6F61] focus:ring-offset-2"
+                role="region" // Added role="region"
                 aria-labelledby={`feature2-${i}`}
               >
                 <div className="text-3xl text-[#FF6F61] w-16 h-16 flex items-center justify-center">

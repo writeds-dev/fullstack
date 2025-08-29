@@ -44,7 +44,7 @@ const FineDiningImageSlider: React.FC<ImageSliderProps> = ({ images, duration = 
         {images.map((_, index) => (
           <div
             key={index}
-            className={`w-3 h-3 rounded-full cursor-pointer bg-white opacity-50 ${
+            className={`w-3 h-3 rounded-full cursor-pointer ${
               currentSlide === index ? 'opacity-100' : ''
             }`}
             onClick={() => {

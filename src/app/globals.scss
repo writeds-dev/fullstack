@@ -176,3 +176,8 @@ body {
 .cursor-pointer {
   cursor: pointer !important;
 }
+
+button:focus, a:focus {
+   outline: 2px solid #CC4400 !important;
+    outline-offset: 2px;
+}

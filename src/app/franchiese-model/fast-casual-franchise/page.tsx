@@ -18,7 +18,7 @@ export default function TablaFranchisePage() {
 
   return (
     <>
-      <main className="min-h-screen bg-gray-200 text-gray-900 font-sans">
+      <div className="min-h-screen bg-gray-200 text-gray-900 font-sans">
         {/* Hero Section */}
         <div className="py-24 px-4 sm:px-6 lg:px-8 bg-[#0A0A0A]">
           {/* Main content area */}
@@ -33,14 +33,17 @@ export default function TablaFranchisePage() {
               </p>
 
               {/* Contact Us Link */}
-              <Link
-                href="/contact"
-                className="inline-flex items-center gap-3 bg-white text-red-800 font-semibold px-6 py-3 rounded-lg shadow-lg hover:bg-red-200 hover:text-red-700 transition-all duration-300 ease-in-out focus:outline-none focus:ring-2 focus:ring-[#7D0C0C] focus:ring-offset-2"
-                aria-label="Become a partner in Tabla franchise"
-              >
-                <Mail className="text-red-800 transition-all duration-300 ease-in-out hover:text-red-700" />
-                Contact Us
-              </Link>
+            <Link
+  href="/contact"
+  className="inline-flex items-center gap-3 bg-white text-red-800 font-semibold px-6 py-3 rounded-lg shadow-lg hover:bg-red-200 hover:text-red-700 transition-all duration-300 focus:outline focus:ring-4 focus:ring-[#7D0C0C] focus:ring-offset-2"
+  aria-label="Contact Us"
+>
+  <Mail className="text-red-800 transition-all duration-300 ease-in-out hover:text-red-700" />
+  Contact Us
+</Link>
+
+
+
             </div>
             
             {/* Image Slider */}
@@ -56,7 +59,7 @@ export default function TablaFranchisePage() {
         <MenuHighlightSection />
         <CallToAction />
         <FAQHandbook />
-      </main>
+      </div>
     </>
   );
 }

@@ -80,132 +80,139 @@ const cards = [
 
 const Values = () => {
   return (
-    <section className="relative px-6 sm:px-10 lg:px-20  overflow-hidden">
+    <section role='region' className="relative px-6 sm:px-10 lg:px-20 overflow-hidden">
       {/* Headline */}
       <h2 className="text-4xl lg:text-5xl text-center text-red-800 font-extrabold mb-12">
         Our Core Values
       </h2>
 
       <div className="max-w-7xl mx-auto flex flex-col lg:flex-row lg:items-center gap-12">
-        {/* Left Side - Core Values Cards (4 Cards) */}
-        <div className="lg:w-3/5 mb-8 lg:mb-0 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-12">
-          {cards.slice(0, 4).map(({ id, title, Icon, desc, color, bgColor }) => (
-            <div
-              key={id}
-              role="listitem"
-              aria-labelledby={`card-title-${id}`}
-              aria-describedby={`card-desc-${id}`}
-              className="relative bg-white rounded-2xl shadow-lg p-6 text-left border border-gray-100 
-                         hover:shadow-xl transition-all duration-300 group 
-                         focus-within:outline-4 focus-within:outline-offset-4 focus-within:outline-[#7D0C0C]"
-              tabIndex={0} // Make the entire card focusable
-              aria-label={`Card for ${title} core value`} // Descriptive label for screen readers
-            >
-              {/* Icon */}
+        {/* Left Side - Core Values Cards (First 4 Cards) */}
+        <div className="lg:w-3/5 mb-8 lg:mb-0">
+          <div role="list" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-12">
+            {cards.slice(0, 4).map(({ id, title, Icon, desc, color, bgColor }) => (
               <div
-                className={`w-14 h-14 mb-4 flex items-center justify-center rounded-full ${bgColor} ${color} shadow-md`}
-                aria-hidden="true" // The icon is purely decorative
+                key={id}
+                role="listitem" // Correct role for the item inside the list
+                aria-labelledby={`card-title-${id}`}
+                aria-describedby={`card-desc-${id}`}
+                className="relative bg-white rounded-2xl shadow-lg p-6 text-left border border-gray-100"
+                tabIndex={0} 
+                aria-label={`Card for ${title} core value`} 
               >
-                <Icon className="w-7 h-7" />
+                {/* Icon */}
+                <div
+                  className={`w-14 h-14 mb-4 flex items-center justify-center rounded-full ${bgColor} ${color} shadow-md`}
+                  aria-hidden="true" 
+                >
+                  <Icon className="w-7 h-7" />
+                </div>
+
+                {/* Title */}
+                <h3
+                  id={`card-title-${id}`}
+                  className="text-2xl font-extrabold text-gray-900 mb-2 tracking-tight relative 
+                             transition-all duration-300 group-hover:text-[#7D0C0C] group-hover:tracking-wider"
+                >
+                  {title}
+                  <span
+                    className="block w-10 h-1 bg-gradient-to-r from-yellow-400 to-orange-500 rounded-full mt-2"
+                    aria-hidden="true"
+                  />
+                </h3>
+
+                {/* Description */}
+                <p
+                  id={`card-desc-${id}`}
+                  className="text-base text-gray-700 leading-relaxed tracking-wide font-medium 
+                             transition-colors duration-300 group-hover:text-[#7D0C0C] "
+                >
+                  {desc}
+                </p>
+
+                {/* Hover Bar */}
+                <div className="absolute bottom-0 left-6 w-0 h-1 bg-gradient-to-r from-yellow-400 to-red-400 rounded-full transition-all duration-500 group-hover:w-1/2" />
               </div>
-
-              {/* Title */}
-              <h3
-                id={`card-title-${id}`}
-                className="text-2xl font-extrabold text-gray-900 mb-2 tracking-tight relative 
-                           transition-all duration-300 group-hover:text-[#7D0C0C] group-hover:tracking-wider"
-              >
-                {title}
-                <span
-                  className="block w-10 h-1 bg-gradient-to-r from-yellow-400 to-orange-500 rounded-full mt-2"
-                  aria-hidden="true"
-                />
-              </h3>
-
-              {/* Description */}
-              <p
-                id={`card-desc-${id}`}
-                className="text-base text-gray-700 leading-relaxed tracking-wide font-medium 
-                           transition-colors duration-300 group-hover:text-[#7D0C0C] "
-              >
-                {desc}
-              </p>
-
-              {/* Hover Bar */}
-              <div className="absolute bottom-0 left-6 w-0 h-1 bg-gradient-to-r from-yellow-400 to-red-400 rounded-full transition-all duration-500 group-hover:w-1/2" />
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
 
         {/* Right Side - Image */}
         <div className="lg:w-2/5 mb-8 lg:mb-0 lg:ml-12">
           <Image
             src="/Home/Laknona.webp" 
-            alt="Core values illustration"
-            className="w-full h-[400px] object-cover rounded-lg shadow-lg" // Increased height
+            width={500}
+            height={300}
+            alt="Image of popular restaurant franchise"
+            className="w-full h-[400px] object-cover rounded-lg shadow-lg"
+            role="img" // Role added for clarity
           />
         </div>
       </div>
 
       {/* Second Card Section */}
       <div className="max-w-7xl mx-auto mt-12 flex flex-col lg:flex-row lg:items-center gap-12">
+
         {/* Right Side - Image */}
         <div className="lg:w-2/5 mb-8 lg:mb-0 lg:mr-12">
           <Image
-            src="/Home/Schamburg.webp" // Replace with your image path
-            alt="Core values illustration"
-            className="w-full h-[400px] object-cover rounded-lg shadow-lg" // Increased height
+            src="/Home/Schamburg.webp"
+            width={500}
+            height={300}
+            alt="Image of restaurant franchise for sale"
+            className="w-full h-[400px] object-cover rounded-lg shadow-lg"
+            role="img"
           />
         </div>
         
         {/* Left Side - Core Values Cards (Remaining 4 Cards) */}
-        <div className="lg:w-3/5 mb-8 lg:mb-0 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-12">
-          {cards.slice(4, 8).map(({ id, title, Icon, desc, color, bgColor }) => (
-            <div
-              key={id}
-              role="listitem"
-              aria-labelledby={`card-title-${id}`}
-              aria-describedby={`card-desc-${id}`}
-              className="relative bg-white rounded-2xl shadow-lg p-6 text-left border border-gray-100 
-                         hover:shadow-xl transition-all duration-300 group 
-                         focus-within:outline-4 focus-within:outline-offset-4 focus-within:outline-[#7D0C0C]"
-              tabIndex={0} // Make the entire card focusable
-              aria-label={`Card for ${title} core value`} // Descriptive label for screen readers
-            >
-              {/* Icon */}
+        <div className="lg:w-3/5 mb-8 lg:mb-0">
+          <div role="list" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-12">
+            {cards.slice(4, 8).map(({ id, title, Icon, desc, color, bgColor }) => (
               <div
-                className={`w-14 h-14 mb-4 flex items-center justify-center rounded-full ${bgColor} ${color} shadow-md`}
-                aria-hidden="true" // The icon is purely decorative
+                key={id}
+                role="listitem" // Correct role for the item inside the list
+                aria-labelledby={`card-title-${id}`}
+                aria-describedby={`card-desc-${id}`}
+                className="relative bg-white rounded-2xl shadow-lg p-6 text-left border border-gray-100 "
+                tabIndex={0} 
+                aria-label={`Card for ${title} core value`} 
               >
-                <Icon className="w-7 h-7" />
+                {/* Icon */}
+                <div
+                  className={`w-14 h-14 mb-4 flex items-center justify-center rounded-full ${bgColor} ${color} shadow-md`}
+                  aria-hidden="true" 
+                >
+                  <Icon className="w-7 h-7" />
+                </div>
+
+                {/* Title */}
+                <h3
+                  id={`card-title-${id}`}
+                  className="text-2xl font-extrabold text-gray-900 mb-2 tracking-tight relative 
+                             transition-all duration-300 group-hover:text-[#7D0C0C] group-hover:tracking-wider"
+                >
+                  {title}
+                  <span
+                    className="block w-10 h-1 bg-gradient-to-r from-yellow-400 to-orange-500 rounded-full mt-2"
+                    aria-hidden="true"
+                  />
+                </h3>
+
+                {/* Description */}
+                <p
+                  id={`card-desc-${id}`}
+                  className="text-base text-gray-700 leading-relaxed tracking-wide font-medium 
+                             transition-colors duration-300 group-hover:text-[#7D0C0C] "
+                >
+                  {desc}
+                </p>
+
+                {/* Hover Bar */}
+                <div className="absolute bottom-0 left-6 w-0 h-1 bg-gradient-to-r from-yellow-400 to-red-400 rounded-full transition-all duration-500 group-hover:w-1/2" />
               </div>
-
-              {/* Title */}
-              <h3
-                id={`card-title-${id}`}
-                className="text-2xl font-extrabold text-gray-900 mb-2 tracking-tight relative 
-                           transition-all duration-300 group-hover:text-[#7D0C0C] group-hover:tracking-wider"
-              >
-                {title}
-                <span
-                  className="block w-10 h-1 bg-gradient-to-r from-yellow-400 to-orange-500 rounded-full mt-2"
-                  aria-hidden="true"
-                />
-              </h3>
-
-              {/* Description */}
-              <p
-                id={`card-desc-${id}`}
-                className="text-base text-gray-700 leading-relaxed tracking-wide font-medium 
-                           transition-colors duration-300 group-hover:text-[#7D0C0C] "
-              >
-                {desc}
-              </p>
-
-              {/* Hover Bar */}
-              <div className="absolute bottom-0 left-6 w-0 h-1 bg-gradient-to-r from-yellow-400 to-red-400 rounded-full transition-all duration-500 group-hover:w-1/2" />
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       </div>
     </section>

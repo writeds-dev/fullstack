@@ -21,11 +21,11 @@ export default function HeroSection({
   awards,
 }: HeroSectionProps) {
   return (
-    <header id="home" className="relative text-white p-5 min-h-screen flex items-center">
+    <header id="home" role="region" aria-label="Hero Banner Section"  className="relative text-white p-5 min-h-screen flex items-center">
       {/* Background */}
       <Image
         src={backgroundImage}
-        alt="" // Decorative image
+        alt="" 
         fill
         priority
         sizes="100vw"
@@ -33,7 +33,7 @@ export default function HeroSection({
       />
       <div className="absolute inset-0 bg-gradient-to-b from-black/40 to-black/90 -z-10" />
 
-      <main className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 w-full">
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 w-full">
         <div className="grid md:grid-cols-2 gap-12 items-center">
           
           {/* Left Content */}
@@ -56,9 +56,6 @@ export default function HeroSection({
     </>
   ))}
 </p>
-
-
-
         <Link
   href={`tel:${phoneNumber}`}
   className="inline-flex items-center gap-3 px-6 py-4 rounded-full bg-lime-400 text-gray-800 font-semibold text-lg shadow-lg hover:scale-105 transition"
@@ -99,7 +96,7 @@ export default function HeroSection({
             </div>
           </section>
         )}
-      </main>
+      </div>
     </header>
   );
 }

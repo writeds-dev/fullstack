@@ -10,7 +10,7 @@ const Story = () => {
             <div className="relative w-full max-w-[700px] h-0 pb-[56.25%]">
               <iframe
                 className="w-full h-full absolute top-0 left-0 object-cover shadow-2xl"
-                src="https://res.cloudinary.com/dcqfpnls6/video/upload/v1752001103/Franchise_Video_3.2_1_1_vvhfny.mp4"
+                src="https://res.cloudinary.com/dwknkshdi/video/upload/v1756125596/franchise_video_Updated_hpvxea.mp4"
                 allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
                 title="Franchise Video"
                 allowFullScreen

@@ -45,25 +45,24 @@ const FastCasualNewDesign = () => {
           priority
         />
         <div className="absolute inset-0 bg-black/60 flex flex-col justify-center items-center text-center text-white px-6">
-          <h1 className="text-5xl font-extrabold leading-tight mb-4">
-            Franchise Opportunities You <span className="text-yellow-400">Can’t Miss</span>
-          </h1>
-          <p className="max-w-2xl text-xl">
-            A proven fast casual model generating <span className="text-yellow-400 font-bold">1.8x more sales</span> 
-            than competitors, with nationwide availability and turnkey operations.
-          </p>
+          <h2 className="text-5xl font-extrabold leading-tight mb-4">
+            Franchise Opportunities You <span className="text-white">Can’t Miss</span>
+          </h2>
+        
+
           <Link
-            href="/contact"
-            className="mt-6 bg-yellow-500 text-black font-semibold py-3 px-8 rounded-full hover:bg-yellow-400 transition focus:outline-none focus:ring-2 focus:ring-yellow-400"
-            aria-label="Get started with Tabla franchise"
-          >
-            Get Started
-          </Link>
+  href="/contact"
+  className="mt-6 bg-yellow-500 text-black font-semibold py-3 px-8 rounded-full hover:bg-yellow-400 transition focus:outline-none focus:ring-4 focus:ring-yellow-500 focus:ring-offset-2"
+  aria-label="Get started with Tabla franchise"
+>
+  Get Started
+</Link>
+
         </div>
       </div>
 
       {/* Bullet Points Section */}
-      <div className="bg-gray-50 py-16">
+      <div className="bg-white py-16">
         <div className="max-w-5xl mx-auto px-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             <div>

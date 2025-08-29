@@ -16,7 +16,7 @@ const SocialLinks = () => {
       </div>
 
       {/* Social Links are UI only, so keep them here */}
-      <div id="fixed-social" aria-label="Follow us on social media">
+      <div id="fixed-social" role='region' aria-label="Follow us on social media">
         {/* Instagram Link */}
         <div>
           <a
