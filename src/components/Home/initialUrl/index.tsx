@@ -7,10 +7,10 @@ export default function InitialUrl() {
     if (typeof window !== "undefined") {
   
         // Only run on the client
-          const hasInitialUrl = sessionStorage.getItem('initial_url');
+          const hasInitialUrl = localStorage.getItem('initial_url');
           if (!hasInitialUrl) {
             const initialUrl = window.location.href;
-            sessionStorage.setItem('initial_url', initialUrl);
+            localStorage.setItem('initial_url', initialUrl);
           }
     }
   }, []);

@@ -23,7 +23,7 @@ const FormClient = () => {
 
   useEffect(() => {
     // This runs only on the client
-    const url = sessionStorage.getItem('initial_url');
+    const url = localStorage.getItem('initial_url');
     setCurrentUrl(url);
   }, []);
 
