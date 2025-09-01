@@ -31,7 +31,7 @@ export default function Form() {
 
   useEffect(() => {
     // This runs only on the client
-    const url = sessionStorage.getItem('initial_url');
+    const url = localStorage.getItem('initial_url');
     setCurrentUrl(url);
   }, []);
 
@@ -119,7 +119,7 @@ export default function Form() {
               <p>Location: ${values?.location}</p></br>
               <p>Restaurant Magement Experience: ${values?.restaurantManagementExperience}</p></br>
               <p>Funds Available: ${values?.fundsAvailable}</p></br>
-              <p>URL: ${currentUrl}</p></br>
+              <p>URL: ${currentUrl || "https://www.tablafranchise.com"}</p></br>
             `,
           },
           {
@@ -144,7 +144,7 @@ export default function Form() {
               <p>Location: ${values?.location}</p></br>
               <p>Restaurant Magement Experience: ${values?.restaurantManagementExperience}</p></br>
               <p>Funds Available: ${values?.fundsAvailable}</p></br>
-              <p>URL: ${currentUrl}</p></br>
+              <p>URL: ${currentUrl || "https://www.tablafranchise.com"}</p></br>
             `,
           },
           {

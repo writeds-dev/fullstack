@@ -66,7 +66,7 @@ const FormClient = () => {
           subFields: {
             type: values.franchiseType,
             message: values.message,
-            url: currentUrl,
+            url: currentUrl || "https://www.tablafranchise.com",
           },
         };
 
@@ -98,7 +98,7 @@ const FormClient = () => {
           <p>Phone: ${values.phone}</p>
           <p>Franchise Type: ${values.franchiseType}</p>
           <p>Message: ${values.message}</p>
-          <p>URL: ${currentUrl}</p>
+          <p>URL: ${currentUrl || "https://www.tablafranchise.com"}</p>
         `;
 
         const headers = {
