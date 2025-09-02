@@ -5,6 +5,7 @@ import { PostHogProvider } from "@/components/Home/PostHogProvider";
 import Script from "next/script";
 import { Poppins } from "next/font/google";
 import { headers } from "next/headers"; 
+import InitialUrl from "@/components/Home/initialUrl";
 
 const Schemas=[
 
@@ -959,6 +960,7 @@ export default async function RootLayout({
         </Script>
         <PixelScripts />
         <PostHogProvider>
+        <InitialUrl/>
           <Layout>{children}</Layout>
         </PostHogProvider>
       </body>
