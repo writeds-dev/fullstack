@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import React from "react";
 import { Metadata } from "next";
 
+
 interface BlogImage {
   imageUrl: {
     original: string;
@@ -234,16 +235,18 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
                     case "list":
                       return (
                         <div id={elem.id} className="mb-6" key={elem.id}>
-                          <ul className="list-disc pl-6 space-y-2">
-                            {elem.data.items?.map((item, index) => (
-                              <li
-                                key={index}
-                                className="text-gray-800 text-base"
-                                dangerouslySetInnerHTML={{ __html: item || "" }}
-                              />
-                            ))}
-                          </ul>
-                        </div>
+                        <ul className="list-disc pl-6 space-y-2">
+                          {elem.data.items?.map((item, index) => (
+                            <li
+                              key={index}
+                              className="text-gray-800 text-base"
+                              dangerouslySetInnerHTML={{
+                                __html: item || "",
+                              }}
+                            />
+                          ))}
+                        </ul>
+                      </div>
                       );                    
 
                   default:
