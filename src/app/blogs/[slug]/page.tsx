@@ -1,4 +1,3 @@
-
 import Image from "next/image";
 import Link from "next/link";
 import axios from "axios";
@@ -32,7 +31,7 @@ interface BlogData {
         level?: number;
         text?: string;
         style?: string;
-        items?: string[];
+        items?: string[]; // Bullet points items here
         caption?: string;
         file?: { url?: string };
         title?: string;
@@ -165,8 +164,29 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
                         <p id={elem.id} className="text-gray-800 mb-4" dangerouslySetInnerHTML={{ __html: elem.data.text || "" }} />
                       </React.Fragment>
                     );
-
-                  case "image":
+                    case "unordered-list":
+                      return (
+                        <div id={elem.id} key={elem.id} className="mb-4">
+                          <ul className="list-disc pl-6 space-y-2">
+                            {elem.data.items?.map((item, index) => (
+                              <li key={index} className="text-gray-800">{item}</li>
+                            ))}
+                          </ul>
+                        </div>
+                      );
+  
+                    case "ordered-list":
+                      return (
+                        <div id={elem.id} key={elem.id} className="mb-4">
+                          <ol className="list-decimal pl-6 space-y-2">
+                            {elem.data.items?.map((item, index) => (
+                              <li key={index} className="text-gray-800">{item}</li>
+                            ))}
+                          </ol>
+                        </div>
+                      );
+                      
+                    case "image":
                     return (
                       <div id={elem.id} className="relative mb-6" key={elem.id}>
                         <figcaption className="text-sm text-gray-600 mb-2">{elem.data.caption}</figcaption>
@@ -178,6 +198,18 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
                           height={500}
                           layout="responsive"
                         />
+                      </div>
+                    );
+                    case "list":
+                    return (
+                      <div id={elem.id} className="mb-6" key={elem.id}>
+                        <ul className="list-disc pl-6 space-y-2">
+                          {elem.data.items?.map((item, index) => (
+                            <li key={index} className="text-gray-800 text-base">
+                              {item}
+                            </li>
+                          ))}
+                        </ul>
                       </div>
                     );
 
@@ -224,36 +256,34 @@ type Props = {
 };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-
-  const { slug } = await params; // ✅ Await the promise here
-
+  const { slug } = await params;
 
   const blogResponse = await axios.get(
-      `https://api.tablacuisine.com/api/website/activity/${slug}?website=TABLAFRANCHISE`
-    );
-    const blog = blogResponse.data?.data;
+    `https://api.tablacuisine.com/api/website/activity/${slug}?website=TABLAFRANCHISE`
+  );
+  const blog = blogResponse.data?.data;
 
-    if (!blog) {
-      return {
-        title: "Blog not found",
-        description: "The blog you're looking for does not exist.",
-      };
-    }
-
+  if (!blog) {
     return {
+      title: "Blog not found",
+      description: "The blog you're looking for does not exist.",
+    };
+  }
+
+  return {
+    title: blog.metaData?.title || blog.title,
+    description: blog.metaData?.description || blog.shortDescription,
+    keywords: blog.metaData?.keyword?.split(",") || [],
+    openGraph: {
       title: blog.metaData?.title || blog.title,
       description: blog.metaData?.description || blog.shortDescription,
-      keywords: blog.metaData?.keyword?.split(",") || [],
-      openGraph: {
-        title: blog.metaData?.title || blog.title,
-        description: blog.metaData?.description || blog.shortDescription,
-        images: [
-          {
-            url: blog.images?.imageUrl?.original || "",
-            alt: blog.images?.altText || "Blog Image",
-          },
-        ],
-        url: `https://yourdomain.com/blogs/${blog.urlSlug}`,
-      },
-    };
+      images: [
+        {
+          url: blog.images?.imageUrl?.original || "",
+          alt: blog.images?.altText || "Blog Image",
+        },
+      ],
+      url: `https://yourdomain.com/blogs/${blog.urlSlug}`,
+    },
+  };
 }
