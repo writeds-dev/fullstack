@@ -137,26 +137,50 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
                   case "header":
                     return (
                       <React.Fragment key={elem.id}>
-                        {elem.data.level === 1 && (
-                          <h1 id={elem.id} className="text-3xl font-semibold mb-4 text-red-700" dangerouslySetInnerHTML={{ __html: elem.data.text || "" }} />
-                        )}
-                        {elem.data.level === 2 && (
-                          <h2 id={elem.id} className="text-2xl font-semibold mb-4 text-gray-800" dangerouslySetInnerHTML={{ __html: elem.data.text || "" }} />
-                        )}
-                        {elem.data.level === 3 && (
-                          <h3 id={elem.id} className="text-xl font-semibold mb-4 text-gray-800" dangerouslySetInnerHTML={{ __html: elem.data.text || "" }} />
-                        )}
-                        {elem.data.level === 4 && (
-                          <h4 id={elem.id} className="text-lg font-semibold mb-4 text-gray-800" dangerouslySetInnerHTML={{ __html: elem.data.text || "" }} />
-                        )}
-                        {elem.data.level === 5 && (
-                          <h5 id={elem.id} className="text-md font-semibold mb-4 text-gray-800" dangerouslySetInnerHTML={{ __html: elem.data.text || "" }} />
-                        )}
-                        {elem.data.level === 6 && (
-                          <h6 id={elem.id} className="text-sm font-semibold mb-4 text-gray-800" dangerouslySetInnerHTML={{ __html: elem.data.text || "" }} />
-                        )}
-                      </React.Fragment>
-                    );
+                      {elem.data.level === 1 && (
+                        <h1
+                          id={elem.id}
+                          className="text-3xl font-semibold mb-4 text-red-700"
+                          dangerouslySetInnerHTML={{ __html: elem.data.text || "" }}
+                        />
+                      )}
+                      {elem.data.level === 2 && (
+                        <h2
+                          id={elem.id}
+                          className="text-2xl font-semibold mb-4 text-gray-800"
+                          dangerouslySetInnerHTML={{ __html: elem.data.text || "" }}
+                        />
+                      )}
+                      {elem.data.level === 3 && (
+                        <h3
+                          id={elem.id}
+                          className="text-xl font-semibold mb-4 text-gray-800"
+                          dangerouslySetInnerHTML={{ __html: elem.data.text || "" }}
+                        />
+                      )}
+                      {elem.data.level === 4 && (
+                        <h4
+                          id={elem.id}
+                          className="text-lg font-semibold mb-4 text-gray-800"
+                          dangerouslySetInnerHTML={{ __html: elem.data.text || "" }}
+                        />
+                      )}
+                      {elem.data.level === 5 && (
+                        <h5
+                          id={elem.id}
+                          className="text-md font-semibold mb-4 text-gray-800"
+                          dangerouslySetInnerHTML={{ __html: elem.data.text || "" }}
+                        />
+                      )}
+                      {elem.data.level === 6 && (
+                        <h6
+                          id={elem.id}
+                          className="text-sm font-semibold mb-4 text-gray-800"
+                          dangerouslySetInnerHTML={{ __html: elem.data.text || "" }}
+                        />
+                      )}
+                    </React.Fragment>
+                    )                    
 
                   case "paragraph":
                     return (
@@ -169,23 +193,30 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
                         <div id={elem.id} key={elem.id} className="mb-4">
                           <ul className="list-disc pl-6 space-y-2">
                             {elem.data.items?.map((item, index) => (
-                              <li key={index} className="text-gray-800">{item}</li>
+                              <li
+                                key={index}
+                                className="text-gray-800"
+                                dangerouslySetInnerHTML={{ __html: item || "" }}
+                              />
                             ))}
                           </ul>
                         </div>
                       );
-  
+                    
                     case "ordered-list":
                       return (
                         <div id={elem.id} key={elem.id} className="mb-4">
                           <ol className="list-decimal pl-6 space-y-2">
                             {elem.data.items?.map((item, index) => (
-                              <li key={index} className="text-gray-800">{item}</li>
+                              <li
+                                key={index}
+                                className="text-gray-800"
+                                dangerouslySetInnerHTML={{ __html: item || "" }}
+                              />
                             ))}
                           </ol>
                         </div>
                       );
-                      
                     case "image":
                     return (
                       <div id={elem.id} className="relative mb-6" key={elem.id}>
