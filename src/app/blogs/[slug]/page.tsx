@@ -231,7 +231,20 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
                         />
                       </div>
                     );
-                    
+                    case "list":
+                      return (
+                        <div id={elem.id} className="mb-6" key={elem.id}>
+                          <ul className="list-disc pl-6 space-y-2">
+                            {elem.data.items?.map((item, index) => (
+                              <li
+                                key={index}
+                                className="text-gray-800 text-base"
+                                dangerouslySetInnerHTML={{ __html: item || "" }}
+                              />
+                            ))}
+                          </ul>
+                        </div>
+                      );                    
 
                   default:
                     return null;
