@@ -4,6 +4,8 @@ import axios from "axios";
 import { notFound } from "next/navigation";
 import React from "react";
 import { Metadata } from "next";
+import './index.scss'
+
 
 
 interface BlogImage {
@@ -32,7 +34,7 @@ interface BlogData {
         level?: number;
         text?: string;
         style?: string;
-        items?: string[]; // Bullet points items here
+        items?: string[]; 
         caption?: string;
         file?: { url?: string };
         title?: string;
@@ -84,7 +86,7 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
 
   return (
     <>
-      <div className=" bg-white dark:bg-gray-200 min-h-screen">
+      <div className=" bg-white dark:bg-gray-200 min-h-screen blog-detail-page ">
         <div className="max-w-7xl mx-auto px-4">
           <nav className="flex pt-6 bread-outer" aria-label="Breadcrumb">
             <ol className="inline-flex mt-20 flex-wrap items-start space-x-1 md:space-x-2 rtl:space-x-reverse">
