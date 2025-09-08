@@ -1,7 +1,7 @@
 "use client";
 
 import axios from "axios";
-import { useRouter } from "next/navigation";
+import {  useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useFormik } from "formik";
 import * as Yup from "yup";
@@ -14,7 +14,6 @@ import {
   Select,
   MenuItem,
   Button,
-  CircularProgress, // Import the spinner
 } from "@mui/material";
 import { LocalizationProvider } from "@mui/x-date-pickers";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
@@ -31,7 +30,8 @@ export default function Form() {
   const [currentUrl, setCurrentUrl] = useState<string | null>(null);
 
   useEffect(() => {
-    const url = localStorage.getItem('initial_url');
+    // This runs only on the client
+    const url = sessionStorage.getItem('initial_url');
     setCurrentUrl(url);
   }, []);
 
@@ -111,7 +111,41 @@ export default function Form() {
             from: "info@tablacuisine.com",
             to: "info@tablacuisine.com",
             subject: "Tabla Cuisine - franchise Form",
-            html: `...`, // Omitted for brevity
+            html: `
+              </br></br>
+              <p>Name: ${values?.name}</p></br>
+              <p>Email ID: ${values?.email}</p></br>
+              <p>Phone Number: ${values?.phone}</p></br>
+              <p>Location: ${values?.location}</p></br>
+              <p>Restaurant Magement Experience: ${values?.restaurantManagementExperience}</p></br>
+              <p>Funds Available: ${values?.fundsAvailable}</p></br>
+              <p>URL: ${currentUrl}</p></br>
+            `,
+          },
+          {
+            headers: {
+              Authorization: `Bearer ${token}`,
+              "Content-Type": "application/json",
+            },
+          }
+        );
+
+        await axios.post(
+          "https://api.goatcampaign.com/v1/mail/send",
+          {
+            from: "info@tablacuisine.com",
+            to: "sales@tablafranchise.com",
+            subject: "Tabla Cuisine - franchise Form",
+            html: `
+              </br></br>
+              <p>Name: ${values?.name}</p></br>
+              <p>Email ID: ${values?.email}</p></br>
+              <p>Phone Number: ${values?.phone}</p></br>
+              <p>Location: ${values?.location}</p></br>
+              <p>Restaurant Magement Experience: ${values?.restaurantManagementExperience}</p></br>
+              <p>Funds Available: ${values?.fundsAvailable}</p></br>
+              <p>URL: ${currentUrl}</p></br>
+            `,
           },
           {
             headers: {
@@ -127,6 +161,7 @@ export default function Form() {
         }
 
         setSubmitForm(false);
+
         router.push("/thankyou");
       } catch (error) {
         console.log(error, "This is error");
@@ -136,7 +171,10 @@ export default function Form() {
   });
 
   return (
-    <div className="form-area min text-black h-full" id="home-form" style={{ maxWidth: "100%", overflowX: "hidden" }}>
+    <div
+      className="form-area min text-black h-full" id="home-form"
+      style={{ maxWidth: "100%", overflowX: "hidden" }}
+    >
       <LocalizationProvider dateAdapter={AdapterDayjs}>
         <Box
           component="form"
@@ -145,6 +183,7 @@ export default function Form() {
             display: "flex",
             flexDirection: "column",
             gap: 2,
+            // maxWidth: 430,
             width: "100%",
             height: "100%",
             mx: "auto",
@@ -180,6 +219,7 @@ export default function Form() {
             ></div>
           </div>
 
+          {/* Responsive two-column grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <TextField
               label="Name"
@@ -219,18 +259,25 @@ export default function Form() {
             />
           </div>
 
+          {/* Full width selects with smaller spacing */}
           <div className="grid grid-cols-1 gap-4 mt-3">
             <FormControl fullWidth size="small">
-              <InputLabel id="restaurant-exp-label" style={{ color: 'rgb(64, 64, 64)' }}>
-                Do You have Restaurant Management Experience?
-              </InputLabel>
+              <InputLabel 
+  id="funds-label" 
+  style={{ color: 'rgb(64, 64, 64)' }} // Darker text color for better contrast
+>
+ Do You have Restaurant Management Experience?
+</InputLabel>
               <Select
                 labelId="restaurant-exp-label"
                 id="restaurant-exp-select"
                 label="Do You have Restaurant Management Experience?"
                 {...formik.getFieldProps("restaurantManagementExperience")}
                 onChange={formik.handleChange}
-                error={formik.touched.restaurantManagementExperience && Boolean(formik.errors.restaurantManagementExperience)}
+                error={
+                  formik.touched.restaurantManagementExperience &&
+                  Boolean(formik.errors.restaurantManagementExperience)
+                }
               >
                 <MenuItem value="Yes">Yes</MenuItem>
                 <MenuItem value="No">No</MenuItem>
@@ -238,16 +285,23 @@ export default function Form() {
             </FormControl>
 
             <FormControl fullWidth size="small">
-              <InputLabel id="funds-label" style={{ color: 'rgb(64, 64, 64)' }}>
-                Funds available for investment
-              </InputLabel>
+            <InputLabel 
+  id="funds-label" 
+  style={{ color: 'rgb(64, 64, 64)' }} // Darker text color for better contrast
+>
+  Funds available for investment
+</InputLabel>
+
               <Select
                 labelId="funds-label"
                 id="funds-select"
                 label="Funds available for investment"
                 {...formik.getFieldProps("fundsAvailable")}
                 onChange={formik.handleChange}
-                error={formik.touched.fundsAvailable && Boolean(formik.errors.fundsAvailable)}
+                error={
+                  formik.touched.fundsAvailable &&
+                  Boolean(formik.errors.fundsAvailable)
+                }
               >
                 <MenuItem value="$25,000">Liquidity: $25,000</MenuItem>
                 <MenuItem value="$50,000">Liquidity: $50,000</MenuItem>
@@ -272,11 +326,7 @@ export default function Form() {
               },
             }}
           >
-            {isSubmitForm ? (
-              <CircularProgress size={24} sx={{ color: "white", position: "absolute" }} />
-            ) : (
-              "Submit"
-            )}
+            Submit
           </Button>
         </Box>
       </LocalizationProvider>
