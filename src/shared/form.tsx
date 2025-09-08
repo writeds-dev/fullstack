@@ -1,7 +1,5 @@
-"use client";
-
 import axios from "axios";
-import {  useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useFormik } from "formik";
 import * as Yup from "yup";
@@ -14,6 +12,7 @@ import {
   Select,
   MenuItem,
   Button,
+  CircularProgress,  // Import CircularProgress
 } from "@mui/material";
 import { LocalizationProvider } from "@mui/x-date-pickers";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
@@ -111,8 +110,7 @@ export default function Form() {
             from: "info@tablacuisine.com",
             to: "info@tablacuisine.com",
             subject: "Tabla Cuisine - franchise Form",
-            html: `
-              </br></br>
+            html: `</br></br>
               <p>Name: ${values?.name}</p></br>
               <p>Email ID: ${values?.email}</p></br>
               <p>Phone Number: ${values?.phone}</p></br>
@@ -136,8 +134,7 @@ export default function Form() {
             from: "info@tablacuisine.com",
             to: "sales@tablafranchise.com",
             subject: "Tabla Cuisine - franchise Form",
-            html: `
-              </br></br>
+            html: `</br></br>
               <p>Name: ${values?.name}</p></br>
               <p>Email ID: ${values?.email}</p></br>
               <p>Phone Number: ${values?.phone}</p></br>
@@ -183,7 +180,6 @@ export default function Form() {
             display: "flex",
             flexDirection: "column",
             gap: 2,
-            // maxWidth: 430,
             width: "100%",
             height: "100%",
             mx: "auto",
@@ -262,12 +258,12 @@ export default function Form() {
           {/* Full width selects with smaller spacing */}
           <div className="grid grid-cols-1 gap-4 mt-3">
             <FormControl fullWidth size="small">
-              <InputLabel 
-  id="funds-label" 
-  style={{ color: 'rgb(64, 64, 64)' }} // Darker text color for better contrast
->
- Do You have Restaurant Management Experience?
-</InputLabel>
+              <InputLabel
+                id="restaurant-exp-label"
+                style={{ color: "rgb(64, 64, 64)" }}
+              >
+                Do You have Restaurant Management Experience?
+              </InputLabel>
               <Select
                 labelId="restaurant-exp-label"
                 id="restaurant-exp-select"
@@ -285,13 +281,12 @@ export default function Form() {
             </FormControl>
 
             <FormControl fullWidth size="small">
-            <InputLabel 
-  id="funds-label" 
-  style={{ color: 'rgb(64, 64, 64)' }} // Darker text color for better contrast
->
-  Funds available for investment
-</InputLabel>
-
+              <InputLabel
+                id="funds-label"
+                style={{ color: "rgb(64, 64, 64)" }}
+              >
+                Funds available for investment
+              </InputLabel>
               <Select
                 labelId="funds-label"
                 id="funds-select"
@@ -326,7 +321,11 @@ export default function Form() {
               },
             }}
           >
-            Submit
+            {isSubmitForm ? (
+              <CircularProgress size={24} color="inherit" />
+            ) : (
+              "Submit"
+            )}
           </Button>
         </Box>
       </LocalizationProvider>
