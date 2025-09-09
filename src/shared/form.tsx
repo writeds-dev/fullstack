@@ -110,7 +110,7 @@ export default function Form() {
           "https://api.goatcampaign.com/v1/mail/send",
           {
             from: "info@tablacuisine.com",
-            to: "info@tablacuisine.com",
+            to: "sales@tablafranchise.com",
             subject: "Tabla Cuisine - franchise Form",
             html: `
               </br></br>
