@@ -1,3 +1,5 @@
+"use client";
+
 import axios from "axios";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -12,7 +14,6 @@ import {
   Select,
   MenuItem,
   Button,
-  CircularProgress, 
 } from "@mui/material";
 import { LocalizationProvider } from "@mui/x-date-pickers";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
@@ -29,11 +30,12 @@ export default function Form() {
   const [currentUrl, setCurrentUrl] = useState<string | null>(null);
 
   useEffect(() => {
-    // This runs only on the client
-    const url = sessionStorage.getItem('initial_url');
-    setCurrentUrl(url);
+    if (!sessionStorage.getItem("initial_url")) {
+      sessionStorage.setItem("initial_url", window.location.href); 
+    }
+    const url = sessionStorage.getItem("initial_url");
+    setCurrentUrl(url || "https://www.tablafranchise.com"); 
   }, []);
-
 
   const formik = useFormik({
     initialValues: {
@@ -85,7 +87,7 @@ export default function Form() {
             restaurantManagementExperience:
               values.restaurantManagementExperience,
             fundsAvailable: values.fundsAvailable,
-            url: currentUrl || "https://www.tablafranchise.com",
+            url: currentUrl, 
           },
         };
 
@@ -110,7 +112,8 @@ export default function Form() {
             from: "info@tablacuisine.com",
             to: "info@tablacuisine.com",
             subject: "Tabla Cuisine - franchise Form",
-            html: `</br></br>
+            html: `
+              </br></br>
               <p>Name: ${values?.name}</p></br>
               <p>Email ID: ${values?.email}</p></br>
               <p>Phone Number: ${values?.phone}</p></br>
@@ -132,9 +135,10 @@ export default function Form() {
           "https://api.goatcampaign.com/v1/mail/send",
           {
             from: "info@tablacuisine.com",
-            to: "sales@tablafranchise.com",
+            to: "info@tablacuisine.com",
             subject: "Tabla Cuisine - franchise Form",
-            html: `</br></br>
+            html: `
+              </br></br>
               <p>Name: ${values?.name}</p></br>
               <p>Email ID: ${values?.email}</p></br>
               <p>Phone Number: ${values?.phone}</p></br>
@@ -169,7 +173,8 @@ export default function Form() {
 
   return (
     <div
-      className="form-area min text-black h-full" id="home-form"
+      className="form-area min text-black h-full"
+      id="home-form"
       style={{ maxWidth: "100%", overflowX: "hidden" }}
     >
       <LocalizationProvider dateAdapter={AdapterDayjs}>
@@ -182,9 +187,8 @@ export default function Form() {
             gap: 2,
             width: "100%",
             height: "100%",
-            maxWidth:"100%",
-            mx: 0,
-            p: 5,
+            mx: "auto",
+            p: 3,
             borderRadius: 3,
             backgroundColor: "#fff",
             boxShadow: 3,
@@ -322,11 +326,7 @@ export default function Form() {
               },
             }}
           >
-            {isSubmitForm ? (
-              <CircularProgress size={24} color="inherit" />
-            ) : (
-              "Submit"
-            )}
+            Submit
           </Button>
         </Box>
       </LocalizationProvider>
