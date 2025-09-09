@@ -66,11 +66,12 @@ export default function HeroSection({
           </section>
 
           {/* Right - Form */}
-          <aside className="flex justify-center">
-            <div className="rounded-xl p-4 bg-white/10 w-full max-w-lg" role="form" aria-labelledby="hero-heading">
-              <FranchiseForm />
-            </div>
-          </aside>
+        <aside className="flex justify-center">
+  <div className="w-full sm:w-full md:max-w-lg  sm:p-0" role="form" aria-labelledby="hero-heading">
+    <FranchiseForm />
+  </div>
+</aside>
+
         </div>
 
         {/* Awards */}

@@ -12,7 +12,7 @@ import {
   Select,
   MenuItem,
   Button,
-  CircularProgress,  // Import CircularProgress
+  CircularProgress, 
 } from "@mui/material";
 import { LocalizationProvider } from "@mui/x-date-pickers";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
@@ -182,8 +182,9 @@ export default function Form() {
             gap: 2,
             width: "100%",
             height: "100%",
-            mx: "auto",
-            p: 3,
+            maxWidth:"100%",
+            mx: 0,
+            p: 5,
             borderRadius: 3,
             backgroundColor: "#fff",
             boxShadow: 3,
