@@ -946,7 +946,7 @@ export default async function RootLayout({
             gtag('config', 'G-3WH3RV9Q65');
           `}
         </Script>
-        
+      
         <Script id="tawk-to-chatbot" strategy="afterInteractive">
           {`
             var Tawk_API = Tawk_API || {}, Tawk_LoadStart = new Date();
@@ -960,14 +960,13 @@ export default async function RootLayout({
             })();
           `}
         </Script>
-
         {/* 2) Control visibility: hide on home until past banner */}
         <Script id="tawk-control" strategy="afterInteractive">
           {`
             (function() {
               // Config: change if your banner uses a different selector
               var BANNER_SELECTOR = "#home-banner";
-              var PATH_HOME = "/"; // update if your home path differs (e.g. "/en")
+              var PATH_HOME = ["/","/special-offer-franchise"] 
 
               function getBannerBottom() {
                 var el = document.querySelector(BANNER_SELECTOR);
