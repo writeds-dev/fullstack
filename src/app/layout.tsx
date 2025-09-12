@@ -966,7 +966,7 @@ export default async function RootLayout({
             (function() {
               // Config: change if your banner uses a different selector
               var BANNER_SELECTOR = "#home-banner";
-              var PATH_HOME = ["/","/special-offer-franchise"] 
+              var PATH_HOME = "/"; // update if your home path differs (e.g. "/en")
 
               function getBannerBottom() {
                 var el = document.querySelector(BANNER_SELECTOR);
