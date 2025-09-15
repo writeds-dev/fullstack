@@ -40,7 +40,8 @@ export default function Home() {
               src="/FineDine/Crousel/l-1.jpeg" 
               alt="Fine dining  franchise USA"
               width={600} 
-              height={400} 
+              height={400}
+              loading="lazy" 
               className="w-full mt-6 rounded-lg shadow-md" 
             />
           </div>
@@ -52,6 +53,7 @@ export default function Home() {
                 src="/Home/orlando.webp"
                 alt=" best fine dining franchise in America"
                 width={600}
+                loading="lazy"
                 height={400}
                 className="w-full h-auto object-cover rounded-lg shadow-lg"
               />

@@ -23,6 +23,7 @@ const Beliefs: FC = () => {
               alt="Premimum restaurant franchise opportunities" 
               className="object-cover w-full h-full"
               width={600}
+                  loading="lazy"
               height={400}
             />
           </div>

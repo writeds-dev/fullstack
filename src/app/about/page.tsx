@@ -76,7 +76,7 @@ export default function Aboutus() {
             </ul>
             <div className="space-x-4 mt-6">
  <Link href="/contact" passHref>
-  <div  className="bg-red-600 text-white cursor-pointer py-3 px-8 w-[8rem] rounded-md font-semibold transform hover:scale-105 transition-all ease-in-out duration-300">
+  <div  className="bg-red-600 text-white  cursor-pointer py-3 pl-3 w-[8rem] rounded-md font-semibold transform hover:scale-105 transition-all ease-in-out duration-300">
     Get Started
   </div>
 </Link>
@@ -89,6 +89,7 @@ export default function Aboutus() {
                 src="/FineDine/Crousel/03.webp"
                 width={600}
                 height={600}
+                loading="lazy"
                 alt=" food franchise opportunity"
                 className="w-full h-full object-cover rounded-xl"
               />
@@ -98,6 +99,7 @@ export default function Aboutus() {
                 src="/FineDine/Crousel/01.webp" 
                 width={600} 
                 height={600} 
+                loading="lazy"
                 alt="food industry franchise" 
                 className="w-full h-full object-cover rounded-xl" 
               />
@@ -125,6 +127,7 @@ export default function Aboutus() {
                   alt={`Photo of ${founder.name}, ${founder.role}`}
                   width={208}
                   height={208}
+                  loading="lazy"
                   className="object-cover w-full h-full"
                   priority={false}
                 />

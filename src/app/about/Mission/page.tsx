@@ -40,6 +40,7 @@ export default function Mission() {
                     src="/FineDine/Crousel/05.webp"
                     width={600}
                     height={600}
+                    loading="lazy"
                     alt="Dining room showing Tabla franchise ambiance"
                     className="w-full h-full object-cover rounded-xl transition-transform duration-300 ease-in-out"
                   />
@@ -50,6 +51,7 @@ export default function Mission() {
                     src="/FineDine/Crousel/orlando.jpeg" 
                     width={600} 
                     height={600} 
+                    loading="lazy"
                     alt="Orlando Tabla franchise exterior" 
                     className="w-full h-full object-cover rounded-xl transition-transform duration-300 ease-in-out" 
                   />

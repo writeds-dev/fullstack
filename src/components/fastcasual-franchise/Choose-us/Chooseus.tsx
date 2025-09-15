@@ -57,6 +57,7 @@ export default function  Home() {
               alt=" best fast casual franchise" 
               width={284} 
               height={246} 
+             loading="lazy"
               className="w-full h-auto rounded-lg shadow-lg"
             />
           </div>
@@ -65,7 +66,8 @@ export default function  Home() {
               src="/SVG/fc-014.jpg" 
               alt="best food franchise to own " 
               width={284} 
-              height={246} 
+              height={246}
+              loading="lazy"
               className="w-full h-auto rounded-lg shadow-lg"
             />
           </div>
@@ -74,7 +76,9 @@ export default function  Home() {
               src="/SVG/fc-013.jpg" 
               alt="fast food franchise" 
               width={284} 
-              height={246} 
+              height={246}
+                    loading="lazy"
+
               className="w-full h-auto rounded-lg shadow-lg"
             />
           </div>
@@ -84,6 +88,8 @@ export default function  Home() {
               alt="best food franchise to own " 
               width={284} 
               height={246} 
+                    loading="lazy"
+
               className="w-full h-auto rounded-lg shadow-lg"
             />
           </div>
