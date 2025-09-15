@@ -961,70 +961,71 @@ export default async function RootLayout({
           `}
         </Script>
         {/* 2) Control visibility: hide on home until past banner */}
-        <Script id="tawk-control" strategy="afterInteractive">
-          {`
-            (function() {
-              // Config: change if your banner uses a different selector
-              var BANNER_SELECTOR = "#home-banner";
-              var PATH_HOME = "/"; // update if your home path differs (e.g. "/en")
+      <Script id="tawk-control" strategy="afterInteractive">
+  {`
+    (function() {
+      // Config: change if your banner uses a different selector
+      var BANNER_SELECTOR = "#home-banner";
+      var PATH_SPECIAL_FRANCHISE = "/special-franchise-offer"; // New route for special franchise offer
 
-              function getBannerBottom() {
-                var el = document.querySelector(BANNER_SELECTOR);
-                if (!el) return 0; // if no banner, show widget immediately
-                var rect = el.getBoundingClientRect();
-                return window.scrollY + rect.top + rect.height;
-              }
+      function getBannerBottom() {
+        var el = document.querySelector(BANNER_SELECTOR);
+        if (!el) return 0; // if no banner, show widget immediately
+        var rect = el.getBoundingClientRect();
+        return window.scrollY + rect.top + rect.height;
+      }
 
-              function updateWidgetVisibility() {
-                // If not on home, ensure widget is visible
-                if (window.location.pathname !== PATH_HOME) {
-                  if (window.Tawk_API && Tawk_API.showWidget) Tawk_API.showWidget();
-                  return;
-                }
+      function updateWidgetVisibility() {
+        // If on the special-franchise-offer page, hide the widget
+        if (window.location.pathname === PATH_SPECIAL_FRANCHISE) {
+          if (window.Tawk_API && Tawk_API.hideWidget) Tawk_API.hideWidget();
+          return;
+        }
 
-                var bannerBottom = getBannerBottom();
-                var pastBanner = window.scrollY + 1 >= bannerBottom; // +1 to avoid edge flicker
+        var bannerBottom = getBannerBottom();
+        var pastBanner = window.scrollY + 1 >= bannerBottom; // +1 to avoid edge flicker
 
-                if (window.Tawk_API) {
-                  if (pastBanner) {
-                    if (Tawk_API.showWidget) Tawk_API.showWidget();
-                  } else {
-                    if (Tawk_API.hideWidget) Tawk_API.hideWidget();
-                  }
-                }
-              }
+        if (window.Tawk_API) {
+          if (pastBanner) {
+            if (Tawk_API.showWidget) Tawk_API.showWidget();
+          } else {
+            if (Tawk_API.hideWidget) Tawk_API.hideWidget();
+          }
+        }
+      }
 
-              // Wait for Tawk to be ready, then apply logic
-              function initControl() {
-                // Run once now
-                updateWidgetVisibility();
+      // Wait for Tawk to be ready, then apply logic
+      function initControl() {
+        // Run once now
+        updateWidgetVisibility();
 
-                // Update on scroll/resize to track banner height & position
-                window.addEventListener('scroll', updateWidgetVisibility, { passive: true });
-                window.addEventListener('resize', function() {
-                  // debounce a bit
-                  clearTimeout(window.__tawkResizeTimer);
-                  window.__tawkResizeTimer = setTimeout(updateWidgetVisibility, 100);
-                });
-              }
+        // Update on scroll/resize to track banner height & position
+        window.addEventListener('scroll', updateWidgetVisibility, { passive: true });
+        window.addEventListener('resize', function() {
+          // debounce a bit
+          clearTimeout(window.__tawkResizeTimer);
+          window.__tawkResizeTimer = setTimeout(updateWidgetVisibility, 100);
+        });
+      }
 
-              // When Tawk loads, hook up the controller
-              window.Tawk_API = window.Tawk_API || {};
-              var prevOnLoad = window.Tawk_API.onLoad;
-              window.Tawk_API.onLoad = function() {
-                try { if (typeof prevOnLoad === 'function') prevOnLoad(); } catch(e) {}
-                // Ensure it's initially hidden on home until past banner
-                if (window.location.pathname === PATH_HOME && window.Tawk_API.hideWidget) {
-                  window.Tawk_API.hideWidget();
-                }
-                initControl();
-              };
+      // When Tawk loads, hook up the controller
+      window.Tawk_API = window.Tawk_API || {};
+      var prevOnLoad = window.Tawk_API.onLoad;
+      window.Tawk_API.onLoad = function() {
+        try { if (typeof prevOnLoad === 'function') prevOnLoad(); } catch(e) {}
+        // Ensure it's initially hidden on special-franchise-offer until past banner
+        if (window.location.pathname === PATH_SPECIAL_FRANCHISE && window.Tawk_API.hideWidget) {
+          window.Tawk_API.hideWidget();
+        }
+        initControl();
+      };
 
-              // Fallback: if Tawk didn't trigger onLoad (rare), still set up after a delay
-              setTimeout(initControl, 3000);
-            })();
-          `}
-        </Script>
+      // Fallback: if Tawk didn't trigger onLoad (rare), still set up after a delay
+      setTimeout(initControl, 3000);
+    })();
+  `}
+</Script>
+
         <PixelScripts />
         <PostHogProvider>
         <InitialUrl/>
