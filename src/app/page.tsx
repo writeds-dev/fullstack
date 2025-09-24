@@ -84,8 +84,8 @@ const investmentData: InvestContent = {
   image: {
     src: "/About/coins.webp",
     alt: "Restaurant Franchise Investment",
-    width: 1200,
-    height: 600,
+    width: 1024,
+    height: 652,
   },
 };
 // ----------------------------------------------------------------------------------------------
