@@ -228,10 +228,11 @@ const videoContent: VideoContent = {
   highlight: "Tabla Franchise",
   description:
     "Watch our short video to learn how Tabla is redefining Indian dining across the U.S. — and how you can be part of this exciting journey.",
-  videoUrl: "https://player.vimeo.com/video/951267091?h=a3aa651a1a",
+  videoUrl: "https://tabla-static.s3.us-east-2.amazonaws.com/home+vedio+.mp4", 
   ctaText: "Get Started",
   ctaHref: "#home-form",
 };
+
 
 
 export const metadata: Metadata = {
