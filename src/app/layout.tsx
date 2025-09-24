@@ -832,10 +832,10 @@ export default async function RootLayout({
 }) {
   const headersList = await headers();
   const currentUrl = headersList.get("x-original-uri") || "/";
-  let matchedSchema: any = undefined;
+  let matchedSchema = undefined;
   try {
     if (typeof Schemas !== "undefined" && Array.isArray(Schemas)) {
-      matchedSchema = Schemas.find((s: any) => s.url === currentUrl);
+      matchedSchema = Schemas.find((s) => s.url === currentUrl);
     }
   } catch {}
 
