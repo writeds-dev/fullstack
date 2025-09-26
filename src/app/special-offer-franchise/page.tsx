@@ -52,27 +52,47 @@ const heroData = {
 };
 // ----------------------------------------------------------------------------------------------
 
-const dynamicData = {
+interface ImageItem {
+  src: string;
+  alt: string;
+}
+
+// Define the props for the component
+interface WhyChooseUsProps {
+  sectionTagline: string;
+  headingLine1: string;
+  headingLine2: string;
+  introHeading: string;
+  introText: string;
+  benefitsHeading: string;
+  benefitsList: { title: string; description: string }[];
+  ctaText: string;
+  ctaHref: string;
+  images: ImageItem[];
+}
+
+// Declare dynamicData with explicit typing
+const dynamicData: WhyChooseUsProps = {
   sectionTagline: "Discover Why Our Service is the Best",
   headingLine1: "Your Trusted Partner",
   headingLine2: "In Every Step of the Way",
-  introHeading: "Why Franchise with  Tabla?",
-  introText: "Partnering with Tabla Restaurant Franchise means more than just business — it's a step into a legacy of modern Indian fine dining excellence. With proven systems, ongoing support, and a beloved menu, you're investing in more than a brand — you're joining a family of growth, flavor, and success..",
+  introHeading: "Why Franchise with Tabla?",
+  introText: `Partnering with Tabla Restaurant Franchise means more than just business — it's a step into a legacy of <a href="https://www.tablafranchise.com/franchiese-model/fine-dining-franchise" target="_blank">modern Indian fine dining</a> excellence. With proven systems, ongoing support, and a beloved menu, you're investing in more than a brand — you're joining a family of growth, flavor, and success.`,
   benefitsHeading: "The Benefits of Franchise with Us",
   benefitsList: [
     { title: "Strong Marketing & Tech Support", description: "From digital marketing to reservation tech — we've got you covered." },
     { title: "Proven Success Across the U.S.", description: "A fast-growing Indian brand with locations thriving nationwide." },
     { title: "Franchise Support You Can Count On", description: "We guide you from setup to growth with ongoing mentorship." },
   ],
-  ctaText: "Become a Successful Restaurant Owner",
+  ctaText: "Get Started Today",
   ctaHref: "#home-form",
   images: [
-    { src: "/Home/fortworth.webp" },
-    { src: "/Home/Laknona.webp" },
-    { src: "/Home/orlando.webp" },
-    { src: "/Home/ovideo.webp" },
-    { src: "/Home/Schamburg.webp" },
-  ]
+    { src: "/Home/fortworth.webp", alt: "Restaurant Franchise USA" },
+    { src: "/Home/Laknona.webp", alt: "Restaurant Franchise USA" },
+    { src: "/Home/orlando.webp", alt: "Restaurant Franchise USA" },
+    { src: "/Home/ovideo.webp", alt: "Restaurant Franchise USA" },
+    { src: "/Home/Schamburg.webp", alt: "Restaurant Franchise USA" },
+  ] as ImageItem[]
 };
 // ----------------------------------------------------------------------------------------------
 import { InvestContent } from '@/components/Home/invest';

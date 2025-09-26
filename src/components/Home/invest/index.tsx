@@ -40,9 +40,15 @@ const Invest = ({
           </h2>
 
           <div className="bg-white/10 border border-white/20 backdrop-blur-md p-5 sm:p-6 md:p-8 rounded-2xl shadow-lg transition hover:shadow-2xl">
-            <p className="text-sm sm:text-base p-5 md:text-lg font-medium leading-relaxed tracking-wide text-white text-center md:text-left whitespace-pre-line bg-gray-800 rounded-lg">
-              {paragraph}
-            </p>
+            <p
+              className="text-sm sm:text-base p-5 md:text-lg font-medium leading-relaxed tracking-wide text-white text-center md:text-left whitespace-pre-line bg-gray-800 rounded-lg"
+              dangerouslySetInnerHTML={{
+                __html: paragraph.replace(
+                  'Fast Casual', 
+                  '<a href="https://www.tablafranchise.com/franchiese-model/fast-casual-franchise" target="_blank" class="text-orange-600 hover:underline">Fast Casual</a>'
+                )
+              }}
+            />
           </div>
 
           {/* Center the CTA Button */}
