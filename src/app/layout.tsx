@@ -19,7 +19,7 @@ const Schemas=[
       "url": "https://www.tablafranchise.com/franchiese-model/fine-dining-franchise", 
       "telephone": "+1 (689) 698-9212", 
       "address": { 
-        "@type": "PostalAddress", 
+        "@type": "PostalAddress",   
         "streetAddress": "5829 Grand National Drive", 
         "addressLocality": "Orlando", 
         "addressRegion": "FL", 
@@ -915,7 +915,7 @@ export default async function RootLayout({
         </noscript>
 
         {/* Meta Pixel */}
-        <Script id="fb-pixel-base" strategy="afterInteractive">
+        <Script id="fb-pixel-base">
           {`
             !function(f,b,e,v,n,t,s)
             {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -932,7 +932,7 @@ export default async function RootLayout({
 
         {/* Google Analytics */}
         <Script
-          strategy="afterInteractive"
+
           src="https://www.googletagmanager.com/gtag/js?id=G-3WH3RV9Q65"
         />
         <Script id="google-analytics" strategy="afterInteractive">
@@ -944,7 +944,7 @@ export default async function RootLayout({
           `}
         </Script>
         
-          <Script id="tawk-to-chatbot" strategy="afterInteractive">
+          <Script id="tawk-to-chatbot">
           {`
     var Tawk_API = Tawk_API || {}, Tawk_LoadStart = new Date();
     (function() {
