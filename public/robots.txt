@@ -1,5 +1,0 @@
-User-agent: *
-Disallow: /terms-and-condition
-Disallow: /privacy-policy
-Disallow: /cdn-cgi/
-Sitemap: https://www.tablafranchise.com/sitemap.xml
