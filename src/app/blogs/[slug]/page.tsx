@@ -223,11 +223,11 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
                     case "image":
                     return (
                       <div id={elem.id} className="relative mb-6" key={elem.id}>
-                        <figcaption className="text-sm text-gray-600 mb-2">{elem.data.caption}</figcaption>
+                        {/* <figcaption className="text-sm text-gray-600 mb-2">{elem.data.caption}</figcaption> */}
                         <Image
                           className="max-w-full rounded-lg mb-4"
                           src={elem.data.file?.url || ""}
-                          alt="Blog Image"
+                          alt={elem?.data?.caption + ""}
                           width={900}
                           height={500}
                           layout="responsive"
