@@ -1,16 +1,15 @@
 "use client";
 
-import React, { useState } from 'react';
-import Image from 'next/image';
-import Link from 'next/link';
-import { ChevronDown, Menu, X } from 'lucide-react';
+import React, { useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { ChevronDown, Menu, X } from "lucide-react";
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [franchiseOpen, setFranchiseOpen] = useState(false);
   const [aboutOpen, setAboutOpen] = useState(false);
 
-  // This function will be used to close the menu when a link is clicked
   const handleLinkClick = () => {
     setMenuOpen(false);
     setFranchiseOpen(false);
@@ -18,7 +17,7 @@ export default function Header() {
   };
 
   return (
-    <header className="header-area rounded-b-lg tracking-wide z-50 md:absolute relative top-0 inset-x-0 max-w-5xl mx-auto bg-white shadow-md">
+    <header className="header-area rounded-b-lg tracking-wide z-50 md:absolute relative top-0 inset-x-0 max-w-6xl mx-auto bg-white shadow-md">
       <div className="flex flex-wrap items-center justify-center gap-4 px-4 py-3 relative header-inner">
         {/* Mobile Logo */}
         <Link className="cursor-pointer lg:hidden" href="/">
@@ -48,12 +47,12 @@ export default function Header() {
         >
           <div className="lg:flex max-lg:space-y-2 justify-center items-center">
             {/* Left Nav Items */}
-            <ul className="lg:flex lg:gap-x-8 max-lg:space-y-2 relative">
+            <ul className="lg:flex lg:gap-x-6 max-lg:space-y-2 relative">
               <li className="max-lg:border-b max-lg:py-3">
                 <Link
                   href="/franchise-investment"
-                  className="header-text cursor-pointer font-bold block nav-link relative group text-black"
-                  onClick={handleLinkClick} // Added handleLinkClick here
+                  className="header-text cursor-pointer font-semibold text-sm md:text-base lg:text-[15px] block nav-link relative group text-black"
+                  onClick={handleLinkClick}
                 >
                   Investments
                   <span className="absolute left-0 bottom-0 w-0 group-hover:w-full h-[2px] bg-[#7D0C0C] transition-all duration-300" />
@@ -63,7 +62,7 @@ export default function Header() {
               {/* Franchise Model Dropdown */}
               <li className="relative max-lg:border-b max-lg:py-3 group">
                 <button
-                  className="flex items-center font-bold nav-link header-text gap-1 relative group text-black"
+                  className="flex items-center font-semibold text-sm md:text-base lg:text-[15px] nav-link header-text gap-1 relative group text-black"
                   aria-haspopup="true"
                   type="button"
                 >
@@ -85,12 +84,8 @@ export default function Header() {
                   <li>
                     <Link
                       href="/franchiese-model/fine-dining-franchise"
-                      className="
-                        block px-4 py-2 text-sm text-gray-700 font-semibold
-                        rounded-t-xl
-                        transition-colors duration-150
-                      "
-                      onClick={handleLinkClick} // Added handleLinkClick here
+                      className="block px-4 py-2 text-sm text-gray-700 font-semibold rounded-t-xl transition-colors duration-150"
+                      onClick={handleLinkClick}
                     >
                       Fine Dine
                     </Link>
@@ -98,12 +93,8 @@ export default function Header() {
                   <li>
                     <Link
                       href="/franchiese-model/fast-casual-franchise "
-                      className="
-                        block px-4 py-2 text-sm text-gray-700 font-semibold
-                        rounded-b-xl
-                        transition-colors duration-150
-                      "
-                      onClick={handleLinkClick} // Added handleLinkClick here
+                      className="block px-4 py-2 text-sm text-gray-700 font-semibold rounded-b-xl transition-colors duration-150"
+                      onClick={handleLinkClick}
                     >
                       Fast Casual
                     </Link>
@@ -114,8 +105,8 @@ export default function Header() {
               <li className="max-lg:border-b max-lg:py-3">
                 <Link
                   href="/blogs"
-                  className="header-text cursor-pointer font-bold block nav-link relative group text-black"
-                  onClick={handleLinkClick} // Added handleLinkClick here
+                  className="header-text cursor-pointer font-semibold text-sm md:text-base lg:text-[15px] block nav-link relative group text-black"
+                  onClick={handleLinkClick}
                 >
                   Blog
                   <span className="absolute left-0 bottom-0 w-0 group-hover:w-full h-[2px] bg-[#7D0C0C] transition-all duration-300" />
@@ -139,11 +130,11 @@ export default function Header() {
             </Link>
 
             {/* Right Nav Items */}
-            <ul className="lg:flex lg:gap-x-8 max-lg:space-y-2">
+            <ul className="lg:flex lg:gap-x-6 max-lg:space-y-2">
               {/* About Dropdown */}
               <li className="relative max-lg:border-b max-lg:py-3 group">
                 <button
-                  className="flex items-center font-bold nav-link header-text gap-1 relative group text-black"
+                  className="flex items-center font-semibold text-sm md:text-base lg:text-[15px] nav-link header-text gap-1 relative group text-black"
                   aria-haspopup="true"
                   type="button"
                 >
@@ -164,12 +155,8 @@ export default function Header() {
                   <li>
                     <Link
                       href="/about"
-                      className="
-                        block px-4 py-2 text-sm text-gray-700 font-semibold
-                        rounded-t-xl
-                        transition-colors duration-150
-                      "
-                      onClick={handleLinkClick} // Added handleLinkClick here
+                      className="block px-4 py-2 text-sm text-gray-700 font-semibold rounded-t-xl transition-colors duration-150"
+                      onClick={handleLinkClick}
                     >
                       About Tabla
                     </Link>
@@ -177,12 +164,8 @@ export default function Header() {
                   <li>
                     <Link
                       href="/about/Mission"
-                      className="
-                        block px-4 py-2 text-sm text-gray-700 font-semibold
-                        rounded-b-xl
-                        transition-colors duration-150
-                      "
-                      onClick={handleLinkClick} // Added handleLinkClick here
+                      className="block px-4 py-2 text-sm text-gray-700 font-semibold rounded-b-xl transition-colors duration-150"
+                      onClick={handleLinkClick}
                     >
                       Our Mission
                     </Link>
@@ -193,8 +176,8 @@ export default function Header() {
               <li className="max-lg:border-b max-lg:py-3">
                 <Link
                   href="/why-choose-us"
-                  className="header-text cursor-pointer font-bold block nav-link relative group text-black"
-                  onClick={handleLinkClick} 
+                  className="header-text cursor-pointer font-semibold text-sm md:text-base lg:text-[15px] block nav-link relative group text-black"
+                  onClick={handleLinkClick}
                 >
                   Why Choose Us
                   <span className="absolute left-0 bottom-0 w-0 group-hover:w-full h-[2px] bg-[#7D0C0C] transition-all duration-300" />
@@ -202,9 +185,19 @@ export default function Header() {
               </li>
               <li className="max-lg:border-b max-lg:py-3">
                 <Link
+                  href="/Stories"
+                  className="header-text cursor-pointer font-semibold text-sm md:text-base lg:text-[15px] block nav-link relative group text-black"
+                  onClick={handleLinkClick}
+                >
+                  Tabla&apos;s Footprints
+                  <span className="absolute left-0 bottom-0 w-0 group-hover:w-full h-[2px] bg-[#7D0C0C] transition-all duration-300" />
+                </Link>
+              </li>
+              <li className="max-lg:border-b max-lg:py-3">
+                <Link
                   href="/contact"
-                  className="header-text cursor-pointer font-bold block nav-link relative group text-black"
-                  onClick={handleLinkClick} 
+                  className="header-text cursor-pointer font-semibold text-sm md:text-base lg:text-[15px] block nav-link relative group text-black"
+                  onClick={handleLinkClick}
                 >
                   Contact
                   <span className="absolute left-0 bottom-0 w-0 group-hover:w-full h-[2px] bg-[#7D0C0C] transition-all duration-300" />
@@ -217,10 +210,17 @@ export default function Header() {
 
       {/* Mobile menu dropdown */}
       {menuOpen && (
-        <nav className="lg:hidden bg-white shadow-md rounded-b-lg max-w-5xl mx-auto px-6 py-4" aria-label="Mobile Navigation">
+        <nav
+          className="lg:hidden bg-white shadow-md rounded-b-lg max-w-6xl mx-auto px-6 py-4"
+          aria-label="Mobile Navigation"
+        >
           <ul className="flex flex-col space-y-4">
             <li>
-              <Link href="/franchise-investment" className="block font-bold text-black" onClick={handleLinkClick}>
+              <Link
+                href="/franchise-investment"
+                className="block font-bold text-black"
+                onClick={handleLinkClick}
+              >
                 Investments
               </Link>
             </li>
@@ -233,17 +233,32 @@ export default function Header() {
                 aria-controls="franchise-menu"
               >
                 Franchise Model
-                <ChevronDown className={`w-4 h-4 transition-transform ${franchiseOpen ? 'rotate-180' : ''}`} />
+                <ChevronDown
+                  className={`w-4 h-4 transition-transform ${
+                    franchiseOpen ? "rotate-180" : ""
+                  }`}
+                />
               </button>
               {franchiseOpen && (
-                <ul id="franchise-menu" className="pl-4 mt-2 space-y-2 border-l border-gray-200">
+                <ul
+                  id="franchise-menu"
+                  className="pl-4 mt-2 space-y-2 border-l border-gray-200"
+                >
                   <li>
-                    <Link href="/franchiese-model/fine-dining-franchise" className="block text-gray-700" onClick={handleLinkClick}>
+                    <Link
+                      href="/franchiese-model/fine-dining-franchise"
+                      className="block text-gray-700"
+                      onClick={handleLinkClick}
+                    >
                       Fine Dine
                     </Link>
                   </li>
                   <li>
-                    <Link href="/franchiese-model/fast-casual-franchise " className="block text-gray-700" onClick={handleLinkClick}>
+                    <Link
+                      href="/franchiese-model/fast-casual-franchise "
+                      className="block text-gray-700"
+                      onClick={handleLinkClick}
+                    >
                       Fast Casual
                     </Link>
                   </li>
@@ -252,7 +267,11 @@ export default function Header() {
             </li>
 
             <li>
-              <Link href="/blogs" className="block font-bold text-black" onClick={handleLinkClick}>
+              <Link
+                href="/blogs"
+                className="block font-bold text-black"
+                onClick={handleLinkClick}
+              >
                 Blog
               </Link>
             </li>
@@ -265,17 +284,32 @@ export default function Header() {
                 aria-controls="about-menu"
               >
                 About
-                <ChevronDown className={`w-4 h-4 transition-transform ${aboutOpen ? 'rotate-180' : ''}`} />
+                <ChevronDown
+                  className={`w-4 h-4 transition-transform ${
+                    aboutOpen ? "rotate-180" : ""
+                  }`}
+                />
               </button>
               {aboutOpen && (
-                <ul id="about-menu" className="pl-4 mt-2 space-y-2 border-l border-gray-200">
+                <ul
+                  id="about-menu"
+                  className="pl-4 mt-2 space-y-2 border-l border-gray-200"
+                >
                   <li>
-                    <Link href="/about" className="block text-gray-700" onClick={handleLinkClick}>
+                    <Link
+                      href="/about"
+                      className="block text-gray-700"
+                      onClick={handleLinkClick}
+                    >
                       About Tabla
                     </Link>
                   </li>
                   <li>
-                    <Link href="/about/Mission" className="block text-gray-700" onClick={handleLinkClick}>
+                    <Link
+                      href="/about/Mission"
+                      className="block text-gray-700"
+                      onClick={handleLinkClick}
+                    >
                       Our Mission
                     </Link>
                   </li>
@@ -284,13 +318,30 @@ export default function Header() {
             </li>
 
             <li>
-              <Link href="/why-choose-us" className="block font-bold text-black" onClick={handleLinkClick}>
+              <Link
+                href="/why-choose-us"
+                className="block font-bold text-black"
+                onClick={handleLinkClick}
+              >
                 Why Choose Us
+              </Link>
+            </li>
+            <li>
+              <Link
+                href="/Stories"
+                className="block font-bold text-black"
+                onClick={handleLinkClick}
+              >
+                Tabla&apos;s Footprints
               </Link>
             </li>
 
             <li>
-              <Link href="/contact" className="block font-bold text-black" onClick={handleLinkClick}>
+              <Link
+                href="/contact"
+                className="block font-bold text-black"
+                onClick={handleLinkClick}
+              >
                 Contact
               </Link>
             </li>

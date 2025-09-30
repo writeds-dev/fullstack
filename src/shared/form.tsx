@@ -171,193 +171,167 @@ export default function Form() {
   });
 
   return (
-   <div
-  className="form-area min text-black h-full"
-  role="region"
-  aria-label="form"
-  id="home-form"
-  style={{ maxWidth: "100%", overflowX: "hidden" }}
->
-  <LocalizationProvider dateAdapter={AdapterDayjs}>
-    <Box
-      component="form"
-      onSubmit={formik.handleSubmit}
-      sx={{
-        display: "flex",
-        flexDirection: "column",
-        gap: 2,
-        width: "100%",
-        height: "100%",
-        mx: "auto",
-        p: 3,
-        borderRadius: 3,
-        backgroundColor: "#fff",
-        boxShadow: 3,
-        color: "black",
-      }}
+    <div
+      className="form-area min text-black h-full" id="home-form"
+      style={{ maxWidth: "100%", overflowX: "hidden" }}
     >
-      <div>
-        <h2
-          style={{
-            color: "#800000",              // AAA with white if you ever invert
-            fontWeight: 700,
-            backgroundColor: "#FFFFFF",
-            fontSize: "25px",
-            textTransform: "uppercase",
-            textAlign: "center",
-            letterSpacing: "0.08em",
-            marginBottom: 12,
+      <LocalizationProvider dateAdapter={AdapterDayjs}>
+        <Box
+          component="form"
+          onSubmit={formik.handleSubmit}
+          sx={{
+            display: "flex",
+            flexDirection: "column",
+            gap: 2,
+            // maxWidth: 430,
+            width: "100%",
+            height: "100%",
+            mx: "auto",
+            p: 3,
+            borderRadius: 3,
+            backgroundColor: "#fff",
+            boxShadow: 3,
+            color: "black",
           }}
         >
-          Take the first step
-        </h2>
-        <div
-          style={{
-            width: 60,
-            height: 3,
-            backgroundColor: "#800000",   // matches heading
-            margin: "0 auto 20px auto",
-            borderRadius: 1,
-          }}
-        />
-      </div>
+          <div>
+            <h2
+              style={{
+                color: "#9B1B1B",
+                fontWeight: "700",
+                fontSize: "25px",
+                textTransform: "uppercase",
+                textAlign: "center",
+                letterSpacing: "0.08em",
+                marginBottom: 12,
+              }}
+            >
+              Take the first step
+            </h2>
+            <div
+              style={{
+                width: 60,
+                height: 3,
+                backgroundColor: "#9B1B1B",
+                margin: "0 auto 20px auto",
+                borderRadius: 1,
+              }}
+            ></div>
+          </div>
 
-      {/* Responsive two-column grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <TextField
-          id="phone"
-          label="Phone Number"
-          variant="outlined"
-          fullWidth
-          {...formik.getFieldProps("phone")}
-          error={formik.touched.phone && Boolean(formik.errors.phone)}
-          helperText={formik.touched.phone && formik.errors.phone}
-          size="small"
-          className="text-black bg-white"
-          inputProps={{ "aria-required": "true" }}
-        />
-        <TextField
-          id="location"
-          label="Location"
-          variant="outlined"
-          fullWidth
-          {...formik.getFieldProps("location")}
-          error={formik.touched.location && Boolean(formik.errors.location)}
-          helperText={formik.touched.location && formik.errors.location}
-          size="small"
-          className="text-black bg-white"
-          inputProps={{ "aria-required": "true" }}
-        />
-      </div>
+          {/* Responsive two-column grid */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <TextField
+              label="Name"
+              variant="outlined"
+              fullWidth
+              {...formik.getFieldProps("name")}
+              error={formik.touched.name && Boolean(formik.errors.name)}
+              helperText={formik.touched.name && formik.errors.name}
+              size="small"
+            />
+            <TextField
+              label="Email"
+              variant="outlined"
+              fullWidth
+              {...formik.getFieldProps("email")}
+              error={formik.touched.email && Boolean(formik.errors.email)}
+              helperText={formik.touched.email && formik.errors.email}
+              size="small"
+            />
+            <TextField
+              label="Phone Number"
+              variant="outlined"
+              fullWidth
+              {...formik.getFieldProps("phone")}
+              error={formik.touched.phone && Boolean(formik.errors.phone)}
+              helperText={formik.touched.phone && formik.errors.phone}
+              size="small"
+            />
+            <TextField
+              label="Location"
+              variant="outlined"
+              fullWidth
+              {...formik.getFieldProps("location")}
+              error={formik.touched.location && Boolean(formik.errors.location)}
+              helperText={formik.touched.location && formik.errors.location}
+              size="small"
+            />
+          </div>
 
-      {/* Full width selects with proper labels */}
-      <div className="grid grid-cols-1 gap-4 mt-3">
-        {/* Select 1: Restaurant Management Experience */}
-        <FormControl fullWidth size="small" variant="outlined">
-          <InputLabel
-            id="restaurant-exp-label"
-            htmlFor="restaurant-exp-select"
+          {/* Full width selects with smaller spacing */}
+          <div className="grid grid-cols-1 gap-4 mt-3">
+            <FormControl fullWidth size="small">
+              <InputLabel 
+  id="funds-label" 
+  style={{ color: 'rgb(64, 64, 64)' }} // Darker text color for better contrast
+>
+ Do You have Restaurant Management Experience?
+</InputLabel>
+              <Select
+                labelId="restaurant-exp-label"
+                id="restaurant-exp-select"
+                label="Do You have Restaurant Management Experience?"
+                {...formik.getFieldProps("restaurantManagementExperience")}
+                onChange={formik.handleChange}
+                error={
+                  formik.touched.restaurantManagementExperience &&
+                  Boolean(formik.errors.restaurantManagementExperience)
+                }
+              >
+                <MenuItem value="Yes">Yes</MenuItem>
+                <MenuItem value="No">No</MenuItem>
+              </Select>
+            </FormControl>
+
+            <FormControl fullWidth size="small">
+            <InputLabel 
+  id="funds-label" 
+  style={{ color: 'rgb(64, 64, 64)' }} // Darker text color for better contrast
+>
+  Funds available for investment
+</InputLabel>
+
+              <Select
+                labelId="funds-label"
+                id="funds-select"
+                label="Funds available for investment"
+                {...formik.getFieldProps("fundsAvailable")}
+                onChange={formik.handleChange}
+                error={
+                  formik.touched.fundsAvailable &&
+                  Boolean(formik.errors.fundsAvailable)
+                }
+              >
+                <MenuItem value="$25,000">Liquidity: $25,000</MenuItem>
+                <MenuItem value="$50,000">Liquidity: $50,000</MenuItem>
+                <MenuItem value="$100,000+">Liquidity: $100,000+</MenuItem>
+              </Select>
+            </FormControl>
+          </div>
+
+          <Button
+            disabled={isSubmitForm}
+            type="submit"
+            variant="contained"
             sx={{
-              // keep the label readable regardless of parent bg
-              backgroundColor: "#FFFFFF",
-              px: 0.5,
+              mt: 3,
+              backgroundColor: "#9B1B1B",
+              borderRadius: 4,
+              height: 48,
+              fontWeight: "bold",
+              fontSize: "16px",
+              "&:hover": {
+                backgroundColor: "#7a1515",
+              },
             }}
           >
-            Do You have Restaurant Management Experience?
-          </InputLabel>
+            Submit
+          </Button>
+        </Box>
+      </LocalizationProvider>
 
-          <Select
-            labelId="restaurant-exp-label"
-            id="restaurant-exp-select"
-            label="Do You have Restaurant Management Experience?"
-            {...formik.getFieldProps("restaurantManagementExperience")}
-            onChange={formik.handleChange}
-            error={
-              formik.touched.restaurantManagementExperience &&
-              Boolean(formik.errors.restaurantManagementExperience)
-            }
-            // ensure control itself is on white bg for contrast
-            sx={{
-              backgroundColor: "#FFFFFF",
-            }}
-            inputProps={{
-              "aria-labelledby": "restaurant-exp-label",
-              "aria-required": "true",
-            }}
-          >
-            <MenuItem value="Yes">Yes</MenuItem>
-            <MenuItem value="No">No</MenuItem>
-          </Select>
-        </FormControl>
-
-        {/* Select 2: Funds Available */}
-        <FormControl fullWidth size="small" variant="outlined">
-          <InputLabel
-            id="funds-label"
-            htmlFor="funds-select"
-            sx={{
-              backgroundColor: "#FFFFFF",
-              px: 0.5,
-            }}
-          >
-            Funds available for investment
-          </InputLabel>
-
-          <Select
-            labelId="funds-label"
-            id="funds-select"
-            label="Funds available for investment"
-            {...formik.getFieldProps("fundsAvailable")}
-            onChange={formik.handleChange}
-            error={
-              formik.touched.fundsAvailable &&
-              Boolean(formik.errors.fundsAvailable)
-            }
-            sx={{ backgroundColor: "#FFFFFF" }}
-            inputProps={{
-              "aria-labelledby": "funds-label",
-              "aria-required": "true",
-            }}
-          >
-            <MenuItem value="$25,000">Liquidity: $25,000</MenuItem>
-            <MenuItem value="$50,000">Liquidity: $50,000</MenuItem>
-            <MenuItem value="$100,000+">Liquidity: $100,000+</MenuItem>
-          </Select>
-        </FormControl>
-      </div>
-
-      {/* Submit button with AAA contrast */}
-      <Button
-        disabled={isSubmitForm}
-        type="submit"
-        variant="contained"
-        className="text-white"
-        sx={{
-          mt: 3,
-          backgroundColor: "#800000",       // AAA with white text (≈7.1:1)
-          borderRadius: 4,
-          color: "#FFFFFF",
-          height: 48,
-          fontWeight: "bold",
-          fontSize: "16px",
-          "&:hover": {
-            backgroundColor: "#7A0000",     // also AAA
-          },
-          "&.Mui-disabled": {
-            // disabled still readable
-            backgroundColor: "#E0E0E0",
-            color: "#424242",
-            opacity: 1,
-          },
-        }}
-      >
-        Submit
-      </Button>
-    </Box>
-  </LocalizationProvider>
-
-  {showSnackbar && <SnackbarAlert message="Query Sent Successfully!" />}
-</div>
-
+      {showSnackbar && <SnackbarAlert message="Query Sent Successfully!" />}
+    </div>
   );
 }

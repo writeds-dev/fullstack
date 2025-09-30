@@ -13,7 +13,7 @@ const CallToAction = () => {
   {/* Right Column - Video Background */}
  <div className="absolute inset-0">
   <video
-    src="https://res.cloudinary.com/dcqfpnls6/video/upload/v1752000099/copy_2763A544-F10D-48C1-8BC7-6279A1C7C4F0_zvtaax.mp4"
+    src="https://tabla-static.s3.us-east-2.amazonaws.com/copy_2763A544-F10D-48C1-8BC7-6279A1C7C4F0.mp4"
     title="Fine-dining Indian restaurant franchise"
     className="w-full h-full object-cover"
     autoPlay
