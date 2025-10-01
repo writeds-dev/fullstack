@@ -1,10 +1,13 @@
+// app/layout.tsx
 import "@/app/globals.scss";
 import Layout from "@/components/Home/shared/layout";
 import PixelScripts from "@/components/Home/pixelScripts";
 import { PostHogProvider } from "@/components/Home/PostHogProvider";
 import Script from "next/script";
 import { Poppins } from "next/font/google";
-import { headers } from "next/headers"; 
+import { headers } from "next/headers";
+import InitialUrl from "@/components/Home/initialUrl";
+import React from "react";
 
 const Schemas=[
 
@@ -828,34 +831,46 @@ export default async function RootLayout({
   children: React.ReactNode;
 }) {
   const headersList = await headers();
-  const currentUrl = headersList.get("x-original-uri") || "/";  
-
-  //current URL
-  const matchedSchema = Schemas.find((schema) => schema.url === currentUrl);
+  const currentUrl = headersList.get("x-original-uri") || "/";
+  let matchedSchema = undefined;
+  try {
+    if (typeof Schemas !== "undefined" && Array.isArray(Schemas)) {
+      matchedSchema = Schemas.find((s) => s.url === currentUrl);
+    }
+  } catch {}
 
   return (
     <html lang="en" className={poppins.variable}>
       <head>
-        {/* Google Tag Manager */}
-        <Script
-          id="gtm-script"
-          strategy="afterInteractive"
-          dangerouslySetInnerHTML={{
-            __html: `
-              (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-              new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-              j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-              'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-              })(window,document,'script','dataLayer','GTM-5PKJ6K37');
-            `,
-          }}
-        />
+        <Script id="consent-gtm-loader" strategy="beforeInteractive">
+          {`
+            // DataLayer + Consent defaults
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('consent', 'default', {
+              ad_storage: 'denied',
+              ad_user_data: 'denied',
+              ad_personalization: 'denied',
+              analytics_storage: 'denied',
+              wait_for_update: 500
+            });
 
-                {/* Insert Schema JSON-LD only if a match is found */
-              
-                
-                }
-                {matchedSchema ? (
+            (function(){
+              function loadGTM(){
+                if (window.__gtmLoaded) return; window.__gtmLoaded = true;
+                var s=document.createElement('script'); s.async=1;
+                s.src='https://www.googletagmanager.com/gtm.js?id=GTM-5PKJ6K37';
+                document.head.appendChild(s);
+              }
+              ['click','scroll','keydown','pointerdown'].forEach(ev =>
+                window.addEventListener(ev, loadGTM, {once:true, passive:true})
+              );
+              if ('requestIdleCallback' in window) requestIdleCallback(loadGTM,{timeout:5000});
+              else setTimeout(loadGTM, 5000);
+            })();
+          `}
+        </Script>
+        {matchedSchema ? (
           <>
             {matchedSchema.local_schema && (
               <script
@@ -873,8 +888,7 @@ export default async function RootLayout({
                 }}
               />
             )}
-
-          {matchedSchema.faq_schema && (
+            {matchedSchema.faq_schema && (
               <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{
@@ -884,7 +898,6 @@ export default async function RootLayout({
             )}
           </>
         ) : (
-          // Optional: Add default schema or handle missing schema gracefully
           <script
             type="application/ld+json"
             dangerouslySetInnerHTML={{
@@ -897,68 +910,142 @@ export default async function RootLayout({
               }),
             }}
           />
-          
         )}
       </head>
+
       <body
         className="font-sans"
         style={{ fontFamily: "var(--font-poppins), sans-serif" }}
       >
-        {/* Google Tag Manager (noscript) */}
+        
+        {/* GTM noscript (okay to keep) */}
         <noscript>
           <iframe
             src="https://www.googletagmanager.com/ns.html?id=GTM-5PKJ6K37"
             height="0"
             width="0"
             style={{ display: "none", visibility: "hidden" }}
-          ></iframe>
+          />
         </noscript>
-
-        {/* Meta Pixel */}
-        <Script id="fb-pixel-base">
+        <Script id="fb-pixel-gated" strategy="afterInteractive">
           {`
-            !function(f,b,e,v,n,t,s)
-            {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-            n.callMethod.apply(n,arguments):n.queue.push(arguments)}; 
-            if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0'; 
-            n.queue=[];t=b.createElement(e);t.async=!0;
-            t.src=v;s=b.getElementsByTagName(e)[0];
-            s.parentNode.insertBefore(t,s)}(window, document,'script',
-            'https://connect.facebook.net/en_US/fbevents.js');
-            fbq('init', '1381085842889541');
-            fbq('track', 'PageView');
-          `} 
-        </Script>
+            (function(){
+              var loaded=false;
+              function loadFB(){
+                if (loaded || window.fbq) { loaded = true; return; }
+                !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+                  n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+                  n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+                  t.src='https://connect.facebook.net/en_US/fbevents.js';
+                  s=b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t,s)
+                }(window, document,'script');
+                fbq('init','1381085842889541');
+                fbq('track','PageView');
+                loaded = true;
+              }
 
-        {/* Google Analytics */}
-        <Script
+              // Expose a helper your CMP can call when user accepts
+              window.__grantMarketingConsent = function(){
+                try {
+                  if (typeof gtag === 'function') {
+                    gtag('consent','update',{
+                      ad_storage:'granted',
+                      ad_user_data:'granted',
+                      ad_personalization:'granted',
+                      analytics_storage:'granted'
+                    });
+                  }
+                } catch(e){}
+                loadFB();
+                try { localStorage.setItem('consent_marketing','granted'); } catch(e){}
+              };
 
-          src="https://www.googletagmanager.com/gtag/js?id=G-3WH3RV9Q65"
-        />
-        <Script id="google-analytics" strategy="afterInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', 'G-3WH3RV9Q65');
+              // If consent already granted earlier (e.g., via localStorage), arm FB on first interaction
+              ['click','scroll','keydown','pointerdown'].forEach(ev => {
+                window.addEventListener(ev, function once(){
+                  window.removeEventListener(ev, once, { once:true });
+                  try {
+                    var c = localStorage.getItem('consent_marketing');
+                    if (c === 'granted') loadFB();
+                  } catch(e){}
+                }, { once:true, passive:true });
+              });
+            })();
           `}
         </Script>
-        
-          <Script id="tawk-to-chatbot">
+
+        <Script id="tawk-loader" strategy="afterInteractive">
           {`
-    var Tawk_API = Tawk_API || {}, Tawk_LoadStart = new Date();
-    (function() {
-      var s1 = document.createElement("script"), s0 = document.getElementsByTagName("script")[0];
-      s1.async = true;
-      s1.src = 'https://embed.tawk.to/682f8d5c669d85190ea028a5/1irss0csv';
-      s1.charset = 'UTF-8';
-      s1.setAttribute('crossorigin', '*');
-      s0.parentNode.insertBefore(s1, s0);
-    })();
-  `}
+            (function(){
+              function loadTawk(){
+                if (window.__tawkLoaded) return; window.__tawkLoaded = true;
+                var s1=document.createElement("script"), s0=document.getElementsByTagName("script")[0];
+                s1.async=true;
+                s1.src='https://embed.tawk.to/682f8d5c669d85190ea028a5/1irss0csv';
+                s1.charset='UTF-8';
+                s1.setAttribute('crossorigin','*');
+                s0.parentNode.insertBefore(s1,s0);
+              }
+              ['click','scroll','keydown','pointerdown'].forEach(ev =>
+                window.addEventListener(ev, loadTawk, {once:true, passive:true})
+              );
+              if ('requestIdleCallback' in window) requestIdleCallback(loadTawk,{timeout:6000});
+              else setTimeout(loadTawk, 6000);
+            })();
+          `}
+        </Script>
+
+        <Script id="tawk-control" strategy="afterInteractive">
+          {`
+            (function(){
+              var BANNER_SELECTOR = "#home-banner";
+              var PATH_SPECIAL_FRANCHISE = "/special-franchise-offer";
+
+              function getBannerBottom(){
+                var el = document.querySelector(BANNER_SELECTOR);
+                if (!el) return 0;
+                var rect = el.getBoundingClientRect();
+                return window.scrollY + rect.top + rect.height;
+              }
+
+              function updateWidgetVisibility(){
+                if (window.location.pathname === PATH_SPECIAL_FRANCHISE) {
+                  if (window.Tawk_API && Tawk_API.hideWidget) Tawk_API.hideWidget();
+                  return;
+                }
+                var past = window.scrollY + 1 >= getBannerBottom();
+                if (window.Tawk_API) {
+                  if (past) { Tawk_API.showWidget && Tawk_API.showWidget(); }
+                  else { Tawk_API.hideWidget && Tawk_API.hideWidget(); }
+                }
+              }
+
+              function initControl(){
+                updateWidgetVisibility();
+                window.addEventListener('scroll', updateWidgetVisibility, { passive: true });
+                window.addEventListener('resize', function(){
+                  clearTimeout(window.__tawkResizeTimer);
+                  window.__tawkResizeTimer = setTimeout(updateWidgetVisibility, 100);
+                });
+              }
+
+              window.Tawk_API = window.Tawk_API || {};
+              var prevOnLoad = window.Tawk_API.onLoad;
+              window.Tawk_API.onLoad = function(){
+                try { if (typeof prevOnLoad === 'function') prevOnLoad(); } catch(e) {}
+                if (window.location.pathname === PATH_SPECIAL_FRANCHISE && window.Tawk_API.hideWidget) {
+                  window.Tawk_API.hideWidget();
+                }
+                initControl();
+              };
+
+              setTimeout(initControl, 3000);
+            })();
+          `}
         </Script>
         <PixelScripts />
         <PostHogProvider>
+          <InitialUrl />
           <Layout>{children}</Layout>
         </PostHogProvider>
         
@@ -966,3 +1053,5 @@ export default async function RootLayout({
     </html>
   );
 }
+ 
+
