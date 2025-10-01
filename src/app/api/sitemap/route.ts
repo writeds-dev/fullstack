@@ -149,7 +149,6 @@ export async function GET(request: NextRequest) {
       for (const item of items) {
         const slug = getSlug(item);
         if (!slug) continue;
-
         entries.push({
           loc: `${baseUrl}/blogs/${slug}`,
           lastmod: getLastMod(item),
@@ -163,7 +162,6 @@ export async function GET(request: NextRequest) {
   } catch (err) {
     console.error("Error fetching blogs for sitemap:", err);
   }
-
   // De-duplicate by loc
   const seen = new Set<string>();
   const deduped = entries.filter((e) => {
