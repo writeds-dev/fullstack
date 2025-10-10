@@ -894,8 +894,7 @@ export default async function RootLayout({
             })();
           `}
         </Script>
-        
-        {/* Schema Markup (Unchanged) */}
+        {/* Schema Markup */}
         {matchedSchema ? (
           <>
             {matchedSchema.local_schema && (
@@ -944,7 +943,7 @@ export default async function RootLayout({
         style={{ fontFamily: "var(--font-poppins), sans-serif" }}
       >
         
-        {/* GTM noscript (Unchanged) */}
+        {/* GTM noscript*/}
         <noscript>
           <iframe
             src="https://www.googletagmanager.com/ns.html?id=GTM-5PKJ6K37"
@@ -954,55 +953,23 @@ export default async function RootLayout({
           />
         </noscript>
         
-        {/* --- 2. FB PIXEL GATED (Main Logic) --- */}
-        <Script id="fb-pixel-gated" strategy="afterInteractive">
+        {/* --- 2 --- */}
+        <Script id="facebook-pixel" strategy="afterInteractive">
           {`
-            (function(){
-              var loaded=false;
-              function loadFB(){
-                if (loaded || window.fbq) { loaded = true; return; }
-                !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-                  n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
-                  n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
-                  t.src='https://connect.facebook.net/en_US/fbevents.js';
-                  s=b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t,s)
-                }(window, document,'script');
-                fbq('init','1381085842889541');
-                fbq('track','PageView');
-                loaded = true;
-              }
-
-              // Expose a helper your CMP can call when user accepts
-              window.__grantMarketingConsent = function(){
-                try {
-                  if (typeof gtag === 'function') {
-                    gtag('consent','update',{
-                      ad_storage:'granted',
-                      ad_user_data:'granted',
-                      ad_personalization:'granted',
-                      analytics_storage:'granted'
-                    });
-                  }
-                } catch(e){}
-                loadFB();
-                try { localStorage.setItem('consent_marketing','granted'); } catch(e){}
-              };
-
-              // If consent already granted earlier (e.g., via localStorage), arm FB on first interaction
-              ['click','scroll','keydown','pointerdown'].forEach(ev => {
-                window.addEventListener(ev, function once(){
-                  window.removeEventListener(ev, once, { once:true });
-                  try {
-                    var c = localStorage.getItem('consent_marketing');
-                    if (c === 'granted') loadFB();
-                  } catch(e){}
-                }, { once:true, passive:true });
-              });
-            })();
+            !function(f,b,e,v,n,t,s)
+            {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+            n.callMethod.apply(n,arguments):n.queue.push(arguments)}; 
+            if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+            n.queue=[];t=b.createElement(e);t.async=!0;
+            t.src=v;s=b.getElementsByTagName(e)[0];
+            s.parentNode.insertBefore(t,s)}(window, document,'script',
+            'https://connect.facebook.net/en_US/fbevents.js');
+            fbq('init', '1381085842889541');
+            fbq('track', 'PageView');
           `}
         </Script>
 
-        {/* --- 3. TAWK.TO LOADER (Unchanged, but benefits from the general structure) --- */}
+        {/* --- 3. TAWK.TO LOADER  --- */}
         <Script id="tawk-loader" strategy="afterInteractive">
           {`
             (function(){
