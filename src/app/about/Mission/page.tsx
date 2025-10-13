@@ -13,9 +13,9 @@ export default function Mission() {
         <div className="bg-gradient-to-r from-black to-black mt-10 py-20 px-8">
           <div className="max-w-screen-xl mx-auto flex items-center justify-between">
             <div className="space-y-6 max-w-lg text-white">
-              <h2 className="text-5xl font-extrabold tracking-tight leading-tight">
+              <h1 className="text-5xl font-extrabold tracking-tight leading-tight">
                 Bring the Tabla Experience to Your City
-              </h2>
+              </h1>
               <p className="text-lg lg:text-xl text-gray-300">
                 Become part of a thriving fine dining legacy — built on a proven model, reliable support, and a flavorful menu that keeps guests coming back.
                 Explore our franchise opportunities today.
@@ -40,6 +40,7 @@ export default function Mission() {
                     src="/FineDine/Crousel/05.webp"
                     width={600}
                     height={600}
+                    loading="lazy"
                     alt="Dining room showing Tabla franchise ambiance"
                     className="w-full h-full object-cover rounded-xl transition-transform duration-300 ease-in-out"
                   />
@@ -50,6 +51,7 @@ export default function Mission() {
                     src="/FineDine/Crousel/orlando.jpeg" 
                     width={600} 
                     height={600} 
+                    loading="lazy"
                     alt="Orlando Tabla franchise exterior" 
                     className="w-full h-full object-cover rounded-xl transition-transform duration-300 ease-in-out" 
                   />

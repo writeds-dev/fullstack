@@ -22,7 +22,7 @@ const Schemas=[
       "url": "https://www.tablafranchise.com/franchiese-model/fine-dining-franchise", 
       "telephone": "+1 (689) 698-9212", 
       "address": { 
-        "@type": "PostalAddress", 
+        "@type": "PostalAddress",   
         "streetAddress": "5829 Grand National Drive", 
         "addressLocality": "Orlando", 
         "addressRegion": "FL", 
@@ -917,6 +917,7 @@ export default async function RootLayout({
         className="font-sans"
         style={{ fontFamily: "var(--font-poppins), sans-serif" }}
       >
+        
         {/* GTM noscript (okay to keep) */}
         <noscript>
           <iframe
@@ -1047,6 +1048,7 @@ export default async function RootLayout({
           <InitialUrl />
           <Layout>{children}</Layout>
         </PostHogProvider>
+        
       </body>
     </html>
   );

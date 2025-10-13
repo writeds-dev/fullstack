@@ -39,6 +39,8 @@ export default function FastSection() {
               alt="fast casual franchise"
               width={500}
               height={300}
+              loading="lazy"
+
               className="w-full h-40 object-cover rounded-lg transform hover:scale-110 duration-300"
             />
           </div>

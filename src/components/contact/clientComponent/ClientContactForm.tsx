@@ -23,7 +23,7 @@ const FormClient = () => {
 
   useEffect(() => {
     // This runs only on the client
-    const url = sessionStorage.getItem('initial_url');
+    const url = localStorage.getItem('initial_url');
     setCurrentUrl(url);
   }, []);
 
@@ -66,7 +66,7 @@ const FormClient = () => {
           subFields: {
             type: values.franchiseType,
             message: values.message,
-            url: currentUrl,
+            url: currentUrl || "https://www.tablafranchise.com",
           },
         };
 
@@ -98,7 +98,7 @@ const FormClient = () => {
           <p>Phone: ${values.phone}</p>
           <p>Franchise Type: ${values.franchiseType}</p>
           <p>Message: ${values.message}</p>
-          <p>URL: ${currentUrl}</p>
+          <p>URL: ${currentUrl || "https://www.tablafranchise.com"}</p>
         `;
 
         const headers = {

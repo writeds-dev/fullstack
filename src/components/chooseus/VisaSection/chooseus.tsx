@@ -34,6 +34,7 @@ export default function TablaFranchise() {
               alt="most profitable  restaurant franchise"
               layout="fill"
               objectFit="cover"
+              loading="lazy"
               className="transform scale-105 transition duration-500 ease-in-out hover:scale-110"
             />
           </div>

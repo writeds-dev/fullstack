@@ -172,18 +172,6 @@ export default function Hero({ onExplore }: HeroProps) {
               </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-3">
-                <button
-                  type="button"
-                  onClick={onExplore}
-                  className="inline-flex cursor-pointer  items-center gap-3 rounded-full bg-gradient-to-r from-red-600 to-red-800 px-6 py-3 font-semibold text-white shadow-lg ring-1 ring-white/10 transition-all hover:brightness-110 focus:outline-none focus-visible:ring-4 focus-visible:ring-red-500/40"
-                  aria-label="Explore franchise opportunities"
-                >
-                  Explore More
-                  <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M2.3 11.3 19.5 4.1a1 1 0 0 1 1.3 1.3l-7.2 17.2a1 1 0 0 1-1.9-.2l-1.5-6-6-1.5a1 1 0 0 1-.2-1.9zM8.8 13.1l3.6.9.9 3.6 4.2-10.1-8.7 3.6z" />
-                  </svg>
-                </button>
-
                 <a
                   href="#locations"
                   className="inline-flex items-center gap-2 rounded-full px-5 py-3 font-medium text-white/90 ring-1 ring-white/15 hover:bg-white/5 focus-visible:ring-4 focus-visible:ring-white/30"

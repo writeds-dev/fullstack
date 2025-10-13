@@ -143,6 +143,7 @@ const Values = () => {
             src="/Home/Laknona.webp" 
             width={500}
             height={300}
+            loading="lazy"
             alt="Image of popular restaurant franchise"
             className="w-full h-[400px] object-cover rounded-lg shadow-lg"
             role="img" // Role added for clarity
@@ -159,6 +160,7 @@ const Values = () => {
             src="/Home/Schamburg.webp"
             width={500}
             height={300}
+            loading="lazy"
             alt="Image of restaurant franchise for sale"
             className="w-full h-[400px] object-cover rounded-lg shadow-lg"
             role="img"

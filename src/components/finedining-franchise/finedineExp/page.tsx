@@ -52,8 +52,9 @@ export default function FinePackages() {
                 <Image
                   src={pkg.image}
                   alt={pkg.title}
-                  layout="fill" // Ensures the image fills the container
-                  objectFit="cover" // Ensures the image covers the area properly
+                  layout="fill" 
+                  objectFit="cover" 
+                    loading="lazy"
                   className="group-hover:scale-105 transition duration-500"
                 />
               </div>

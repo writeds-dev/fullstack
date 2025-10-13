@@ -5,13 +5,8 @@ export default function InitialUrl() {
 
   useEffect(() => {
     if (typeof window !== "undefined") {
-  
-        // Only run on the client
-          const hasInitialUrl = sessionStorage.getItem('initial_url');
-          if (!hasInitialUrl) {
-            const initialUrl = window.location.href;
-            sessionStorage.setItem('initial_url', initialUrl);
-          }
+          const initialUrl = window.location.href;
+          localStorage.setItem('initial_url', initialUrl);
     }
   }, []);
 

@@ -1,7 +1,7 @@
 "use client";
 
 import axios from "axios";
-import {  useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useFormik } from "formik";
 import * as Yup from "yup";
@@ -30,11 +30,12 @@ export default function Form() {
   const [currentUrl, setCurrentUrl] = useState<string | null>(null);
 
   useEffect(() => {
-    // This runs only on the client
-    const url = sessionStorage.getItem('initial_url');
-    setCurrentUrl(url);
+    if (!sessionStorage.getItem("initial_url")) {
+      sessionStorage.setItem("initial_url", window.location.href); 
+    }
+    const url = sessionStorage.getItem("initial_url");
+    setCurrentUrl(url || "https://www.tablafranchise.com"); 
   }, []);
-
 
   const formik = useFormik({
     initialValues: {
@@ -86,7 +87,7 @@ export default function Form() {
             restaurantManagementExperience:
               values.restaurantManagementExperience,
             fundsAvailable: values.fundsAvailable,
-            url: currentUrl || "https://www.tablafranchise.com",
+            url: currentUrl, 
           },
         };
 
@@ -109,7 +110,7 @@ export default function Form() {
           "https://api.goatcampaign.com/v1/mail/send",
           {
             from: "info@tablacuisine.com",
-            to: "info@tablacuisine.com",
+            to: "sales@tablafranchise.com",
             subject: "Tabla Cuisine - franchise Form",
             html: `
               </br></br>
@@ -134,7 +135,7 @@ export default function Form() {
           "https://api.goatcampaign.com/v1/mail/send",
           {
             from: "info@tablacuisine.com",
-            to: "sales@tablafranchise.com",
+            to: "info@tablacuisine.com",
             subject: "Tabla Cuisine - franchise Form",
             html: `
               </br></br>
@@ -172,7 +173,8 @@ export default function Form() {
 
   return (
     <div
-      className="form-area min text-black h-full" id="home-form"
+      className="form-area min text-black h-full"
+      id="home-form"
       style={{ maxWidth: "100%", overflowX: "hidden" }}
     >
       <LocalizationProvider dateAdapter={AdapterDayjs}>
@@ -183,7 +185,6 @@ export default function Form() {
             display: "flex",
             flexDirection: "column",
             gap: 2,
-            // maxWidth: 430,
             width: "100%",
             height: "100%",
             mx: "auto",
@@ -262,12 +263,12 @@ export default function Form() {
           {/* Full width selects with smaller spacing */}
           <div className="grid grid-cols-1 gap-4 mt-3">
             <FormControl fullWidth size="small">
-              <InputLabel 
-  id="funds-label" 
-  style={{ color: 'rgb(64, 64, 64)' }} // Darker text color for better contrast
->
- Do You have Restaurant Management Experience?
-</InputLabel>
+              <InputLabel
+                id="restaurant-exp-label"
+                style={{ color: "rgb(64, 64, 64)" }}
+              >
+                Do You have Restaurant Management Experience?
+              </InputLabel>
               <Select
                 labelId="restaurant-exp-label"
                 id="restaurant-exp-select"
@@ -285,13 +286,12 @@ export default function Form() {
             </FormControl>
 
             <FormControl fullWidth size="small">
-            <InputLabel 
-  id="funds-label" 
-  style={{ color: 'rgb(64, 64, 64)' }} // Darker text color for better contrast
->
-  Funds available for investment
-</InputLabel>
-
+              <InputLabel
+                id="funds-label"
+                style={{ color: "rgb(64, 64, 64)" }}
+              >
+                Funds available for investment
+              </InputLabel>
               <Select
                 labelId="funds-label"
                 id="funds-select"

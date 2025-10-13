@@ -40,7 +40,8 @@ export default function Home() {
               src="/FineDine/Crousel/l-1.jpeg" 
               alt="Fine dining  franchise USA"
               width={600} 
-              height={400} 
+              height={400}
+              loading="lazy" 
               className="w-full mt-6 rounded-lg shadow-md" 
             />
           </div>
@@ -48,13 +49,18 @@ export default function Home() {
           {/* Right Section (Image and Mission Cards with Icons) */}
           <div className="flex flex-col justify-start items-stretch">
             <div className="relative">
-              <Image
-                src="/Home/orlando.webp"
-                alt=" best fine dining franchise in America"
-                width={600}
-                height={400}
-                className="w-full h-auto object-cover rounded-lg shadow-lg"
-              />
+            <div className="relative w-full h-[400px]">
+  <Image
+    src="/Home/orlando.webp"
+    alt="Best fine dining franchise in America"
+    fill
+    sizes="(max-width: 768px) 100vw, 600px"
+    quality={60}
+    className="object-cover rounded-lg shadow-lg"
+    loading="lazy"
+  />
+</div>
+
 
               {/* Fine Image Positioning */}
               <div className="bottom-4 left-4 right-4 mt-5 bg-white bg-opacity-70 rounded-lg p-6">

@@ -10,9 +10,9 @@ import Join from "@/components/Home/join";
 import Requirement from "@/components/Home/requirements";
 import Founders from "@/components/Home/founders";
 import Faq from "@/components/Home/faq";
-import InitialUrl from "@/components/Home/initialUrl";
 import SocialLinks from "@/components/Home/fixedLinks/page";
 import VideoSection from "@/components/Home/Video/page";
+
 
 export default async function Home() {
   return (
@@ -31,7 +31,6 @@ export default async function Home() {
       <VideoSection content={videoContent} />
       <Faq />
       <SocialLinks />
-      < InitialUrl/>
     </>
   );
 }
@@ -53,12 +52,34 @@ const heroData = {
   ],
 };
 // ----------------------------------------------------------------------------------------------
-const dynamicData = {
+
+// Define ImageItem Interface
+interface ImageItem {
+  src: string;
+  alt: string;
+}
+
+// Define the props for the component
+interface WhyChooseUsProps {
+  sectionTagline: string;
+  headingLine1: string;
+  headingLine2: string;
+  introHeading: string;
+  introText: string;
+  benefitsHeading: string;
+  benefitsList: { title: string; description: string }[];
+  ctaText: string;
+  ctaHref: string;
+  images: ImageItem[];
+}
+
+// Declare dynamicData with explicit typing
+const dynamicData: WhyChooseUsProps = {
   sectionTagline: "Discover Why Our Service is the Best",
   headingLine1: "Your Trusted Partner",
   headingLine2: "In Every Step of the Way",
-  introHeading: "Why Franchise with  Tabla?",
-  introText: "Partnering with Tabla Restaurant Franchise means more than just business — it's a step into a legacy of modern Indian fine dining excellence. With proven systems, ongoing support, and a beloved menu, you're investing in more than a brand — you're joining a family of growth, flavor, and success..",
+  introHeading: "Why Franchise with Tabla?",
+  introText: `Partnering with Tabla Restaurant Franchise means more than just business — it's a step into a legacy of <a href="https://www.tablafranchise.com/franchiese-model/fine-dining-franchise" target="_blank">modern Indian fine dining</a> excellence. With proven systems, ongoing support, and a beloved menu, you're investing in more than a brand — you're joining a family of growth, flavor, and success.`,
   benefitsHeading: "The Benefits of Franchise with Us",
   benefitsList: [
     { title: "Strong Marketing & Tech Support", description: "From digital marketing to reservation tech — we've got you covered." },
@@ -68,12 +89,12 @@ const dynamicData = {
   ctaText: "Get Started Today",
   ctaHref: "#home-form",
   images: [
-    { src: "/Home/fortworth.webp" ,alt:"Restaurant Franchise USA " },
-    { src: "/Home/Laknona.webp" , alt:"Restaurant Franchise USA"},
-    { src: "/Home/orlando.webp", alt:"Restaurant Franchise USA"},
-    { src: "/Home/ovideo.webp" , alt:"Restaurant Franchise USA "},
-    { src: "/Home/Schamburg.webp" , alt:"Restaurant Franchise USA "},
-  ]
+    { src: "/Home/fortworth.webp", alt: "Restaurant Franchise USA" },
+    { src: "/Home/Laknona.webp", alt: "Restaurant Franchise USA" },
+    { src: "/Home/orlando.webp", alt: "Restaurant Franchise USA" },
+    { src: "/Home/ovideo.webp", alt: "Restaurant Franchise USA" },
+    { src: "/Home/Schamburg.webp", alt: "Restaurant Franchise USA" },
+  ] as ImageItem[]
 };
 // ----------------------------------------------------------------------------------------------
 import { InvestContent } from '@/components/Home/invest';
@@ -86,8 +107,8 @@ const investmentData: InvestContent = {
   image: {
     src: "/About/coins.webp",
     alt: "Restaurant Franchise Investment",
-    width: 1200,
-    height: 600,
+    width: 1024,
+    height: 652,
   },
 };
 // ----------------------------------------------------------------------------------------------
@@ -230,10 +251,11 @@ const videoContent: VideoContent = {
   highlight: "Tabla Franchise",
   description:
     "Watch our short video to learn how Tabla is redefining Indian dining across the U.S. — and how you can be part of this exciting journey.",
-  videoUrl: "https://player.vimeo.com/video/951267091?h=a3aa651a1a",
+  videoUrl: "https://tabla-static.s3.us-east-2.amazonaws.com/home+vedio+.mp4", 
   ctaText: "Get Started",
   ctaHref: "#home-form",
 };
+
 
 
 export const metadata: Metadata = {

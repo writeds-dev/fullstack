@@ -20,11 +20,11 @@ const StatsSection = () => {
           We're excited to announce that we're expanding our reach! A new location is opening soon to serve even more customers with our top-notch services. Stay tuned for updates on our grand opening!
         </p>
 
-        <div className="relative grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-12">
+        <div className="relative grid grid-cols-1  sm:grid-cols-2 md:grid-cols-4 gap-12">
           {locations.map((location, index) => (
             <React.Fragment key={index}>
               {/* Card */}
-              <div className="flex flex-col items-center bg-white py-8 px-6  shadow-xl transition transform hover:scale-105 hover:shadow-2xl duration-300 relative">
+              <div className="flex flex-col items-center py-10 mt-10   bg-white py-8 px-6  shadow-xl transition transform hover:scale-105 hover:shadow-2xl duration-300 relative">
                 <div className="absolute top-0 left-0 text-9xl font-bold text-gray-300 transform -translate-x-12 -translate-y-12 -z-10 opacity-60">
                   {location.number}
                 </div>

@@ -1,0 +1,42 @@
+.blog-detail-page a {
+    color: #2563eb; 
+  }
+  
+  .blog-detail-page a:hover {
+    color: #1d4ed8; 
+  }
+  
+html { scroll-behavior: smooth; }
+
+
+.lg\:sticky { position: -webkit-sticky; position: sticky; }
+
+
+@media (max-width: 1023px) {
+  .lg\:sticky { position: static; }
+}
+
+.blog-detail-page, #blog-details { overflow: visible; }
+
+.thin-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #111 #f3f4f6;
+}
+.thin-scroll::-webkit-scrollbar { width: 8px; }
+.thin-scroll::-webkit-scrollbar-track {
+  background: #f3f4f6;
+  border-radius: 8px;
+}
+.thin-scroll::-webkit-scrollbar-thumb {
+  background: #111;    /* black */
+  border-radius: 8px;
+  border: 2px solid #f3f4f6;
+}
+
+a[aria-current="true"] {
+  background: #111 !important;  
+  color: #fff !important;
+}
+a[aria-current="true"] .mt-2 { background: #fff !important; }
+
+
