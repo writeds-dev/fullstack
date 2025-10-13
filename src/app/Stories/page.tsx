@@ -17,16 +17,13 @@ type Slide = {
 };
 
 export default function Hero({ onExplore }: HeroProps) {
-  // Turn strings into rich slide objects with descriptive alts (good for SEO + a11y)
   const slides: Slide[] = useMemo(
     () => [
-      { src: "/location/r-1.JPG", alt: "Tabla dining space with warm ambient lighting" },
-      { src: "/location/r-2.JPG", alt: "Close-up of signature Indian dishes at Tabla" },
-      { src: "/location/r-3.JPG", alt: "Modern seating area inside Tabla franchise" },
-      { src: "/location/r-4.JPG", alt: "Open kitchen view showcasing chefs at work" },
-      { src: "/location/r-5.JPG", alt: "Family enjoying a meal at Tabla restaurant" },
-      { src: "/location/r-6.JPG", alt: "Exterior facade of a Tabla franchise location" },
-      { src: "/NewPage/P2.JPG", alt: "Plated assortment highlighting Tabla flavors" },
+      { src: "/NewPage/p2.JPG", alt: "Tabla dining space with warm ambient lighting" },
+      { src: "/NewPage/P3.JPG", alt: "Close-up of signature Indian dishes at Tabla" },
+      { src:"/NewPage/P4.JPG", alt: "Modern seating area inside Tabla franchise" },
+      { src:"/location/r-9.JPG", alt: "Open kitchen view showcasing chefs at work" },
+      { src: "/NewPage/P6.JPG", alt: "Family enjoying a meal at Tabla restaurant" },
     ],
     []
   );

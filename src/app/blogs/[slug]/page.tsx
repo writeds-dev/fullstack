@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import React from "react";
 import { Metadata } from "next";
 import "./index.scss";
+import {  FaCheckCircle, FaCompass, FaStar } from "react-icons/fa";
 
 interface BlogImage {
   imageUrl: {
@@ -339,25 +340,32 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
               {headings.length > 0 && (
                 <>
                   {/* Fixed panel (desktop) */}
-                  <div className="hidden xl:block">
-  <aside className="sticky top-24 w-82 bg-white/90 backdrop-blur-sm border border-gray-200 mb-2 shadow-md p-4">
-    <h2 className="text-lg font-bold text-black mb-1">Explore the highlights of post</h2>
-    <nav aria-label="Article sections">
-      <ul className="space-y-1 max-h-[70vh] overflow-auto pr-1 thin-scroll">
-        {headings.map((h) => (
-          <li key={h.id}>
-            <a
-              href={`#${h.id}`}
-              className="group flex items-start gap-2  px-2 py-2 text-black hover:bg-gray-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 transition"
-            >
-              <span className="mt-2 inline-block h-1.5 w-1.5 rounded-full bg-black" />
-              <span className="leading-snug text-md font-medium">{h.text}</span>
-            </a>
-          </li>
-        ))}
-      </ul>
-    </nav>
-  </aside>
+  <div className="hidden xl:block">
+<aside className="sticky top-24   bg-gradient-to-tr from-gray-100 via-white to-gray-200 border p-4 shadow-md">
+  <h2 className="text-xl font-semibold text-center underline bg-red-800 text-white p-4 mb-3 flex items-center justify-center gap-2">
+  <FaCompass size={20} />
+Blog Highlights
+</h2>
+  <nav aria-label="Article sections">
+    <ul className="space-y-2 max-h-[70vh] overflow-auto pr-1 scrollbar-thin scrollbar-thumb-gray-300 scrollbar-track-gray-100">
+      {headings.map((h) => (
+        <li key={h.id}>
+       <a
+  href={`#${h.id}`}
+  className="flex items-center gap-2 px-3 py-2 rounded-md transition bg-white hover:bg-gray-100 focus-visible:ring-2 focus-visible:ring-green-400 focus-visible:underline"
+>
+  <span className="flex items-center justify-center h-7 w-7 rounded-full text-green-500 transition-transform duration-200 ease-in-out hover:scale-110">
+    <FaCheckCircle size={16} />
+  </span>
+  <span className="font-normal text-gray-800">{h.text}</span>
+</a>
+
+        </li>
+      ))}
+    </ul>
+  </nav>
+</aside>
+
 </div>
 
 
@@ -369,7 +377,11 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
               )}
 
               {/* Featured Posts (scrolls normally) */}
-              <h2 className="text-2xl font-semibold text-red-700 mb-6">Featured Posts</h2>
+              <h2 className="text-xl font-semibold text-white bg-red-800 p-5 mt-5 sm:mt-0 lg:mt-3 mb-6 flex items-center gap-3">
+  <FaStar size={24} />
+  Featured Posts
+</h2>
+
               <div className="space-y-6">
                 {blogList.map((b) => (
                   <div key={b._id} className="flex flex-col space-y-4 border-b pb-4">

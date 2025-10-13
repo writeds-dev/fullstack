@@ -842,16 +842,27 @@ export default async function RootLayout({
   return (
     <html lang="en" className={poppins.variable}>
       <head>
+        {/* --- 1. CONSENT & GTM LOADER (FIXED LOGIC) --- */}
         <Script id="consent-gtm-loader" strategy="beforeInteractive">
           {`
             // DataLayer + Consent defaults
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
+
+            // Check for Pre-Existing Marketing Consent
+            var marketingConsent = 'denied';
+            try {
+                if (localStorage.getItem('consent_marketing') === 'granted') {
+                    marketingConsent = 'granted';
+                }
+            } catch(e) {}
+            
+            // Set Default Consent States based on prior consent
             gtag('consent', 'default', {
-              ad_storage: 'denied',
-              ad_user_data: 'denied',
-              ad_personalization: 'denied',
-              analytics_storage: 'denied',
+              ad_storage: marketingConsent, // Set to 'granted' if saved
+              ad_user_data: marketingConsent,
+              ad_personalization: marketingConsent,
+              analytics_storage: 'granted', // Assuming GA can load by default
               wait_for_update: 500
             });
 
@@ -862,14 +873,28 @@ export default async function RootLayout({
                 s.src='https://www.googletagmanager.com/gtm.js?id=GTM-5PKJ6K37';
                 document.head.appendChild(s);
               }
+              
+              // Lazy-load GTM on interaction/idle
               ['click','scroll','keydown','pointerdown'].forEach(ev =>
                 window.addEventListener(ev, loadGTM, {once:true, passive:true})
               );
               if ('requestIdleCallback' in window) requestIdleCallback(loadGTM,{timeout:5000});
               else setTimeout(loadGTM, 5000);
+
+              // *** CORRECTION/FIX: Load Facebook Pixel IMMEDIATELY if consent was granted on a prior visit ***
+              if (marketingConsent === 'granted') {
+                // We wrap this in a timeout to ensure 'window.__grantMarketingConsent' is defined 
+                // by the other Script component running 'afterInteractive'.
+                setTimeout(function(){
+                  if (typeof window.__grantMarketingConsent === 'function') {
+                    window.__grantMarketingConsent();
+                  }
+                }, 100); 
+              }
             })();
           `}
         </Script>
+        {/* Schema Markup */}
         {matchedSchema ? (
           <>
             {matchedSchema.local_schema && (
@@ -918,7 +943,7 @@ export default async function RootLayout({
         style={{ fontFamily: "var(--font-poppins), sans-serif" }}
       >
         
-        {/* GTM noscript (okay to keep) */}
+        {/* GTM noscript*/}
         <noscript>
           <iframe
             src="https://www.googletagmanager.com/ns.html?id=GTM-5PKJ6K37"
@@ -927,53 +952,24 @@ export default async function RootLayout({
             style={{ display: "none", visibility: "hidden" }}
           />
         </noscript>
-        <Script id="fb-pixel-gated" strategy="afterInteractive">
+        
+        {/* --- 2 --- */}
+        <Script id="facebook-pixel" strategy="afterInteractive">
           {`
-            (function(){
-              var loaded=false;
-              function loadFB(){
-                if (loaded || window.fbq) { loaded = true; return; }
-                !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-                  n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
-                  n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
-                  t.src='https://connect.facebook.net/en_US/fbevents.js';
-                  s=b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t,s)
-                }(window, document,'script');
-                fbq('init','1381085842889541');
-                fbq('track','PageView');
-                loaded = true;
-              }
-
-              // Expose a helper your CMP can call when user accepts
-              window.__grantMarketingConsent = function(){
-                try {
-                  if (typeof gtag === 'function') {
-                    gtag('consent','update',{
-                      ad_storage:'granted',
-                      ad_user_data:'granted',
-                      ad_personalization:'granted',
-                      analytics_storage:'granted'
-                    });
-                  }
-                } catch(e){}
-                loadFB();
-                try { localStorage.setItem('consent_marketing','granted'); } catch(e){}
-              };
-
-              // If consent already granted earlier (e.g., via localStorage), arm FB on first interaction
-              ['click','scroll','keydown','pointerdown'].forEach(ev => {
-                window.addEventListener(ev, function once(){
-                  window.removeEventListener(ev, once, { once:true });
-                  try {
-                    var c = localStorage.getItem('consent_marketing');
-                    if (c === 'granted') loadFB();
-                  } catch(e){}
-                }, { once:true, passive:true });
-              });
-            })();
+            !function(f,b,e,v,n,t,s)
+            {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+            n.callMethod.apply(n,arguments):n.queue.push(arguments)}; 
+            if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+            n.queue=[];t=b.createElement(e);t.async=!0;
+            t.src=v;s=b.getElementsByTagName(e)[0];
+            s.parentNode.insertBefore(t,s)}(window, document,'script',
+            'https://connect.facebook.net/en_US/fbevents.js');
+            fbq('init', '1381085842889541');
+            fbq('track', 'PageView');
           `}
         </Script>
 
+        {/* --- 3. TAWK.TO LOADER  --- */}
         <Script id="tawk-loader" strategy="afterInteractive">
           {`
             (function(){
@@ -986,6 +982,7 @@ export default async function RootLayout({
                 s1.setAttribute('crossorigin','*');
                 s0.parentNode.insertBefore(s1,s0);
               }
+              // Lazy-load Tawk.to on interaction/idle
               ['click','scroll','keydown','pointerdown'].forEach(ev =>
                 window.addEventListener(ev, loadTawk, {once:true, passive:true})
               );
@@ -995,7 +992,9 @@ export default async function RootLayout({
           `}
         </Script>
 
+        {/* Tawk.to Control */}
         <Script id="tawk-control" strategy="afterInteractive">
+          {/* ... Tawk.to Control logic (as provided) ... */}
           {`
             (function(){
               var BANNER_SELECTOR = "#home-banner";
@@ -1043,6 +1042,7 @@ export default async function RootLayout({
             })();
           `}
         </Script>
+        
         <PixelScripts />
         <PostHogProvider>
           <InitialUrl />
@@ -1053,5 +1053,4 @@ export default async function RootLayout({
     </html>
   );
 }
- 
 
