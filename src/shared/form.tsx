@@ -31,10 +31,10 @@ export default function Form() {
 
   useEffect(() => {
     if (!sessionStorage.getItem("initial_url")) {
-      sessionStorage.setItem("initial_url", window.location.href); 
+      sessionStorage.setItem("initial_url", window.location.href);
     }
     const url = sessionStorage.getItem("initial_url");
-    setCurrentUrl(url || "https://www.tablafranchise.com"); 
+    setCurrentUrl(url || "https://www.tablafranchise.com");
   }, []);
 
   const formik = useFormik({
@@ -87,15 +87,13 @@ export default function Form() {
             restaurantManagementExperience:
               values.restaurantManagementExperience,
             fundsAvailable: values.fundsAvailable,
-            url: currentUrl, 
+            url: currentUrl,
           },
         };
-
         await axios.post("https://api.tablacuisine.com/api/website/query", {
           ...data,
           type: "FRANCHISE-SIGNUP",
         });
-
         const goatResponse = await axios.post(
           "https://api.goatcampaign.com/v1/access-token",
           {
@@ -106,66 +104,52 @@ export default function Form() {
 
         const token = goatResponse.data?.["data"]?.["tenantToken"];
 
-        const response = await axios.post(
+        const mailHeaders = {
+          Authorization: `Bearer ${token}`,
+          "Content-Type": "application/json",
+        };
+
+        const emailHtml = `
+          </br></br>
+          <p>Name: ${values?.name}</p></br>
+          <p>Email ID: ${values?.email}</p></br>
+          <p>Phone Number: ${values?.phone}</p></br>
+          <p>Location: ${values?.location}</p></br>
+          <p>Restaurant Magement Experience: ${values?.restaurantManagementExperience}</p></br>
+          <p>Funds Available: ${values?.fundsAvailable}</p></br>
+          <p>URL: ${currentUrl}</p></br>
+        `;
+         await axios.post(
           "https://api.goatcampaign.com/v1/mail/send",
           {
             from: "info@tablacuisine.com",
             to: "sales@tablafranchise.com",
             subject: "Tabla Cuisine - franchise Form",
-            html: `
-              </br></br>
-              <p>Name: ${values?.name}</p></br>
-              <p>Email ID: ${values?.email}</p></br>
-              <p>Phone Number: ${values?.phone}</p></br>
-              <p>Location: ${values?.location}</p></br>
-              <p>Restaurant Magement Experience: ${values?.restaurantManagementExperience}</p></br>
-              <p>Funds Available: ${values?.fundsAvailable}</p></br>
-              <p>URL: ${currentUrl}</p></br>
-            `,
+            html: emailHtml,
           },
-          {
-            headers: {
-              Authorization: `Bearer ${token}`,
-              "Content-Type": "application/json",
-            },
-          }
+          { headers: mailHeaders }
         );
-
-        await axios.post(
+        const infoEmailResponse = await axios.post(
           "https://api.goatcampaign.com/v1/mail/send",
           {
             from: "info@tablacuisine.com",
             to: "info@tablacuisine.com",
             subject: "Tabla Cuisine - franchise Form",
-            html: `
-              </br></br>
-              <p>Name: ${values?.name}</p></br>
-              <p>Email ID: ${values?.email}</p></br>
-              <p>Phone Number: ${values?.phone}</p></br>
-              <p>Location: ${values?.location}</p></br>
-              <p>Restaurant Magement Experience: ${values?.restaurantManagementExperience}</p></br>
-              <p>Funds Available: ${values?.fundsAvailable}</p></br>
-              <p>URL: ${currentUrl}</p></br>
-            `,
+            html: emailHtml,
           },
-          {
-            headers: {
-              Authorization: `Bearer ${token}`,
-              "Content-Type": "application/json",
-            },
-          }
+          { headers: mailHeaders }
         );
-
-        if (response) {
+        setSubmitForm(false);
+        if (infoEmailResponse.status >= 200 && infoEmailResponse.status < 300) {
           setShowSnackbar(true);
           form.resetForm();
+          router.push("/thankyou");
+        } else {
+         
+          console.error("Final email API call returned non-success status:", infoEmailResponse.status);
         }
-
-        setSubmitForm(false);
-
-        router.push("/thankyou");
       } catch (error) {
-        console.log(error, "This is error");
+        console.log(error, "This is a submission error");
         setSubmitForm(false);
       }
     },
