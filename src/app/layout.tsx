@@ -7,7 +7,6 @@ import Script from "next/script";
 import { Poppins } from "next/font/google";
 import { headers } from "next/headers";
 import InitialUrl from "@/components/Home/initialUrl";
-import React from "react";
 
 const Schemas=[
 
@@ -818,6 +817,7 @@ const Schemas=[
 }
 ]
 
+
 const poppins = Poppins({
   subsets: ["latin"],
   weight: ["400", "700", "800"],
@@ -839,218 +839,228 @@ export default async function RootLayout({
     }
   } catch {}
 
-  return (
-    <html lang="en" className={poppins.variable}>
-      <head>
-        {/* --- 1. CONSENT & GTM LOADER (FIXED LOGIC) --- */}
-        <Script id="consent-gtm-loader" strategy="beforeInteractive">
-          {`
-            // DataLayer + Consent defaults
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
+ return (
+  <html lang="en" className={poppins.variable}>
+    <head>
+      {/* --- 1. CONSENT & GTM LOADER (FIXED LOGIC) --- */}
+      <Script id="consent-gtm-loader" strategy="beforeInteractive">
+        {`
+          // DataLayer + Consent defaults
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
 
-            // Check for Pre-Existing Marketing Consent
-            var marketingConsent = 'denied';
-            try {
-                if (localStorage.getItem('consent_marketing') === 'granted') {
-                    marketingConsent = 'granted';
-                }
-            } catch(e) {}
+          // Check for Pre-Existing Marketing Consent
+          var marketingConsent = 'denied';
+          try {
+            if (localStorage.getItem('consent_marketing') === 'granted') {
+              marketingConsent = 'granted';
+            }
+          } catch(e) {}
+          
+          // Set Default Consent States based on prior consent
+          gtag('consent', 'default', {
+            ad_storage: marketingConsent, // Set to 'granted' if saved
+            ad_user_data: marketingConsent,
+            ad_personalization: marketingConsent,
+            analytics_storage: 'granted', // Assuming GA can load by default
+            wait_for_update: 500
+          });
+
+          (function(){
+            function loadGTM(){
+              if (window.__gtmLoaded) return; window.__gtmLoaded = true;
+              var s=document.createElement('script'); s.async=1;
+              s.src='https://www.googletagmanager.com/gtm.js?id=GTM-5PKJ6K37';
+              document.head.appendChild(s);
+            }
             
-            // Set Default Consent States based on prior consent
-            gtag('consent', 'default', {
-              ad_storage: marketingConsent, // Set to 'granted' if saved
-              ad_user_data: marketingConsent,
-              ad_personalization: marketingConsent,
-              analytics_storage: 'granted', // Assuming GA can load by default
-              wait_for_update: 500
-            });
+            // Lazy-load GTM on interaction/idle
+            ['click','scroll','keydown','pointerdown'].forEach(ev =>
+              window.addEventListener(ev, loadGTM, {once:true, passive:true})
+            );
+            if ('requestIdleCallback' in window) requestIdleCallback(loadGTM,{timeout:5000});
+            else setTimeout(loadGTM, 5000);
 
-            (function(){
-              function loadGTM(){
-                if (window.__gtmLoaded) return; window.__gtmLoaded = true;
-                var s=document.createElement('script'); s.async=1;
-                s.src='https://www.googletagmanager.com/gtm.js?id=GTM-5PKJ6K37';
-                document.head.appendChild(s);
-              }
-              
-              // Lazy-load GTM on interaction/idle
-              ['click','scroll','keydown','pointerdown'].forEach(ev =>
-                window.addEventListener(ev, loadGTM, {once:true, passive:true})
-              );
-              if ('requestIdleCallback' in window) requestIdleCallback(loadGTM,{timeout:5000});
-              else setTimeout(loadGTM, 5000);
-
-              // *** CORRECTION/FIX: Load Facebook Pixel IMMEDIATELY if consent was granted on a prior visit ***
-              if (marketingConsent === 'granted') {
-                // We wrap this in a timeout to ensure 'window.__grantMarketingConsent' is defined 
-                // by the other Script component running 'afterInteractive'.
-                setTimeout(function(){
-                  if (typeof window.__grantMarketingConsent === 'function') {
-                    window.__grantMarketingConsent();
-                  }
-                }, 100); 
-              }
-            })();
-          `}
-        </Script>
-        {/* Schema Markup */}
-        {matchedSchema ? (
-          <>
-            {matchedSchema.local_schema && (
-              <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{
-                  __html: JSON.stringify(matchedSchema.local_schema),
-                }}
-              />
-            )}
-            {matchedSchema.organization_schema && (
-              <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{
-                  __html: JSON.stringify(matchedSchema.organization_schema),
-                }}
-              />
-            )}
-            {matchedSchema.faq_schema && (
-              <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{
-                  __html: JSON.stringify(matchedSchema.faq_schema),
-                }}
-              />
-            )}
-          </>
-        ) : (
-          <script
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{
-              __html: JSON.stringify({
-                "@context": "https://schema.org",
-                "@type": "Organization",
-                "name": "Default Organization",
-                "url": "https://www.tablafranchise.com",
-                "logo": "https://www.tablafranchise.com/shared/logo-new.svg",
-              }),
-            }}
-          />
-        )}
-      </head>
-
-      <body
-        className="font-sans"
-        style={{ fontFamily: "var(--font-poppins), sans-serif" }}
-      >
-        
-        {/* GTM noscript*/}
-        <noscript>
-          <iframe
-            src="https://www.googletagmanager.com/ns.html?id=GTM-5PKJ6K37"
-            height="0"
-            width="0"
-            style={{ display: "none", visibility: "hidden" }}
-          />
-        </noscript>
-        
-        {/* --- 2 --- */}
-        <Script id="facebook-pixel" strategy="afterInteractive">
-          {`
-            !function(f,b,e,v,n,t,s)
-            {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-            n.callMethod.apply(n,arguments):n.queue.push(arguments)}; 
-            if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-            n.queue=[];t=b.createElement(e);t.async=!0;
-            t.src=v;s=b.getElementsByTagName(e)[0];
-            s.parentNode.insertBefore(t,s)}(window, document,'script',
-            'https://connect.facebook.net/en_US/fbevents.js');
-            fbq('init', '1381085842889541');
-            fbq('track', 'PageView');
-          `}
-        </Script>
-
-        {/* --- 3. TAWK.TO LOADER  --- */}
-        <Script id="tawk-loader" strategy="afterInteractive">
-          {`
-            (function(){
-              function loadTawk(){
-                if (window.__tawkLoaded) return; window.__tawkLoaded = true;
-                var s1=document.createElement("script"), s0=document.getElementsByTagName("script")[0];
-                s1.async=true;
-                s1.src='https://embed.tawk.to/682f8d5c669d85190ea028a5/1irss0csv';
-                s1.charset='UTF-8';
-                s1.setAttribute('crossorigin','*');
-                s0.parentNode.insertBefore(s1,s0);
-              }
-              // Lazy-load Tawk.to on interaction/idle
-              ['click','scroll','keydown','pointerdown'].forEach(ev =>
-                window.addEventListener(ev, loadTawk, {once:true, passive:true})
-              );
-              if ('requestIdleCallback' in window) requestIdleCallback(loadTawk,{timeout:6000});
-              else setTimeout(loadTawk, 6000);
-            })();
-          `}
-        </Script>
-
-        {/* Tawk.to Control */}
-        <Script id="tawk-control" strategy="afterInteractive">
-          {/* ... Tawk.to Control logic (as provided) ... */}
-          {`
-            (function(){
-              var BANNER_SELECTOR = "#home-banner";
-              var PATH_SPECIAL_FRANCHISE = "/special-franchise-offer";
-
-              function getBannerBottom(){
-                var el = document.querySelector(BANNER_SELECTOR);
-                if (!el) return 0;
-                var rect = el.getBoundingClientRect();
-                return window.scrollY + rect.top + rect.height;
-              }
-
-              function updateWidgetVisibility(){
-                if (window.location.pathname === PATH_SPECIAL_FRANCHISE) {
-                  if (window.Tawk_API && Tawk_API.hideWidget) Tawk_API.hideWidget();
-                  return;
+            // *** CORRECTION/FIX: Load Facebook Pixel IMMEDIATELY if consent was granted on a prior visit ***
+            if (marketingConsent === 'granted') {
+              // We wrap this in a timeout to ensure 'window.__grantMarketingConsent' is defined 
+              // by the other Script component running 'afterInteractive'.
+              setTimeout(function(){
+                if (typeof window.__grantMarketingConsent === 'function') {
+                  window.__grantMarketingConsent();
                 }
-                var past = window.scrollY + 1 >= getBannerBottom();
-                if (window.Tawk_API) {
-                  if (past) { Tawk_API.showWidget && Tawk_API.showWidget(); }
-                  else { Tawk_API.hideWidget && Tawk_API.hideWidget(); }
-                }
+              }, 100); 
+            }
+          })();
+        `}
+      </Script>
+
+      {/* --- 1.1. GOOGLE ANALYTICS 4 (GA4) SCRIPT --- */}
+      <Script id="ga4-script" strategy="afterInteractive" src="https://www.googletagmanager.com/gtag/js?id=G-3WH3RV9Q65" />
+      <Script id="ga4-config" strategy="afterInteractive">
+        {`
+          // DataLayer and gtag() function are already defined by the GTM loader
+          gtag('js', new Date());
+          gtag('config', 'G-3WH3RV9Q65');
+        `}
+      </Script>
+      
+      {/* Schema Markup */}
+      {matchedSchema ? (
+        <>
+          {matchedSchema.local_schema && (
+            <script
+              type="application/ld+json"
+              dangerouslySetInnerHTML={{
+                __html: JSON.stringify(matchedSchema.local_schema),
+              }}
+            />
+          )}
+          {matchedSchema.organization_schema && (
+            <script
+              type="application/ld+json"
+              dangerouslySetInnerHTML={{
+                __html: JSON.stringify(matchedSchema.organization_schema),
+              }}
+            />
+          )}
+          {matchedSchema.faq_schema && (
+            <script
+              type="application/ld+json"
+              dangerouslySetInnerHTML={{
+                __html: JSON.stringify(matchedSchema.faq_schema),
+              }}
+            />
+          )}
+        </>
+      ) : (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Organization",
+              "name": "Default Organization",
+              "url": "https://www.tablafranchise.com",
+              "logo": "https://www.tablafranchise.com/shared/logo-new.svg",
+            }),
+          }}
+        />
+      )}
+    </head>
+
+    <body
+      className="font-sans"
+      style={{ fontFamily: "var(--font-poppins), sans-serif" }}
+    >
+      
+      {/* GTM noscript*/}
+      <noscript>
+        <iframe
+          src="https://www.googletagmanager.com/ns.html?id=GTM-5PKJ6K37"
+          height="0"
+          width="0"
+          style={{ display: "none", visibility: "hidden" }}
+        />
+      </noscript>
+      
+      {/* --- 2. FACEBOOK PIXEL --- */}
+      <Script id="facebook-pixel" strategy="afterInteractive">
+        {`
+          !function(f,b,e,v,n,t,s)
+          {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+          n.callMethod.apply(n,arguments):n.queue.push(arguments)}; 
+          if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+          n.queue=[];t=b.createElement(e);t.async=!0;
+          t.src=v;s=b.getElementsByTagName(e)[0];
+          s.parentNode.insertBefore(t,s)}(window, document,'script',
+          'https://connect.facebook.net/en_US/fbevents.js');
+          fbq('init', '1381085842889541');
+          fbq('track', 'PageView');
+        `}
+      </Script>
+
+      {/* --- 3. TAWK.TO LOADER  --- */}
+      <Script id="tawk-loader" strategy="afterInteractive">
+        {`
+          (function(){
+            function loadTawk(){
+              if (window.__tawkLoaded) return; window.__tawkLoaded = true;
+              var s1=document.createElement("script"), s0=document.getElementsByTagName("script")[0];
+              s1.async=true;
+              s1.src='https://embed.tawk.to/682f8d5c669d85190ea028a5/1irss0csv';
+              s1.charset='UTF-8';
+              s1.setAttribute('crossorigin','*');
+              s0.parentNode.insertBefore(s1,s0);
+            }
+            // Lazy-load Tawk.to on interaction/idle
+            ['click','scroll','keydown','pointerdown'].forEach(ev =>
+              window.addEventListener(ev, loadTawk, {once:true, passive:true})
+            );
+            if ('requestIdleCallback' in window) requestIdleCallback(loadTawk,{timeout:6000});
+            else setTimeout(loadTawk, 6000);
+          })();
+        `}
+      </Script>
+
+      {/* Tawk.to Control */}
+      <Script id="tawk-control" strategy="afterInteractive">
+        {`
+          (function(){
+            var BANNER_SELECTOR = "#home-banner";
+            var PATH_SPECIAL_FRANCHISE = "/special-franchise-offer";
+
+            function getBannerBottom(){
+              var el = document.querySelector(BANNER_SELECTOR);
+              if (!el) return 0;
+              var rect = el.getBoundingClientRect();
+              return window.scrollY + rect.top + rect.height;
+            }
+
+            function updateWidgetVisibility(){
+              if (window.location.pathname === PATH_SPECIAL_FRANCHISE) {
+                if (window.Tawk_API && Tawk_API.hideWidget) Tawk_API.hideWidget();
+                return;
               }
-
-              function initControl(){
-                updateWidgetVisibility();
-                window.addEventListener('scroll', updateWidgetVisibility, { passive: true });
-                window.addEventListener('resize', function(){
-                  clearTimeout(window.__tawkResizeTimer);
-                  window.__tawkResizeTimer = setTimeout(updateWidgetVisibility, 100);
-                });
+              var past = window.scrollY + 1 >= getBannerBottom();
+              if (window.Tawk_API) {
+                if (past) { Tawk_API.showWidget && Tawk_API.showWidget(); }
+                else { Tawk_API.hideWidget && Tawk_API.hideWidget(); }
               }
+            }
 
-              window.Tawk_API = window.Tawk_API || {};
-              var prevOnLoad = window.Tawk_API.onLoad;
-              window.Tawk_API.onLoad = function(){
-                try { if (typeof prevOnLoad === 'function') prevOnLoad(); } catch(e) {}
-                if (window.location.pathname === PATH_SPECIAL_FRANCHISE && window.Tawk_API.hideWidget) {
-                  window.Tawk_API.hideWidget();
-                }
-                initControl();
-              };
+            function initControl(){
+              updateWidgetVisibility();
+              window.addEventListener('scroll', updateWidgetVisibility, { passive: true });
+              window.addEventListener('resize', function(){
+                clearTimeout(window.__tawkResizeTimer);
+                window.__tawkResizeTimer = setTimeout(updateWidgetVisibility, 100);
+              });
+            }
 
-              setTimeout(initControl, 3000);
-            })();
-          `}
-        </Script>
-        
-        <PixelScripts />
-        <PostHogProvider>
-          <InitialUrl />
-          <Layout>{children}</Layout>
-        </PostHogProvider>
-        
-      </body>
-    </html>
-  );
+            window.Tawk_API = window.Tawk_API || {};
+            var prevOnLoad = window.Tawk_API.onLoad;
+            window.Tawk_API.onLoad = function(){
+              try { if (typeof prevOnLoad === 'function') prevOnLoad(); } catch(e) {}
+              if (window.location.pathname === PATH_SPECIAL_FRANCHISE && window.Tawk_API.hideWidget) {
+                window.Tawk_API.hideWidget();
+              }
+              initControl();
+            };
+
+            setTimeout(initControl, 3000);
+          })();
+        `}
+      </Script>
+      
+      <PixelScripts />
+      <PostHogProvider>
+        <InitialUrl />
+        <Layout>{children}</Layout>
+      </PostHogProvider>
+      
+    </body>
+  </html>
+);
 }
 
