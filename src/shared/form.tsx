@@ -18,9 +18,7 @@ import {
 import { LocalizationProvider } from "@mui/x-date-pickers";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import SnackbarAlert from "./alert";
-
 const phoneUtil = PhoneNumberUtil.getInstance();
-
 export default function Form() {
   const router = useRouter();
 
@@ -28,7 +26,6 @@ export default function Form() {
   const [isSubmitForm, setSubmitForm] = useState(false);
 
   const [currentUrl, setCurrentUrl] = useState<string | null>(null);
-
   useEffect(() => {
     if (!sessionStorage.getItem("initial_url")) {
       sessionStorage.setItem("initial_url", window.location.href);
@@ -57,7 +54,7 @@ export default function Form() {
             const parsedNumber = phoneUtil.parseAndKeepRawInput(value, "US");
             return phoneUtil.isValidNumber(parsedNumber);
           } catch (error) {
-            console.log(error, "This is error ...");
+            console.error("Phone number parsing error:", error);
             return false;
           }
         }),
@@ -71,13 +68,13 @@ export default function Form() {
       try {
         setSubmitForm(true);
 
-        const data = {
+        const apiData = {
           name: { firstName: values.name },
           contact: {
             email: values.email,
             phone: {
-              dialCode: 0,
-              iso2: "string",
+              dialCode: 0, 
+              iso2: "string", 
               country: "string",
               number: values.phone,
             },
@@ -91,65 +88,52 @@ export default function Form() {
           },
         };
         await axios.post("https://api.tablacuisine.com/api/website/query", {
-          ...data,
+          ...apiData,
           type: "FRANCHISE-SIGNUP",
         });
-        const goatResponse = await axios.post(
-          "https://api.goatcampaign.com/v1/access-token",
-          {
-            tenantId: "63cd8baecbab01ef459c147c",
-            secretKey: "89e25562-49ff-43e6-960e-e41fab71b8ba",
-          }
-        );
-
-        const token = goatResponse.data?.["data"]?.["tenantToken"];
-
-        const mailHeaders = {
-          Authorization: `Bearer ${token}`,
-          "Content-Type": "application/json",
-        };
-
+        const emailSubject = "Tabla Cuisine - Franchise Form Submission";
         const emailHtml = `
-          </br></br>
-          <p>Name: ${values?.name}</p></br>
-          <p>Email ID: ${values?.email}</p></br>
-          <p>Phone Number: ${values?.phone}</p></br>
-          <p>Location: ${values?.location}</p></br>
-          <p>Restaurant Magement Experience: ${values?.restaurantManagementExperience}</p></br>
-          <p>Funds Available: ${values?.fundsAvailable}</p></br>
-          <p>URL: ${currentUrl}</p></br>
+          <p><strong>Name:</strong> ${values?.name}</p>
+          <p><strong>Email ID:</strong> ${values?.email}</p>
+          <p><strong>Phone Number:</strong> ${values?.phone}</p>
+          <p><strong>Location:</strong> ${values?.location}</p>
+          <p><strong>Restaurant Management Experience:</strong> ${values?.restaurantManagementExperience}</p>
+          <p><strong>Funds Available:</strong> ${values?.fundsAvailable}</p>
+          <p><strong>URL:</strong> ${currentUrl}</p>
         `;
-         await axios.post(
-          "https://api.goatcampaign.com/v1/mail/send",
-          {
-            from: "info@tablacuisine.com",
-            to: "sales@tablafranchise.com",
-            subject: "Tabla Cuisine - franchise Form",
-            html: emailHtml,
-          },
-          { headers: mailHeaders }
-        );
-        const infoEmailResponse = await axios.post(
-          "https://api.goatcampaign.com/v1/mail/send",
-          {
-            from: "info@tablacuisine.com",
-            to: "info@tablacuisine.com",
-            subject: "Tabla Cuisine - franchise Form",
-            html: emailHtml,
-          },
-          { headers: mailHeaders }
-        );
+
+        const newEmailApiUrl = "https://api.gourmetchefsglobal.com/api/email/send";
+        const emailFrom = "events@tablacuisine.com";
+
+        const sendEmail = async (emailTo: string) => {
+            const payload = {
+                emailTo: emailTo,
+                emailFrom: emailFrom,
+                object: {
+                    html: emailHtml,
+                    subject: emailSubject
+                }
+            };
+            return axios.post(newEmailApiUrl, payload, {
+                headers: { 'Content-Type': 'application/json' }
+            });
+        };
+        const salesEmailResponse = await sendEmail("sales@tablafranchise.com")
+        const infoEmailResponse = await sendEmail("info@tablacuisine.com");
+
         setSubmitForm(false);
-        if (infoEmailResponse.status >= 200 && infoEmailResponse.status < 300) {
+        if (
+            salesEmailResponse.status >= 200 && salesEmailResponse.status < 300 &&
+            infoEmailResponse.status >= 200 && infoEmailResponse.status < 300
+        ) {
           setShowSnackbar(true);
           form.resetForm();
           router.push("/thankyou");
         } else {
-         
-          console.error("Final email API call returned non-success status:", infoEmailResponse.status);
+          console.error("Email API calls returned non-success status. Sales status:", salesEmailResponse.status, "Info status:", infoEmailResponse.status);
         }
       } catch (error) {
-        console.log(error, "This is a submission error");
+        console.error("Form submission error:", error);
         setSubmitForm(false);
       }
     },
@@ -246,7 +230,7 @@ export default function Form() {
 
           {/* Full width selects with smaller spacing */}
           <div className="grid grid-cols-1 gap-4 mt-3">
-            <FormControl fullWidth size="small">
+            <FormControl fullWidth size="small" error={formik.touched.restaurantManagementExperience && Boolean(formik.errors.restaurantManagementExperience)}>
               <InputLabel
                 id="restaurant-exp-label"
                 style={{ color: "rgb(64, 64, 64)" }}
@@ -259,17 +243,18 @@ export default function Form() {
                 label="Do You have Restaurant Management Experience?"
                 {...formik.getFieldProps("restaurantManagementExperience")}
                 onChange={formik.handleChange}
-                error={
-                  formik.touched.restaurantManagementExperience &&
-                  Boolean(formik.errors.restaurantManagementExperience)
-                }
               >
                 <MenuItem value="Yes">Yes</MenuItem>
                 <MenuItem value="No">No</MenuItem>
               </Select>
+               {formik.touched.restaurantManagementExperience && formik.errors.restaurantManagementExperience && (
+                  <p style={{ color: '#d32f2f', fontSize: '0.75rem', marginLeft: '14px', marginTop: '3px' }}>
+                    {formik.errors.restaurantManagementExperience}
+                  </p>
+              )}
             </FormControl>
 
-            <FormControl fullWidth size="small">
+            <FormControl fullWidth size="small" error={formik.touched.fundsAvailable && Boolean(formik.errors.fundsAvailable)}>
               <InputLabel
                 id="funds-label"
                 style={{ color: "rgb(64, 64, 64)" }}
@@ -282,15 +267,16 @@ export default function Form() {
                 label="Funds available for investment"
                 {...formik.getFieldProps("fundsAvailable")}
                 onChange={formik.handleChange}
-                error={
-                  formik.touched.fundsAvailable &&
-                  Boolean(formik.errors.fundsAvailable)
-                }
               >
                 <MenuItem value="$25,000">Liquidity: $25,000</MenuItem>
                 <MenuItem value="$50,000">Liquidity: $50,000</MenuItem>
                 <MenuItem value="$100,000+">Liquidity: $100,000+</MenuItem>
               </Select>
+              {formik.touched.fundsAvailable && formik.errors.fundsAvailable && (
+                  <p style={{ color: '#d32f2f', fontSize: '0.75rem', marginLeft: '14px', marginTop: '3px' }}>
+                    {formik.errors.fundsAvailable}
+                  </p>
+              )}
             </FormControl>
           </div>
 
@@ -310,7 +296,7 @@ export default function Form() {
               },
             }}
           >
-            Submit
+            {isSubmitForm ? "Submitting..." : "Submit"}
           </Button>
         </Box>
       </LocalizationProvider>

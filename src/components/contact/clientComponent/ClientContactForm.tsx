@@ -14,19 +14,20 @@ import {
   FormLabel,
 } from "@mui/material";
 
+// Define the new email API endpoint
+const Email_api = "https://api.gourmetchefsglobal.com/api/email/send";
+const Email_From = "events@tablacuisine.com";
+
 const FormClient = () => {
   const router = useRouter();
   const [showSnackbar, setShowSnackbar] = useState(false);
   const [isSubmitForm, setSubmitForm] = useState(false);
   const [currentUrl, setCurrentUrl] = useState<string | null>(null);
 
-
   useEffect(() => {
-    // This runs only on the client
-    const url = localStorage.getItem('initial_url');
+    const url = localStorage.getItem("initial_url");
     setCurrentUrl(url);
   }, []);
-
 
   const formik = useFormik({
     initialValues: {
@@ -69,73 +70,71 @@ const FormClient = () => {
             url: currentUrl || "https://www.tablafranchise.com",
           },
         };
-
         await fetch("https://api.tablacuisine.com/api/website/query", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ ...data, type: "CONTACT-US" }),
         });
-
-        const goatTokenRes = await fetch(
-          "https://api.goatcampaign.com/v1/access-token",
-          {
+        const emailSubject = "Tabla Cuisine - Contact Form Submission";
+        const emailHtml = `
+          <p><strong>First Name:</strong> ${values.firstName}</p>
+          <p><strong>Last Name:</strong> ${values.lastName}</p>
+          <p><strong>Email:</strong> ${values.email}</p>
+          <p><strong>Phone:</strong> ${values.phone}</p>
+          <p><strong>Franchise Type:</strong> ${values.franchiseType}</p>
+          <p><strong>Message:</strong> ${values.message}</p>
+          <p><strong>URL:</strong> ${currentUrl || "https://www.tablafranchise.com"}</p>
+        `;
+        const baseEmailBody = {
+          emailFrom: Email_From,
+          object: {
+            subject: emailSubject,
+            html: emailHtml,
+          },
+        };
+        const emailPromises = [
+          fetch(Email_api, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
-              tenantId: "63cd8baecbab01ef459c147c",
-              secretKey: "89e25562-49ff-43e6-960e-e41fab71b8ba",
+              ...baseEmailBody,
+              emailTo: "info@tablacuisine.com",
             }),
-          }
+          }),
+          
+          fetch(Email_api, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              ...baseEmailBody,
+              emailTo: "sales@tablafranchise.com",
+            }),
+          }),
+        ];
+
+        // Execute both email sending promises
+        const emailResponses = await Promise.all(emailPromises);
+        const allEmailsSuccessful = emailResponses.every(
+          (res) => res.ok
         );
 
-        const tokenData = await goatTokenRes.json();
-        const token = tokenData?.data?.tenantToken;
+        if (allEmailsSuccessful) {
+          setShowSnackbar(true);
+          formik.resetForm();
 
-        const emailHtml = `
-          <p>First Name: ${values.firstName}</p>
-          <p>Last Name: ${values.lastName}</p>
-          <p>Email: ${values.email}</p>
-          <p>Phone: ${values.phone}</p>
-          <p>Franchise Type: ${values.franchiseType}</p>
-          <p>Message: ${values.message}</p>
-          <p>URL: ${currentUrl || "https://www.tablafranchise.com"}</p>
-        `;
-
-        const headers = {
-          Authorization: `Bearer ${token}`,
-          "Content-Type": "application/json",
-        };
-
-        await Promise.all([
-          fetch("https://api.goatcampaign.com/v1/mail/send", {
-            method: "POST",
-            headers,
-            body: JSON.stringify({
-              from: "info@tablacuisine.com",
-              to: "info@tablacuisine.com",
-              subject: "Tabla Cuisine - Contact Form Submission",
-              html: emailHtml,
-            }),
-          }),
-          fetch("https://api.goatcampaign.com/v1/mail/send", {
-            method: "POST",
-            headers,
-            body: JSON.stringify({
-              from: "info@tablacuisine.com",
-              to: "sales@tablafranchise.com",
-              subject: "Tabla Cuisine - Contact Form Submission",
-              html: emailHtml,
-            }),
-          }),
-        ]);
-
-        setShowSnackbar(true);
-        formik.resetForm();
-
-        setTimeout(() => {
-          setShowSnackbar(false);
-          router.push("/thankyou");
-        }, 2500);
+          setTimeout(() => {
+            setShowSnackbar(false);
+            router.push("/thankyou");
+          }, 2500);
+        } else {
+            emailResponses.forEach((res, index) => {
+                if (!res.ok) {
+                    console.error(`Email API call ${index + 1} failed with status: ${res.status}`);
+                }
+            });
+             // Optionally throw an error or handle failure
+             throw new Error("One or more emails failed to send.");
+        }
       } catch (error) {
         console.error("Form submission failed:", error);
       } finally {
