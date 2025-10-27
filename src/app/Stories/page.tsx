@@ -52,7 +52,6 @@ export default function Hero({ onExplore }: HeroProps) {
         const next = (idx + slides.length) % slides.length;
         // Only announce when slide actually changes
         if (next !== prev) {
-          // no-op here, but could be used for analytics
         }
         return next;
       });
@@ -306,8 +305,8 @@ export default function Hero({ onExplore }: HeroProps) {
 
       {/* DOWNSTREAM SECTIONS */}
       <VedioSection />
-      <FranchiseLocations />
       <ComingSoon/>
+      <FranchiseLocations />
       <WhySuccessWithTabla />
       <FranchiseCTA />
     </section>

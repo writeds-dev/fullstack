@@ -40,7 +40,8 @@ const heroData = {
   heading: "Modern",
   highlightedWord: "Indian",
   subtitle: "Looking to start your own Indian dining venture?",
-  description: "Tabla offers a proven, profitable franchise model with full support — let's build your success.",
+  description:
+    "Tabla offers a proven, profitable franchise model with full support — let's build your success.",
   phoneNumber: "689-698-9212",
   awards: [
     { src: "/shared/image-1.webp", alt: "franchise-1" },
@@ -50,7 +51,9 @@ const heroData = {
     { src: "/shared/image-5.webp", alt: "franchise-5" },
     { src: "/shared/image-6.webp", alt: "franchise-6" },
   ],
+   
 };
+
 // ----------------------------------------------------------------------------------------------
 
 // Define ImageItem Interface
@@ -251,7 +254,7 @@ const videoContent: VideoContent = {
   highlight: "Tabla Franchise",
   description:
     "Watch our short video to learn how Tabla is redefining Indian dining across the U.S. — and how you can be part of this exciting journey.",
-  videoUrl: "https://tabla-static.s3.us-east-2.amazonaws.com/home+vedio+.mp4", 
+  videoUrl: "https://tabla-static.s3.us-east-2.amazonaws.com/home%2Bvedio_update+2.mp4", 
   ctaText: "Get Started",
   ctaHref: "#home-form",
 };

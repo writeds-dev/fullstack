@@ -1,7 +1,7 @@
 import Image from "next/image";
 import FranchiseForm from "@/shared/formWrapper";
 import Link from "next/link";
-import { Fragment } from "react"; 
+import { Fragment } from "react"; // ← add this
 
 export interface HeroSectionProps {
   backgroundImage: string;

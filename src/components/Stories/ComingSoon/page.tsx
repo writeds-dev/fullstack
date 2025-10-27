@@ -25,7 +25,7 @@ const StatsSection = () => {
             <React.Fragment key={index}>
               {/* Card */}
               <div className="flex flex-col items-center py-10 mt-10   bg-white py-8 px-6  shadow-xl transition transform hover:scale-105 hover:shadow-2xl duration-300 relative">
-                <div className="absolute top-0 left-0 text-9xl font-bold text-gray-300 transform -translate-x-12 -translate-y-12 -z-10 opacity-60">
+                <div className="absolute top-0 left-0 text-9xl font-bold text-black ml-2 transform -translate-x-12 -translate-y-12 -z-10 opacity-60">
                   {location.number}
                 </div>
                 <span className="text-2xl font-semibold text-green-900">{location.name}</span>
