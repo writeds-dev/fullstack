@@ -59,6 +59,9 @@ const Testimonial: React.FC = () => {
     typeof window !== "undefined" &&
     window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
+  // NEW: use a typed ref to track swipe start, avoiding dataset/any
+  const touchStartXRef = useRef<number | null>(null);
+
   const openModal = (video: Video) => {
     Object.values(videoRefs.current).forEach((v) => v?.pause());
     setPlayingId(null);
@@ -137,24 +140,20 @@ const Testimonial: React.FC = () => {
   const scrollLeft = () => scrollBy(-getScrollStep());
   const scrollRight = () => scrollBy(getScrollStep());
 
-  // Mobile swipe
-  const handleTouchStart = (e: React.TouchEvent) => {
-    const touchStartX = e.touches[0].clientX;
-    if (sliderRef.current) {
-      (sliderRef.current as any).dataset.touchStart = touchStartX.toString();
-    }
+  // Mobile swipe — fixed (no 'any')
+  const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
+    touchStartXRef.current = e.touches[0].clientX;
   };
 
-  const handleTouchEnd = (e: React.TouchEvent) => {
-    if (!sliderRef.current) return;
-    const touchEndX = e.changedTouches[0].clientX;
-    const touchStartX = parseInt(
-      (sliderRef.current as any).dataset.touchStart || "0",
-      10
-    );
+  const handleTouchEnd = (e: React.TouchEvent<HTMLDivElement>) => {
+    const start = touchStartXRef.current;
+    if (start == null) return;
+    const end = e.changedTouches[0].clientX;
 
-    if (touchEndX - touchStartX > 50) scrollLeft();
-    if (touchStartX - touchEndX > 50) scrollRight();
+    if (end - start > 50) scrollLeft();
+    if (start - end > 50) scrollRight();
+
+    touchStartXRef.current = null;
   };
 
   return (
@@ -163,13 +162,13 @@ const Testimonial: React.FC = () => {
         <header className="mb-8 text-center">
           <p className="inline-flex items-center gap-2 rounded-full border border-red-200 bg-white px-3 py-1 text-[15px] font-medium text-red-800 shadow-sm">
             <span className="inline-block  h-2 w-2 rounded-full bg-red-700" />
-           Experience the Tabla Journey
+            Experience the Tabla Journey
           </p>
           <h2 className="mt-3 text-2xl md:text-4xl font-extrabold tracking-tight text-gray-900">
-           From vibrant spaces to happy guests, watch how our franchises flourish.
+            From vibrant spaces to happy guests, watch how our franchises flourish.
           </h2>
           <p className="mt-2 text-gray-600 max-w-xl mx-auto text-sm">
-           Expand Your Reach with 8+ Franchise Locations
+            Expand Your Reach with 8+ Franchise Locations
           </p>
         </header>
 
@@ -177,7 +176,7 @@ const Testimonial: React.FC = () => {
         <div className="relative">
           <div
             ref={sliderRef}
-            className="flex gap-4 overflow-x-auto lg:justify-center flex  pb-3 snap-x snap-mandatory scroll-smooth [-webkit-overflow-scrolling:touch] no-scrollbar group touch-action-pan-x"
+            className="flex gap-4 overflow-x-auto lg:justify-center pb-3 snap-x snap-mandatory scroll-smooth [-webkit-overflow-scrolling:touch] no-scrollbar group touch-action-pan-x"
             aria-label="Testimonials slider"
             onTouchStart={handleTouchStart}
             onTouchEnd={handleTouchEnd}
@@ -193,7 +192,6 @@ const Testimonial: React.FC = () => {
                 <article
                   key={video.id}
                   data-vid={video.id}
-                  // FIX: fixed widths so all cards are consistent per breakpoint
                   className="flex-none w-[260px] sm:w-[320px] lg:w-[380px] snap-start"
                 >
                   <div className="h-full rounded-xl ring-1 ring-black/5 shadow-sm hover:shadow-xl hover:-translate-y-0.5 transition overflow-hidden bg-white flex flex-col">
@@ -218,7 +216,7 @@ const Testimonial: React.FC = () => {
                             }
                           />
                           <button
-                            aria-label={`Play ${"ok"}`}
+                            aria-label={`Play video ${video.id}`}
                             className={`absolute inset-0 m-auto flex items-center justify-center rounded-full w-12 h-12 bg-black/55 text-white text-2xl backdrop-blur-sm transition focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-red-700 focus-visible:ring-offset-black/60 ${
                               playingId === video.id
                                 ? "opacity-0 pointer-events-none"
@@ -251,7 +249,6 @@ const Testimonial: React.FC = () => {
                     <div className="p-5 sm:p-5 md:p-6 flex-1 flex">
                       <div className="w-full">
                         <div className="flex flex-col h-full">
-                          {/* FIX: fixed height so descriptions align across cards */}
                           <p className="text-black text-[13px] sm:text-sm leading-relaxed line-clamp-3 h-[60px] sm:h-[66px]">
                             {video.description}
                           </p>
@@ -261,9 +258,7 @@ const Testimonial: React.FC = () => {
                                 {video.franchiseLocation}
                               </div>
                             </div>
-                            <button
-                              onClick={() => openModal(video)}
-                            >
+                            <button onClick={() => openModal(video)}>
                               Play
                               <svg
                                 width="14"
@@ -286,7 +281,7 @@ const Testimonial: React.FC = () => {
         </div>
       </div>
 
-      {/* Modal (unchanged size) */}
+      {/* Modal */}
       {isModalOpen && selectedVideo && (
         <div
           className="fixed inset-0 bg-black/65 backdrop-blur-sm flex justify-center items-center z-[60] p-4"
