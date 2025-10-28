@@ -409,7 +409,7 @@ Blog Highlights
                 ))}
               </div>
               <div className="">
-                <h1 className="text-white text-xl bg-red-800 font-semibold p-5"> ✦︎ What&apos;s Trending</h1>
+                <h1 className="text-white text-xl bg-red-800 font-semibold p-5"> ✦︎ In the Spotlight</h1>
                  <ImageDisplay/>
               </div>
               
