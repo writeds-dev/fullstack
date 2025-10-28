@@ -6,6 +6,8 @@ import React from "react";
 import { Metadata } from "next";
 import "./index.scss";
 import {  FaCheckCircle, FaCompass, FaStar } from "react-icons/fa";
+import ContactExpert from "@/components/Contract/Advertise/Advertise";
+import ImageDisplay from "@/components/Contract/Opening/Opening";
 
 interface BlogImage {
   imageUrl: {
@@ -377,7 +379,7 @@ Blog Highlights
               )}
 
               {/* Featured Posts (scrolls normally) */}
-              <h2 className="text-xl font-semibold text-white bg-red-800 p-5 mt-5 sm:mt-0 lg:mt-3 mb-6 flex items-center gap-3">
+   <h2 className="text-xl font-semibold text-white bg-red-800 p-5 mt-5 sm:mt-0 lg:mt-3 mb-6 flex items-center gap-3">
   <FaStar size={24} />
   Featured Posts
 </h2>
@@ -406,8 +408,16 @@ Blog Highlights
                   </div>
                 ))}
               </div>
+              <div className="">
+                <h1 className="text-white text-xl bg-red-800 font-semibold p-5"> ✦︎ What&apos;s Trending</h1>
+                 <ImageDisplay/>
+              </div>
+              
+
+               <ContactExpert/>
             </div>
           </div>
+           
         </section>
       </div>
     </>

@@ -23,7 +23,7 @@ export default function FranchiseLocations() {
     { location: "Eden Prairie, MN",  status: "Coming Soon" },
     { location: "Grapevine, TX",    status: "Coming Soon" },
     { location: "Naperville, IL",   status: "Coming Soon" },
-    { location: "Boston, MA",       status: "Coming Soon" },
+    { location: "Boston, MA",       status: "Coming Soon" },    
   ];
 
   const [filter, setFilter] = useState<"All" | Status>("All");
@@ -72,13 +72,13 @@ export default function FranchiseLocations() {
           onClick={() => setFilter("Coming Soon")}
           className={`${tabBtn} ${filter === "Coming Soon" ? "bg-blue-600 cursor-pointer text-white ring-1 ring-blue-500/60" : "bg-white/5 hover:bg-white/10"}`}
         >
-          Coming Soon
+          Coming Soon 
         </button>
       </div>
     </div>
 
     {/* Table */}
-    <div className="mt-8 overflow-x-auto rounded-xl ring-1 ring-white/10">
+    <div className="mt-8 overflow-x-auto rounded-xl ring-1  ring-white/10">
       <table className="min-w-full divide-y divide-white/10">
         <thead className="bg-white/5">
           <tr>
