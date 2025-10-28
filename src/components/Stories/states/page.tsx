@@ -19,10 +19,10 @@ export default function FranchiseLocations() {
     { location: "Schaumburg, IL", opened: "May-2025", status: "Successful", storeId: "SCH-031", },
 
     // New Opening (added per your request)
-    { location: "Minneapolis, MN",  status: "Coming Soon" },
+    { location: "Clermont, FL",     status: "Coming Soon" },
+    { location: "Eden Prairie, MN",  status: "Coming Soon" },
     { location: "Grapevine, TX",    status: "Coming Soon" },
     { location: "Naperville, IL",   status: "Coming Soon" },
-    { location: "Clermont, FL",     status: "Coming Soon" },
     { location: "Boston, MA",       status: "Coming Soon" },
   ];
 

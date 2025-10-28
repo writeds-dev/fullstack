@@ -2,25 +2,24 @@ import React from "react";
 import {  Clock } from "lucide-react"; 
 const StatsSection = () => {
   const locations = [
-    { number: "1", name: "Colony, Texas" },
-    { number: "2", name: "Grapevine, Texas" },
-    { number: "3", name: "Clermont, FL" },
-    { number: "4", name: "Minneapolis, MN" },
+    { number: "1", name: "Clermont, FL" },
+    { number: "2", name: "Eden Prairie, MN" },
+    { number: "3", name: "Colony, Texas" },
   ];
 
   return (
     <div className="bg-white py-16 px-8">
       <div className="max-w-7xl  mx-auto text-center">
-        <h1 className="text-4xl font-bold text-gray-800 mb-6 flex justify-center items-center space-x-4">
+        <h1 className="text-4xl font-extrabold text-gray-800 mb-6 flex justify-center items-center space-x-4">
         
-          <span>COMING SOON</span>
+          <span>COMING VERY SOON</span>
           <Clock className="text-gray-600 text-3xl" /> 
         </h1>
         <p className="text-lg text-gray-600 mb-12 max-w-3xl mx-auto">
-          We&apose;s excited to announce that we&apos;s expanding our reach! A new location is opening soon to serve even more customers with our top-notch services. Stay tuned for updates on our grand opening!
+         “We’re excited to announce that we’re expanding our reach! A new location is opening soon to serve even more customers with our top-notch services. Stay tuned for updates on our grand opening!”
         </p>
 
-        <div className="relative grid grid-cols-1  sm:grid-cols-2 md:grid-cols-4 gap-12">
+        <div className="relative grid grid-cols-1  justify-center sm:grid-cols-2 md:grid-cols-3 gap-12">
           {locations.map((location, index) => (
             <React.Fragment key={index}>
               {/* Card */}

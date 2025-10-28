@@ -21,7 +21,7 @@ const videosData: Video[] = [
     id: 1,
     videoUrl:
       "https://tabla-static.s3.us-east-2.amazonaws.com/testimonials/Richmomd.mp4",
-    franchiseLocation: "Richmond, VA",
+    franchiseLocation: "Richmond, KY",
     description:
       "Experience the rich flavors of authentic Indian cuisine at The Tabla Richmond, where tradition meets modern dining. Located in the heart of Richmond, our restaurant offers a warm, contemporary atmosphere perfect for family dinners, friendly gatherings, and special occasions.",
     poster: "/NewPage/Richmond.jpg",
