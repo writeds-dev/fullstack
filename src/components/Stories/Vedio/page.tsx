@@ -29,7 +29,7 @@ const videosData: Video[] = [
   {
     id: 2,
     videoUrl:
-      "https://tabla-static.s3.us-east-2.amazonaws.com/testimonials/2_test.mp4",
+      "https://tabla-static.s3.us-east-2.amazonaws.com/Fort_worth_grand_Opening_2_+(1).mp4",
     franchiseLocation: "Fort Worth , TX",
     description:
       "Welcome to The Tabla Fort Worth, your destination for bold, vibrant, and authentic Indian flavors. Nestled in one of Texas’s most dynamic cities, our Fort Worth location combines modern style with the comfort of home-cooked meals.",
@@ -38,7 +38,7 @@ const videosData: Video[] = [
   {
     id: 3,
     videoUrl:
-      "https://tabla-static.s3.us-east-2.amazonaws.com/testimonials/2_test.mp4",
+      "https://tabla-static.s3.us-east-2.amazonaws.com/Schamburg_09+(1).mp4",
     franchiseLocation: "Schaumburg,IL",
     description:
       "Welcome to The Tabla Fort Worth, your destination for bold, vibrant, and authentic Indian flavors. Nestled in one of Texas’s most dynamic cities, our Fort Worth location combines modern style with the comfort of home-cooked meals.",

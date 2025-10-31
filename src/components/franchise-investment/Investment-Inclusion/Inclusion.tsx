@@ -113,14 +113,14 @@ const InvestmentInclusionsSection: FC = () => {
               {idx + 1}
             </div>
 
-            <div className="w-full lg:w-1/3 rounded-xl overflow-hidden border border-gray-600 shadow-lg">
+            <div className="w-full lg:w-1/3  rounded-xl overflow-hidden border border-gray-600 shadow-lg">
               {item.img ? (
                 <Image
                   src={item.img}
                   alt={item.alt || item.title}
                   width={600}
                   height={340}
-                  className="w-full h-48 md:h-60 object-cover"
+                  className="w-full h-48 md:h-60"
                   sizes="(max-width: 768px) 100vw, 33vw"
                   aria-describedby={`inclusion-item-${idx}-description`}
                 />

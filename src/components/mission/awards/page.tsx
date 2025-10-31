@@ -6,7 +6,7 @@ const Awards = () => {
       <p className="text-4xl font-bold mb-8 text-red-800">Recognized and Awarded by</p>
 
       <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-8 justify-center items-center">
-        {["a-1.png", "a-2.png", "a-3.png", "a-4.png", "a-5.webp"].map((img, i) => (
+        {["a-1.png", "a-2.png", "a-3.png", "a-4.png", "a-5.jpg"].map((img, i) => (
           <div
             key={i}
             className="w-full h-32 sm:h-40 lg:h-56 rounded-lg shadow-2xl transform transition-all hover:scale-105 hover:shadow-2xl hover:border-4 hover:border-[#7D0C0C] p-4"

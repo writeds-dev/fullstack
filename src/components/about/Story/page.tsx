@@ -6,18 +6,26 @@ const Story = () => {
       <div className=" py-16 px-4">
         <div className="container mx-auto flex flex-col md:flex-row items-center">
           {/* Video Section */}
-          <div className="md:w-1/2 mb-8 md:mb-0 flex justify-center">
-            <div className="relative w-full max-w-[700px] h-0 pb-[56.25%]">
-              <iframe
-                className="w-full h-full absolute top-0 left-0 object-cover shadow-2xl"
-                src="https://res.cloudinary.com/dwknkshdi/video/upload/v1756125596/franchise_video_Updated_hpvxea.mp4"
-                allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
-                title="Franchise Video"
-                allowFullScreen
-                style={{ border: 'none' }}
-              />
-            </div>
-          </div>
+        <div className="md:w-1/2 mb-8 md:mb-0 flex justify-center">
+  {/*
+    Removed the intrinsic ratio hack (pb-[56.25%]) and replaced with
+    a defined height using Tailwind's 'h-' utilities.
+    'h-[400px]' is a custom height value for a significant increase.
+    You can adjust this, for example: h-[300px], h-[500px], etc.
+    We also made the max-width larger to give the video more horizontal space.
+  */}
+  <div className="relative w-full max-w-[800px] h-[450px] sm:h-[450px] lg:h-[500px]">
+    <iframe
+      // Added 'aspect-video' and 'object-cover' to help fill the container
+      className="w-full h-full absolute top-0 left-0 shadow-2xl aspect-video object-cover"
+      src="https://tabla-static.s3.us-east-2.amazonaws.com/franchise_video_Updated_hpvxea.mp4"
+      allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
+      title="Franchise Video"
+      allowFullScreen
+      style={{ border: 'none' }}
+    />
+  </div>
+</div>
 
           {/* Text Content Section */}
           <div className="md:w-1/2 md:pl-12">

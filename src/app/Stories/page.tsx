@@ -321,7 +321,7 @@ export default function Hero() {
             {/* subtle caption card */}
             <div className="pointer-events-none absolute -bottom-4 left-6 right-6 hidden md:block">
               <div className="pointer-events-auto mx-auto max-w-md rounded-xl border border-white/10 bg-black/30 px-4 py-3 text-sm text-white/90 backdrop-blur">
-                Franchise-ready design systems • Centralized supply chain • Marketing playbooks
+              From Vision to Expansion — We Make Franchising Simple.
               </div>
             </div>
           </div>

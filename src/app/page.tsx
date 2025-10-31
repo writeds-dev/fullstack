@@ -12,6 +12,7 @@ import Founders from "@/components/Home/founders";
 import Faq from "@/components/Home/faq";
 import SocialLinks from "@/components/Home/fixedLinks/page";
 import VideoSection from "@/components/Home/Video/page";
+import Testimonial from "@/components/Home/Testimonial/page";
 
 
 export default async function Home() {
@@ -21,6 +22,7 @@ export default async function Home() {
       <About />
       <WhyChoose {...dynamicData} />
       <Invest {...investmentData} />
+      <Testimonial/>
       <FineDining />
       <ModernIndian />
       <Awards />
@@ -202,7 +204,7 @@ const joinContent: JoinContent = {
       id: 5,
       top: "35%",
       left: "90%",
-      label: "Location Soon: Richmond,FL",
+      label: "Richmond,FL",
     },
   ],
 };

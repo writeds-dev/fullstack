@@ -16,7 +16,7 @@ const StatsSection = () => {
           <Clock className="text-gray-600 text-3xl" /> 
         </h1>
         <p className="text-lg text-gray-600 mb-12 max-w-3xl mx-auto">
-         “We’re excited to announce that we’re expanding our reach! A new location is opening soon to serve even more customers with our top-notch services. Stay tuned for updates on our grand opening!”
+         We’re excited to announce that we’re expanding our reach! A new location is opening soon to serve even more customers with our top-notch services. Stay tuned for updates on our grand opening!
         </p>
 
         <div className="relative grid grid-cols-1  justify-center sm:grid-cols-2 md:grid-cols-3 gap-12">

@@ -3,20 +3,21 @@ import React from "react";
 
 const items = [
   {
-    id: 1,
-    title: "Need Any Support For",
-    subtitle: "Tabla Franchise?",
-    href: "/contact", // <- replace or remove if not needed
-    icon: (
-      // Headset / support
-      <svg viewBox="0 0 64 64" className="w-12 h-12">
-        <path fill="currentColor" d="M32 8a20 20 0 0 0-20 20v6a6 6 0 0 0 6 6h2v-16h-2a6 6 0 0 0-6 6v-2c0-13.255 10.745-24 24-24s24 10.745 24 24v2a6 6 0 0 0-6-6h-2v16h2a6 6 0 0 0 6-6v-6A20 20 0 0 0 32 8z"/>
-        <rect x="18" y="28" width="8" height="16" rx="3" fill="currentColor"/>
-        <rect x="38" y="28" width="8" height="16" rx="3" fill="currentColor"/>
-        <rect x="29" y="48" width="6" height="6" rx="2" fill="currentColor"/>
-      </svg>
-    ),
-  },
+  id: 1,
+  title: "Need Any Support For",
+  subtitle: "Tabla Franchise?",
+  icon: (
+    <svg viewBox="0 0 64 64" className="w-12 h-12">
+      <path
+        fill="currentColor"
+        d="M32 8a20 20 0 0 0-20 20v6a6 6 0 0 0 6 6h2v-16h-2a6 6 0 0 0-6 6v-2c0-13.255 10.745-24 24-24s24 10.745 24 24v2a6 6 0 0 0-6-6h-2v16h2a6 6 0 0 0 6-6v-6A20 20 0 0 0 32 8z"
+      />
+      <rect x="18" y="28" width="8" height="16" rx="3" fill="currentColor" />
+      <rect x="38" y="28" width="8" height="16" rx="3" fill="currentColor" />
+      <rect x="29" y="48" width="6" height="6" rx="2" fill="currentColor" />
+    </svg>
+  ),
+},
   {
     id: 2,
     title: "Ready to Get Started",

@@ -11,7 +11,7 @@ const benefits = [
 
 const FineDiningSection = () => {
   return (
-    <section className="relative bg-white py-20 overflow-hidden" aria-labelledby="fast-casual-franchise-heading">
+    <section className="relative bg-white  py-20 overflow-hidden" aria-labelledby="fast-casual-franchise-heading">
       <h2 id="fast-casual-franchise-heading" className="text-4xl text-center lg:text-5xl font-extrabold text-[#7A1515] leading-tight mb-4">
         Fine Dining <span className="text-black">Franchise</span>
       </h2>

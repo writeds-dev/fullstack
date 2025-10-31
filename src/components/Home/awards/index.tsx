@@ -91,7 +91,7 @@ const events: TimelineEvent[] = [
     year: '2025',
     title: 'A Flavorful Future Begins',
     description:
-      'Fifth Restaurant: Fort Worth, TX (Jan)\nSixth: Fast Casual Orlando, FL (Mar)\nSeventh: Schaumburg, IL (May)\n Eight: Richmond, IL (Aug) \nUpcoming: Atlanta, Minneapolis, Grapevine, Naperville, Clermont, Irving,  Louisville, Tampa, Houston, Boston, Old Bridge.',
+      'Fifth Restaurant: Fort Worth, TX (Jan)\nSixth: Fast Casual Orlando, FL (Mar)\nSeventh: Schaumburg, IL (May)\n Eight: Richmond, IL (Aug) \nUpcoming: Clermont FL ,Colony TX, Atlanta, Minneapolis, Grapevine, Naperville,Irving,  Louisville, Tampa, Houston, Boston, Old Bridge.',
     label: 'Multi-State Expansion',
     date: '2025',
     labelColor: 'bg-orange-200 text-orange-800',
