@@ -13,7 +13,8 @@ type LocationRow = {
 
 export default function FranchiseLocations() {
   const rows: LocationRow[] = [
-    { location: "Clermont, FL", date: "Nov-2025", status: "Opening Soon", storeId: "RCH-015" },
+    { location: "Clermont, FL", date: "9-Nov-2025", status: "Opening Soon", storeId: "RCH-015" },
+      { location: "Eden Prairie, MN", date: "1-Nov-2025", status: "Opening Soon", storeId: "RCH-7" },
     
 
     { location: "Richmond, KY",   date: "Aug-2025", status: "Successful", storeId: "RCH-014" },
