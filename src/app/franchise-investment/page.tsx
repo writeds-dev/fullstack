@@ -3,7 +3,7 @@ import Link from 'next/link';
 import InvestmentCTASection from '../../components/franchise-investment/CallToAction/CalltoAction';
 import Investment from '../../components/franchise-investment/Investment-Breakdown/Investment';
 import InvestmentInclusionsSection from '../../components/franchise-investment/Investment-Inclusion/Inclusion';
-import ImageSlider from '@/components/franchise-investment/ImageSlider/pages';
+import ImageSlider from '../../components/franchise-investment/ImageSlider/pages';
 import { Metadata } from 'next';
 
 const imageUrls = [

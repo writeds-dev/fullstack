@@ -3,8 +3,7 @@ import {  Clock } from "lucide-react";
 const StatsSection = () => {
   const locations = [
     { number: "1", name: "Clermont, FL" },
-    { number: "2", name: "Eden Prairie, MN" },
-    { number: "3", name: "Colony, Texas" },
+    { number: "2", name: "Colony, Texas" },
   ];
 
   return (
@@ -19,7 +18,7 @@ const StatsSection = () => {
          We’re excited to announce that we’re expanding our reach! A new location is opening soon to serve even more customers with our top-notch services. Stay tuned for updates on our grand opening!
         </p>
 
-        <div className="relative grid grid-cols-1  justify-center sm:grid-cols-2 md:grid-cols-3 gap-12">
+        <div className="relative grid grid-cols-1  justify-center sm:grid-cols-2 md:grid-cols-2 gap-12">
           {locations.map((location, index) => (
             <React.Fragment key={index}>
               {/* Card */}

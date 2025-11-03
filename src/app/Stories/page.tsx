@@ -2,11 +2,11 @@
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
-import VedioSection from "@/components/Stories/Vedio/page";
-import FranchiseLocations from "@/components/Stories/states/page";
-import WhySuccessWithTabla from "@/components/Stories/Tabla/page";
-import FranchiseCTA from "@/components/Stories/calltoaction/page";
-import ComingSoon from "@/components/Stories/ComingSoon/page";
+import Testimonial from "../../components/Stories/Vedio/page";
+import FranchiseLocations from "../../components/Stories/states/page";
+import WhySuccessWithTabla from "../../components/Stories/Tabla/page";
+import FranchiseCTA from "../../components/Stories/calltoaction/page";
+import StatsSection from "../../components/Stories/ComingSoon/page";
 
 type Slide = {
   src: string;
@@ -332,8 +332,8 @@ export default function Hero() {
       <div id="locations" />
 
       {/* DOWNSTREAM SECTIONS */}
-      <VedioSection />
-      <ComingSoon />
+      <Testimonial/>
+      <StatsSection />
       <FranchiseLocations />
       <WhySuccessWithTabla />
       <FranchiseCTA />

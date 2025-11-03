@@ -3,7 +3,7 @@ import Values from "../../../components/mission/Values/page";
 import CalltoAction from "../../../components/mission/CTA/page";
 import Link from "next/link";
 import { Metadata } from "next";
-import Awards from "@/components/mission/awards/page";
+import Awards from "../../../components/mission/awards/page";
 
 export default function Mission() {
   return (

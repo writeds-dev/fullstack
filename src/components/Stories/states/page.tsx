@@ -1,11 +1,12 @@
 "use client";
 import React, { useMemo, useState } from "react";
 
-type Status = "Successful" | "Coming Soon" | "Opening Soon";
+// 🚀 Update the Status type
+type Status = "Running Successfully" | "Coming Soon" | "Opening Soon";
 
 type LocationRow = {
   location: string;
-  date?: string; // opened date for Successful; opening date for others
+  date?: string; // opened date for Running Successfully; opening date for others
   status: Status;
   storeId?: string;
   notes?: string;
@@ -14,18 +15,21 @@ type LocationRow = {
 export default function FranchiseLocations() {
   const rows: LocationRow[] = [
     { location: "Clermont, FL", date: "9-Nov-2025", status: "Opening Soon", storeId: "RCH-015" },
-      { location: "Eden Prairie, MN", date: "1-Nov-2025", status: "Opening Soon", storeId: "RCH-7" },
+    // 🚀 Updated status value
+    { location: "Eden Prairie, MN", date: "1-Nov-2025", status: "Running Successfully", storeId: "RCH-7" },
     
+    // 🚀 Updated status value
+    { location: "Richmond, KY",   date: "Aug-2025", status: "Running Successfully", storeId: "RCH-014" },
+    // 🚀 Updated status value
+    { location: "Schaumburg, IL", date: "May-2025", status: "Running Successfully", storeId: "SCH-031" },
+    // 🚀 Updated status value
+    { location: "Fort Worth, TX", date: "Jan-2025", status: "Running Successfully", storeId: "FWT-022" },
 
-    { location: "Richmond, KY",   date: "Aug-2025", status: "Successful", storeId: "RCH-014" },
-    { location: "Schaumburg, IL", date: "May-2025", status: "Successful", storeId: "SCH-031" },
-    { location: "Fort Worth, TX", date: "Jan-2025", status: "Successful", storeId: "FWT-022" },
-
-   
+    
     { location: "Colony,TX", status: "Coming Soon" },
-    { location: "Grapevine, TX",    status: "Coming Soon" },
-    { location: "Naperville, IL",   status: "Coming Soon" },
-    { location: "Boston, MA",       status: "Coming Soon" },
+    { location: "Grapevine, TX",    status: "Coming Soon" },
+    { location: "Naperville, IL",   status: "Coming Soon" },
+    { location: "Boston, MA",       status: "Coming Soon" },
   ];
 
   const [filter, setFilter] = useState<"All" | Status>("All");
@@ -36,11 +40,12 @@ export default function FranchiseLocations() {
   );
 
   const badge = (status: Status) => {
+    // 🚀 Updated case
     switch (status) {
-      case "Successful":
+      case "Running Successfully":
         return (
           <span className="inline-flex items-center cursor-pointer rounded-full bg-green-600/20 px-3 py-1 text-xs font-medium text-green-400">
-            Successful
+            Running Successfully
           </span>
         );
       case "Opening Soon":
@@ -49,7 +54,7 @@ export default function FranchiseLocations() {
             Opening Soon
           </span>
         );
-      default:
+      default: // Handles "Coming Soon"
         return (
           <span className="inline-flex items-center cursor-pointer rounded-full bg-blue-600/20 px-3 py-1 text-xs font-medium text-blue-400">
             Coming Soon
@@ -62,11 +67,12 @@ export default function FranchiseLocations() {
     "px-4 py-2 rounded-full text-sm font-semibold transition focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-[#1c2421]";
 
   // 🔁 Dynamic column title:
-  // - Successful -> "Opened"
+  // - Running Successfully -> "Opened"
   // - Coming/Opening Soon -> "Opening Date"
   // - All -> "Opened / Opening"
+  // 🚀 Updated filter check
   const dateColTitle =
-    filter === "Successful"
+    filter === "Running Successfully"
       ? "Opened"
       : filter === "Coming Soon" || filter === "Opening Soon"
       ? "Opening Date"
@@ -88,11 +94,12 @@ export default function FranchiseLocations() {
             >
               All
             </button>
+            {/* 🚀 Updated filter value and display text */}
             <button
-              onClick={() => setFilter("Successful")}
-              className={`${tabBtn} ${filter === "Successful" ? "bg-green-600 cursor-pointer text-white ring-1 ring-green-500/60" : "bg-white/5 hover:bg-white/10"}`}
+              onClick={() => setFilter("Running Successfully")}
+              className={`${tabBtn} ${filter === "Running Successfully" ? "bg-green-600 cursor-pointer text-white ring-1 ring-green-500/60" : "bg-white/5 hover:bg-white/10"}`}
             >
-              Successful
+              Running Successfully
             </button>
             <button
               onClick={() => setFilter("Opening Soon")}
