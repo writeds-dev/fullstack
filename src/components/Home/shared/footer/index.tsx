@@ -1,5 +1,5 @@
 import { FaFacebook, FaInstagram, FaYoutube } from "react-icons/fa";
-import { BsTwitterX } from "react-icons/bs"; // Correct import for TwitterX icon
+import { BsLinkedin, BsTwitterX } from "react-icons/bs"; // Correct import for TwitterX icon
 import Link from "next/link";
 import Image from "next/image";
 
@@ -80,6 +80,15 @@ export default function Footer() {
                 className="text-black hover:text-black"
               >
                 <BsTwitterX size={24} />
+              </Link>
+                <Link
+                href="https://www.linkedin.com/company/tabla-franchise"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Visit Tablacuisine on Twitter (opens in a new window)"
+                className="text-blue-600 hover:text-blue"
+              >
+                <BsLinkedin size={24} />
               </Link>
               <Link
                 href="https://www.youtube.com/@Tablacuisine"
