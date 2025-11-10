@@ -6,7 +6,7 @@ type Status = "Running Successfully" | "Coming Soon" | "Opening Soon";
 
 type LocationRow = {
   location: string;
-  date?: string; // opened date for Running Successfully; opening date for others
+  date?: string; 
   status: Status;
   storeId?: string;
   notes?: string;
@@ -14,7 +14,7 @@ type LocationRow = {
 
 export default function FranchiseLocations() {
   const rows: LocationRow[] = [
-    { location: "Clermont, FL", date: "9-Nov-2025", status: "Opening Soon", storeId: "RCH-015" },
+    { location: "Clermont, FL", date: "9-Nov-2025", status: "Running Successfully", storeId: "RCH-015" },
     // 🚀 Updated status value
     { location: "Eden Prairie, MN", date: "1-Nov-2025", status: "Running Successfully", storeId: "RCH-7" },
     
