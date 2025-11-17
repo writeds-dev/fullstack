@@ -19,20 +19,20 @@ const ImageDisplay: React.FC = () => {
         
         {/* Subtitle/CTA: Clear, Readable */}
         <p className="mt-2 text-lg md:text-xl lg:text-md">
-          Get ready for an exciting new chapter. Stay tuned!
+          NOW SERVING! YOUR NEW FAVORITE SPOT IS HERE!
         </p>
 
         {/* --- Location Specific Detail --- */}
-        <div className="mt-4 pt-3 border-t border-red-400/50">
+        <div className="mt-4 pt-3 border-t border-red-400/50 ">
           <p className="text-md md:text-md lg:text-xl  text-yellow-300 font-mono tracking-wider">
-           Coming In
+           Running Successfully
           </p>
           <p className="text-xl md:text-2xl lg:text-lg  text-white mt-1">
-           ✔ Eden Prairie , MN <br /> 1-Nov-2025
+           ✔ Eden Prairie , MN <br />
             <br />
 
 <hr className='mt-2 mb-2' />
-✔ CLERMONT , FL <br /> 9-NOV-2025 
+✔ CLERMONT , FL <br /> 
           </p>
         </div>
         {/* ---------------------------------- */}
