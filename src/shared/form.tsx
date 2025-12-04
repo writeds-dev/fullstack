@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useFormik } from "formik";
 import * as Yup from "yup";
-import { PhoneNumberUtil } from "google-libphonenumber";
+import { PhoneNumberUtil, PhoneNumberFormat } from "google-libphonenumber"; // Added PhoneNumberFormat
 import {
   Box,
   TextField,
@@ -14,11 +14,32 @@ import {
   Select,
   MenuItem,
   Button,
+  FormHelperText,
 } from "@mui/material";
 import { LocalizationProvider } from "@mui/x-date-pickers";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
-import SnackbarAlert from "./alert";
+import SnackbarAlert from "./alert"; // Assuming this path is correct
+
 const phoneUtil = PhoneNumberUtil.getInstance();
+const DEFAULT_REGION = "US"; // Assuming US numbers are expected. Change if targeting a different country/region.
+
+// Phone number validation schema with better error handling
+const phoneValidationSchema = Yup.string()
+  .required("Phone number is required")
+  .test("is-valid-phone", "Invalid phone number or format", (value) => {
+    if (!value) return false;
+    try {
+      // Trying to parse assuming the default region (e.g., US)
+      const parsedNumber = phoneUtil.parseAndKeepRawInput(value, DEFAULT_REGION);
+      
+      // Check if it's a valid number for any country, or specifically for the default region
+      return phoneUtil.isValidNumber(parsedNumber) || phoneUtil.isPossibleNumber(parsedNumber);
+    } catch (error) {
+      // console.error("Phone number parsing error:", error); // Keep this for debugging if needed
+      return false; // Invalid format
+    }
+  });
+
 export default function Form() {
   const router = useRouter();
 
@@ -27,6 +48,7 @@ export default function Form() {
 
   const [currentUrl, setCurrentUrl] = useState<string | null>(null);
   useEffect(() => {
+    // Session storage logic for initial URL tracking
     if (!sessionStorage.getItem("initial_url")) {
       sessionStorage.setItem("initial_url", window.location.href);
     }
@@ -42,52 +64,65 @@ export default function Form() {
       location: "",
       restaurantManagementExperience: "",
       fundsAvailable: "",
+      existingRestaurant: "",
+      spaceAvailable: "",
+      lookingForFinancing: "",
     },
     validationSchema: Yup.object({
       name: Yup.string().required("Name is required"),
       email: Yup.string().email("Invalid email").required("Email is required"),
-      phone: Yup.string()
-        .required("Phone number is required")
-        .test("is-valid-phone", "Invalid phone number", (value) => {
-          if (!value) return false;
-          try {
-            const parsedNumber = phoneUtil.parseAndKeepRawInput(value, "US");
-            return phoneUtil.isValidNumber(parsedNumber);
-          } catch (error) {
-            console.error("Phone number parsing error:", error);
-            return false;
-          }
-        }),
+      phone: phoneValidationSchema, // Using the refined validation schema
       location: Yup.string().required("Location is required"),
       restaurantManagementExperience: Yup.string().required(
-        "Restaurant field Experience is required"
+        "Restaurant Experience field is required"
       ),
       fundsAvailable: Yup.string().required("Funds field is required"),
+      existingRestaurant: Yup.string().required(
+        "Existing Restaurant field is required"
+      ),
+      spaceAvailable: Yup.string().required(
+        "Space Availability field is required"
+      ),
+      lookingForFinancing: Yup.string().required(
+        "Financing field is required"
+      ),
     }),
     onSubmit: async (values, form) => {
+      setSubmitForm(true); 
+      let parsedNumberDetails: { dialCode: number, iso2: string, country: string } | null = null;
+
       try {
-        setSubmitForm(true);
+        const parsed = phoneUtil.parseAndKeepRawInput(values.phone, DEFAULT_REGION);
+        if (phoneUtil.isValidNumber(parsed)) {
+            parsedNumberDetails = {
+                dialCode: parsed.getCountryCode() || 0,
+                iso2: phoneUtil.getRegionCodeForNumber(parsed) || DEFAULT_REGION,
+                country: phoneUtil.getRegionCodeForNumber(parsed) || DEFAULT_REGION, 
+            };
+        }
 
         const apiData = {
           name: { firstName: values.name },
           contact: {
             email: values.email,
             phone: {
-              dialCode: 0, 
-              iso2: "string", 
-              country: "string",
+              dialCode: parsedNumberDetails?.dialCode || 1, 
+              iso2: parsedNumberDetails?.iso2 || DEFAULT_REGION,
+              country: parsedNumberDetails?.country || DEFAULT_REGION,
               number: values.phone,
             },
           },
           subFields: {
-            address: values.location,
-            restaurantManagementExperience:
-              values.restaurantManagementExperience,
+            address: values.location, 
+            restaurantExperience: values.restaurantManagementExperience,
             fundsAvailable: values.fundsAvailable,
+            existingRestaurant: values.existingRestaurant,
+            spaceAvailable: values.spaceAvailable,
+            lookingforFinancing: values.lookingForFinancing,
             url: currentUrl,
           },
-        };
-        await axios.post("https://api.tablacuisine.com/api/website/query", {
+        }
+        const queryResponse = await axios.post("https://api.tablacuisine.com/api/website/query", {
           ...apiData,
           type: "FRANCHISE-SIGNUP",
         });
@@ -99,42 +134,55 @@ export default function Form() {
           <p><strong>Location:</strong> ${values?.location}</p>
           <p><strong>Restaurant Management Experience:</strong> ${values?.restaurantManagementExperience}</p>
           <p><strong>Funds Available:</strong> ${values?.fundsAvailable}</p>
+          <p><strong>Existing Restaurant Ready for Conversion:</strong> ${values?.existingRestaurant}</p>
+          <p><strong>Space Available & Plan to Open within 90 Days:</strong> ${values?.spaceAvailable}</p>
+          <p><strong>Looking for Financing:</strong> ${values?.lookingForFinancing}</p>
           <p><strong>URL:</strong> ${currentUrl}</p>
         `;
-
         const newEmailApiUrl = "https://api.gourmetchefsglobal.com/api/email/send";
         const emailFrom = "events@tablacuisine.com";
 
         const sendEmail = async (emailTo: string) => {
-            const payload = {
-                emailTo: emailTo,
-                emailFrom: emailFrom,
-                object: {
-                    html: emailHtml,
-                    subject: emailSubject
-                }
-            };
-            return axios.post(newEmailApiUrl, payload, {
-                headers: { 'Content-Type': 'application/json' }
-            });
+          const payload = {
+            emailTo: emailTo,
+            emailFrom: emailFrom,
+            object: {
+              html: emailHtml,
+              subject: emailSubject,
+            },
+          };
+          return axios.post(newEmailApiUrl, payload, {
+            headers: { "Content-Type": "application/json" },
+          });
         };
-        const salesEmailResponse = await sendEmail("sales@tablafranchise.com")
-        const infoEmailResponse = await sendEmail("info@tablacuisine.com");
+        const emailPromises = [
+          sendEmail("sales@tablafranchise.com"),
+          sendEmail("info@tablacuisine.com")
+        ];
 
-        setSubmitForm(false);
+        const [salesEmailResponse, infoEmailResponse] = await Promise.all(emailPromises);
         if (
-            salesEmailResponse.status >= 200 && salesEmailResponse.status < 300 &&
-            infoEmailResponse.status >= 200 && infoEmailResponse.status < 300
+          queryResponse.status >= 200 && queryResponse.status < 300 &&
+          salesEmailResponse.status >= 200 && salesEmailResponse.status < 300 &&
+          infoEmailResponse.status >= 200 && infoEmailResponse.status < 300
         ) {
           setShowSnackbar(true);
           form.resetForm();
           router.push("/thankyou");
         } else {
-          console.error("Email API calls returned non-success status. Sales status:", salesEmailResponse.status, "Info status:", infoEmailResponse.status);
+          console.error(
+            "API or Email calls returned non-success status. Query status:",
+            queryResponse.status,
+            "Sales status:",
+            salesEmailResponse.status,
+            "Info status:",
+            infoEmailResponse.status
+          );
         }
       } catch (error) {
         console.error("Form submission error:", error);
-        setSubmitForm(false);
+      } finally {
+        setSubmitForm(false); 
       }
     },
   });
@@ -187,8 +235,6 @@ export default function Form() {
               }}
             ></div>
           </div>
-
-          {/* Responsive two-column grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <TextField
               label="Name"
@@ -228,9 +274,15 @@ export default function Form() {
             />
           </div>
 
-          {/* Full width selects with smaller spacing */}
           <div className="grid grid-cols-1 gap-4 mt-3">
-            <FormControl fullWidth size="small" error={formik.touched.restaurantManagementExperience && Boolean(formik.errors.restaurantManagementExperience)}>
+            <FormControl
+              fullWidth
+              size="small"
+              error={
+                formik.touched.restaurantManagementExperience &&
+                Boolean(formik.errors.restaurantManagementExperience)
+              }
+            >
               <InputLabel
                 id="restaurant-exp-label"
                 style={{ color: "rgb(64, 64, 64)" }}
@@ -247,14 +299,22 @@ export default function Form() {
                 <MenuItem value="Yes">Yes</MenuItem>
                 <MenuItem value="No">No</MenuItem>
               </Select>
-               {formik.touched.restaurantManagementExperience && formik.errors.restaurantManagementExperience && (
-                  <p style={{ color: '#d32f2f', fontSize: '0.75rem', marginLeft: '14px', marginTop: '3px' }}>
+              {formik.touched.restaurantManagementExperience &&
+                formik.errors.restaurantManagementExperience && (
+                  <FormHelperText>
                     {formik.errors.restaurantManagementExperience}
-                  </p>
-              )}
+                  </FormHelperText>
+                )}
             </FormControl>
 
-            <FormControl fullWidth size="small" error={formik.touched.fundsAvailable && Boolean(formik.errors.fundsAvailable)}>
+            <FormControl
+              fullWidth
+              size="small"
+              error={
+                formik.touched.fundsAvailable &&
+                Boolean(formik.errors.fundsAvailable)
+              }
+            >
               <InputLabel
                 id="funds-label"
                 style={{ color: "rgb(64, 64, 64)" }}
@@ -272,11 +332,110 @@ export default function Form() {
                 <MenuItem value="$50,000">Liquidity: $50,000</MenuItem>
                 <MenuItem value="$100,000+">Liquidity: $100,000+</MenuItem>
               </Select>
-              {formik.touched.fundsAvailable && formik.errors.fundsAvailable && (
-                  <p style={{ color: '#d32f2f', fontSize: '0.75rem', marginLeft: '14px', marginTop: '3px' }}>
+              {formik.touched.fundsAvailable &&
+                formik.errors.fundsAvailable && (
+                  <FormHelperText>
                     {formik.errors.fundsAvailable}
-                  </p>
-              )}
+                  </FormHelperText>
+                )}
+            </FormControl>
+          </div>
+        
+          <div className="grid grid-cols-1 gap-4 mt-3">
+            <FormControl
+              fullWidth
+              size="small"
+              error={
+                formik.touched.existingRestaurant &&
+                Boolean(formik.errors.existingRestaurant)
+              }
+            >
+              <InputLabel
+                id="existing-restaurant-label"
+                style={{ color: "rgb(64, 64, 64)" }}
+              >
+                Do you have an existing restaurant ready for conversion?
+              </InputLabel>
+              <Select
+                labelId="existing-restaurant-label"
+                id="existing-restaurant-select"
+                label="Do you have an existing restaurant ready for conversion?"
+                {...formik.getFieldProps("existingRestaurant")}
+                onChange={formik.handleChange}
+              >
+                <MenuItem value="Yes">Yes</MenuItem>
+                <MenuItem value="No">No</MenuItem>
+              </Select>
+              {formik.touched.existingRestaurant &&
+                formik.errors.existingRestaurant && (
+                  <FormHelperText>
+                    {formik.errors.existingRestaurant}
+                  </FormHelperText>
+                )}
+            </FormControl>
+
+            <FormControl
+              fullWidth
+              size="small"
+              error={
+                formik.touched.spaceAvailable &&
+                Boolean(formik.errors.spaceAvailable)
+              }
+            >
+              <InputLabel
+                id="space-available-label"
+                style={{ color: "rgb(64, 64, 64)" }}
+              >
+                Space available and operational in the next 90 days?
+              </InputLabel>
+              <Select
+                labelId="space-available-label"
+                id="space-available-select"
+                label="Do you have a space available and plan to open within the next 90 days?"
+                {...formik.getFieldProps("spaceAvailable")}
+                onChange={formik.handleChange}
+              >
+                <MenuItem value="Yes">Yes</MenuItem>
+                <MenuItem value="No">No</MenuItem>
+              </Select>
+              {formik.touched.spaceAvailable &&
+                formik.errors.spaceAvailable && (
+                  <FormHelperText>
+                    {formik.errors.spaceAvailable}
+                  </FormHelperText>
+                )}
+            </FormControl>
+
+            <FormControl
+              fullWidth
+              size="small"
+              error={
+                formik.touched.lookingForFinancing &&
+                Boolean(formik.errors.lookingForFinancing)
+              }
+            >
+              <InputLabel
+                id="financing-label"
+                style={{ color: "rgb(64, 64, 64)" }}
+              >
+                Are you looking for financing?
+              </InputLabel>
+              <Select
+                labelId="financing-label"
+                id="financing-select"
+                label="Are you looking for financing?"
+                {...formik.getFieldProps("lookingForFinancing")}
+                onChange={formik.handleChange}
+              >
+                <MenuItem value="Yes">Yes</MenuItem>
+                <MenuItem value="No">No</MenuItem>
+              </Select>
+              {formik.touched.lookingForFinancing &&
+                formik.errors.lookingForFinancing && (
+                  <FormHelperText>
+                    {formik.errors.lookingForFinancing}
+                  </FormHelperText>
+                )}
             </FormControl>
           </div>
 
@@ -301,6 +460,7 @@ export default function Form() {
         </Box>
       </LocalizationProvider>
 
+      {/* SnackbarAlert will only show if submission was successful and before redirection */}
       {showSnackbar && <SnackbarAlert message="Query Sent Successfully!" />}
     </div>
   );
