@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useFormik } from "formik";
 import * as Yup from "yup";
-import { PhoneNumberUtil, PhoneNumberFormat } from "google-libphonenumber"; // Added PhoneNumberFormat
+import { PhoneNumberUtil } from "google-libphonenumber"; 
 import {
   Box,
   TextField,
@@ -29,14 +29,11 @@ const phoneValidationSchema = Yup.string()
   .test("is-valid-phone", "Invalid phone number or format", (value) => {
     if (!value) return false;
     try {
-      // Trying to parse assuming the default region (e.g., US)
       const parsedNumber = phoneUtil.parseAndKeepRawInput(value, DEFAULT_REGION);
-      
-      // Check if it's a valid number for any country, or specifically for the default region
       return phoneUtil.isValidNumber(parsedNumber) || phoneUtil.isPossibleNumber(parsedNumber);
     } catch (error) {
-      // console.error("Phone number parsing error:", error); // Keep this for debugging if needed
-      return false; // Invalid format
+   console.error("error in the phone parse",error)
+      return false; 
     }
   });
 
