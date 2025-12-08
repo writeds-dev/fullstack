@@ -10,7 +10,7 @@ const StatsSection = () => {
       <div className="max-w-7xl  mx-auto text-center">
         <h1 className="text-4xl font-extrabold text-gray-800 mb-6 flex justify-center items-center space-x-4">
         
-          <span>COMING VERY SOON</span>
+          <span>Sucessfully open in the Month of NOV</span>
           <Clock className="text-gray-600 text-3xl" /> 
         </h1>
         <p className="text-lg text-gray-600 mb-12 max-w-3xl mx-auto">

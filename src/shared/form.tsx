@@ -18,12 +18,10 @@ import {
 } from "@mui/material";
 import { LocalizationProvider } from "@mui/x-date-pickers";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
-import SnackbarAlert from "./alert"; // Assuming this path is correct
+import SnackbarAlert from "./alert"; 
 
 const phoneUtil = PhoneNumberUtil.getInstance();
-const DEFAULT_REGION = "US"; // Assuming US numbers are expected. Change if targeting a different country/region.
-
-// Phone number validation schema with better error handling
+const DEFAULT_REGION = "US"; 
 const phoneValidationSchema = Yup.string()
   .required("Phone number is required")
   .test("is-valid-phone", "Invalid phone number or format", (value) => {
@@ -45,7 +43,6 @@ export default function Form() {
 
   const [currentUrl, setCurrentUrl] = useState<string | null>(null);
   useEffect(() => {
-    // Session storage logic for initial URL tracking
     if (!sessionStorage.getItem("initial_url")) {
       sessionStorage.setItem("initial_url", window.location.href);
     }

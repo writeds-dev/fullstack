@@ -14,6 +14,7 @@ type LocationRow = {
 
 export default function FranchiseLocations() {
   const rows: LocationRow[] = [
+       { location: "Colony,TX",date: "6-Dec-2025", status: "Running Successfully", storeId: "RCH-016" },
     { location: "Clermont, FL", date: "9-Nov-2025", status: "Running Successfully", storeId: "RCH-015" },
     // 🚀 Updated status value
     { location: "Eden Prairie, MN", date: "1-Nov-2025", status: "Running Successfully", storeId: "RCH-7" },
@@ -26,7 +27,7 @@ export default function FranchiseLocations() {
     { location: "Fort Worth, TX", date: "Jan-2025", status: "Running Successfully", storeId: "FWT-022" },
 
     
-    { location: "Colony,TX", status: "Coming Soon" },
+ 
     { location: "Grapevine, TX",    status: "Coming Soon" },
     { location: "Naperville, IL",   status: "Coming Soon" },
     { location: "Boston, MA",       status: "Coming Soon" },

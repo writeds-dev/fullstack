@@ -6,7 +6,7 @@ import Testimonial from "../../components/Stories/Vedio/page";
 import FranchiseLocations from "../../components/Stories/states/page";
 import WhySuccessWithTabla from "../../components/Stories/Tabla/page";
 import FranchiseCTA from "../../components/Stories/calltoaction/page";
-import StatsSection from "../../components/Stories/ComingSoon/page";
+// import StatsSection from "../../components/Stories/ComingSoon/page";
 
 type Slide = {
   src: string;
@@ -333,7 +333,7 @@ export default function Hero() {
 
       {/* DOWNSTREAM SECTIONS */}
       <Testimonial/>
-      <StatsSection />
+      {/* <StatsSection /> */}
       <FranchiseLocations />
       <WhySuccessWithTabla />
       <FranchiseCTA />
