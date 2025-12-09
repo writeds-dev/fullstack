@@ -107,7 +107,7 @@ As part of our pre-opening support, we provide onboarding and training to ensure
     >
       <div className="w-16 h-16 mb-5">
         <Image
-          src="https://www.tablafranchise.com/shared/focus.svg"
+          src="/shared/focus.svg"
           alt="Focus icon representing the franchise's core objectives"
           width={64}
           height={64}

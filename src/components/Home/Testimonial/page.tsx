@@ -93,11 +93,11 @@ const videosData: Video[] = [
     id: 9,
     videoUrl:
       "https://tabla-static.s3.us-east-2.amazonaws.com/Dhairya_Mistri_Schaumburg_.mp4",
-    owner: "Dhairya Mistry",
-    franchiseLocation: "Schawmburg , IL",
+    owner: "Dhairya Mistri",
+    franchiseLocation: "Schaumburg , IL",
     description:
       "“Tabla has built a strong reputation — guests come in just for the brand and always leave happy with the food. We’re also looking forward to introducing their loyalty program, which connects all existing locations across multiple states.”",
-    poster: "/Banner/7.png",
+    poster: "/Banner/7.jpg",
   },
 ];
 

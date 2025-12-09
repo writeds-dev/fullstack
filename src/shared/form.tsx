@@ -1,5 +1,4 @@
 "use client";
-
 import axios from "axios";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -65,7 +64,7 @@ export default function Form() {
     validationSchema: Yup.object({
       name: Yup.string().required("Name is required"),
       email: Yup.string().email("Invalid email").required("Email is required"),
-      phone: phoneValidationSchema, // Using the refined validation schema
+      phone: phoneValidationSchema, 
       location: Yup.string().required("Location is required"),
       restaurantManagementExperience: Yup.string().required(
         "Restaurant Experience field is required"
@@ -399,7 +398,6 @@ export default function Form() {
                   </FormHelperText>
                 )}
             </FormControl>
-
             <FormControl
               fullWidth
               size="small"
@@ -412,7 +410,7 @@ export default function Form() {
                 id="financing-label"
                 style={{ color: "rgb(64, 64, 64)" }}
               >
-                Are you looking for financing?
+              Are you looking for financing?
               </InputLabel>
               <Select
                 labelId="financing-label"
@@ -453,8 +451,6 @@ export default function Form() {
           </Button>
         </Box>
       </LocalizationProvider>
-
-      {/* SnackbarAlert will only show if submission was successful and before redirection */}
       {showSnackbar && <SnackbarAlert message="Query Sent Successfully!" />}
     </div>
   );

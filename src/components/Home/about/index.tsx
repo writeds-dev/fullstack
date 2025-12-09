@@ -1,7 +1,6 @@
 "use client";
 import Image from "next/image";
 import React, { useState, useEffect, useRef } from "react";
-// Import Link for the CTA button to redirect pages
 import Link from "next/link"; 
 
 const FeatureSection = () => {
@@ -14,13 +13,13 @@ const FeatureSection = () => {
         if (entries[0].isIntersecting) {
           let counter = 1;
           const interval = setInterval(() => {
-            if (counter <= 8) {
+            if (counter <= 11) {
               setCount(counter);
               counter += 1;
             } else {
               clearInterval(interval);
             }
-          }, 250); // Slightly faster count for a snappier feel
+          }, 250); 
         }
       },
       {
@@ -58,7 +57,7 @@ const FeatureSection = () => {
     },
     {
       id: 3,
-      title: "New Locations Expanding!", 
+      title: "New Locations are Now Open!", 
       icon: "fas fa-bolt",
       locations: ["Eden Prairie , MN","Clermont, FL", "Colony, TX"],
       ctaLink: "/Stories", 

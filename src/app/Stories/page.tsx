@@ -333,7 +333,7 @@ export default function Hero() {
 
       {/* DOWNSTREAM SECTIONS */}
       <Testimonial/>
-      {/* <StatsSection /> */}
+      {/* <StatsSection />/ */}
       <FranchiseLocations />
       <WhySuccessWithTabla />
       <FranchiseCTA />

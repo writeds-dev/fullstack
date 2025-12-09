@@ -1,7 +1,5 @@
 "use client";
 import React, { useMemo, useState } from "react";
-
-// 🚀 Update the Status type
 type Status = "Running Successfully" | "Coming Soon" | "Opening Soon";
 
 type LocationRow = {
@@ -14,22 +12,18 @@ type LocationRow = {
 
 export default function FranchiseLocations() {
   const rows: LocationRow[] = [
-       { location: "Colony,TX",date: "6-Dec-2025", status: "Running Successfully", storeId: "RCH-016" },
+       { location: "The Colony,TX",date: "6-Dec-2025", status: "Running Successfully", storeId: "RCH-016" },
     { location: "Clermont, FL", date: "9-Nov-2025", status: "Running Successfully", storeId: "RCH-015" },
-    // 🚀 Updated status value
     { location: "Eden Prairie, MN", date: "1-Nov-2025", status: "Running Successfully", storeId: "RCH-7" },
-    
-    // 🚀 Updated status value
     { location: "Richmond, KY",   date: "Aug-2025", status: "Running Successfully", storeId: "RCH-014" },
-    // 🚀 Updated status value
     { location: "Schaumburg, IL", date: "May-2025", status: "Running Successfully", storeId: "SCH-031" },
-    // 🚀 Updated status value
     { location: "Fort Worth, TX", date: "Jan-2025", status: "Running Successfully", storeId: "FWT-022" },
 
     
  
     { location: "Grapevine, TX",    status: "Coming Soon" },
-    { location: "Naperville, IL",   status: "Coming Soon" },
+    { location: "St. Petersburg",   status: "Coming Soon" },
+    { location: "Lexington",   status: "Coming Soon" },
     { location: "Boston, MA",       status: "Coming Soon" },
   ];
 
@@ -41,7 +35,6 @@ export default function FranchiseLocations() {
   );
 
   const badge = (status: Status) => {
-    // 🚀 Updated case
     switch (status) {
       case "Running Successfully":
         return (
@@ -55,7 +48,7 @@ export default function FranchiseLocations() {
             Opening Soon
           </span>
         );
-      default: // Handles "Coming Soon"
+      default: 
         return (
           <span className="inline-flex items-center cursor-pointer rounded-full bg-blue-600/20 px-3 py-1 text-xs font-medium text-blue-400">
             Coming Soon
@@ -66,12 +59,6 @@ export default function FranchiseLocations() {
 
   const tabBtn =
     "px-4 py-2 rounded-full text-sm font-semibold transition focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-[#1c2421]";
-
-  // 🔁 Dynamic column title:
-  // - Running Successfully -> "Opened"
-  // - Coming/Opening Soon -> "Opening Date"
-  // - All -> "Opened / Opening"
-  // 🚀 Updated filter check
   const dateColTitle =
     filter === "Running Successfully"
       ? "Opened"
@@ -95,7 +82,6 @@ export default function FranchiseLocations() {
             >
               All
             </button>
-            {/* 🚀 Updated filter value and display text */}
             <button
               onClick={() => setFilter("Running Successfully")}
               className={`${tabBtn} ${filter === "Running Successfully" ? "bg-green-600 cursor-pointer text-white ring-1 ring-green-500/60" : "bg-white/5 hover:bg-white/10"}`}
