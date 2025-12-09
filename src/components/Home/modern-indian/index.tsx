@@ -107,7 +107,7 @@ As part of our pre-opening support, we provide onboarding and training to ensure
     >
       <div className="w-16 h-16 mb-5">
         <Image
-          src="/shared/focus.svg"
+          src="/shared/focus.webp"
           alt="Focus icon representing the franchise's core objectives"
           width={64}
           height={64}
@@ -154,7 +154,7 @@ As part of our pre-opening support, we provide onboarding and training to ensure
     >
       <div className="w-16 h-16 mb-5">
         <Image
-          src="https://www.tablafranchise.com/shared/values.svg"
+          src="/shared/values.webp"
           alt="Core values icon"
           width={64}
           height={64}
@@ -210,7 +210,7 @@ As part of our pre-opening support, we provide onboarding and training to ensure
     >
       <div className="w-16 h-16 mb-5">
         <Image
-          src="https://www.tablafranchise.com/shared/mission.svg"
+          src="/shared/mission.webp"
           alt="Mission icon"
           width={64}
           height={64}
