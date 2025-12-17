@@ -27,7 +27,7 @@ const videosData: Video[] = [
     franchiseLocation: "Oviedo , Florida",
     description:
       "We’re new to this journey, but the support from the Tabla team from operations to legal has been amazing. They’ve always been there to guide and encourage us, and we’re proud to be part of the Tabla family.”",
-    poster: "/Banner/8.png",
+    poster: "/Banner/8.webp",
   },
   {
     id: 2,
@@ -37,7 +37,7 @@ const videosData: Video[] = [
     franchiseLocation: "Winter Park , Florida",
     description:
       "I’m Karen Singh, owner of Tabla Cuisine in Winter Park. Coming from Canada on an E2 visa, the support from Nora, Anshu, and the entire Tabla team has been incredible. Their guidance and strong system made the process of owning a restaurant truly seamless”",
-    poster: "/Banner/4.png",
+    poster: "/Banner/4.webp",
   },
   {
     id: 3,
@@ -47,7 +47,7 @@ const videosData: Video[] = [
     franchiseLocation: "Clermont , Florida",
     description:
       `Tabla offers the complete franchise package - strong leadership, hands-on support, and constant innovation. Their team made every stage, from setup to launch, effortless and exciting.`,
-    poster: "/Banner/1.png",
+    poster: "/Banner/1.webp",
   },
 ];
 

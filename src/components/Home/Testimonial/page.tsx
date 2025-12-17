@@ -27,7 +27,7 @@ const videosData: Video[] = [
     franchiseLocation: "Oviedo , Florida",
     description:
       "We’re new to this journey, but the support from the Tabla team from operations to legal has been amazing. They’ve always been there to guide and encourage us, and we’re proud to be part of the Tabla family.”",
-    poster: "/Banner/8.png",
+    poster: "/Banner/8.webp",
   },
    {
     id: 2,
@@ -37,7 +37,7 @@ const videosData: Video[] = [
     franchiseLocation: "Richmond , Kentucky",
     description:
       "“Joining Tabla has been an amazing experience! With excellent training and support, every guest is raving about the food, and I couldn’t be happier with the journey so far.”",
-    poster: "/Banner/3.png", 
+    poster: "/Banner/3.webp", 
   },
   {
     id: 3,
@@ -47,7 +47,7 @@ const videosData: Video[] = [
     franchiseLocation: "FortWorth , Texas",
     description:
       "“Big thanks to the entire Tabla team for their constant support. Everyone works tirelessly to ensure smooth operations and great food. We promise to keep the same taste and quality.”",
-    poster: "/Banner/5.png", 
+    poster: "/Banner/5.webp", 
   },
   {
     id: 4,
@@ -57,7 +57,7 @@ const videosData: Video[] = [
     franchiseLocation: "Winter Park , Florida",
     description:
       "I’m Karen Singh, owner of Tabla Cuisine in Winter Park. Coming from Canada on an E2 visa, the support from Nora, Anshu, and the entire Tabla team has been incredible. Their guidance and strong system made the process of owning a restaurant truly seamless”",
-    poster: "/Banner/4.png",
+    poster: "/Banner/4.webp",
   },
   {
     id: 5,
@@ -67,7 +67,7 @@ const videosData: Video[] = [
     franchiseLocation: "Clermont , Florida",
     description:
       `Tabla offers the complete franchise package - strong leadership, hands-on support, and constant innovation. Their team made every stage, from setup to launch, effortless and exciting.`,
-    poster: "/Banner/1.png",
+    poster: "/Banner/1.webp",
   },
   {
     id: 7,
@@ -77,7 +77,7 @@ const videosData: Video[] = [
     franchiseLocation: "Grapevine , Texas",
     description:
       "“Working with the Tabla team to open my Grapevine, Texas location has been an incredible experience. Their marketing insight, operational support, and focus on franchisee success are unlike any other brand I’ve seen. I’m excited to officially open soon be a part of the Tabla family.”",
-    poster: "/Banner/2.png", 
+    poster: "/Banner/2.webp", 
   },
   {
     id: 8,
@@ -87,7 +87,7 @@ const videosData: Video[] = [
     franchiseLocation: "Eden Prairie , Minnesota",
     description:
       "“When we started with Tabla, we had absolutely no experience, but the franchise team made the entire journey so easy. They guided us through every step and were always it needed”",
-    poster: "/Banner/6.png", 
+    poster: "/Banner/6.webp", 
   },
   {
     id: 9,
@@ -97,7 +97,7 @@ const videosData: Video[] = [
     franchiseLocation: "Schaumburg , IL",
     description:
       "“Tabla has built a strong reputation — guests come in just for the brand and always leave happy with the food. We’re also looking forward to introducing their loyalty program, which connects all existing locations across multiple states.”",
-    poster: "/Banner/7.jpg",
+    poster: "/Banner/7.webp",
   },
 ];
 
@@ -136,7 +136,6 @@ const Testimonial: React.FC = () => {
         await current.play();
         setPlayingId(id);
       } catch {
-        // Handle autoplay block
       }
     }
   };
@@ -357,7 +356,7 @@ const Testimonial: React.FC = () => {
                     preload="metadata"
                     controlsList="nodownload"
                     disablePictureInPicture
-                    poster={selectedVideo.poster || "https://default-thumbnail-image.jpg"}
+                    poster={selectedVideo.poster || "https://default-thumbnail-image.webp"}
                   />
                 ) : (
                   <iframe
