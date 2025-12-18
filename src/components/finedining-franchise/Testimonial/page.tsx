@@ -1,345 +1,160 @@
-"use client";
+"use client"
 
-import React, { useRef, useState } from "react";
-import "./index.scss";
+import React, { useState } from 'react';
+import { Award, CookingPot, TrendingUp, Zap, Settings, ChevronRight, X } from 'lucide-react';
+import Form from '@/shared/form';
 
-interface Video {
-  id: number;
-  videoUrl: string;
-  owner: string;
-  franchiseLocation: string;
-  description: string;
-  poster?: string;
-}
-
-type Orientation = "landscape" | "portrait" | "square" | null;
-
-const isYouTube = (url: string) => /youtube\.com|youtu\.be/.test(url);
-const toNoCookie = (url: string) =>
-  url.replace("www.youtube.com", "www.youtube-nocookie.com");
-
-const videosData: Video[] = [
+const benefits = [
   {
-    id: 1,
-    videoUrl:
-      "https://tabla-static.s3.us-east-2.amazonaws.com/testimonials/2_test.mp4",
-    owner: "Nagesh & Sowajanya",
-    franchiseLocation: "Oviedo , Florida",
-    description:
-      "We’re new to this journey, but the support from the Tabla team from operations to legal has been amazing. They’ve always been there to guide and encourage us, and we’re proud to be part of the Tabla family.”",
-    poster: "/Banner/8.webp",
+    title: "Proven Brand Power",
+    description: "Capitalize on Tabla's legacy of bold Indo-Chinese fusion and high market demand.",
+    icon: <Award className="w-10 h-10 text-[#C41230]" />,
   },
   {
-    id: 2,
-    videoUrl:
-      "https://tabla-static.s3.us-east-2.amazonaws.com/Karen_Singh_.mp4",
-    owner: "Karen Singh",
-    franchiseLocation: "Winter Park , Florida",
-    description:
-      "I’m Karen Singh, owner of Tabla Cuisine in Winter Park. Coming from Canada on an E2 visa, the support from Nora, Anshu, and the entire Tabla team has been incredible. Their guidance and strong system made the process of owning a restaurant truly seamless”",
-    poster: "/Banner/4.webp",
+    title: "Chef-Less Efficiency",
+    description: "Standardized 'Wok-Smart' prep modules. No specialized Chinese chefs required.",
+    icon: <CookingPot className="w-10 h-10 text-[#C41230]" />,
   },
   {
-    id: 3,
-    videoUrl:
-      "https://tabla-static.s3.us-east-2.amazonaws.com/testimonials/3_test.mp4",
-    owner: "Bhushan Sehlat",
-    franchiseLocation: "Clermont , Florida",
-    description:
-      `Tabla offers the complete franchise package - strong leadership, hands-on support, and constant innovation. Their team made every stage, from setup to launch, effortless and exciting.`,
-    poster: "/Banner/1.webp",
+    title: "High Velocity ROI",
+    description: "Optimized express model designed for quick turnarounds and low overheads.",
+    icon: <TrendingUp className="w-10 h-10 text-[#C41230]" />,
+  },
+  {
+    title: "Precision Inventory",
+    description: "Zero-waste supply chain with proprietary sauces and pre-portioned ingredients.",
+    icon: <Zap className="w-10 h-10 text-red-800" />,
   },
 ];
 
-const Testimonial: React.FC = () => {
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const [selectedVideo, setSelectedVideo] = useState<Video | null>(null);
-  const [playingId, setPlayingId] = useState<number | null>(null);
-  const sliderRef = useRef<HTMLDivElement>(null);
-  const videoRefs = useRef<Record<number, HTMLVideoElement | null>>({});
-  const [orientations, setOrientations] = useState<Record<number, Orientation>>({});
-  const prefersReducedMotion =
-    typeof window !== "undefined" &&
-    window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-
-  const openModal = (video: Video) => {
-    Object.values(videoRefs.current).forEach((v) => v?.pause());
-    setPlayingId(null);
-    setSelectedVideo(video);
-    setIsModalOpen(true);
-    document.documentElement.style.overflow = "hidden";
-  };
-
-  const closeModal = () => {
-    setIsModalOpen(false);
-    setSelectedVideo(null);
-    document.documentElement.style.overflow = "";
-  };
-
-  const playVideo = async (id: number) => {
-    Object.entries(videoRefs.current).forEach(([vid, ref]) => {
-      if (Number(vid) !== id && ref && !ref.paused) ref.pause();
-    });
-    const current = videoRefs.current[id];
-    if (current) {
-      try {
-        await current.play();
-        setPlayingId(id);
-      } catch {
-        // Handle autoplay block
-      }
-    }
-  };
-
-  const togglePlay = (id: number) => {
-    const v = videoRefs.current[id];
-    if (!v) return;
-    if (v.paused) playVideo(id);
-    else {
-      v.pause();
-      if (playingId === id) setPlayingId(null);
-    }
-  };
-
-  const handleMeta = (id: number) => {
-    const v = videoRefs.current[id];
-    if (!v) return;
-    const { videoWidth, videoHeight } = v;
-    let o: Orientation = null;
-    if (videoWidth && videoHeight) {
-      if (videoWidth > videoHeight) o = "landscape";
-      else if (videoWidth < videoHeight) o = "portrait";
-      else o = "square";
-    }
-    setOrientations((prev) => ({ ...prev, [id]: o }));
-  };
-
-  // Scroll helpers
-  const scrollBy = (px: number) => {
-    if (!sliderRef.current) return;
-    sliderRef.current.scrollBy({
-      left: px,
-      behavior: prefersReducedMotion ? "auto" : "smooth",
-    });
-  };
-
-  const scrollLeft = () => scrollBy(-560);
-  const scrollRight = () => scrollBy(560);
-
-  // Mobile swipe functionality
-  const handleTouchStart = (e: React.TouchEvent) => {
-    const touchStartX = e.touches[0].clientX;
-    sliderRef.current!.dataset.touchStart = touchStartX.toString();
-  };
-
-  const handleTouchEnd = (e: React.TouchEvent) => {
-    const touchEndX = e.changedTouches[0].clientX;
-    const touchStartX = parseInt(sliderRef.current!.dataset.touchStart || "0");
-
-    if (touchEndX - touchStartX > 50) scrollLeft();
-    if (touchStartX - touchEndX > 50) scrollRight();
-  };
+const TablaPartnerSection = () => {
+  const [isFormOpen, setIsFormOpen] = useState(false);
 
   return (
-    <section className="bg-white py-5" id="testimonial">
-      <div className="container mx-auto px-6 md:px-12">
-        <header className="mb-10 text-center">
-          <p className="inline-flex items-center gap-2 rounded-full border border-red-200 bg-white px-3 py-1 text-xs font-medium text-red-800 shadow-sm">
-            <span className="inline-block h-2 w-2 rounded-full bg-red-700" />
-            Partner Stories
-          </p>
-          <h2 className="mt-4 text-3xl md:text-5xl font-extrabold tracking-tight text-gray-900">
-            What <span className="text-red-800">Partners</span> Say About{" "}
-            <span className="text-red-800">Our Franchise</span>
-          </h2>
-          <p className="mt-3 text-gray-600 max-w-2xl mx-auto">
-            Real experiences from franchise owners across the network.
-          </p>
-        </header>
-
-        {/* Slider */}
-        <div className="relative">
-          <div
-            ref={sliderRef}
-            className="flex gap-6 overflow-x-auto pb-4 snap-x snap-mandatory scroll-smooth [-webkit-overflow-scrolling:touch] no-scrollbar group touch-action-pan-x"
-            aria-label="Testimonials slider"
-            onTouchStart={handleTouchStart}
-            onTouchEnd={handleTouchEnd}
-          >
-            {videosData.map((video) => {
-              const o = orientations[video.id];
-              const objectClass =
-                !isYouTube(video.videoUrl) && o === "portrait"
-                  ? "object-contain"
-                  : "object-cover";
-
-              return (
-                <article
-                  key={video.id}
-                  data-vid={video.id}
-                  className="min-w-[260px] sm:min-w-[360px] lg:min-w-[520px] snap-start"
-                >
-                  <div className="rounded-2xl ring-1 ring-black/5 shadow-sm hover:shadow-2xl hover:-translate-y-0.5 transition overflow-hidden bg-white">
-                    {/* Media */}
-                    <div className="relative aspect-video w-full bg-black">
-                      {!isYouTube(video.videoUrl) ? (
-                        <>
-                          <video
-                            ref={(el) => {
-                              videoRefs.current[video.id] = el;
-                            }}
-                            className={`absolute inset-0 h-full w-full ${objectClass}`}
-                            src={video.videoUrl}
-                            playsInline
-                            preload="metadata"
-                            muted
-                            onLoadedMetadata={() => handleMeta(video.id)}
-                            poster={playingId !== video.id ? video.poster || "/images/default-thumbnail.jpg" : ""} // Poster Logic
-                          />
-                          <button
-                            aria-label={`Play ${video.owner}`}
-                            className={`absolute inset-0 m-auto flex items-center justify-center rounded-full w-16 h-16 bg-black/55 text-white text-3xl backdrop-blur-sm transition focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-red-700 focus-visible:ring-offset-black/60
-                            ${playingId === video.id ? "opacity-0 pointer-events-none" : "opacity-100"}`}
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              togglePlay(video.id);
-                              openModal(video);
-                            }}
-                          >
-                            ▶
-                          </button>
-                        </>
-                      ) : (
-                        <iframe
-                          className="absolute inset-0 h-full w-full rounded-none"
-                          src={`${toNoCookie(video.videoUrl)}?autoplay=0&controls=1&modestbranding=1&rel=0`}
-                          title={video.owner}
-                          allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share"
-                          allowFullScreen
-                          loading="lazy"
-                        />
-                      )}
-                    </div>
-                    <div className="p-7 sm:p-6 md:p-8 lg:p-10">
-                      <div className="max-w-xs sm:max-w-sm md:max-w-md lg:max-w-lg mx-auto">
-                        <div className="flex flex-col h-full">
-                          <p className="text-black text-sm sm:text-base leading-relaxed line-clamp-3">
-                            {video.description}
-                          </p>
-                          <div className="mt-4 flex items-center justify-between flex-wrap">
-                            <div>
-                              <div className="text-gray-900 bg-gray-200 font-semibold text-lg sm:text-md">
-                                {video.owner}
-                              </div>
-                              <div className="text-gray-600 text-sm sm:text-base">
-                                {video.franchiseLocation}
-                              </div>
-                            </div>
-                            <button
-                              onClick={() => openModal(video)}
-                              className="inline-flex items-center gap-2 mt-2 sm:mt-0 rounded-lg bg-red-700 px-4 py-2 text-sm font-semibold text-white shadow hover:bg-red-800 focus:outline-none cursor-pointer focus-visible:ring-2 focus-visible:ring-red-700"
-                            >
-                              Play
-                              <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden>
-                                <path fill="currentColor" d="M8 5v14l11-7z" />
-                              </svg>
-                            </button>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-
-          {/* Left and Right Scroll Buttons (Visible on Desktop only) */}
-          <div className="absolute left-[-20] top-1/2 transform -translate-y-1/2 hidden md:block">
-            <button
-              aria-label="Scroll left"
-              onClick={scrollLeft}
-              className="w-15 h-15 cursor-pointer bg-red-700 text-white rounded-full flex items-center justify-center shadow-md hover:bg-red-800 focus:outline-none"
+    <div className="flex flex-col lg:flex-row min-h-screen w-full font-sans bg-white overflow-hidden relative">
+      {isFormOpen && (
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
+          <div 
+            className="absolute inset-0 bg-black/80 backdrop-blur-sm animate-in fade-in duration-300"
+            onClick={() => setIsFormOpen(false)}
+          />
+          
+          {/* Form Container */}
+          <div className="relative bg-white w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl shadow-2xl animate-in zoom-in-95 duration-300">
+            {/* Close Button */}
+            <button 
+              onClick={() => setIsFormOpen(false)}
+              className="absolute top-6 right-6 p-2 hover:bg-gray-100 rounded-full transition-colors z-10"
             >
-              ‹
-            </button>
-          </div>
-          <div className="absolute right-[-20] top-1/2 transform -translate-y-1/2 hidden md:block">
-            <button
-              aria-label="Scroll right"
-              onClick={scrollRight}
-              className="w-15 h-15 bg-red-700 cursor-pointer text-white rounded-full right-[-20px] flex items-center justify-center shadow-md hover:bg-red-800 focus:outline-none"
-            >
-              ›
-            </button>
-          </div>
-        </div>
-      </div>
-
-      {/* Modal */}
-      {isModalOpen && selectedVideo && (
-        <div
-          className="fixed inset-0 bg-black/65 backdrop-blur-sm flex justify-center items-center z-[60] p-4"
-          onClick={(e) => e.target === e.currentTarget && closeModal()}
-          role="dialog"
-          aria-modal="true"
-          aria-label="Video modal"
-        >
-          <div className="relative bg-white w-full max-w-5xl rounded-2xl shadow-2xl overflow-hidden">
-            {/* Close button */}
-            <button
-              className="absolute top-4 right-4 w-12 h-12 flex items-center justify-center rounded-full bg-red-800 text-white text-3xl shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-red-700 z-10"
-              onClick={closeModal}
-              aria-label="Close"
-            >
-              ×
+              <X className="w-6 h-6 text-gray-900 cursor-pointer" />
             </button>
 
-            <div className="bg-black">
-              <div className="relative aspect-video w-full">
-                {!isYouTube(selectedVideo.videoUrl) ? (
-                  <video
-                    className="absolute inset-0 w-full h-full object-contain"
-                    src={selectedVideo.videoUrl}
-                    controls
-                    autoPlay
-                    playsInline
-                    preload="metadata"
-                    controlsList="nodownload"
-                    disablePictureInPicture
-                    poster={selectedVideo.poster || "https://default-thumbnail-image.jpg"}
-                  />
-                ) : (
-                  <iframe
-                    className="absolute inset-0 w-full h-full"
-                    src={`${toNoCookie(selectedVideo.videoUrl)}?autoplay=1&controls=1&modestbranding=1&rel=0`}
-                    title="Full Video"
-                    allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    allowFullScreen
-                  />
-                )}
-              </div>
-            </div>
-
-            {/* Description and other content */}
-            <div className="px-5 py-4 sm:px-6 sm:py-5 overflow-y-auto max-h-[300px] sm:max-h-[400px]">
-              <div className="flex items-start justify-between gap-4">
-                <div>
-                  <div className="text-lg font-semibold text-gray-900">
-                    {selectedVideo.owner}
-                  </div>
-                  <div className="text-gray-600 text-sm">
-                    {selectedVideo.franchiseLocation}
-                  </div>
-                </div>
-              </div>
-              <p className="mt-3 text-gray-700 text-sm">{selectedVideo.description}</p>
+            <div className="p-8 md:p-12">
+              <Form />
             </div>
           </div>
         </div>
       )}
-    </section>
+
+      {/* LEFT SECTION: Bold Branding */}
+      <div className="relative w-full lg:w-5/12 p-10 md:p-20 flex flex-col justify-center border-r border-gray-100">
+        <div className="absolute top-10 left-0 text-[12rem] font-black text-gray-50 select-none leading-none -z-0">
+          Tabla
+        </div>
+
+        <div className="relative z-10">
+          <div className="flex items-center gap-2 mb-6">
+            <div className="h-1 w-12 bg-[#C41230]"></div>
+            <span className="text-sm font-black uppercase tracking-[0.3em] text-gray-400">Franchise Program</span>
+          </div>
+          
+          <h1 className="text-5xl md:text-7xl font-black text-gray-900 leading-[0.9] mb-8">
+            OWN THE <br />
+            <span className="text-red-800">EXPRESS</span> <br />
+            REVOLUTION
+          </h1>
+          
+          <p className="text-gray-500 text-lg md:text-xl leading-relaxed max-w-md mb-10">
+            Tabla Express is redefining American Chinese dining. Become a partner in a 
+            high-growth, tech-driven culinary venture.
+          </p>
+
+          <button 
+            onClick={() => setIsFormOpen(true)} // Open Popup
+            className="flex items-center gap-3 bg-black text-white px-10 py-5 rounded-full font-bold hover:bg-red-800 transition-all group"
+          >
+            APPLY FOR FRANCHISE
+            <ChevronRight className="group-hover:translate-x-2 transition-transform" />
+          </button>
+        </div>
+      </div>
+
+      {/* RIGHT SECTION: Dark Modern Benefits */}
+      <div className="w-full lg:w-7/12 bg-[#111] relative p-10 md:p-24 flex flex-col justify-center">
+        <div className="absolute right-0 top-0 w-64 h-64 bg-[#C41230] opacity-10 rounded-full blur-[100px]"></div>
+
+        <div className="relative z-10 grid grid-cols-1 sm:grid-cols-2 gap-x-16 gap-y-16">
+          {benefits.map((item, index) => (
+            <div key={index} className="flex flex-col items-start group">
+              <div className="mb-6 p-4 bg-[#1a1a1a] border border-white/5 rounded-2xl group-hover:bg-[#C41230] transition-colors duration-500">
+                {React.cloneElement(item.icon, { className: "w-8 h-8 text-white" })}
+              </div>
+              <h3 className="text-xl font-bold text-white mb-3 uppercase tracking-wider">
+                {item.title}
+              </h3>
+              <p className="text-gray-400 text-sm leading-relaxed border-l-2 border-[#C41230] pl-4">
+                {item.description}
+              </p>
+            </div>
+          ))}
+        </div>
+
+        {/* Tech Support Callout */}
+        <div className="mt-20 p-8 rounded-3xl bg-gradient-to-br from-[#1a1a1a] to-[#000] border border-white/10 flex flex-col md:flex-row items-center gap-8">
+          <div className="p-4 bg-[#C41230] rounded-full">
+            <Settings className="w-10 h-10 text-white animate-spin-slow" />
+          </div>
+          <div>
+            <h3 className="text-xl font-bold text-white uppercase mb-1">
+              Tech-Enabled Ecosystem
+            </h3>
+            <p className="text-gray-400 text-sm max-w-md">
+              The digital backbone for your business success.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <style jsx>{`
+        .animate-spin-slow {
+          animation: spin 8s linear infinite;
+        }
+        @keyframes spin {
+          from { transform: rotate(0deg); }
+          to { transform: rotate(360deg); }
+        }
+        .animate-in {
+          animation-duration: 300ms;
+          animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+          animation-fill-mode: forwards;
+        }
+        .fade-in {
+          animation-name: fadeIn;
+        }
+        .zoom-in-95 {
+          animation-name: zoomIn;
+        }
+        @keyframes fadeIn {
+          from { opacity: 0; }
+          to { opacity: 1; }
+        }
+        @keyframes zoomIn {
+          from { transform: scale(0.95); opacity: 0; }
+          to { transform: scale(1); opacity: 1; }
+        }
+      `}</style>
+    </div>
   );
 };
 
-export default Testimonial;
+export default TablaPartnerSection;

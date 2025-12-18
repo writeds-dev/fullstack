@@ -57,14 +57,10 @@ const heroData = {
 };
 
 // ----------------------------------------------------------------------------------------------
-
-// Define ImageItem Interface
 interface ImageItem {
   src: string;
   alt: string;
 }
-
-// Define the props for the component
 interface WhyChooseUsProps {
   sectionTagline: string;
   headingLine1: string;
@@ -78,7 +74,6 @@ interface WhyChooseUsProps {
   images: ImageItem[];
 }
 
-// Declare dynamicData with explicit typing
 const dynamicData: WhyChooseUsProps = {
   sectionTagline: "Discover Why Our Service is the Best",
   headingLine1: "Your Trusted Partner",
@@ -126,28 +121,28 @@ const stepsData = {
     {
       title: " Chat",
       desc: "Chat with our franchise team to get started.",
-      icon: LucideHome, // Use appropriate icon
+      icon: LucideHome, 
     },
     {
       title: " Visit Us",
       desc: "Explore our concept and meet the Tabla team.",
-      icon: LucideMapPin, // Use appropriate icon
+      icon: LucideMapPin,
     },
 
     {
       title: " Receive",
       desc: "Get detailed documentation and the Franchise Kit.",
-      icon: LucideUserCheck, // Use appropriate icon
+      icon: LucideUserCheck, 
     },
     {
       title: " Onboarding",
       desc: "Begin onboarding and launch planning.",
-      icon: LucideUserCheck, // Use appropriate icon
+      icon: LucideUserCheck, 
     },
     {
       title: " Approval",
       desc: "Get reviewed and approved by our leadership team.",
-      icon: LucideCheckCircle, // Use appropriate icon
+      icon: LucideCheckCircle, 
     },
   ],
   cta: {
@@ -224,7 +219,7 @@ const pageContent = {
     {
       title: "Startup Investment",
       description: "Ranges from $185K to $400K for Fast Casual, and $324K to $629K for Fine Dining.",
-      bg: "bg-blue-500", // background color for icon
+      bg: "bg-blue-500", 
     },
     {
       title: "Initial Franchise Fee",
@@ -246,9 +241,6 @@ const pageContent = {
   ctaHref: "#home-form",
 };
 
-
-// ----------------------------------------------------------------------------------------------
-// Example content object that follows the updated VideoContent interface
 import  { VideoContent } from '@/components/Home/Video/page';
 import { Metadata } from "next";
 const videoContent: VideoContent = {

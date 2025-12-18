@@ -26,10 +26,11 @@ const nextConfig: NextConfig = {
       },
       {
         protocol: 'https',
-        hostname: 'tabla-cuisine.s3.us-east-2.amazonaws.com', 
+        hostname: 'tabla-cuisine.s3.us-east-2.amazonaws.com',
       },
     ],
   },
+
   async rewrites() {
     return [
       {
@@ -44,12 +45,13 @@ const nextConfig: NextConfig = {
         source: "/ingest/decide",
         destination: "https://us.i.posthog.com/decide",
       },
-       {
-        source: '/sitemap.xml', 
-        destination: '/api/sitemap', 
+      {
+        source: '/sitemap.xml',
+        destination: '/api/sitemap',
       },
     ];
   },
+
   skipTrailingSlashRedirect: true,
 };
 
