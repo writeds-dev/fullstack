@@ -3,22 +3,22 @@ import Image from 'next/image'; // Import Image component
 const packages = [
   {
     title: 'First-time franchise investors ',
-    image: 'https://images.unsplash.com/photo-1554260570-e9689a3418b8?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MjB8fGludmVzdG9yfGVufDB8fDB8fHww',
+    image: '/express/9.png',
     description: 'A low-risk, high-support entry into the food industry with a proven, easy-to-run business model.',
   },
   {
     title: 'Multi-unit restaurant operators ',
-    image: 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8cmVzdHVyYW50fGVufDB8fDB8fHww',
+    image: '/express/9.png',
     description: 'Built for rapid scaling with standardized systems that ensure consistent profits across multiple sites.',
   },
   {
     title: 'Food court & airport developers ',
-    image: 'https://images.unsplash.com/photo-1511214053397-d6c97488c8f5?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTl8fGZvb2QlMjBjb3VydHxlbnwwfHwwfHx8MA%3D%3D',
+    image: '/express/9.png',
     description: 'Optimized for high-traffic zones with a compact footprint and lightning-fast service speed.',
   },
   {
     title: 'Fast casual owners expanding into Indian food',
-    image: 'https://images.unsplash.com/photo-1707032207662-6e0b71e24628?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8aW5kaWFuJTIwZm9vZCUyMGNoaW5lc3xlbnwwfHwwfHx8MA%3D%3D',
+    image: '/express/9.png',
     description:"Effortlessly add authentic Indian flavors to your portfolio without the operational complexity of traditional dining",
   },
 ];

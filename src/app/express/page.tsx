@@ -8,7 +8,7 @@ import FAQHandbook from '@/components/express/faq';
 import Contact from '@/components/finedining-franchise/CTA/page';
 import ImageSlider from '@/components/finedining-franchise/ImageSlider/pages';
 import FinePackages from '@/components/express/finedineExp/page';
-import Testimonial from '@/components/finedining-franchise/Testimonial/page';
+import Testimonial from '@/components/express/Testimonial/page';
 import DesignSection from '@/components/express/Designed/page';
 
 const imageUrls = [
