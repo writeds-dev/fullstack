@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import React from "react";
 import { Metadata } from "next";
 import "./index.scss";
-import {  FaCheckCircle, FaCompass, FaStar } from "react-icons/fa";
+import { FaCheckCircle, FaCompass, FaStar } from "react-icons/fa";
 import ContactExpert from "@/components/Contract/Advertise/Advertise";
 import ImageDisplay from "@/components/Contract/Opening/Opening";
 
@@ -60,6 +60,7 @@ interface BlogData {
 type BlogDetailPageProps = {
   params: Promise<{ slug: string }>;
 };
+
 function decodeHtmlEntities(str: string) {
   return str
     .replace(/&nbsp;/g, " ")
@@ -76,8 +77,6 @@ function decodeHtmlEntities(str: string) {
 
 export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
   const { slug } = await params;
-
-  // Fetch single blog
   const blogResponse = await axios.get(
     `https://api.tablacuisine.com/api/website/activity/${slug}?website=TABLAFRANCHISE`
   );
@@ -92,7 +91,6 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
   const blogList: BlogData[] = (blogDetails.data?.data || []).filter(
     (res: BlogData) => res._id !== blog._id
   );
-
 
   const headings =
     blog?.body?.blocks
@@ -111,12 +109,76 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
       })) ?? [];
 
   const monthNames = [
-    "January","February","March","April","May","June",
-    "July","August","September","October","November","December",
+    "January", "February", "March", "April", "May", "June",
+    "July", "August", "September", "October", "November", "December",
   ];
+  const articleSchema = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": blog.title,
+    "description": blog.shortDescription,
+    "image": blog.images?.imageUrl?.original || "",
+    "datePublished": blog.activityDate,
+    "dateModified": blog.activityDate,
+    "author": {
+      "@type": "Person",
+      "name": blog.writer?.name || "Tabla Franchise Team",
+      "description": blog.writer?.description || "",
+      "image": blog.writer?.image?.imageUrl?.original || ""
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Tabla Franchise",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://www.tablafranchise.com/shared/logo-new.svg"
+      }
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": `https://www.tablafranchise.com/blogs/${blog.urlSlug}`
+    }
+  };
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://www.tablafranchise.com"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Blogs",
+        "item": "https://www.tablafranchise.com/blogs"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": blog.title,
+        "item": `https://www.tablafranchise.com/blogs/${blog.urlSlug}`
+      }
+    ]
+  };
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(articleSchema),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(breadcrumbSchema),
+        }}
+      />
+
       <div className="bg-white dark:bg-gray-200 min-h-screen blog-detail-page">
         <div className="max-w-7xl mx-auto px-4">
           <nav className="flex pt-6 bread-outer" aria-label="Breadcrumb">
@@ -191,7 +253,6 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
 
         <section id="blog-details" className="pb-12 pt-12">
           <div className="max-w-7xl px-4 mx-auto grid grid-cols-1 md:grid-cols-3 gap-6">
-            {/* MAIN CONTENT */}
             <div className="md:col-span-2">
               <div className="relative mb-4">
                 <Image
@@ -210,8 +271,6 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
                   </span>
                 </div>
               </div>
-
-              {/* Render blog body blocks */}
               {blog?.body?.blocks.map((elem) => {
                 switch (elem.type) {
                   case "header":
@@ -336,53 +395,43 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
                 }
               })}
             </div>
-
-            {/* RIGHT COLUMN: Index (fixed) + Featured Posts */}
             <div className="p-6 pt-0 md:col-span-1 md:self-start">
               {headings.length > 0 && (
                 <>
-                  {/* Fixed panel (desktop) */}
-  <div className="hidden xl:block">
-<aside className="sticky top-24   bg-gradient-to-tr from-gray-100 via-white to-gray-200 border p-4 shadow-md">
-  <h2 className="text-xl font-semibold text-center underline bg-red-800 text-white p-4 mb-3 flex items-center justify-center gap-2">
-  <FaCompass size={20} />
-Blog Highlights
-</h2>
-  <nav aria-label="Article sections">
-    <ul className="space-y-2 max-h-[70vh] overflow-auto pr-1 scrollbar-thin scrollbar-thumb-gray-300 scrollbar-track-gray-100">
-      {headings.map((h) => (
-        <li key={h.id}>
-       <a
-  href={`#${h.id}`}
-  className="flex items-center gap-2 px-3 py-2 rounded-md transition bg-white hover:bg-gray-100 focus-visible:ring-2 focus-visible:ring-green-400 focus-visible:underline"
->
-  <span className="flex items-center justify-center h-7 w-7 rounded-full text-green-500 transition-transform duration-200 ease-in-out hover:scale-110">
-    <FaCheckCircle size={16} />
-  </span>
-  <span className="font-normal text-gray-800">{h.text}</span>
-</a>
-
-        </li>
-      ))}
-    </ul>
-  </nav>
-</aside>
-
-</div>
-
-
-                  {/* Spacer so layout reserves space for the fixed panel width on xl+ */}
+                  <div className="hidden xl:block">
+                    <aside className="sticky top-24 bg-gradient-to-tr from-gray-100 via-white to-gray-200 border p-4 shadow-md">
+                      <h2 className="text-xl font-semibold text-center underline bg-red-800 text-white p-4 mb-3 flex items-center justify-center gap-2">
+                        <FaCompass size={20} />
+                        Blog Highlights
+                      </h2>
+                      <nav aria-label="Article sections">
+                        <ul className="space-y-2 max-h-[70vh] overflow-auto pr-1 scrollbar-thin scrollbar-thumb-gray-300 scrollbar-track-gray-100">
+                          {headings.map((h) => (
+                            <li key={h.id}>
+                              <a
+                                href={`#${h.id}`}
+                                className="flex items-center gap-2 px-3 py-2 rounded-md transition bg-white hover:bg-gray-100 focus-visible:ring-2 focus-visible:ring-green-400 focus-visible:underline"
+                              >
+                                <span className="flex items-center justify-center h-7 w-7 rounded-full text-green-500 transition-transform duration-200 ease-in-out hover:scale-110">
+                                  <FaCheckCircle size={16} />
+                                </span>
+                                <span className="font-normal text-gray-800">{h.text}</span>
+                              </a>
+                            </li>
+                          ))}
+                        </ul>
+                      </nav>
+                    </aside>
+                  </div>
                   <div className="hidden xl:block" aria-hidden="true">
                     <div style={{ width: "18rem", height: 0 }} />
                   </div>
                 </>
               )}
-
-              {/* Featured Posts (scrolls normally) */}
-   <h2 className="text-xl font-semibold text-white bg-red-800 p-5 mt-5 sm:mt-0 lg:mt-3 mb-6 flex items-center gap-3">
-  <FaStar size={24} />
-  Featured Posts
-</h2>
+              <h2 className="text-xl font-semibold text-white bg-red-800 p-5 mt-5 sm:mt-0 lg:mt-3 mb-6 flex items-center gap-3">
+                <FaStar size={24} />
+                Featured Posts
+              </h2>
 
               <div className="space-y-6">
                 {blogList.map((b) => (
@@ -410,14 +459,12 @@ Blog Highlights
               </div>
               <div className="">
                 <h1 className="text-white text-xl bg-red-800 font-semibold p-5"> ✦︎ In the Spotlight</h1>
-                 <ImageDisplay/>
+                <ImageDisplay />
               </div>
-              
 
-               <ContactExpert/>
+              <ContactExpert />
             </div>
           </div>
-           
         </section>
       </div>
     </>
@@ -447,6 +494,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: blog.metaData?.title || blog.title,
     description: blog.metaData?.description || blog.shortDescription,
     keywords: blog.metaData?.keyword?.split(",") || [],
+    alternates: {
+      canonical: `https://www.tablafranchise.com/blogs/${blog.urlSlug}`,
+    },
     openGraph: {
       title: blog.metaData?.title || blog.title,
       description: blog.metaData?.description || blog.shortDescription,
@@ -456,7 +506,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
           alt: blog.images?.altText || "Blog Image",
         },
       ],
-      url: `https://yourdomain.com/blogs/${blog.urlSlug}`,
+      url: `https://www.tablafranchise.com/blogs/${blog.urlSlug}`,
+      type: "article",
+      publishedTime: blog.activityDate,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: blog.metaData?.title || blog.title,
+      description: blog.metaData?.description || blog.shortDescription,
+      images: [blog.images?.imageUrl?.original || ""],
     },
   };
 }
