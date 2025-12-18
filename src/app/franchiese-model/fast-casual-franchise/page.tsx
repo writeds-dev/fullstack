@@ -68,7 +68,7 @@ export default function TablaFranchisePage() {
 
 // Metadata
 export const metadata: Metadata = {
-  title: 'Fast Casual Restaurant Franchise in USA',
+  title: 'Fast Casual Restaurant Franchise Opportunity in USA | Tabla Franchise',
   description:
     'Invest in a Fast Casual Restaurant Franchise in USA with Tabla. Low risk, high reward—perfect for modern food entrepreneurs',
   keywords: [

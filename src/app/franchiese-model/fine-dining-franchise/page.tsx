@@ -69,9 +69,9 @@ export default function FineDiningPage() {
   );
 }
 export const metadata:Metadata = {
-  title: 'Fine Dining Franchise Opportunity in USA |',
+  title: 'Fine Dining Franchise Opportunity in USA | Tabla Franchise',
   description:
-    'Partner with Tabla Franchise and bring a premium fine dining experience to your city. Join a trusted brand now!',
+    'Partner with Tabla Franchise for a fine dining franchise opportunity in the USA and bring a premium dining experience to your city. Join a trusted brand and grow with confidence.',
   keywords: [
     'Fine Dining Franchise',
     'fine dining restaurant franchise',
