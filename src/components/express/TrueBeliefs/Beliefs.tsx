@@ -1,116 +1,133 @@
 "use client"
-import React, { useState, useEffect } from 'react';
-import { Zap, Globe, Clock,  ArrowRight } from 'lucide-react';
+import React from 'react';
+import { 
+  ChevronRight, 
+  Zap, 
+  UtensilsCrossed, 
+  Award 
+} from 'lucide-react';
 
-const ExpressModelEditorial = () => {
-  const [isVisible, setIsVisible] = useState(false);
+const TablaExpressFullLayout = () => {
+  const venues = [
+    "Airports & Travel Hubs", "College & University Campuses", "Food Courts & Mall Locations ", "Corporate Campuses ", "Hospitals & Medical Centers ", 
+    "Stadiums & Event Venues ", "Theme Parks & Entertainment Zones ", "Transit Stations & Travel Plazas "
+  ];
 
-  useEffect(() => {
-    setIsVisible(true);
-  }, []);
-
-  const features = [
+  const stats = [
     { 
-      icon: Zap, 
-      title: "Fast Casual Format", 
-      tag: "Efficiency",
-      desc: "A streamlined express restaurant format designed for modern consumer behavior and rapid service.",
-      image: "/express/9.png"
+      value: "Fast Casual Format", 
+      label: "Operational", 
+      subLabel: "Efficiency",
+      icon: Zap
     },
     { 
-      icon: Clock, 
-      title: "Quick Serve Indo-Chinese", 
-      tag: "Speed",
-      desc: "Authentic, high-demand flavors ready in minutes without compromising quality or taste.",
-      image: "/express/11.png"
+      value: "Quick Serve Indo-Chinese", 
+      label: "Culinary", 
+      subLabel: "Specialization",
+      icon: UtensilsCrossed
     },
     { 
-      icon: Globe, 
-      title: "Strategic Locations", 
-      tag: "Reach",
-      desc: "Ideal for Indian Food Court Express locations in premium malls, airports, and corporate hubs.",
-      image: "/express/10.png"
+      value: "Standardized Quality", 
+      label: "Brand", 
+      subLabel: "Consistency",
+      icon: Award
     }
   ];
 
   return (
-    <div className="bg-[#FCFCFC] text-slate-900 font-sans selection:bg-red-50">
-      
-      {/* --- ELEGANT HERO SECTION --- */}
-      <section className="relative pt-24 pb-16 px-6 max-w-6xl mx-auto text-center">
-        <div className={`transition-all duration-1000 ease-out ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
-          
-          <h1 className="text-5xl md:text-4xl lg:text-5xl font-light tracking-tight leading-[0.85] mb-8">
-            Tabla <span className="font-semibold not-italic text-red-900 uppercase">Express</span>
-          </h1>
-          
-          <div className="max-w-2xl mx-auto space-y-8">
-            <p className="text-lg text-slate-500 font-light leading-relaxed">
-              Redefining the pace of premium Indian cuisine. A high-velocity operation built for the modern urban landscape.
-            </p>
-            <div className="flex justify-center gap-4">
-              <button className="group flex items-center gap-3 bg-red-900 text-white px-8 py-4 rounded-full font-bold hover:bg-black transition-all duration-500 shadow-xl shadow-red-900/10">
-                BECOME A PARTNER <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
-              </button>
-            </div>
+    <div className="bg-white font-sans text-slate-900 antialiased selection:bg-red-50">
+      <section className="py-2 px-6">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-16">
+            <span className="text-red-800 uppercase tracking-[0.2em] text-2xl  mb-4 block">
+              Why Tabla Express?
+            </span>
+            <h2 className="text-3xl md:text-5xl font-bold text-slate-900 leading-tight max-w-4xl mx-auto">
+              Our track record and experiences reflect <span className="text-red-800">our commitment</span> to quality, safety, and client satisfaction
+            </h2>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-0 border-y border-slate-300 py-16">
+            {stats.map((stat, index) => (
+              <div 
+                key={index} 
+                className={`flex flex-col items-center text-center px-6 group ${
+                  index !== stats.length - 1 ? "md:border-r border-slate-300" : ""
+                }`}
+              >
+                <div className="mb-6 p-4 rounded-full bg-red-50 text-red-800 group-hover:bg-red-800 group-hover:text-white transition-all duration-300">
+                  <stat.icon size={28} strokeWidth={1.5} />
+                </div>
+
+                <span className="text-xl lg:text-2xl font-bold text-red-800 mb-3 leading-tight uppercase tracking-tight">
+                  {stat.value}
+                </span>
+                
+                <div className="flex flex-col">
+                  <span className="text-slate-800 font-bold text-xs uppercase tracking-widest">
+                    {stat.label}
+                  </span>
+                  <span className="text-slate-400 text-[11px] uppercase tracking-[0.15em] mt-1">
+                    {stat.subLabel}
+                  </span>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
+<section className="py-20 px-6 relative overflow-hidden">
+  <div 
+    className="absolute top-0 right-0 w-full md:w-1/2 h-full opacity-90 pointer-events-none z-0"
+    style={{
+      backgroundImage: "url('/express/15.png')", 
+      backgroundSize: 'cover',
+      backgroundPosition: 'center right',
+      maskImage: 'linear-gradient(to left, black, transparent)',
+      WebkitMaskImage: 'linear-gradient(to left, black, transparent)'
+    }}
+  />
 
-      {/* --- AESTHETIC FEATURE GRID --- */}
-      <section className="py-5 px-6 max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
-          {features.map((feature, i) => (
-            <div key={i} className="group space-y-6">
-              {/* Artistic Image Container */}
-              <div className="relative aspect-[4/5] overflow-hidden rounded-3xl bg-slate-100 shadow-sm transition-all duration-700 group-hover:shadow-2xl group-hover:-translate-y-2">
-                <img 
-                  src={feature.image} 
-                  alt={feature.title} 
-                  className="w-full h-full object-cover transition-transform duration-[1.5s] group-hover:scale-110" 
-                />
-                <div className="absolute top-4 left-4 bg-white/90 backdrop-blur-md px-3 py-1 rounded-full shadow-sm">
-                  <span className="text-[10px] font-black uppercase tracking-widest text-red-900">{feature.tag}</span>
-                </div>
-              </div>
+  <div className="max-w-7xl mx-auto relative z-10">
+    <div className="flex flex-col md:flex-row md:items-end justify-between mb-12">
+      <div className="max-w-xl">
+        <h2 className="text-4xl font-bold text-slate-900 mb-4">Target Venues</h2>
+        <p className="text-slate-600 text-lg font-light leading-relaxed">
+          Strategic licensing opportunities in high-traffic environments across the nation.
+        </p>
+      </div>
+      <div className="hidden md:block h-[1px] flex-1 bg-slate-200 mx-12 mb-4"></div>
+      <div className="text-red-800 font-bold text-sm uppercase tracking-[0.2em] mb-3">
+        Location Strategy
+      </div>
+    </div>
 
-              {/* Minimalist Text */}
-              <div className="space-y-3 px-2">
-                <div className="flex items-center gap-3 text-red-900/40">
-                  <feature.icon size={20} strokeWidth={1.5} />
-                  <div className="h-[1px] flex-1 bg-slate-100" />
-                  <span className="text-[10px] font-mono">0{i+1}</span>
-                </div>
-                <h3 className="text-2xl font-black tracking-tighter text-slate-900 uppercase">
-                  {feature.title}
-                </h3>
-                <p className="text-slate-500 text-sm leading-relaxed font-light">
-                  {feature.desc}
-                </p>
-              </div>
-            </div>
-          ))}
+    {/* Venue Cards Grid */}
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      {venues.map((venue, index) => (
+        <div 
+          key={index} 
+          className="group flex items-center justify-between bg-white/80 backdrop-blur-sm px-6 py-5 border border-slate-200 rounded-sm hover:border-red-800 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 cursor-default"
+        >
+          <span className="text-slate-800  text-[14px] group-hover:text-red-800 transition-colors uppercase tracking-tight">
+            {venue}
+          </span>
+          <ChevronRight size={16} className="text-slate-300 group-hover:text-red-800 group-hover:translate-x-1 transition-all" />
         </div>
-      </section>
+      ))}
+    </div>
+  </div>
+</section>
 
-      {/* --- CLEAN STATS STRIP --- */}
-      <section className="max-w-6xl mx-auto px-6 mt-10">
-        <div className="bg-white border border-slate-100 rounded-[3rem] p-10 md:p-16 shadow-sm flex flex-col md:flex-row justify-between items-center gap-12">
-          {[
-            { label: "Lower Investment", val: "40%", sub: "Efficiency" },
-            { label: "Setup Timeline", val: "90 Days", sub: "Speed" },
-            { label: "Daily Volume", val: "500+", sub: "Orders" },
-            { label: "Market Status", val: "Top Tier", sub: "ROI" }
-          ].map((stat, idx) => (
-            <div key={idx} className="text-center md:text-left">
-              <p className="text-[10px] font-black text-red-800 uppercase tracking-widest mb-1">{stat.label}</p>
-              <h4 className="text-4xl font-black tracking-tighter text-slate-900">{stat.val}</h4>
-              <div className="flex items-center gap-2 mt-1">
-                <div className="w-1 h-1 rounded-full bg-slate-300" />
-                <p className="text-[10px] text-slate-400 font-bold uppercase tracking-widest">{stat.sub}</p>
-              </div>
-            </div>
-          ))}
+      {/* --- SIMPLE FOOTER CTA --- */}
+      <section className="py-10 px-6  text-center">
+        <div className="max-w-3xl mx-auto border-t border-slate-100 pt-16">
+          <h3 className="text-2xl text-slate-900 uppercase mb-4">Ready to Partner?</h3>
+          <p className="text-black font-mono text-lg mb-8 leading-relaxed">
+            Trusted by Industry Leaders, Built For Long-Lasting Results, And Designed To Deliver Reliable, Enduring Success.
+          </p>
+          <button className="bg-red-800 text-white px-10 py-4 rounded-md  text-md cursor-pointer uppercase tracking-[0.2em] hover:bg-red-900 transition-colors shadow-lg shadow-red-900/10">
+            Contact Franchise Team
+          </button>
         </div>
       </section>
 
@@ -118,4 +135,4 @@ const ExpressModelEditorial = () => {
   );
 };
 
-export default ExpressModelEditorial;
+export default TablaExpressFullLayout;

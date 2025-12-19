@@ -39,7 +39,7 @@ const FAQExpress: React.FC = () => {
 
   return (
     <div className="bg-white py-20 px-6">
-      <div className="max-w-6xl mx-auto">
+      <div className="max-w-7xl mx-auto">
         
         {/* Header Section */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
@@ -101,13 +101,13 @@ const FAQExpress: React.FC = () => {
         </div>
 
         {/* Bottom Contact CTA */}
-        <div className="mt-16 p-8 bg-gray-900 rounded-3xl flex flex-col md:flex-row items-center justify-between gap-8">
+        <div className="mt-16 p-8 bg-gray-900 flex flex-col md:flex-row items-center justify-between gap-8">
             <div className="text-center md:text-left">
-                <h4 className="text-white text-2xl font-bold mb-2">Still have more questions?</h4>
-                <p className="text-gray-400">Our franchise consultants are ready to help you.</p>
+                <h4 className="text-white text-2xl  mb-2">Still have more questions?</h4>
+                <p className="text-white font-thin">Our franchise consultants are ready to help you.</p>
             </div>
-            <button className="bg-red-800 text-white px-8 py-4 rounded-xl font-black uppercase tracking-widest text-sm hover:bg-white hover:text-red-800 transition-all duration-300 shadow-xl shadow-red-900/20 cursor-pointer">
-                Contact Consultant
+            <button className="bg-red-800 text-white px-8 py-4 rounded-md font-thin uppercase tracking-widest text-sm hover:bg-white hover:text-red-800 transition-all duration-300 shadow-xl shadow-red-900/20 cursor-pointer">
+                Contact Franchise Team
             </button>
         </div>
 

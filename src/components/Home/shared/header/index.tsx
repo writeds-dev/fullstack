@@ -51,7 +51,7 @@ export default function Header() {
               <li className="max-lg:border-b max-lg:py-3">
                 <Link
                   href="/franchise-investment"
-                  className="header-text cursor-pointer font-semibold text-sm md:text-base lg:text-[15px] block nav-link relative group text-black"
+                  className="header-text cursor-pointer text-sm md:text-base lg:text-[16px] block nav-link relative group text-black"
                   onClick={handleLinkClick}
                 >
                   Investments
@@ -62,7 +62,7 @@ export default function Header() {
               {/* Franchise Model Dropdown */}
               <li className="relative max-lg:border-b max-lg:py-3 group">
                 <button
-                  className="flex items-center font-semibold text-sm md:text-base lg:text-[15px] nav-link header-text gap-1 relative group text-black"
+                  className="flex items-center  text-sm md:text-base lg:text-[16px] nav-link header-text gap-1 relative group text-black"
                   aria-haspopup="true"
                   type="button"
                 >
@@ -84,7 +84,7 @@ export default function Header() {
                   <li>
                     <Link
                       href="/franchiese-model/fine-dining-franchise"
-                      className="block px-4 py-2 text-sm text-gray-700 font-semibold rounded-t-xl transition-colors duration-150"
+                      className="block px-4 py-2 text-sm text-gray-700  rounded-t-xl transition-colors duration-150"
                       onClick={handleLinkClick}
                     >
                       Fine Dine
@@ -93,7 +93,7 @@ export default function Header() {
                   <li>
                     <Link
                       href="/franchiese-model/fast-casual-franchise "
-                      className="block px-4 py-2 text-sm text-gray-700 font-semibold rounded-b-xl transition-colors duration-150"
+                      className="block px-4 py-2 text-sm text-gray-700  rounded-b-xl transition-colors duration-150"
                       onClick={handleLinkClick}
                     >
                       Fast Casual
@@ -105,7 +105,7 @@ export default function Header() {
               <li className="max-lg:border-b max-lg:py-3">
                 <Link
                   href="/blogs"
-                  className="header-text cursor-pointer font-semibold text-sm md:text-base lg:text-[15px] block nav-link relative group text-black"
+                  className="header-text cursor-pointer  text-sm md:text-base lg:text-[16px] block nav-link relative group text-black"
                   onClick={handleLinkClick}
                 >
                   Blog
@@ -134,7 +134,7 @@ export default function Header() {
               {/* About Dropdown */}
               <li className="relative max-lg:border-b max-lg:py-3 group">
                 <button
-                  className="flex items-center font-semibold text-sm md:text-base lg:text-[15px] nav-link header-text gap-1 relative group text-black"
+                  className="flex items-center  text-sm md:text-base lg:text-[16px] nav-link header-text gap-1 relative group text-black"
                   aria-haspopup="true"
                   type="button"
                 >
@@ -155,7 +155,7 @@ export default function Header() {
                   <li>
                     <Link
                       href="/about"
-                      className="block px-4 py-2 text-sm text-gray-700 font-semibold rounded-t-xl transition-colors duration-150"
+                      className="block px-4 py-2 text-sm text-gray-700  rounded-t-xl transition-colors duration-150"
                       onClick={handleLinkClick}
                     >
                       About Tabla
@@ -164,7 +164,7 @@ export default function Header() {
                   <li>
                     <Link
                       href="/about/Mission"
-                      className="block px-4 py-2 text-sm text-gray-700 font-semibold rounded-b-xl transition-colors duration-150"
+                      className="block px-4 py-2 text-sm text-gray-700  rounded-b-xl transition-colors duration-150"
                       onClick={handleLinkClick}
                     >
                       Our Mission
@@ -176,7 +176,7 @@ export default function Header() {
               <li className="max-lg:border-b max-lg:py-3">
                 <Link
                   href="/why-choose-us"
-                  className="header-text cursor-pointer font-semibold text-sm md:text-base lg:text-[15px] block nav-link relative group text-black"
+                  className="header-text cursor-pointer  text-sm md:text-base lg:text-[16px] block nav-link relative group text-black"
                   onClick={handleLinkClick}
                 >
                   Why Choose Us
@@ -186,7 +186,7 @@ export default function Header() {
               <li className="max-lg:border-b max-lg:py-3">
                 <Link
                   href="/Stories"
-                  className="header-text cursor-pointer font-semibold text-sm md:text-base lg:text-[15px] block nav-link relative group text-black"
+                  className="header-text cursor-pointer  text-sm md:text-base lg:text-[16px] block nav-link relative group text-black"
                   onClick={handleLinkClick}
                 >
                   Tabla&apos;s Footprints
@@ -196,7 +196,7 @@ export default function Header() {
               <li className="max-lg:border-b max-lg:py-3">
                 <Link
                   href="/contact"
-                  className="header-text cursor-pointer font-semibold text-sm md:text-base lg:text-[15px] block nav-link relative group text-black"
+                  className="header-text cursor-pointer  text-sm md:text-base lg:text-[16px] block nav-link relative group text-black"
                   onClick={handleLinkClick}
                 >
                   Contact

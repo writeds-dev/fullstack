@@ -21,22 +21,35 @@ const TablaExpressSection = () => {
   ];
 
   return (
-    <div className="bg-white font-sans py-16 px-4 md:px-10  mx-auto">
-      
+    <div className="bg-white py-16 px-4 md:px-10  mx-auto">
+       <div className="text-center mb-10">
+        <h3 className="text-3xl font-extralight  text-gray-900">Menu Built for Speed & Flavor</h3>
+        <p className="text-gray-500 mt-2">Consistent taste across every location without sacrificing authenticity.</p>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        {features.map((item, idx) => (
+          <div key={idx} className="group flex items-start p-8 bg-white shadow-[0_10px_40px_rgba(0,0,0,0.04)] border border-gray-100 rounded-xl hover:border-[#a50d12]/30 hover:shadow-xl transition-all duration-300">
+            <div className="mr-5 text-[#a50d12] bg-red-50 p-4 rounded-lg group-hover:bg-[#a50d12] group-hover:text-white transition-colors duration-300">
+              {item.icon}
+            </div>
+            <div>
+              <h3 className="font-bold text-lg text-gray-900 mb-2">{item.title}</h3>
+              <p className="text-sm text-gray-500 leading-relaxed">{item.desc}</p>
+            </div>
+          </div>
+        ))}
+      </div>
       {/* Main Content Section */}
-      <div className="flex flex-col lg:flex-row gap-16 items-center mb-20">
-        
-        {/* Left Image/Video Section */}
+      <div className="flex flex-col lg:flex-row gap-16 items-center py-20">
         <div className="relative w-full lg:w-1/2">
-          {/* Badge: Express Model */}
+
           <div className="absolute -top-6 -left-6 z-20 bg-[#a50d12] text-white p-5 w-28 h-32 flex flex-col justify-center items-center rounded-sm shadow-xl">
              <div className="flex items-center gap-1">
                <span className="text-2xl font-bold uppercase tracking-tighter">Express</span>
              </div>
              <p className="text-[10px] uppercase font-bold text-center leading-tight mt-1">Model 2025</p>
           </div>
-
-          {/* Image with Red Overlay */}
           <div className="relative overflow-hidden rounded-sm group">
             <div className="absolute inset-0 bg-[#a50d12]/40 z-10 mix-blend-multiply"></div>
             <img 
@@ -62,42 +75,21 @@ const TablaExpressSection = () => {
             Tabla Express combines the power of a national brand with the efficiency of an Indian QSR Express operation.
           </p>
 
-          <div className="space-y-4 text-gray-600 leading-relaxed text-sm md:text-base border-l-2 border-gray-100 pl-4">
+          <div className="space-y-4 text-gray-600 leading-relaxed text-md md:text-md lg:text-lg border-l-2 border-gray-100 pl-4">
             <p>• Best for quick setup across high-traffic locations.</p>
             <p>• Perfect for Indian Restaurant Express USA expansion.</p>
             <p>• Signature curries, wraps & rice bowls built for speed.</p>
           </div>
 
-          {/* Action Quote Section */}
           <div className="mt-10 p-6 bg-gray-50 border-l-4 border-[#a50d12] rounded-r-lg">
-            <h4 className="text-xl font-bold text-gray-900 mb-3">
+            <h4 className="text-xl  text-gray-900 mb-3">
               This Indian Chinese fusion is built for modern dining habits.
             </h4>
-            <button className="bg-[#a50d12] text-white px-6 py-3 rounded-full font-bold text-sm uppercase tracking-wider hover:bg-black transition-colors duration-300">
+            <button className="bg-[#a50d12] mt-5 text-white px-6 py-5 rounded-lg  text-md uppercase tracking-wider hover:bg-black cursor-pointer transition-colors duration-300">
               Get Express Overview
             </button>
           </div>
         </div>
-      </div>
-
-      {/* Bottom Features/Menu Section */}
-      <div className="text-center mb-10">
-        <h3 className="text-3xl font-bold text-gray-900">Menu Built for Speed & Flavor</h3>
-        <p className="text-gray-500 mt-2">Consistent taste across every location without sacrificing authenticity.</p>
-      </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-        {features.map((item, idx) => (
-          <div key={idx} className="group flex items-start p-8 bg-white shadow-[0_10px_40px_rgba(0,0,0,0.04)] border border-gray-100 rounded-xl hover:border-[#a50d12]/30 hover:shadow-xl transition-all duration-300">
-            <div className="mr-5 text-[#a50d12] bg-red-50 p-4 rounded-lg group-hover:bg-[#a50d12] group-hover:text-white transition-colors duration-300">
-              {item.icon}
-            </div>
-            <div>
-              <h3 className="font-bold text-lg text-gray-900 mb-2">{item.title}</h3>
-              <p className="text-sm text-gray-500 leading-relaxed">{item.desc}</p>
-            </div>
-          </div>
-        ))}
       </div>
     </div>
   );
