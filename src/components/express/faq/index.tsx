@@ -1,6 +1,8 @@
 "use client";
-import React, { useState } from "react";
-import { Plus, Minus, HelpCircle } from "lucide-react";
+import React, { useState, useEffect } from "react";
+import { Plus, Minus, HelpCircle, X } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+import Form from "@/shared/form";
 
 interface FAQ {
   question: string;
@@ -36,9 +38,61 @@ const faqs: FAQ[] = [
 
 const FAQExpress: React.FC = () => {
   const [openFAQ, setOpenFAQ] = useState<number | null>(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
+  // Prevent background scroll when modal is open
+  useEffect(() => {
+    if (isModalOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = 'unset';
+    }
+  }, [isModalOpen]);
 
   return (
     <div className="bg-white py-20 px-6">
+      
+      {/* --- FORM MODAL POPUP --- */}
+      <AnimatePresence>
+        {isModalOpen && (
+          <div className="fixed inset-0 z-[200] flex items-center justify-center p-4">
+            {/* Backdrop */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setIsModalOpen(false)}
+              className="absolute inset-0 bg-black/80 backdrop-blur-sm"
+            />
+
+            {/* Modal Content */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.9, y: 20 }}
+              className="relative w-full max-w-2xl bg-white rounded-lg shadow-2xl overflow-hidden z-[210]"
+            >
+              {/* Close Button */}
+              <button
+                onClick={() => setIsModalOpen(false)}
+                className="absolute top-4 right-4 z-50 p-2 bg-gray-100 hover:bg-red-800 hover:text-white rounded-full transition-all"
+              >
+                <X className="w-5 h-5" />
+              </button>
+
+              <div className="max-h-[90vh] overflow-y-auto p-6 md:p-10">
+                <div className="text-center mb-6">
+                  <h2 className="text-2xl md:text-3xl font-bold text-[#0F1B2C]">Get in Touch</h2>
+                  <p className="text-gray-500 mt-2">Have specific questions? Our franchise team is here to help.</p>
+                </div>
+       
+                <Form />
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
+
       <div className="max-w-7xl mx-auto">
         
         {/* Header Section */}
@@ -103,10 +157,14 @@ const FAQExpress: React.FC = () => {
         {/* Bottom Contact CTA */}
         <div className="mt-16 p-8 bg-gray-900 flex flex-col md:flex-row items-center justify-between gap-8">
             <div className="text-center md:text-left">
-                <h4 className="text-white text-2xl  mb-2">Still have more questions?</h4>
+                <h4 className="text-white text-2xl mb-2">Still have more questions?</h4>
                 <p className="text-white font-thin">Our franchise consultants are ready to help you.</p>
             </div>
-            <button className="bg-red-800 text-white px-8 py-4 rounded-md font-thin uppercase tracking-widest text-sm hover:bg-white hover:text-red-800 transition-all duration-300 shadow-xl shadow-red-900/20 cursor-pointer">
+            {/* UPDATED BUTTON: Triggering the modal */}
+            <button 
+              onClick={() => setIsModalOpen(true)}
+              className="bg-red-800 text-white px-8 py-4 rounded-md font-thin uppercase tracking-widest text-sm hover:bg-white hover:text-red-800 transition-all duration-300 shadow-xl shadow-red-900/20 cursor-pointer"
+            >
                 Contact Franchise Team
             </button>
         </div>
