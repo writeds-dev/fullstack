@@ -16,7 +16,7 @@ const benefits = [
     icon: <CookingPot className="w-10 h-10 text-[#C41230]" />,
   },
   {
-    title: "High Velocity ROI",
+    title: "High Velocity",
     description: "Optimized express model designed for quick turnarounds and low overheads.",
     icon: <TrendingUp className="w-10 h-10 text-[#C41230]" />,
   },
@@ -75,7 +75,7 @@ const TablaPartnerSection = () => {
           </h1>
           
           <p className="text-gray-500 text-lg md:text-xl leading-relaxed max-w-md mb-10">
-            Tabla Express is redefining American Chinese dining. Become a partner in a 
+            Tabla Express is redefining Asian Fast Casual dining. Become a partner in a 
             high-growth, tech-driven culinary venture.
           </p>
 
