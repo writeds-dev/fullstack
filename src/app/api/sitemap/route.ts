@@ -11,7 +11,6 @@ function slugify(input: string) {
     .toLowerCase();
 }
 
-// ---------- Type guards & helpers ----------
 type Json = string | number | boolean | null | Json[] | { [k: string]: Json };
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -39,9 +38,7 @@ function coerceISODate(v: unknown): string | null {
   return isNaN(d.getTime()) ? null : d.toISOString();
 }
 
-// ---------- Dynamic items extraction ----------
 function extractItems(payload: unknown): Array<Record<string, unknown>> {
-  // Try common shapes: { data }, { data: { docs } }, { results }, { items }, { list }, array/root
   const candidates: unknown[] = [];
   if (isRecord(payload)) {
     candidates.push(payload.data, isRecord(payload.data) ? payload.data.docs : undefined);
@@ -54,8 +51,6 @@ function extractItems(payload: unknown): Array<Record<string, unknown>> {
   }
   return [];
 }
-
-// ---------- Field readers ----------
 function getSlug(item: Record<string, unknown>): string | null {
   const directCandidates = [
     "slug",
@@ -107,7 +102,6 @@ function getLastMod(item: Record<string, unknown>): string {
   return new Date().toISOString();
 }
 
-// ---------- Route ----------
 type UrlEntry = { loc: string; lastmod: string; changefreq: string; priority: string };
 
 export async function GET(request: NextRequest) {
@@ -115,7 +109,6 @@ export async function GET(request: NextRequest) {
   const host = request.headers.get("host") || "localhost:4200";
   const baseUrl = `${proto}://${host}`;
 
-  // Static URLs (keep as-is; fix typos if needed)
   const staticUrls: string[] = [
     "/",
     "/franchise-investment",

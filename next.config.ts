@@ -31,6 +31,16 @@ const nextConfig: NextConfig = {
     ],
   },
 
+  async redirects() {
+    return [
+      {
+        source: '/blogs/right-restaurant-franchise',
+        destination: '/blogs/how-to-choose-the-right-indian-food-franchise',
+        permanent: true,
+      },
+    ];
+  },
+
   async rewrites() {
     return [
       {
