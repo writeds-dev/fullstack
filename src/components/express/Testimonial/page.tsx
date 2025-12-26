@@ -1,8 +1,6 @@
-"use client"
-
-import React, { useState } from 'react';
-import { Award, CookingPot, TrendingUp, Zap, Settings, ChevronRight, X } from 'lucide-react';
-import Form from '@/shared/form';
+import React from 'react';
+import { Award, CookingPot, TrendingUp, Zap, Settings } from 'lucide-react';
+import ClientForm from '@/shared/Client';
 
 const benefits = [
   {
@@ -28,33 +26,8 @@ const benefits = [
 ];
 
 const TablaPartnerSection = () => {
-  const [isFormOpen, setIsFormOpen] = useState(false);
-
   return (
     <div className="flex flex-col lg:flex-row min-h-screen w-full font-sans bg-white overflow-hidden relative">
-      {isFormOpen && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
-          <div 
-            className="absolute inset-0 bg-black/80 backdrop-blur-sm animate-in fade-in duration-300"
-            onClick={() => setIsFormOpen(false)}
-          />
-          
-          {/* Form Container */}
-          <div className="relative bg-white w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl shadow-2xl animate-in zoom-in-95 duration-300">
-            {/* Close Button */}
-            <button 
-              onClick={() => setIsFormOpen(false)}
-              className="absolute top-6 right-6 p-2 hover:bg-gray-100 rounded-full transition-colors z-10"
-            >
-              <X className="w-6 h-6 text-gray-900 cursor-pointer" />
-            </button>
-
-            <div className="p-8 md:p-12">
-              <Form />
-            </div>
-          </div>
-        </div>
-      )}
 
       {/* LEFT SECTION: Bold Branding */}
       <div className="relative w-full lg:w-5/12 p-10 md:p-20 flex flex-col justify-center border-r border-gray-100">
@@ -62,30 +35,25 @@ const TablaPartnerSection = () => {
           Tabla
         </div>
 
-        <div className="relative z-10">
+        <div className=" z-10">
           <div className="flex items-center gap-2 mb-6">
             <div className="h-1 w-12 bg-[#C41230]"></div>
             <span className="text-sm font-black uppercase tracking-[0.3em] text-gray-400">Franchise Program</span>
           </div>
-          
+
           <h1 className="text-5xl md:text-7xl font-black text-gray-900 leading-[0.9] mb-8">
             OWN THE <br />
             <span className="text-red-800">EXPRESS</span> <br />
             REVOLUTION
           </h1>
-          
+
           <p className="text-gray-500 text-lg md:text-xl leading-relaxed max-w-md mb-10">
-            Tabla Express is redefining Asian Fast Casual dining. Become a partner in a 
+            Tabla Express is redefining Asian Fast Casual dining. Become a partner in a
             high-growth, tech-driven culinary venture.
           </p>
 
-          <button 
-            onClick={() => setIsFormOpen(true)} // Open Popup
-            className="flex items-center gap-3 bg-black text-white px-10 py-5 rounded-full font-bold hover:bg-red-800 transition-all group"
-          >
-            APPLY FOR FRANCHISE
-            <ChevronRight className="group-hover:translate-x-2 transition-transform" />
-          </button>
+          {/* HERE IS THE CLIENT COMPONENT */}
+          <ClientForm />
         </div>
       </div>
 
@@ -132,25 +100,6 @@ const TablaPartnerSection = () => {
         @keyframes spin {
           from { transform: rotate(0deg); }
           to { transform: rotate(360deg); }
-        }
-        .animate-in {
-          animation-duration: 300ms;
-          animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-          animation-fill-mode: forwards;
-        }
-        .fade-in {
-          animation-name: fadeIn;
-        }
-        .zoom-in-95 {
-          animation-name: zoomIn;
-        }
-        @keyframes fadeIn {
-          from { opacity: 0; }
-          to { opacity: 1; }
-        }
-        @keyframes zoomIn {
-          from { transform: scale(0.95); opacity: 0; }
-          to { transform: scale(1); opacity: 1; }
         }
       `}</style>
     </div>

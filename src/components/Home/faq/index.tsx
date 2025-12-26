@@ -1,7 +1,4 @@
-"use client";
-
-import React, { useState } from "react";
-import Head from "next/head";
+import React from "react";
 
 interface FAQ {
   question: string;
@@ -77,16 +74,10 @@ const faqs: FAQ[] = [
 ];
 
 const FAQHandbook: React.FC = () => {
-  const [openFAQ, setOpenFAQ] = useState<number | null>(null);
-
-  const toggleFAQ = (index: number) => {
-    setOpenFAQ(openFAQ === index ? null : index);
-  };
-
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    "mainEntity": faqs.map(faq => ({
+    "mainEntity": faqs.map((faq) => ({
       "@type": "Question",
       "name": faq.question,
       "acceptedAnswer": {
@@ -98,22 +89,19 @@ const FAQHandbook: React.FC = () => {
 
   return (
     <>
-      <Head>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-        />
-      </Head>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
 
       <div className="bg-gray-100 p-8">
         <div className="max-w-7xl text-center mx-auto">
-<h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-black mb-6">
-  Got{" "}
-  <span className="text-red-800 transition-all duration-300 ease-in-out">
-    Questions? <span className="text-black">We&rsquo;ve Got Answers</span>
-  </span>
-</h2>
-
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-black mb-6">
+            Got{" "}
+            <span className="text-red-800 transition-all duration-300 ease-in-out">
+              Questions? <span className="text-black">We&rsquo;ve Got Answers</span>
+            </span>
+          </h2>
 
           <p className="text-lg sm:text-xl text-black mb-8 font-medium leading-relaxed tracking-wide max-w-3xl mx-auto transition-all duration-300 ease-in-out ">
             Here&rsquo;s everything you need to know before you get started with Tabla Franchise.
@@ -123,28 +111,22 @@ const FAQHandbook: React.FC = () => {
             {faqs.map((faq, index) => (
               <div
                 key={index}
-                className="bg-white p-6 rounded-lg shadow-lg hover:shadow-xl transition-shadow duration-300 ease-in-out"
+                className="bg-white rounded-lg shadow-lg hover:shadow-xl transition-shadow duration-300 ease-in-out overflow-hidden"
               >
-                <div className="flex justify-between items-center">
-                  <h3 className="font-semibold text-lg text-black">{faq.question}</h3>
-                  <button
-                    className="text-black text-xl cursor-pointer"
-                    onClick={() => toggleFAQ(index)}
-                    aria-expanded={openFAQ === index}
-                    aria-controls={`faq-answer-${index}`}
-                  >
-                    {openFAQ === index ? "−" : "+"}
-                  </button>
-                </div>
+                <details className="group p-6 cursor-pointer">
+                  <summary className="flex justify-between items-center list-none outline-none">
+                    <h3 className="font-semibold text-lg text-black text-left pr-4">
+                      {faq.question}
+                    </h3>
+                    <span className="text-black text-2xl font-light transition-transform duration-300 group-open:rotate-45">
+                      +
+                    </span>
+                  </summary>
 
-                {openFAQ === index && (
-                  <div
-                    id={`faq-answer-${index}`}
-                    className="mt-4 text-md text-black transition-all duration-300 ease-in-out"
-                  >
+                  <div className="mt-4 text-md text-black text-left leading-relaxed animate-in fade-in zoom-in duration-300">
                     {faq.answer}
                   </div>
-                )}
+                </details>
               </div>
             ))}
           </div>

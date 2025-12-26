@@ -22,7 +22,7 @@ export default function InvestmentCTASection() {
       </div>
 
       <div className="relative z-10">
-        {/* Main Heading */}
+
         <h2
           id="cta-heading"
           className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4 leading-snug"
@@ -30,19 +30,19 @@ export default function InvestmentCTASection() {
           Join a brand that values authenticity and unforgettable guest experiences.
         </h2>
 
-        {/* Description Text */}
+
         <p id="cta-description" className="text-lg opacity-90 mb-6">
           Ready to take the first step? Contact us today to schedule a consultation and start your Tabla journey!
         </p>
 
-        {/* Contact Button */}
+
         <div className="flex justify-center items-center">
-  <Link href="/contact" passHref>
-    <div role="link" className="bg-red-800 flex justify-center text-white cursor-pointer py-5 px-10 w-[10rem] text-lg rounded-lg font-semibold transform hover:scale-105 transition-all ease-in-out duration-300">
-      Contact
-    </div>
-  </Link>
-</div>
+          <Link href="/contact" passHref>
+            <div role="link" className="bg-red-800 flex justify-center text-white cursor-pointer py-5 px-10 w-[10rem] text-lg rounded-lg font-semibold transform hover:scale-105 transition-all ease-in-out duration-300">
+              Contact
+            </div>
+          </Link>
+        </div>
 
       </div>
     </section>

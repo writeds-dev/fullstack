@@ -1,5 +1,4 @@
-import Image from 'next/image'; // Import Image component
-
+import Image from 'next/image';
 const packages = [
   {
     title: 'Full-Service Dining',
@@ -27,7 +26,6 @@ export default function FinePackages() {
   return (
     <section className="bg-white text-gray-900 py-24 px-4 sm:px-8 md:px-20" aria-label="Fine Dining Packages">
       <div className="max-w-7xl mx-auto">
-        {/* Heading and Description */}
         <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 gap-6">
           <div>
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight leading-tight text-[#7D0C0C]">
@@ -48,13 +46,12 @@ export default function FinePackages() {
               className="group rounded-3xl overflow-hidden bg-white shadow-md hover:shadow-2xl border border-gray-100 transform hover:-translate-y-1 transition duration-300"
             >
               <div className="relative w-full h-60 overflow-hidden">
-                {/* Image component with Next.js fill prop */}
                 <Image
                   src={pkg.image}
                   alt={pkg.title}
-                  layout="fill" 
-                  objectFit="cover" 
-                    loading="lazy"
+                  layout="fill"
+                  objectFit="cover"
+                  loading="lazy"
                   className="group-hover:scale-105 transition duration-500"
                 />
               </div>

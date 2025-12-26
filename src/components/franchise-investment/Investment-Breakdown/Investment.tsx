@@ -27,7 +27,7 @@ const images = [
   "/Fine-Invest/f-6.webp",
   "/Fine-Invest/f-7.webp",
   "/Fine-Invest/f-8.webp",
-  
+
 ];
 
 const images2 = [
@@ -36,7 +36,7 @@ const images2 = [
   "/Fast-Invest/f-3.webp",
   "/Fast-Invest/f-4.webp",
   "/Fast-Invest/f-5.webp",
-  
+
 ];
 
 const extendedImages = [...images, images[0]];
@@ -89,7 +89,7 @@ const Investment = () => {
             <div className="flex flex-col lg:flex-row items-center gap-12 bg-white rounded-3xl shadow-xl overflow-hidden group transition-all duration-700 hover:shadow-2xl">
               {/* Image Section */}
               <div className="relative w-full lg:w-1/2 h-[300px] sm:h-[350px] lg:h-[500px] overflow-hidden">
-                <FastCasualImageSlider  images={extendedImages} duration={3000} />
+                <FastCasualImageSlider images={extendedImages} duration={3000} />
                 <div className="absolute inset-0 bg-black/10 group-hover:bg-black/5 transition duration-700" />
               </div>
 
@@ -128,15 +128,13 @@ const Investment = () => {
               </div>
             </div>
 
-            {/* 2. FINE DINING - Image on the right, text on the left for large screens */}
+
             <div className="flex flex-col lg:flex-row-reverse items-center gap-12 bg-white rounded-3xl shadow-xl overflow-hidden group transition-all duration-700 hover:shadow-2xl">
-              {/* Image Section */}
+
               <div className="relative w-full lg:w-1/2 h-[300px] sm:h-[350px] lg:h-[500px]">
                 <FineDiningImageSlider images={extendedImages1} duration={3000} />
                 <div className="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition duration-500" />
               </div>
-
-              {/* Info Card */}
               <div className="p-8 lg:p-10 space-y-6 w-full lg:w-1/2" role="region" aria-labelledby="fine-dining-heading">
                 <div className="flex items-center gap-3">
                   <div className="bg-[#6D0707] text-white p-2 rounded-full shadow-md">
@@ -173,13 +171,9 @@ const Investment = () => {
           </div>
         </div>
       </section>
-
-      {/* --- ONGOING INVESTMENT SECTION - Dynamic and Engaging --- */}
       <section className="py-24  px-4 sm:px-8 md:px-16 lg:px-24 bg-gray-50 relative overflow-hidden">
 
         <div className="relative z-10 max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 items-start">
-          
-          {/* Left Content - Focus on the value proposition */}
           <div className="lg:sticky lg:top-10 bg-gray-50 rounded-3xl p-8 md:p-12 shadow-inner border border-gray-100 h-full">
             <h2 className="text-4xl md:text-4xl lg:text-3xl font-extrabold mb-4 leading-tight">
               Ongoing Partnership & Support
@@ -187,39 +181,37 @@ const Investment = () => {
             <p className="text-gray-600 text-md sm:text-xl mb-8">
               Our commitment goes beyond the initial investment. The ongoing fees are reinvested directly into your success, providing industry-leading tools, powerful marketing, and dedicated support from our expert team.
             </p>
-          <div className="relative p-8 bg-white dark:bg-slate-900 rounded-2xl shadow-lg border border-gray-100 dark:border-gray-700">
-  <svg
-    className="absolute top-6 left-6 w-10 h-10 text-gray-200 dark:text-gray-700"
-    xmlns="http://www.w3.org/2000/svg"
-    fill="currentColor"
-    viewBox="0 0 24 24"
-    aria-hidden="true"
-  >
-    <path d="M7.17 6A5.17 5.17 0 0 0 2 11.17v6.66A.17.17 0 0 0 2.17 18H8a.17.17 0 0 0 .17-.17v-6.66A5.17 5.17 0 0 0 3 6h4.17zM18.17 6A5.17 5.17 0 0 0 13 11.17v6.66a.17.17 0 0 0 .17.17H19a.17.17 0 0 0 .17-.17v-6.66A5.17 5.17 0 0 0 14 6h4.17z"/>
-  </svg>
+            <div className="relative p-8 bg-white dark:bg-slate-900 rounded-2xl shadow-lg border border-gray-100 dark:border-gray-700">
+              <svg
+                className="absolute top-6 left-6 w-10 h-10 text-gray-200 dark:text-gray-700"
+                xmlns="http://www.w3.org/2000/svg"
+                fill="currentColor"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <path d="M7.17 6A5.17 5.17 0 0 0 2 11.17v6.66A.17.17 0 0 0 2.17 18H8a.17.17 0 0 0 .17-.17v-6.66A5.17 5.17 0 0 0 3 6h4.17zM18.17 6A5.17 5.17 0 0 0 13 11.17v6.66a.17.17 0 0 0 .17.17H19a.17.17 0 0 0 .17-.17v-6.66A5.17 5.17 0 0 0 14 6h4.17z" />
+              </svg>
 
-  <p className="relative text-lg leading-relaxed text-gray-700 dark:text-gray-300 mt-6 pl-12">
-    Our partnership doesn’t stop after delivery. You’ll receive ongoing performance analysis,
-    proactive strategy adjustments, and access to exclusive resources designed to keep your brand
-    ahead of the competition.
-  </p>
-</div>
+              <p className="relative text-lg leading-relaxed text-gray-700 dark:text-gray-300 mt-6 pl-12">
+                Our partnership doesn’t stop after delivery. You’ll receive ongoing performance analysis,
+                proactive strategy adjustments, and access to exclusive resources designed to keep your brand
+                ahead of the competition.
+              </p>
+            </div>
 
 
             <div className='mt-5'>
               <Link href="/contact" passHref legacyBehavior>
-              <a 
-                className="inline-flex items-center justify-center bg-[#6D0707] text-white py-3 px-10 rounded-full font-semibold text-lg shadow-lg hover:bg-red-700 transition-all duration-300 transform hover:scale-[1.02] active:scale-95 group"
-                aria-label="Contact us to join our franchise"
-              >
-                Start Your Journey
-                <span className="ml-2 transition-transform duration-300 group-hover:translate-x-1">→</span>
-              </a>
-            </Link>
+                <a
+                  className="inline-flex items-center justify-center bg-[#6D0707] text-white py-3 px-10 rounded-full font-semibold text-lg shadow-lg hover:bg-red-700 transition-all duration-300 transform hover:scale-[1.02] active:scale-95 group"
+                  aria-label="Contact us to join our franchise"
+                >
+                  Start Your Journey
+                  <span className="ml-2 transition-transform duration-300 group-hover:translate-x-1">→</span>
+                </a>
+              </Link>
             </div>
           </div>
-
-          {/* Right Content - Cards in a modern grid */}
           <div className="grid sm:grid-cols-2 gap-6">
             {cards.map((card, i) => (
               <div
@@ -236,7 +228,7 @@ const Investment = () => {
                     <p className="text-lg text-[#6D0707] font-semibold">{card.subtitle}</p>
                   </div>
                 </div>
-                
+
                 <p className="text-md text-gray-500 mt-3 border-t border-gray-100 pt-3">{card.desc}</p>
               </div>
             ))}

@@ -14,7 +14,6 @@ import {
   FormLabel,
 } from "@mui/material";
 
-// Define the new email API endpoint
 const Email_api = "https://api.gourmetchefsglobal.com/api/email/send";
 const Email_From = "events@tablacuisine.com";
 

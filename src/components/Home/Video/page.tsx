@@ -20,8 +20,6 @@ const VideoSection: React.FC<Props> = ({ content }) => {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const [isPlaying, setIsPlaying] = useState(true);
   const [isMuted, setIsMuted] = useState(true);
-
-  // Helper: Add autoplay parameters for YouTube or Vimeo links
   const getAutoplayUrl = (url: string) => {
     if (!url) return "";
     if (url.includes("youtube.com") || url.includes("youtu.be")) {
@@ -170,7 +168,6 @@ const VideoSection: React.FC<Props> = ({ content }) => {
                 </div>
               </>
             ) : (
-              // For YouTube / Vimeo embeds
               <iframe
                 title="Video Overview"
                 src={getAutoplayUrl(content.videoUrl)}
@@ -181,8 +178,6 @@ const VideoSection: React.FC<Props> = ({ content }) => {
             )}
           </div>
         )}
-
-        {/* CTA */}
         {content?.ctaHref && content?.ctaText && (
           <Link
             href={content.ctaHref}

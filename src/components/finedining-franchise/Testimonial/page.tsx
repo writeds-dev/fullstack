@@ -86,7 +86,6 @@ const Testimonial: React.FC = () => {
         await current.play();
         setPlayingId(id);
       } catch {
-        // Handle autoplay block
       }
     }
   };
@@ -113,8 +112,6 @@ const Testimonial: React.FC = () => {
     }
     setOrientations((prev) => ({ ...prev, [id]: o }));
   };
-
-  // Scroll helpers
   const scrollBy = (px: number) => {
     if (!sliderRef.current) return;
     sliderRef.current.scrollBy({
@@ -125,8 +122,6 @@ const Testimonial: React.FC = () => {
 
   const scrollLeft = () => scrollBy(-560);
   const scrollRight = () => scrollBy(560);
-
-  // Mobile swipe functionality
   const handleTouchStart = (e: React.TouchEvent) => {
     const touchStartX = e.touches[0].clientX;
     sliderRef.current!.dataset.touchStart = touchStartX.toString();
