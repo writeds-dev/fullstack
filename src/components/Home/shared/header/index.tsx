@@ -24,7 +24,7 @@ export default function Header() {
           <Image
             width={150}
             height={62}
-            src="/shared/About/logo.png"
+            src="/About/logo.png"
             alt="Logo"
             priority
           />
