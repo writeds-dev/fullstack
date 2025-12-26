@@ -55,8 +55,8 @@ export default function FineDiningPage() {
 
         {/* Other Sections */}
         <TablaFranchise />
-        <FinePackages/>
-        <Testimonial/>
+        <FinePackages />
+        <Testimonial />
         <Beliefs />
         <ChooseUs />
         <CallToAction />
@@ -68,7 +68,7 @@ export default function FineDiningPage() {
     </>
   );
 }
-export const metadata:Metadata = {
+export const metadata: Metadata = {
   title: 'Fine Dining Franchise Opportunity in USA | Tabla Franchise',
   description:
     'Partner with Tabla Franchise for a fine dining franchise opportunity in the USA and bring a premium dining experience to your city. Join a trusted brand and grow with confidence.',

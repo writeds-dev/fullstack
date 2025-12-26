@@ -180,7 +180,6 @@ const FeatureSection = () => {
                     ))}
                   </ul>
                 </div>
-                {/* 🚀 NEW BUTTON ADDED HERE 🚀 */}
                 {card.ctaLink && (
                   <Link
                     href={card.ctaLink}

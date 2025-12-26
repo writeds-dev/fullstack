@@ -10,7 +10,7 @@ interface InclusionItem {
   subtitle?: string;
   description?: string;
   img?: string;
-  alt?: string; // Added alt prop!
+  alt?: string;
   icon?: ReactNode;
 }
 

@@ -1,22 +1,20 @@
 "use client";
 import { CheckCircle } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link"; // Added Link for next/link
+import Link from "next/link";
 import { useState, useEffect } from "react";
 
-// Define the ImageItem interface
+
 interface ImageItem {
   src: string;
   alt: string;
 }
 
-// Define the BenefitItem interface
 interface BenefitItem {
   title: string;
   description: string;
 }
 
-// Props for WhyChooseUs component
 interface WhyChooseUsProps {
   sectionTagline: string;
   headingLine1: string;
@@ -42,37 +40,29 @@ const WhyChooseUs = ({
   ctaHref,
   images,
 }: WhyChooseUsProps) => {
-  // State to track the current slide
   const [currentSlide, setCurrentSlide] = useState(0);
-
-  // Auto slide functionality
   useEffect(() => {
-    // Only run if there are images
-    if (images.length === 0) return; 
+
+    if (images.length === 0) return;
 
     const interval = setInterval(() => {
       setCurrentSlide((prev) => (prev + 1) % images.length);
-    }, 3000); 
+    }, 3000);
 
-    return () => clearInterval(interval); 
+    return () => clearInterval(interval);
   }, [images.length]);
-
-  // Function to go to the next slide
   const nextSlide = () => {
     setCurrentSlide((prev) => (prev + 1) % images.length);
   };
-
-  // Function to go to the previous slide
   const prevSlide = () => {
     setCurrentSlide((prev) => (prev - 1 + images.length) % images.length);
   };
-  
-  if (images.length === 0) return null; // Avoid rendering if no images are provided
+
+  if (images.length === 0) return null;
 
   return (
     <section className="bg-gray-50 py-10 px-4 sm:px-6 lg:px-12" aria-labelledby="why-choose-us">
       <div className="max-w-7xl mx-auto">
-        {/* Main Header with Modern Tagline */}
         <div className="text-center mb-16">
           <p className="text-base font-bold text-orange-600 uppercase tracking-widest mb-3">
             {sectionTagline}
@@ -84,8 +74,6 @@ const WhyChooseUs = ({
         </div>
 
         <article className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          
-          {/* 🖼️ Image Slider (Left Column) */}
           <figure className="lg:col-span-6 w-full relative h-[500px] lg:h-[600px] shadow-2xl rounded-3xl group" >
             <div className="relative w-full h-full rounded-3xl overflow-hidden">
               <Image
@@ -97,8 +85,7 @@ const WhyChooseUs = ({
                 priority
               />
             </div>
-            
-            {/* Navigation Controls (Visible on hover/touch) */}
+
             <div className="absolute inset-0 flex justify-between items-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
               <button
                 onClick={prevSlide}
@@ -118,28 +105,24 @@ const WhyChooseUs = ({
 
             {/* Slide Indicators */}
             <div className="absolute bottom-4 left-0 right-0 flex justify-center space-x-2">
-                {images.map((_, index) => (
-                    <button
-                        key={index}
-                        onClick={() => setCurrentSlide(index)}
-                        aria-label={`Go to slide ${index + 1}`}
-                        className={`w-3 h-3 rounded-full transition-all duration-300 ${
-                            currentSlide === index ? 'bg-orange-600 w-8' : 'bg-white/50 hover:bg-white'
-                        }`}
-                    ></button>
-                ))}
+              {images.map((_, index) => (
+                <button
+                  key={index}
+                  onClick={() => setCurrentSlide(index)}
+                  aria-label={`Go to slide ${index + 1}`}
+                  className={`w-3 h-3 rounded-full transition-all duration-300 ${currentSlide === index ? 'bg-orange-600 w-8' : 'bg-white/50 hover:bg-white'
+                    }`}
+                ></button>
+              ))}
             </div>
           </figure>
-
-          {/* 📝 Text Content & Benefits (Right Column) */}
           <div className="lg:col-span-6 space-y-10 lg:pl-10">
-            
+
             {/* Intro Header */}
             <header className="border-l-4 border-orange-600 pl-4">
               <h3 className="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight mb-4">
                 {introHeading}
               </h3>
-              {/* Using dangerouslySetInnerHTML to allow HTML content in the intro text */}
               <p className="text-lg text-gray-700 leading-relaxed" dangerouslySetInnerHTML={{ __html: introText }} />
             </header>
 

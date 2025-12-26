@@ -1,16 +1,13 @@
 'use client';
 
 import { useState } from 'react';
-import { FaPhoneAlt, FaEnvelope } from 'react-icons/fa'; // React Icons for Phone and Email
+import { FaPhoneAlt, FaEnvelope } from 'react-icons/fa'; 
 import Form from '@/shared/form';
 
 const ContactExpert: React.FC = () => {
-  const [isModalOpen, setIsModalOpen] = useState(false); // State to control modal visibility
+  const [isModalOpen, setIsModalOpen] = useState(false); 
 
-  // Function to open the modal
   const openModal = () => setIsModalOpen(true);
-
-  // Function to close the modal
   const closeModal = () => setIsModalOpen(false);
 
   return (

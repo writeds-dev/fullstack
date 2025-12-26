@@ -46,13 +46,9 @@ export default function TablaFranchisePage() {
 
 
             </div>
-            
-            {/* Image Slider */}
             <ImageSlider imageUrls={imageUrls} />
           </div>
         </div>
-
-        {/* Other Sections */}
         <Chooseus />
         <FastCasualFeatureSection />
         <Gallery />

@@ -40,7 +40,6 @@ const FAQExpress: React.FC = () => {
   const [openFAQ, setOpenFAQ] = useState<number | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
-  // Prevent background scroll when modal is open
   useEffect(() => {
     if (isModalOpen) {
       document.body.style.overflow = 'hidden';
