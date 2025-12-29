@@ -1,4 +1,4 @@
-import Image from 'next/image'; // Import Image component
+import Image from 'next/image'; 
 
 const packages = [
   {
