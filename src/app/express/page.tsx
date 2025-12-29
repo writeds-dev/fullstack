@@ -17,7 +17,7 @@ import Form from '@/shared/form';
 const imageUrls = [
   '/express/e-1.jpg',
   '/express/e-2.jpg',
-  '/express/e-3.jpg',
+  
 ];
 
 export default function FineDiningPage() {
