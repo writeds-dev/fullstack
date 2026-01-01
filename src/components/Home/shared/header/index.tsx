@@ -346,7 +346,7 @@ export default function Header() {
             </li>
             <li>
               <Link
-                href="/Stories"
+                href="/stories"
                 className="block font-bold text-black"
                 onClick={handleLinkClick}
               >
