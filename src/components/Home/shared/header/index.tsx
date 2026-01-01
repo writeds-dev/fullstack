@@ -99,6 +99,15 @@ export default function Header() {
                       Fast Casual
                     </Link>
                   </li>
+                  <li>
+                    <Link
+                      href="/franchiese-model/express"
+                      className="block px-4 py-2 text-sm text-gray-700  rounded-t-xl transition-colors duration-150"
+                      onClick={handleLinkClick}
+                    >
+                      Express
+                    </Link>
+                  </li>
                 </ul>
               </li>
 
@@ -185,7 +194,7 @@ export default function Header() {
               </li>
               <li className="max-lg:border-b max-lg:py-3">
                 <Link
-                  href="/Stories"
+                  href="/stories"
                   className="header-text cursor-pointer  text-sm md:text-base lg:text-[16px] block nav-link relative group text-black"
                   onClick={handleLinkClick}
                 >
@@ -260,6 +269,15 @@ export default function Header() {
                       onClick={handleLinkClick}
                     >
                       Fast Casual
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
+                      href="/franchiese-model/express"
+                      className="block px-4 py-2 text-sm text-gray-700  rounded-t-xl transition-colors duration-150"
+                      onClick={handleLinkClick}
+                    >
+                      Express
                     </Link>
                   </li>
                 </ul>
