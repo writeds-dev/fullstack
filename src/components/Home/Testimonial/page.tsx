@@ -24,39 +24,39 @@ const videosData: Video[] = [
     videoUrl:
       "https://tabla-static.s3.us-east-2.amazonaws.com/testimonials/2_test.mp4",
     owner: "Nagesh & Sowajanya",
-    franchiseLocation: "Oviedo , Florida",
+    franchiseLocation: "Oviedo, Florida",
     description:
-      "We’re new to this journey, but the support from the Tabla team from operations to legal has been amazing. They’ve always been there to guide and encourage us, and we’re proud to be part of the Tabla family.”",
+      "We’re new to this journey, but the support from the Tabla team from operations to legal has been amazing. They’ve always been there to guide and encourage us.",
     poster: "/Banner/8.webp",
   },
-   {
+  {
     id: 2,
     videoUrl:
       "https://tabla-static.s3.us-east-2.amazonaws.com/Hasmukh_Patel_Richmond%2C+KY.mp4",
     owner: "Hasmukh Patel",
-    franchiseLocation: "Richmond , Kentucky",
+    franchiseLocation: "Richmond, Kentucky",
     description:
-      "“Joining Tabla has been an amazing experience! With excellent training and support, every guest is raving about the food, and I couldn’t be happier with the journey so far.”",
-    poster: "/Banner/3.webp", 
+      "Joining Tabla has been an amazing experience! With excellent training and support, every guest is raving about the food, and I couldn’t be happier with the journey.",
+    poster: "/Banner/3.webp",
   },
   {
     id: 3,
     videoUrl:
       "https://tabla-static.s3.us-east-2.amazonaws.com/Manish+1.mp4",
     owner: "Manish Tuteja",
-    franchiseLocation: "FortWorth , Texas",
+    franchiseLocation: "Fort Worth, Texas",
     description:
-      "“Big thanks to the entire Tabla team for their constant support. Everyone works tirelessly to ensure smooth operations and great food. We promise to keep the same taste and quality.”",
-    poster: "/Banner/5.webp", 
+      "Big thanks to the entire Tabla team for their constant support. Everyone works tirelessly to ensure smooth operations and great food. We promise to keep the same taste.",
+    poster: "/Banner/5.webp",
   },
   {
     id: 4,
     videoUrl:
       "https://tabla-static.s3.us-east-2.amazonaws.com/Karen_Singh_.mp4",
     owner: "Karen Singh",
-    franchiseLocation: "Winter Park , Florida",
+    franchiseLocation: "Winter Park, Florida",
     description:
-      "I’m Karen Singh, owner of Tabla Cuisine in Winter Park. Coming from Canada on an E2 visa, the support from Nora, Anshu, and the entire Tabla team has been incredible. Their guidance and strong system made the process of owning a restaurant truly seamless”",
+      "Coming from Canada on an E2 visa, the support from the team has been incredible. Their guidance and strong system made the process of owning a restaurant truly seamless.",
     poster: "/Banner/4.webp",
   },
   {
@@ -64,39 +64,39 @@ const videosData: Video[] = [
     videoUrl:
       "https://tabla-static.s3.us-east-2.amazonaws.com/testimonials/3_test.mp4",
     owner: "Bhushan Sehlat",
-    franchiseLocation: "Clermont , Florida",
+    franchiseLocation: "Clermont, Florida",
     description:
-      `Tabla offers the complete franchise package - strong leadership, hands-on support, and constant innovation. Their team made every stage, from setup to launch, effortless and exciting.`,
+      "Tabla offers the complete franchise package - strong leadership, hands-on support, and constant innovation. Their team made every stage, from setup to launch, effortless.",
     poster: "/Banner/1.webp",
   },
   {
     id: 7,
     videoUrl:
       "https://tabla-static.s3.us-east-2.amazonaws.com/Shawn%2C+Grapevine%2C+TX.mp4",
-    owner: "Shawn ",
-    franchiseLocation: "Grapevine , Texas",
+    owner: "Shawn",
+    franchiseLocation: "Grapevine, Texas",
     description:
-      "“Working with the Tabla team to open my Grapevine, Texas location has been an incredible experience. Their marketing insight, operational support, and focus on franchisee success are unlike any other brand I’ve seen. I’m excited to officially open soon be a part of the Tabla family.”",
-    poster: "/Banner/2.webp", 
+      "Working with the Tabla team to open my Grapevine location has been an incredible experience. Their marketing insight and operational support are unlike any other brand.",
+    poster: "/Banner/2.webp",
   },
   {
     id: 8,
     videoUrl:
       "https://tabla-static.s3.us-east-2.amazonaws.com/testimonials/1_Test.mp4",
     owner: "Abhilash",
-    franchiseLocation: "Eden Prairie , Minnesota",
+    franchiseLocation: "Eden Prairie, Minnesota",
     description:
-      "“When we started with Tabla, we had absolutely no experience, but the franchise team made the entire journey so easy. They guided us through every step and were always it needed”",
-    poster: "/Banner/6.webp", 
+      "When we started with Tabla, we had absolutely no experience, but the franchise team made the entire journey so easy. They guided us through every step.",
+    poster: "/Banner/6.webp",
   },
   {
     id: 9,
     videoUrl:
       "https://tabla-static.s3.us-east-2.amazonaws.com/Dhairya_Mistri_Schaumburg_.mp4",
     owner: "Dhairya Mistri",
-    franchiseLocation: "Schaumburg , IL",
+    franchiseLocation: "Schaumburg, IL",
     description:
-      "“Tabla has built a strong reputation — guests come in just for the brand and always leave happy with the food. We’re also looking forward to introducing their loyalty program, which connects all existing locations across multiple states.”",
+      "Tabla has built a strong reputation — guests come in just for the brand and always leave happy. We’re also looking forward to introducing their loyalty program.",
     poster: "/Banner/7.webp",
   },
 ];
@@ -108,6 +108,8 @@ const Testimonial: React.FC = () => {
   const sliderRef = useRef<HTMLDivElement>(null);
   const videoRefs = useRef<Record<number, HTMLVideoElement | null>>({});
   const [orientations, setOrientations] = useState<Record<number, Orientation>>({});
+
+  // Detect motion preference
   const prefersReducedMotion =
     typeof window !== "undefined" &&
     window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
@@ -126,25 +128,17 @@ const Testimonial: React.FC = () => {
     document.documentElement.style.overflow = "";
   };
 
-  const playVideo = async (id: number) => {
-    Object.entries(videoRefs.current).forEach(([vid, ref]) => {
-      if (Number(vid) !== id && ref && !ref.paused) ref.pause();
-    });
-    const current = videoRefs.current[id];
-    if (current) {
-      try {
-        await current.play();
-        setPlayingId(id);
-      } catch {
-      }
-    }
-  };
-
   const togglePlay = (id: number) => {
     const v = videoRefs.current[id];
     if (!v) return;
-    if (v.paused) playVideo(id);
-    else {
+    if (v.paused) {
+      // Pause others
+      Object.entries(videoRefs.current).forEach(([vid, ref]) => {
+        if (Number(vid) !== id && ref && !ref.paused) ref.pause();
+      });
+      v.play();
+      setPlayingId(id);
+    } else {
       v.pause();
       if (playingId === id) setPlayingId(null);
     }
@@ -156,9 +150,7 @@ const Testimonial: React.FC = () => {
     const { videoWidth, videoHeight } = v;
     let o: Orientation = null;
     if (videoWidth && videoHeight) {
-      if (videoWidth > videoHeight) o = "landscape";
-      else if (videoWidth < videoHeight) o = "portrait";
-      else o = "square";
+      o = videoWidth > videoHeight ? "landscape" : videoWidth < videoHeight ? "portrait" : "square";
     }
     setOrientations((prev) => ({ ...prev, [id]: o }));
   };
@@ -171,218 +163,195 @@ const Testimonial: React.FC = () => {
       behavior: prefersReducedMotion ? "auto" : "smooth",
     });
   };
-
-  const scrollLeft = () => scrollBy(-560);
-  const scrollRight = () => scrollBy(560);
-
-  // Mobile swipe functionality
-  const handleTouchStart = (e: React.TouchEvent) => {
-    const touchStartX = e.touches[0].clientX;
-    sliderRef.current!.dataset.touchStart = touchStartX.toString();
-  };
-
-  const handleTouchEnd = (e: React.TouchEvent) => {
-    const touchEndX = e.changedTouches[0].clientX;
-    const touchStartX = parseInt(sliderRef.current!.dataset.touchStart || "0");
-
-    if (touchEndX - touchStartX > 50) scrollLeft();
-    if (touchStartX - touchEndX > 50) scrollRight();
-  };
+  const scrollLeft = () => scrollBy(-420);
+  const scrollRight = () => scrollBy(420);
 
   return (
-    <section className="bg-white py-5" id="testimonial">
-      <div className="container mt-5 mx-auto px-6 md:px-12">
-        <header className="mb-10 text-center">
-          <p className="inline-flex text-xl items-center gap-2 rounded-full border border-red-200 bg-white px-3 py-1  font-medium text-[#460809] shadow-sm">
-            <span className="inline-block h-2 w-2 rounded-full bg-red-800" />
-           Franchise Spotlights
-          </p>
-          <h2 className="mt-4 text-3xl md:text-5xl font-extrabold tracking-tight text-gray-900">
-            What <span className="text-[#7a1515]">Partners</span> Say About{" "}
-            <span className="text-[#7a1515]">Our Franchise</span>
-          </h2>
-          <p className="mt-3 text-black text-xl max-w-2xl mx-auto">
-            Real experiences from franchise owners across the network.
-          </p>
-        </header>
+    <section className="bg-white py-20 relative overflow-hidden" id="testimonial">
+      {/* Background Decor (Subtle) */}
+      <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-red-100/30 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 pointer-events-none" />
+      <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-orange-100/30 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2 pointer-events-none" />
 
-        {/* Slider */}
-        <div className="relative">
+      <div className="container mx-auto px-6 relative z-10">
+
+        {/* Header Section */}
+        <div className="mb-14 text-center max-w-3xl mx-auto">
+          <div className="inline-flex items-center gap-2 rounded-full border border-red-200 bg-white px-4 py-1.5 text-sm font-bold tracking-wide text-red-900 shadow-sm mb-6">
+            <span className="relative flex h-2.5 w-2.5">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-red-700"></span>
+            </span>
+            FRANCHISE SPOTLIGHTS
+          </div>
+
+          <h2 className="text-4xl md:text-5xl font-extrabold text-stone-900 tracking-tight leading-tight">
+            Success Stories from <br />
+            <span className="text-red-800">
+              The Tabla Family
+            </span>
+          </h2>
+          <p className="mt-5 text-xl text-stone-600 font-light leading-relaxed">
+            Don't just take our word for it. Hear directly from the owners building their future with us.
+          </p>
+        </div>
+
+        {/* Slider Container */}
+        <div className="relative group/slider">
+
+          {/* Scroll Buttons (Desktop) */}
+          <button
+            onClick={scrollLeft}
+            aria-label="Scroll left"
+            className="hidden md:flex absolute left-4 top-[40%] -translate-y-1/2 z-20 w-14 h-14 bg-white/90 backdrop-blur-md border border-stone-200 text-stone-800 rounded-full items-center justify-center shadow-xl hover:bg-red-700 hover:text-white hover:border-red-700 transition-all duration-300 transform hover:scale-110 focus:outline-none"
+          >
+            <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+          </button>
+
+          <button
+            onClick={scrollRight}
+            aria-label="Scroll right"
+            className="hidden md:flex absolute right-4 top-[40%] -translate-y-1/2 z-20 w-14 h-14 bg-white/90 backdrop-blur-md border border-stone-200 text-stone-800 rounded-full items-center justify-center shadow-xl hover:bg-red-700 hover:text-white hover:border-red-700 transition-all duration-300 transform hover:scale-110 focus:outline-none"
+          >
+            <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+
+          {/* Cards Loop */}
           <div
             ref={sliderRef}
-            className="flex gap-6 overflow-x-auto pb-4 snap-x snap-mandatory scroll-smooth [-webkit-overflow-scrolling:touch] no-scrollbar group touch-action-pan-x"
-            aria-label="Testimonials slider"
-            onTouchStart={handleTouchStart}
-            onTouchEnd={handleTouchEnd}
+            className="flex gap-8 overflow-x-auto pb-10 px-4 pt-4 snap-x snap-mandatory scroll-smooth no-scrollbar"
           >
             {videosData.map((video) => {
               const o = orientations[video.id];
-              const objectClass =
-                !isYouTube(video.videoUrl) && o === "portrait"
-                  ? "object-contain"
-                  : "object-cover";
+              const objectClass = !isYouTube(video.videoUrl) && o === "portrait" ? "object-contain" : "object-cover";
 
               return (
                 <article
                   key={video.id}
-                  data-vid={video.id}
-                  className="min-w-[260px] sm:min-w-[360px] lg:min-w-[520px] snap-start"
+                  className="min-w-[320px] md:min-w-[400px] lg:min-w-[450px] snap-center"
                 >
-                  <div className="rounded-2xl ring-1 ring-black/5 shadow-sm hover:shadow-2xl hover:-translate-y-0.5 transition overflow-hidden bg-white">
-                    {/* Media */}
-                    <div className="relative aspect-video w-full bg-black">
+                  <div className="h-full bg-white rounded-3xl shadow-xl shadow-stone-200/50 border border-white overflow-hidden hover:shadow-2xl hover:shadow-red-900/10 transition-shadow duration-500 flex flex-col">
+
+                    {/* Media Container */}
+                    <div className="relative aspect-[16/10] bg-stone-900 group cursor-pointer overflow-hidden" onClick={() => openModal(video)}>
                       {!isYouTube(video.videoUrl) ? (
                         <>
                           <video
-                            ref={(el) => {
-                              videoRefs.current[video.id] = el;
-                            }}
-                            className={`absolute inset-0 h-full w-full ${objectClass}`}
+                            ref={(el) => { videoRefs.current[video.id] = el; }}
+                            className={`absolute inset-0 h-full w-full ${objectClass} opacity-90 group-hover:opacity-60 transition-opacity duration-500`}
                             src={video.videoUrl}
                             playsInline
-                            preload="metadata"
                             muted
+                            preload="metadata"
                             onLoadedMetadata={() => handleMeta(video.id)}
-                            poster={playingId !== video.id ? video.poster || "/images/default-thumbnail.jpg" : ""} // Poster Logic
+                            poster={playingId !== video.id ? video.poster || "/images/default-thumbnail.jpg" : ""}
                           />
-                          <button
-                            aria-label={`Play ${video.owner}`}
-                            className={`absolute inset-0 m-auto flex items-center justify-center rounded-full w-16 h-16 bg-black/55 text-white text-3xl backdrop-blur-sm transition focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-red-700 focus-visible:ring-offset-black/60
-                            ${playingId === video.id ? "opacity-0 pointer-events-none" : "opacity-100"}`}
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              togglePlay(video.id);
-                              openModal(video);
-                            }}
-                          >
-                            ▶
-                          </button>
+                          {/* Play Button Overlay */}
+                          <div className={`absolute inset-0 flex items-center justify-center transition-all duration-500 ${playingId === video.id ? "opacity-0" : "opacity-100"}`}>
+                            {/* Pulse Ring */}
+                            <div className="absolute w-20 h-20 bg-red-800 rounded-full opacity-20 animate-ping" />
+                            {/* Glass Button */}
+                            <div className="relative w-16 h-16 bg-white/10 backdrop-blur-md border border-white/40 rounded-full flex items-center justify-center text-white group-hover:scale-110 group-hover:bg-red-700 group-hover:border-red-600 transition-all duration-300 shadow-2xl">
+                              <svg className="w-6 h-6 ml-1" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M8 5v14l11-7z" />
+                              </svg>
+                            </div>
+                          </div>
                         </>
                       ) : (
                         <iframe
-                          className="absolute inset-0 h-full w-full rounded-none"
-                          src={`${toNoCookie(video.videoUrl)}?autoplay=0&controls=1&modestbranding=1&rel=0`}
+                          className="absolute inset-0 h-full w-full pointer-events-none"
+                          src={`${toNoCookie(video.videoUrl)}?autoplay=0&controls=0&modestbranding=1&rel=0`}
                           title={video.owner}
-                          allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share"
-                          allowFullScreen
-                          loading="lazy"
                         />
                       )}
+                      <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/40 to-transparent pointer-events-none" />
                     </div>
-                    <div className="p-7 sm:p-6 md:p-8 lg:p-10">
-                      <div className="max-w-xs sm:max-w-sm md:max-w-md lg:max-w-lg mx-auto">
-                        <div className="flex flex-col h-full">
-                          <p className="text-black text-sm sm:text-base leading-relaxed line-clamp-3">
-                            {video.description}
-                          </p>
-                          <div className="mt-4 flex items-center justify-between flex-wrap">
-                            <div>
-                              <div className="text-gray-900 bg-gray-200 font-semibold text-lg sm:text-md">
-                                {video.owner}
-                              </div>
-                              <div className="text-gray-600 text-sm sm:text-base">
-                                {video.franchiseLocation}
-                              </div>
+
+                    {/* Content Section */}
+                    <div className="p-8 flex-1 flex flex-col relative">
+                      {/* Decorative Quote Icon */}
+                      <div className="absolute top-6 right-6 text-red-50 text-6xl font-serif select-none pointer-events-none">❝</div>
+
+                      <div className="relative z-10">
+                        <p className="text-stone-600 text-md leading-relaxed  mb-6 line-clamp-4">
+                          "{video.description.replace(/^“|”$/g, '')}"
+                        </p>
+
+                        <div className="mt-auto flex items-center gap-4 pt-4 border-t border-stone-100">
+                          <div className="flex-1">
+                            <h4 className="text-stone-900 font-bold text-lg">
+                              {video.owner}
+                            </h4>
+                            <div className="flex items-center gap-1 text-red-700 text-sm font-medium mt-0.5">
+                              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+                              {video.franchiseLocation}
                             </div>
-                            <button
-                              onClick={() => openModal(video)}
-                              className="inline-flex items-center gap-2 mt-2 sm:mt-0 rounded-lg bg-red-700 px-4 py-2 text-sm font-semibold text-white shadow hover:bg-[#7a1515] focus:outline-none cursor-pointer focus-visible:ring-2 focus-visible:ring-red-700"
-                            >
-                              Play
-                              <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden>
-                                <path fill="currentColor" d="M8 5v14l11-7z" />
-                              </svg>
-                            </button>
                           </div>
                         </div>
                       </div>
                     </div>
+
                   </div>
                 </article>
               );
             })}
           </div>
-
-          {/* Left and Right Scroll Buttons (Visible on Desktop only) */}
-          <div className="absolute left-[-20] top-1/2 transform -translate-y-1/2 hidden md:block">
-            <button
-              aria-label="Scroll left"
-              onClick={scrollLeft}
-              className="w-15 h-15 cursor-pointer bg-red-700 text-white rounded-full flex items-center justify-center shadow-md hover:bg-red-800 focus:outline-none"
-            >
-              ‹
-            </button>
-          </div>
-          <div className="absolute right-[-20] top-1/2 transform -translate-y-1/2 hidden md:block">
-            <button
-              aria-label="Scroll right"
-              onClick={scrollRight}
-              className="w-15 h-15 bg-red-700 cursor-pointer text-white rounded-full right-[-20px] flex items-center justify-center shadow-md hover:bg-red-800 focus:outline-none"
-            >
-              ›
-            </button>
-          </div>
         </div>
       </div>
 
-      {/* Modal */}
+      {/* Modal Overlay */}
       {isModalOpen && selectedVideo && (
         <div
-          className="fixed inset-0 bg-black/65 backdrop-blur-sm flex justify-center items-center z-[60] p-4"
+          className="fixed inset-0 bg-stone-900/90 backdrop-blur-lg flex justify-center items-center z-[100] p-4 sm:p-6"
           onClick={(e) => e.target === e.currentTarget && closeModal()}
-          role="dialog"
-          aria-modal="true"
-          aria-label="Video modal"
         >
-          <div className="relative bg-white w-full max-w-5xl rounded-2xl shadow-2xl overflow-hidden">
+          <div className="relative bg-black w-full max-w-5xl rounded-2xl overflow-hidden shadow-2xl ring-1 ring-white/10 animate-in fade-in zoom-in duration-300">
+
             {/* Close button */}
             <button
-              className="absolute top-4 right-4 w-12 h-12 flex items-center justify-center rounded-full bg-red-800 text-white text-3xl shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-red-700 z-10"
+              className="absolute top-4 right-4 z-20 w-10 h-10 flex items-center justify-center rounded-full bg-black/50 hover:bg-red-700 text-white backdrop-blur-sm transition-all duration-200"
               onClick={closeModal}
-              aria-label="Close"
             >
-              ×
+              <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5"><path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
             </button>
 
-            <div className="bg-black">
-              <div className="relative aspect-video w-full">
-                {!isYouTube(selectedVideo.videoUrl) ? (
-                  <video
-                    className="absolute inset-0 w-full h-full object-contain"
-                    src={selectedVideo.videoUrl}
-                    controls
-                    autoPlay
-                    playsInline
-                    preload="metadata"
-                    controlsList="nodownload"
-                    disablePictureInPicture
-                    poster={selectedVideo.poster || "https://default-thumbnail-image.webp"}
-                  />
-                ) : (
-                  <iframe
-                    className="absolute inset-0 w-full h-full"
-                    src={`${toNoCookie(selectedVideo.videoUrl)}?autoplay=1&controls=1&modestbranding=1&rel=0`}
-                    title="Full Video"
-                    allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    allowFullScreen
-                  />
-                )}
-              </div>
+            <div className="relative aspect-video w-full bg-black">
+              {!isYouTube(selectedVideo.videoUrl) ? (
+                <video
+                  className="absolute inset-0 w-full h-full"
+                  src={selectedVideo.videoUrl}
+                  controls
+                  autoPlay
+                  playsInline
+                  controlsList="nodownload"
+                  poster={selectedVideo.poster || "/images/default-thumbnail.jpg"}
+                />
+              ) : (
+                <iframe
+                  className="absolute inset-0 w-full h-full"
+                  src={`${toNoCookie(selectedVideo.videoUrl)}?autoplay=1&controls=1&modestbranding=1&rel=0`}
+                  title="Full Video"
+                  allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowFullScreen
+                />
+              )}
             </div>
 
-            {/* Description and other content */}
-            <div className="px-5 py-4 sm:px-6 sm:py-5 overflow-y-auto max-h-[300px] sm:max-h-[400px]">
-              <div className="flex items-start justify-between gap-4">
+            {/* Modal Content Footer */}
+            <div className="bg-stone-900 px-6 py-6 text-white border-t border-white/10">
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div>
-                  <div className="text-lg font-semibold text-gray-900">
-                    {selectedVideo.owner}
-                  </div>
-                  <div className="text-gray-600 text-sm">
-                    {selectedVideo.franchiseLocation}
-                  </div>
+                  <h3 className="text-xl font-bold">{selectedVideo.owner}</h3>
+                  <p className="text-red-400 text-sm font-medium mt-1">{selectedVideo.franchiseLocation}</p>
                 </div>
               </div>
-              <p className="mt-3 text-gray-700 text-sm">{selectedVideo.description}</p>
+              <p className="mt-4 text-stone-300 text-sm leading-relaxed max-w-4xl">
+                "{selectedVideo.description}"
+              </p>
             </div>
           </div>
         </div>

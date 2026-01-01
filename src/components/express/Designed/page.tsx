@@ -14,7 +14,7 @@ const TablaExpressSection = () => {
     },
     {
       title: "Modern Dining",
-      desc: "Perfect for Gen Z, Millennials & professionals seeking quick Indian-Chinese fusion.",
+      desc: "Built for fast-moving, modern lifestyles perfect for those who crave speed, bold flavor, and authentic Indian & Chinese cuisine.",
       icon: <Users className="w-6 h-6" />,
     },
   ]
@@ -55,7 +55,7 @@ const TablaExpressSection = () => {
                 <p className="text-xl font-bold uppercase">Express</p>
                 <p className="text-xs uppercase font-semibold">Model 2025</p>
               </div>
-              <img src="/express/8.jpg" alt="Tabla Express Kitchen" className="w-full h-[500px] object-cover" />
+              <img src="/express/e-10.jpg" alt="Tabla Express Kitchen" className="w-full h-[500px] object-cover" />
             </div>
           </div>
 
@@ -82,9 +82,6 @@ const TablaExpressSection = () => {
                 Tabla Express delivers bold flavors, quick service, high volume, and scalable success for urban
                 lifestyles
               </h4>
-              <button className="bg-red-800 text-white px-8 py-3 hover:bg-black transition-colors uppercase font-semibold text-sm tracking-wider">
-                Get Express Overview
-              </button>
             </div>
           </div>
         </div>

@@ -1,10 +1,10 @@
-import React from "react"
+
 import Image from "next/image"
 import Testimonial from "../Vedio/page"
 import FranchiseLocations from "../states/page"
 import WhySuccessWithTabla from "../Tabla/page"
 import FranchiseCTA from "../calltoaction/page"
-
+import StatsSection from "../ComingSoon/page"
 type Slide = {
   src: string
   alt: string
@@ -144,6 +144,7 @@ export default function Hero() {
       </div>
 
       <div id="locations" />
+      <StatsSection />
       <Testimonial />
       <FranchiseLocations />
       <WhySuccessWithTabla />

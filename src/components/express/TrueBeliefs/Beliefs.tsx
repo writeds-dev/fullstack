@@ -25,7 +25,7 @@ const TablaExpressFullLayout = () => {
     {
       value: "Fast Casual Format",
       label: "Operational",
-      subLabel: "Efficiency",
+      subLabel: "Optimization",
       icon: Zap
     },
     {
@@ -165,7 +165,7 @@ const TablaExpressFullLayout = () => {
           <div
             className="absolute top-0 right-0 w-full md:w-1/2 h-full opacity-90 pointer-events-none z-0"
             style={{
-              backgroundImage: "url('/express/new.png')",
+              backgroundImage: "url('')",
               backgroundSize: 'contain',
               backgroundPosition: 'center right',
               maskImage: 'linear-gradient(to left, black, transparent)',
@@ -203,10 +203,10 @@ const TablaExpressFullLayout = () => {
           </div>
         </section>
 
-        <section className="py-10 bg-black px-6 text-center">
+        <section className="py-10 px-6 text-center">
           <div className="max-w-3xl mx-auto border-t border-slate-100 pt-16">
-            <h3 className="text-2xl text-white uppercase mb-4">Ready to Partner?</h3>
-            <p className="text-white font-mono text-lg mb-8 leading-relaxed">
+            <h3 className="text-2xl text-black uppercase mb-4">Ready to Partner?</h3>
+            <p className="text-black font-mono text-lg mb-8 leading-relaxed">
               Trusted by Industry Leaders, Built For Long-Lasting Results, And Designed To Deliver Reliable, Enduring Success.
             </p>
             <label 
