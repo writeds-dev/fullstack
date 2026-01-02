@@ -2,6 +2,8 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   distDir: 'build',
+  trailingSlash: true, 
+
   images: {
     remotePatterns: [
       {
@@ -61,8 +63,6 @@ const nextConfig: NextConfig = {
       },
     ];
   },
-
-  skipTrailingSlashRedirect: true,
 };
 
 export default nextConfig;
