@@ -1,5 +1,5 @@
 import { Metadata } from 'next';
-import Hero from '@/components/Stories/Main/page';
+import Hero from '@/components/stories/Main/page';
 export const metadata: Metadata = {
   title: 'Inspiring Tabla Franchise Success Stories & Growth Journey | Tabla Franchise',
   description:"Explore real Tabla franchise success stories, thriving locations, and how our proven Indian restaurant franchise model drives growth, support, and lasting success for owners.",
