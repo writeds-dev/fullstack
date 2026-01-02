@@ -77,62 +77,67 @@ const FAQHandbook: React.FC = () => {
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    "mainEntity": faqs.map((faq) => ({
+    mainEntity: faqs.map((faq) => ({
       "@type": "Question",
-      "name": faq.question,
-      "acceptedAnswer": {
+      name: faq.question,
+      acceptedAnswer: {
         "@type": "Answer",
-        "text": faq.answer,
+        text: faq.answer,
       },
     })),
   };
 
   return (
-    <>
+    <section className="bg-white py-16 sm:py-24 font-sans">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
 
-      <div className="bg-gray-100 p-8">
-        <div className="max-w-7xl text-center mx-auto">
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-black mb-6">
-            Got{" "}
-            <span className="text-red-800 transition-all duration-300 ease-in-out">
-              Questions? <span className="text-black">We&rsquo;ve Got Answers</span>
-            </span>
+      <div className="max-w-7xl mx-auto px-6 lg:px-8">
+        
+        {/* Simple, Elegant Header */}
+        <div className="text-center max-w-3xl mx-auto mb-16 animate-in fade-in slide-in-from-bottom duration-700">
+          <h2 className="text-4xl font-bold tracking-tight text-black sm:text-5xl mb-6">
+            Frequently <span className="text-red-800">Asked</span> Questions
           </h2>
-
-          <p className="text-lg sm:text-xl text-black mb-8 font-medium leading-relaxed tracking-wide max-w-3xl mx-auto transition-all duration-300 ease-in-out ">
-            Here&rsquo;s everything you need to know before you get started with Tabla Franchise.
+          <p className="text-lg text-black/80 leading-relaxed font-light">
+            Everything you need to know about the Tabla Franchise opportunity.
           </p>
+        </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
-            {faqs.map((faq, index) => (
-              <div
-                key={index}
-                className="bg-white rounded-lg shadow-lg hover:shadow-xl transition-shadow duration-300 ease-in-out overflow-hidden"
-              >
-                <details className="group p-6 cursor-pointer">
-                  <summary className="flex justify-between items-center list-none outline-none">
-                    <h3 className="font-semibold text-lg text-black text-left pr-4">
-                      {faq.question}
-                    </h3>
-                    <span className="text-black text-2xl font-light transition-transform duration-300 group-open:rotate-45">
-                      +
-                    </span>
-                  </summary>
+        {/* The Grid Layout */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+          {faqs.map((faq, index) => (
+            <div
+              key={index}
+              
+              className="bg-white border border-gray-200 rounded-xl overflow-hidden hover:border-black transition-all duration-300 animate-in fade-in zoom-in"
+              style={{ animationDelay: `${index * 100}ms` }} 
+            >
+              <details className="group h-full flex flex-col">
+                <summary className="flex justify-between items-start w-full p-6 text-left list-none outline-none cursor-pointer focus-visible:ring-2 focus-visible:ring-black">
+                  <h3 className="text-md text-black leading-tight pr-4">
+                    {faq.question}
+                  </h3>
+                  
+                  {/* Minimalist Black Chevron Icon */}
+                  <span className="text-black flex-shrink-0 transition-transform duration-300 ease-in-out group-open:rotate-180 pt-1">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-5 h-5">
+                      <path strokeLinecap="round" strokeLinejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+                    </svg>
+                  </span>
+                </summary>
 
-                  <div className="mt-4 text-md text-black text-left leading-relaxed animate-in fade-in zoom-in duration-300">
-                    {faq.answer}
-                  </div>
-                </details>
-              </div>
-            ))}
-          </div>
+                <div className="px-6 pb-6 text-base leading-relaxed text-black/80 animate-in fade-in slide-in-from-top-1 duration-200 flex-grow">
+                  {faq.answer}
+                </div>
+              </details>
+            </div>
+          ))}
         </div>
       </div>
-    </>
+    </section>
   );
 };
 

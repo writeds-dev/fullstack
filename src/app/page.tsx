@@ -181,7 +181,7 @@ const joinContent: JoinContent = {
       id: 2,
       top: "67%",
       left: "78%",
-      label: " WinterPark,Oviedo,LakeNona,OrlandoCafe",
+      label: "Orlando, Winter Park,Oviedo,Lake Nona",
     },
     {
       id: 3,
@@ -199,7 +199,7 @@ const joinContent: JoinContent = {
       id: 5,
       top: "35%",
       left: "90%",
-      label: "Richmond,FL",
+      label: "Richmond,KY",
     },
   ],
 };

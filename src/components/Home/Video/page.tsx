@@ -1,6 +1,7 @@
 "use client";
 import React, { useRef, useState } from "react";
 import Link from "next/link";
+import { Play, Pause, Volume2, VolumeX, ArrowRight } from "lucide-react";
 
 export interface VideoContent {
   heading: string;
@@ -20,17 +21,18 @@ const VideoSection: React.FC<Props> = ({ content }) => {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const [isPlaying, setIsPlaying] = useState(true);
   const [isMuted, setIsMuted] = useState(true);
+
   const getAutoplayUrl = (url: string) => {
     if (!url) return "";
     if (url.includes("youtube.com") || url.includes("youtu.be")) {
       return url.includes("?")
-        ? `${url}&autoplay=1&mute=1`
-        : `${url}?autoplay=1&mute=1`;
+        ? `${url}&autoplay=1&mute=1&controls=0&loop=1`
+        : `${url}?autoplay=1&mute=1&controls=0&loop=1`;
     }
     if (url.includes("vimeo.com")) {
       return url.includes("?")
-        ? `${url}&autoplay=1&muted=1`
-        : `${url}?autoplay=1&muted=1`;
+        ? `${url}&autoplay=1&muted=1&background=1`
+        : `${url}?autoplay=1&muted=1&background=1`;
     }
     return url;
   };
@@ -57,134 +59,99 @@ const VideoSection: React.FC<Props> = ({ content }) => {
   };
 
   return (
-    <section className="bg-white py-16 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-5xl mx-auto text-center">
-        {/* Heading */}
-        <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-black mb-6 leading-tight">
-          {content?.heading || "Discover the Opportunity"}
-        </h2>
+    <section className="bg-white py-20 lg:py-28 overflow-hidden">
+      <div className="max-w-7xl mx-auto px-6 lg:px-8">
+        
+        {/* Header Section */}
+        <div className="max-w-3xl mx-auto text-center mb-16 space-y-6">
+          <h2 className="text-4xl md:text-5xl font-bold text-gray-900 tracking-tight leading-tight">
+            {content?.heading || "Discover the Opportunity"}
+          </h2>
+          <div className="w-20 h-1 bg-red-800 mx-auto rounded-full" />
+          <p className="text-lg md:text-xl text-gray-800 font-light ">
+            {content?.description ||
+              "An exciting opportunity to grow your business and reach new heights in the market."}
+          </p>
+        </div>
 
-        {/* Description */}
-        <p className="text-base sm:text-lg lg:text-xl text-black font-medium mb-10 max-w-3xl mx-auto leading-relaxed tracking-wide">
-          {content?.description ||
-            "An exciting opportunity to grow your business and reach new heights in the market."}
-        </p>
+        {/* Video Container */}
+        <div className="relative max-w-6xl mx-auto">
+          {/* Decorative Back Glow */}
+          <div className="absolute -inset-4 bg-gradient-to-r from-red-100 to-gray-100 rounded-[2rem] blur-xl opacity-50 -z-10" />
 
-        {/* Video */}
-        {content?.videoUrl && (
-          <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl shadow-xl border border-gray-200 mb-10 group">
-            {isMp4 ? (
-              <>
-                <video
-                  ref={videoRef}
-                  autoPlay
-                  muted={isMuted}
-                  loop
-                  playsInline
-                  className="w-full h-full rounded-xl object-cover"
-                  poster="/video-poster.jpg"
-                >
-                  <source src={content.videoUrl} type="video/mp4" />
-                  Your browser does not support the video tag.
-                </video>
-
-                {/* Control Buttons */}
-                <div className="absolute bottom-6 right-6 flex gap-3">
-                  {/* Play / Pause */}
-                  <button
-                    onClick={handlePlayPause}
-                    className="bg-white/90 text-gray-900 hover:bg-white backdrop-blur-sm rounded-full p-3 sm:p-4 shadow-md transition duration-300 flex items-center justify-center"
-                    aria-label={isPlaying ? "Pause video" : "Play video"}
+          {content?.videoUrl && (
+            <div className="relative aspect-video w-full overflow-hidden  shadow-2xl ring-1 ring-gray-900/5 bg-black group">
+              {isMp4 ? (
+                <>
+                  <video
+                    ref={videoRef}
+                    autoPlay
+                    muted={isMuted}
+                    loop
+                    playsInline
+                    className="w-full h-full object-cover"
+                    poster="/video-poster.jpg"
                   >
-                    {isPlaying ? (
-                      // Pause Icon
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                        strokeWidth={2}
-                        stroke="currentColor"
-                        className="w-6 h-6"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          d="M10 9v6m4-6v6"
-                        />
-                      </svg>
-                    ) : (
-                      // Play Icon
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        fill="currentColor"
-                        viewBox="0 0 24 24"
-                        className="w-6 h-6"
-                      >
-                        <path d="M8 5v14l11-7z" />
-                      </svg>
-                    )}
-                  </button>
+                    <source src={content.videoUrl} type="video/mp4" />
+                    Your browser does not support the video tag.
+                  </video>
 
-                  {/* Mute / Unmute */}
-                  <button
-                    onClick={handleMuteToggle}
-                    className="bg-white/90 text-gray-900 hover:bg-white backdrop-blur-sm rounded-full p-3 sm:p-4 shadow-md transition duration-300 flex items-center justify-center"
-                    aria-label={isMuted ? "Unmute video" : "Mute video"}
-                  >
-                    {isMuted ? (
-                      // Muted (volume off) icon
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                        strokeWidth={2}
-                        stroke="currentColor"
-                        className="w-6 h-6"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          d="M15.536 8.464L8.464 15.536M9.172 9.172A4 4 0 0112 8h.01c2.21 0 4 1.79 4 4a3.98 3.98 0 01-1.172 2.828M12 8v8"
-                        />
-                      </svg>
-                    ) : (
-                      // Unmuted (volume up) icon
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                        strokeWidth={2}
-                        stroke="currentColor"
-                        className="w-6 h-6"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          d="M11 5L6 9H3v6h3l5 4V5zM15.54 8.46a5 5 0 010 7.07m2.83-9.9a9 9 0 010 12.73"
-                        />
-                      </svg>
-                    )}
-                  </button>
-                </div>
-              </>
-            ) : (
-              <iframe
-                title="Video Overview"
-                src={getAutoplayUrl(content.videoUrl)}
-                className="w-full h-full rounded-xl"
-                allow="autoplay; fullscreen; picture-in-picture"
-                allowFullScreen
-              />
-            )}
-          </div>
-        )}
+                  {/* Glassmorphism Control Bar */}
+                  <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex items-center gap-4 px-6 py-3 bg-black/30 backdrop-blur-md rounded-full border border-white/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                    
+                    {/* Play/Pause */}
+                    <button
+                      onClick={handlePlayPause}
+                      className="text-white hover:text-red-400 transition-colors"
+                      aria-label={isPlaying ? "Pause" : "Play"}
+                    >
+                      {isPlaying ? (
+                        <Pause className="w-6 h-6 fill-current" />
+                      ) : (
+                        <Play className="w-6 h-6 fill-current" />
+                      )}
+                    </button>
+
+                    <div className="w-px h-4 bg-white/20" />
+
+                    {/* Mute/Unmute */}
+                    <button
+                      onClick={handleMuteToggle}
+                      className="text-white hover:text-red-400 transition-colors"
+                      aria-label={isMuted ? "Unmute" : "Mute"}
+                    >
+                      {isMuted ? (
+                        <VolumeX className="w-6 h-6" />
+                      ) : (
+                        <Volume2 className="w-6 h-6" />
+                      )}
+                    </button>
+                  </div>
+                </>
+              ) : (
+                <iframe
+                  title="Video Overview"
+                  src={getAutoplayUrl(content.videoUrl)}
+                  className="w-full h-full"
+                  allow="autoplay; fullscreen; picture-in-picture"
+                  allowFullScreen
+                />
+              )}
+            </div>
+          )}
+        </div>
+
+        {/* CTA Button */}
         {content?.ctaHref && content?.ctaText && (
-          <Link
-            href={content.ctaHref}
-            className="inline-block bg-red-800 hover:bg-red-700 text-white font-semibold px-6 py-3 rounded-full shadow-md transition-all duration-300"
-          >
-            {content.ctaText}
-          </Link>
+          <div className="mt-16 text-center">
+            <Link
+              href={content.ctaHref}
+              className="group inline-flex items-center gap-2 bg-red-800 text-white  text-lg px-8 py-4 rounded-full shadow-lg hover:bg-red-900 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1"
+            >
+              {content.ctaText}
+              <ArrowRight className="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1" />
+            </Link>
+          </div>
         )}
       </div>
     </section>
