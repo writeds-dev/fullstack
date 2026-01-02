@@ -41,13 +41,13 @@ const TablaPartnerSection = () => {
             <span className="text-sm font-black uppercase tracking-[0.3em] text-gray-400">Franchise Program</span>
           </div>
 
-          <h1 className="text-5xl md:text-7xl font-black text-gray-900 leading-[0.9] mb-8">
-            OWN THE <br />
-            <span className="text-red-800">EXPRESS</span> <br />
+          <h1 className="text-xl md:text-5xl font-black text-gray-900 leading-[0.9] mb-8">
+            OWN THE 
+            <span className="text-red-800"> EXPRESS </span> 
             REVOLUTION
           </h1>
 
-          <p className="text-gray-500 text-lg md:text-xl leading-relaxed max-w-md mb-10">
+          <p className="text-gray-500 text-lg md:text-md leading-relaxed max-w-md mb-10">
             Tabla Express is redefining Asian Fast Casual dining. Become a partner in a
             high-growth, tech-driven culinary venture.
           </p>

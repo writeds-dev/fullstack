@@ -63,7 +63,7 @@ const TablaExpressSection = () => {
           <div className="w-full lg:w-1/2">
             <p className="text-red-800 font-semibold text-sm uppercase tracking-wider mb-4">Designed to Scale Fast</p>
 
-            <h2 className="text-4xl font-bold text-black leading-tight mb-6">
+            <h2 className="text-xl md:text-4xl font-bold text-black leading-tight mb-6">
               The Indian Restaurant Express Model for Today&apos;s Investor
             </h2>
 

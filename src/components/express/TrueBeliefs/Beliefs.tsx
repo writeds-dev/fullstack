@@ -211,7 +211,7 @@ const TablaExpressFullLayout = () => {
             </p>
             <label 
               htmlFor="modal-toggle"
-              className="inline-block bg-red-800 text-white px-10 py-4 rounded-md text-md cursor-pointer uppercase tracking-[0.2em] hover:bg-red-900 transition-colors shadow-lg shadow-red-900/10"
+              className="inline-block bg-red-800  text-white px-10 py-4 rounded-md text-sm md:text-md cursor-pointer uppercase tracking-[0.2em] hover:bg-red-900 transition-colors shadow-lg shadow-red-900/10"
             >
               Contact Franchise Team
             </label>

@@ -142,7 +142,7 @@ const FAQExpress: React.FC = () => {
                 <span className="w-8 h-[2px] bg-red-800"></span>
                 <span className="text-red-800 font-bold text-xs uppercase tracking-[0.2em]">Investor FAQ</span>
               </div>
-              <h2 className="text-4xl md:text-6xl font-semibold text-gray-900 leading-tight">
+              <h2 className="text-xl md:text-4xl font-semibold text-gray-900 leading-tight">
                 HAVE <span className="text-red-800">QUESTIONS?</span><br />
                 WE HAVE ANSWERS.
               </h2>
@@ -168,7 +168,7 @@ const FAQExpress: React.FC = () => {
                   <div className="flex justify-between items-start gap-4">
                     <div className="flex gap-4">
                       <HelpCircle className="faq-icon shrink-0 w-6 h-6 text-gray-300 group-hover:text-red-800 transition-colors" />
-                      <h3 className="faq-question font text-lg leading-tight transition-colors text-gray-900">
+                      <h3 className="faq-question font text-md md:text-lg leading-tight transition-colors text-gray-900">
                         {faq.question}
                       </h3>
                     </div>
@@ -188,12 +188,12 @@ const FAQExpress: React.FC = () => {
           </div>
           <div className="mt-16 p-8 bg-gray-900 flex flex-col md:flex-row items-center justify-between gap-8">
             <div className="text-center md:text-left">
-              <h4 className="text-white text-2xl mb-2">Still have more questions?</h4>
+              <h4 className="text-white text-xl mb-2">Still have more questions?</h4>
               <p className="text-white font-thin">Our franchise consultants are ready to help you.</p>
             </div>
             <label
               htmlFor="modal-toggle"
-              className="bg-red-800 text-white px-8 py-4 rounded-md font-thin uppercase tracking-widest text-sm hover:bg-white hover:text-red-800 transition-all duration-300 shadow-xl shadow-red-900/20 cursor-pointer"
+              className="bg-red-800 text-white px-8 py-4 rounded-md font-thin uppercase tracking-widest text-xs md:text-xl hover:bg-white hover:text-red-800 transition-all duration-300 shadow-xl shadow-red-900/20 cursor-pointer"
             >
               Contact Franchise Team
             </label>

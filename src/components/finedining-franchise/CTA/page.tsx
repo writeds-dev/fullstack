@@ -69,7 +69,7 @@ export default function TablaFranchise() {
           {/* UPDATED BUTTON: Ab ye modal trigger karega */}
           <button 
             onClick={() => setIsModalOpen(true)}
-            className="bg-red-800 text-white px-10 py-4 rounded-md text-md cursor-pointer uppercase tracking-[0.2em] hover:bg-red-900 transition-colors shadow-lg shadow-red-900/10"
+            className="bg-red-800 text-white px-10 py-4 rounded-md text-sm cursor-pointer uppercase tracking-[0.2em] hover:bg-red-900 transition-colors shadow-lg shadow-red-900/10"
           >
             Contact Franchise Team
           </button>
