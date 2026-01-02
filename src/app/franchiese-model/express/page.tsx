@@ -1,7 +1,6 @@
 "use client"
 import React, { useState, useEffect } from 'react';
-import { Home, X, ArrowRight, CheckCircle2 } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { Home, X, ArrowRight } from 'lucide-react';
 
 // Component Imports
 import ChooseUs from '@/components/express/WhyChooseUs/ChooseUs';
@@ -54,13 +53,9 @@ export default function FineDiningPage() {
           <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-8">
             <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
               
-              {/* --- LEFT CONTENT (Your Original Text) --- */}
+              {/* --- LEFT CONTENT --- */}
               <div className="lg:col-span-6 flex flex-col justify-center">
-                <motion.div 
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6 }}
-                >
+                <div>
                   {/* Badge */}
                   <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-red-50 border border-red-100 text-red-800 text-xs font-bold uppercase tracking-widest mb-6 w-fit">
                     <Home className="w-3.5 h-3.5" />
@@ -82,7 +77,7 @@ export default function FineDiningPage() {
                         Tabla Express™ is our Quick Serve Express Restaurant designed for today’s fast-moving consumer and tomorrow’s high-growth locations.
                     </p>
 
-                    {/* Highlighted Blocks (Styled Cleanly) */}
+                    {/* Highlighted Blocks */}
                     <div className="space-y-3">
                         <div className="border-l-4 border-red-700 pl-5 py-3 bg-red-50/60 rounded-r-lg">
                             <p className="text-slate-800 font-medium text-base">
@@ -114,33 +109,21 @@ export default function FineDiningPage() {
                       <span>Contact Us</span>
                     </button>
                   </div>
-                </motion.div>
+                </div>
               </div>
 
-              {/* --- RIGHT IMAGE GALLERY (Clean Design) --- */}
+              {/* --- RIGHT IMAGE GALLERY --- */}
               <div className="lg:col-span-6 relative">
-                <motion.div 
-                  initial={{ opacity: 0, x: 20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.8, delay: 0.2 }}
-                  className="relative"
-                >
+                <div className="relative">
                   {/* Main Image Card */}
                   <div className="aspect-[4/3] rounded-2xl overflow-hidden shadow-2xl bg-slate-100 relative mb-6 border border-slate-100">
-                    <AnimatePresence mode="wait">
-                      <motion.div
-                        key={activeImage}
-                        initial={{ opacity: 0, scale: 1.05 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        exit={{ opacity: 0 }}
-                        transition={{ duration: 0.5 }}
-                        className="absolute inset-0 bg-cover bg-center"
+                      <div
+                        className="absolute inset-0 bg-cover bg-center transition-all duration-500 ease-in-out" // Added basic CSS transition
                         style={{ backgroundImage: `url(${activeImage})` }}
                       >
-                         {/* Subtle Overlay for better contrast if needed */}
-                         <div className="absolute inset-0 bg-black/5"></div>
-                      </motion.div>
-                    </AnimatePresence>
+                          {/* Subtle Overlay */}
+                          <div className="absolute inset-0 bg-black/5"></div>
+                      </div>
                   </div>
 
                   {/* Thumbnails Row */}
@@ -159,7 +142,7 @@ export default function FineDiningPage() {
                       </button>
                     ))}
                   </div>
-                </motion.div>
+                </div>
               </div>
 
             </div>
@@ -181,50 +164,42 @@ export default function FineDiningPage() {
           <Contact />
         </div>
 
-        {/* --- MODAL POPUP (Laptop Optimized) --- */}
-        <AnimatePresence>
-          {isModalOpen && (
-            <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4 sm:p-6">
-              
-              {/* Backdrop */}
-              <motion.div 
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                onClick={() => setIsModalOpen(false)}
-                className="absolute inset-0 bg-slate-900/60 backdrop-blur-sm"
-              />
+        {/* --- MODAL POPUP --- */}
+        {isModalOpen && (
+        <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4 sm:p-6">
+            
+            {/* Backdrop */}
+            <div 
+            onClick={() => setIsModalOpen(false)}
+            className="absolute inset-0 bg-slate-900/60 backdrop-blur-sm"
+            />
 
-              {/* Modal Container */}
-              <motion.div 
-                initial={{ opacity: 0, scale: 0.95, y: 20 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.95, y: 20 }}
-                className="relative w-full max-w-2xl bg-white rounded-2xl shadow-2xl flex flex-col max-h-[85vh] overflow-hidden z-10"
-              >
-                {/* Header with Close Button */}
-                <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100 bg-white sticky top-0 z-20">
-                  <h3 className="font-bold text-slate-800">Franchise Inquiry</h3>
-                  <button
-                    onClick={() => setIsModalOpen(false)}
-                    className="p-2 bg-slate-50 hover:bg-red-50 text-slate-500 hover:text-red-600 rounded-full transition-colors"
-                  >
-                    <X className="w-5 h-5" />
-                  </button>
-                </div>
-                
-                {/* Scrollable Form Content */}
-                <div className="overflow-y-auto p-6 custom-scrollbar">
-                   <div className="text-center mb-6">
-                      <h2 className="text-2xl font-bold text-slate-900">Partner With Us</h2>
-                      <p className="text-slate-500 text-sm mt-1">Fill out the details below to get started.</p>
-                   </div>
-                   <Form />
-                </div>
-              </motion.div>
+            {/* Modal Container */}
+            <div className="relative w-full max-w-2xl bg-white rounded-2xl shadow-2xl flex flex-col max-h-[85vh] overflow-hidden z-10 animate-in fade-in zoom-in duration-300"> 
+            {/* Note: I added a simple CSS-based 'animate-in' class which works if you have Tailwind Animate plugin, otherwise it just appears instantly */}
+            
+            {/* Header with Close Button */}
+            <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100 bg-white sticky top-0 z-20">
+                <h3 className="font-bold text-slate-800">Franchise Inquiry</h3>
+                <button
+                onClick={() => setIsModalOpen(false)}
+                className="p-2 bg-slate-50 hover:bg-red-50 text-slate-500 hover:text-red-600 rounded-full transition-colors"
+                >
+                <X className="w-5 h-5" />
+                </button>
             </div>
-          )}
-        </AnimatePresence>
+            
+            {/* Scrollable Form Content */}
+            <div className="overflow-y-auto p-6 custom-scrollbar">
+                <div className="text-center mb-6">
+                    <h2 className="text-2xl font-bold text-slate-900">Partner With Us</h2>
+                    <p className="text-slate-500 text-sm mt-1">Fill out the details below to get started.</p>
+                </div>
+                <Form />
+            </div>
+            </div>
+        </div>
+        )}
 
       </div>
     </>

@@ -1,7 +1,5 @@
 import React from 'react';
-// Updated imports to include relevant icons
 import { Soup, Building2, Timer, ArrowRight, CheckCircle2 } from "lucide-react";
-import { motion } from "framer-motion";
 
 const FreightProcessTimeline = () => {
   // Adjusted Path for 3 Items: Low (Left) -> High (Center) -> Low (Right)
@@ -10,7 +8,6 @@ const FreightProcessTimeline = () => {
   const features = [
     {
       id: "01",
-      // Icon changed to represent food/cuisine
       icon: <Soup className="w-6 h-6" />,
       title: "Indian food is underrepresented in fast-casual",
       desc: "Quick setup and flexible placement across high-traffic locations.",
@@ -19,7 +16,6 @@ const FreightProcessTimeline = () => {
     },
     {
       id: "02",
-      // Icon changed to represent urban/city locations
       icon: <Building2 className="w-6 h-6" />,
       title: "Works perfectly for urban & student markets",
       desc: "Faster service equals higher daily order volume and throughput.",
@@ -28,7 +24,6 @@ const FreightProcessTimeline = () => {
     },
     {
       id: "03",
-      // Icon changed to represent speed/time
       icon: <Timer className="w-6 h-6" />,
       title: "Consumer demand favors speed quality",
       desc: "Strong appeal to Gen Z, Millennials & busy professionals.",
@@ -50,33 +45,19 @@ const FreightProcessTimeline = () => {
 
         {/* --- HEADER --- */}
         <div className="flex flex-col lg:flex-row justify-between items-end mb-20 lg:mb-32 gap-10 border-b border-slate-100 pb-12">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
-            className="max-w-3xl"
-          >
+          <div className="max-w-3xl">
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-900 text-white text-xs font-bold uppercase tracking-widest mb-6 shadow-lg shadow-slate-900/20">
               <span className="w-2 h-2 rounded-full bg-[#ff6b4a] animate-pulse"></span>
-              
-Why Choose Us
+              Why Choose Us
             </div>
             <h2 className="text-4xl sm:text-5xl lg:text-6xl font-black text-slate-900 leading-[1.1] tracking-tight">
-             THE
-              <span className="text-red-800"> INDIAN EXPRESS MODEL</span>
+             THE <span className="text-red-800"> INDIAN EXPRESS MODEL</span>
             </h2>
-          </motion.div>
+          </div>
 
-          <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7, delay: 0.2 }}
-            className="max-w-xs lg:pb-2 text-right lg:text-left"
-          >
+          <div className="max-w-xs lg:pb-2 text-right lg:text-left">
             <p className="text-slate-500 font-medium mb-4">
-            Combining national brand power with the surgical efficiency of a modern QSR operation.
+               Combining national brand power with the surgical efficiency of a modern QSR operation.
             </p>
             <a href="#" className="inline-flex items-center gap-2 text-red-800 font-bold hover:text-red-800 transition-colors group">
               <span>Get a Quote</span>
@@ -84,7 +65,7 @@ Why Choose Us
                 <ArrowRight className="w-4 h-4" />
               </div>
             </a>
-          </motion.div>
+          </div>
         </div>
 
         {/* --- DESKTOP TIMELINE (Hidden on Mobile) --- */}
@@ -105,30 +86,10 @@ Why Choose Us
             <path d={pathData} stroke="url(#gradientTrackFreight)" strokeWidth="3" strokeDasharray="8 8" fill="none" />
           </svg>
 
-          {/* MOVING PARTICLE */}
-          <motion.div
-            className="absolute top-0 left-0 z-20"
-            style={{ offsetPath: `path('${pathData}')` }}
-            initial={{ offsetDistance: "0%" }}
-            animate={{ offsetDistance: "100%" }}
-            transition={{ duration: 8, ease: "linear", repeat: Infinity }}
-          >
-            <div className="relative">
-              {/* Optional: Put a small icon inside the moving particle */}
-              <div className="absolute top-0 left-0 w-4 h-4 bg-orange-500/30 rounded-full animate-ping"></div>
-              <div className="w-4 h-4 bg-[#ff6b4a] rounded-full border-2 border-white relative z-10 shadow-sm"></div>
-            </div>
-          </motion.div>
-
-
           {/* CARDS */}
-          {features.map((item, index) => (
-            <motion.div
+          {features.map((item) => (
+            <div
               key={item.id}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: index * 0.2 }}
               className={`absolute ${item.positionClass} w-72 lg:w-80 group perspective-1000 z-10`}
             >
               <div className="relative flex flex-col items-center text-center">
@@ -155,8 +116,8 @@ Why Choose Us
                   group-hover:-translate-y-2 group-hover:shadow-[0_20px_40px_-10px_rgba(255,107,74,0.15)] group-hover:border-orange-100
                   transition-all duration-300 ease-out w-full
                 `}>
-                  {/* Top Accent Line */}
-                  <div className="absolute top-0 left-8 right-8 h-0.5 bg-[#ff6b4a] transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500"></div>
+                   {/* Top Accent Line */}
+                   <div className="absolute top-0 left-8 right-8 h-0.5 bg-[#ff6b4a] transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500"></div>
 
                   {/* Watermark Number */}
                   <span className="absolute right-4 -bottom-6 text-8xl font-black text-slate-50 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none select-none">
@@ -187,7 +148,7 @@ Why Choose Us
                 </div>
 
               </div>
-            </motion.div>
+            </div>
           ))}
         </div>
 
@@ -197,13 +158,9 @@ Why Choose Us
           <div className="absolute left-8 top-4 bottom-4 w-0.5 bg-gradient-to-b from-[#ff6b4a] via-slate-200 to-slate-100"></div>
 
           <div className="space-y-12">
-            {features.map((item, index) => (
-              <motion.div
+            {features.map((item) => (
+              <div
                 key={item.id}
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
                 className="relative pl-16"
               >
                 {/* Timeline Node */}
@@ -219,7 +176,7 @@ Why Choose Us
                   <h3 className="text-xl font-bold text-slate-900 mb-2">{item.title}</h3>
                   <p className="text-slate-600 leading-relaxed text-sm">{item.desc}</p>
                 </div>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>

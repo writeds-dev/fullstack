@@ -194,7 +194,7 @@ export default function Header() {
               </li>
               <li className="max-lg:border-b max-lg:py-3">
                 <Link
-                  href="/stories"
+                  href="/Stories"
                   className="header-text cursor-pointer  text-sm md:text-base lg:text-[16px] block nav-link relative group text-black"
                   onClick={handleLinkClick}
                 >
@@ -346,7 +346,7 @@ export default function Header() {
             </li>
             <li>
               <Link
-                href="/stories"
+                href="/Stories"
                 className="block font-bold text-black"
                 onClick={handleLinkClick}
               >
