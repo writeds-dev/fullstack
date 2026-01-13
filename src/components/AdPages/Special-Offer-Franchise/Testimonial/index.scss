@@ -1,0 +1,21 @@
+
+.no-scrollbar {
+  scrollbar-width: none; 
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none; /* Chrome/Safari */
+}
+
+/* Cursor hint during drag scroll */
+.dragging {
+  cursor: grabbing !important;
+}
+.dragging * {
+  pointer-events: none; 
+}
+
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}

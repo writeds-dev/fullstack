@@ -1,17 +1,17 @@
 import HeroBanner from "@/components/Home/home-banner";
-import About from "@/components/Home/about";
-import WhyChoose from "@/components/Home/why-choose";
-import Invest from "@/components/Home/invest";
-import ModernIndian from "@/components/Home/modern-indian";
-import FineDining from "@/components/Home/fine-dining";
-import Awards from "@/components/Home/awards";
-import Steps from "@/components/Home/steps";
-import Join from "@/components/Home/join";
-import Requirement from "@/components/Home/requirements";
-import Founders from "@/components/Home/founders";
-import Faq from "@/components/Home/faq";
-import SocialLinks from "@/components/Home/fixedLinks/page";
-import VideoSection from "@/components/Home/Video/page";
+import About from "@/components/AdPages/Special-Offer-Franchise/about"
+import WhyChoose from "@/components/AdPages/Special-Offer-Franchise/why-choose";
+import Invest from "@/components/AdPages/Special-Offer-Franchise/invest";
+import ModernIndian from "@/components/AdPages/Special-Offer-Franchise/modern-indian";
+import FineDining from "@/components/AdPages/Special-Offer-Franchise/fine-dining";
+import Awards from "@/components/AdPages/Special-Offer-Franchise/awards";
+import Steps from "@/components/AdPages/Special-Offer-Franchise/steps";
+import Join from "@/components/AdPages/Special-Offer-Franchise/join";
+import Requirement from "@/components/AdPages/Special-Offer-Franchise/requirements";
+import Founders from "@/components/AdPages/Special-Offer-Franchise/founders";
+import Faq from "@/components/AdPages/Special-Offer-Franchise/faq";
+import SocialLinks from "@/components/AdPages/Special-Offer-Franchise/fixedLinks/page";
+import VideoSection from "@/components/AdPages/Special-Offer-Franchise/Video/page";
 
 export default async function Home() {
   return (

@@ -12,6 +12,7 @@ import {
   Users,
   ChevronLeft,
   ChevronRight,
+  Globe, // Added Globe for the expansion icon
 } from 'lucide-react';
 
 interface TimelineEvent {
@@ -91,10 +92,19 @@ const events: TimelineEvent[] = [
     year: '2025',
     title: 'A Flavorful Future Begins',
     description:
-      'Fifth Restaurant: Fort Worth, TX (Jan)\nSixth: Fast Casual Orlando, FL (Mar)\nSeventh: Schaumburg, IL (May)\n Eighth: Richmond ,KY (Aug),\n Ninth:Eden Prairie, MN (Nov) ,\n Tenth: Clermont, FL (Nov),\n Eleventh: The Colony ,TX (Dec) \nUpcoming:Boston, Grapevine, St. Petersburg, Lexington.',
+      'Fifth Restaurant: Fort Worth, TX (Jan)\nSixth: Fast Casual Orlando, FL (Mar)\nSeventh: Schaumburg, IL (May)\n Eighth: Richmond ,KY (Aug),\n Ninth:Eden Prairie, MN (Nov) ,\n Tenth: Clermont, FL (Nov),\n Eleventh: The Colony ,TX (Dec)',
     label: 'Multi-State Expansion',
     date: '2025',
     labelColor: 'bg-orange-200 text-orange-800',
+  },
+  {
+    year: '2026',
+    title: 'Expanding Horizons',
+    description:
+      'We are expanding to new locations soon!\n\nUpcoming Locations:\nBoston, Grapevine, St. Petersburg, Lexington.',
+    label: 'Future Growth – Coming Soon',
+    date: '2026',
+    labelColor: 'bg-indigo-200 text-indigo-800',
   },
 ];
 
@@ -122,6 +132,9 @@ const labelIcons: Record<string, React.ReactNode> = {
   ),
   'Multi-State Expansion': (
     <TrendingUp className="w-8 h-8 text-yellow-600 mb-4" />
+  ),
+  'Future Growth – Coming Soon': (
+    <Globe className="w-8 h-8 text-indigo-600 mb-4" />
   ),
 };
 
@@ -228,7 +241,7 @@ const HorizontalTimeline: React.FC = () => {
               </h4>
 
               {/* Description */}
-              <p className="text-md text-gray-700 bg-white border-l-4 border-orange-400 px-6 py-4 mt-2 rounded-md shadow-sm leading-relaxed whitespace-pre-line">
+              <p className="text-md text-gray-700 bg-white border-l-4 border-orange-400 px-6 py-4 mt-2 rounded-md shadow-sm leading-relaxed whitespace-pre-line text-center w-full">
                 {event.description}
               </p>
 

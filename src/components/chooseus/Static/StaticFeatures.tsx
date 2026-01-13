@@ -8,41 +8,42 @@ import {
   FaHandsHelping,
   FaChartLine,
 } from 'react-icons/fa';
+import { ArrowUpRight } from 'lucide-react';
 
 const features = [
   {
-    icon: <FaUtensils className="text-red-500 text-3xl mb-4" aria-hidden="true" />,
+    icon: <FaUtensils />,
     title: 'Chef-Independent Operations',
-    desc: 'Simplified, standardized recipes ensure consistent quality without relying on a head chef.',
+    desc: 'Simplified, standardized recipes ensure consistent quality without relying on a head cheff.',
     image: '/Mission/chef2.webp',
   },
   {
-    icon: <FaPepperHot className="text-red-500 text-3xl mb-4" aria-hidden="true" />,
+    icon: <FaPepperHot />,
     title: 'Authentic Indian Cuisine',
     desc: 'A menu crafted with genuine Indian spices and flavors, offering a true taste of India.',
     image: '/Mission/casual.webp',
   },
   {
-    icon: <FaStar className="text-red-500 text-3xl mb-4" aria-hidden="true" />,
+    icon: <FaStar />,
     title: 'Established Brand',
-    desc: 'A trusted name in Indian cuisine with a track record of successful locations.',
+    desc: 'A trusted name with a track record of successful locations.',
     image: '/Mission/build2.webp',
   },
   {
-    icon: <FaStoreAlt className="text-red-500 text-3xl mb-4" aria-hidden="true" />,
-    title: 'Diverse Ownership Models',
+    icon: <FaStoreAlt />,
+    title: 'Ownership Models',
     desc: 'Choose between full-service Fine Dining or Fast Casual to match your market and vision.',
     image: '/Mission/3.webp',
   },
   {
-    icon: <FaHandsHelping className="text-red-500 text-3xl mb-4" aria-hidden="true" />,
-    title: 'Comprehensive Support System',
+    icon: <FaHandsHelping />,
+    title: 'Comprehensive Support',
     desc: 'Assistance in training, operations, marketing, and management for your success.',
     image: '/Investment/support.webp',
   },
   {
-    icon: <FaChartLine className="text-red-500 text-3xl mb-4" aria-hidden="true" />,
-    title: 'Proven Business Model',
+    icon: <FaChartLine />,
+    title: 'Proven Success',
     desc: 'Proven success with restaurants operating in Florida, Texas, Chicago, and expanding to additional locations soon.',
     image: '/About/map.png',
   },
@@ -50,91 +51,80 @@ const features = [
 
 const Feature = () => {
   return (
-    <section
-      className="py-20 px-6 "
-      aria-labelledby="why-choose-tabla-heading"
-    >
-      <div className="text-center max-w-4xl mx-auto mb-16 relative">
-        <h2
-          id="why-choose-tabla-heading"
-          className="text-4xl sm:text-5xl md:text-5xl font-extrabold text-gray-900 tracking-tight leading-snug relative inline-block"
-        >
-          Experience the <span className="text-[#7D0C0C]">Tabla</span> Advantage
-        </h2>
-       <div className="bg-gradient-to-br from-[#FFF7F3] to-[#FFFDF9] border border-[#FDEDD9] rounded-xl p-6 sm:p-8 max-w-4xl mx-auto shadow-lg mt-10">
-  <p className="text-lg sm:text-xl md:text-2xl text-gray-800 leading-relaxed  text-center sm:text-left">
-    Step into a legacy where 
-    <span className="text-[#7D0C0C] font-bold"> flavor</span>, 
-    <span className="text-[#7D0C0C] font-bold">culture</span>, and 
-    <span className="text-[#7D0C0C] font-bold"> innovation </span> 
-    converge — delivering an extraordinary franchise experience you won’t want to miss.
-  </p>
-</div>
+    <section className="py-24 px-6 bg-white overflow-hidden">
+      <div className="max-w-7xl mx-auto">
 
-      </div>
+        {/* Modern Minimalist Header */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-20 border-b border-gray-100 pb-12">
+          <div className="max-w-2xl">
+            <h2 className="text-5xl md:text-7xl font-light tracking-tighter text-gray-900 leading-[0.9]">
+              The <span className="font-serif  text-red-800">Advantage</span> of <br />
+              <span className="font-bold uppercase tracking-tight">Partnering.</span>
+            </h2>
+          </div>
+          <div className="max-w-xs">
+            <p className="text-gray-800 text-md md:text-base leading-relaxed">
+              Step into a legacy where culture and innovation converge to deliver a high-yield franchise experience.
+            </p>
+          </div>
+        </div>
 
-      <div
-        className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 max-w-7xl mx-auto"
-        role="region"
-        aria-labelledby="features-list"
-      >
-        {features.map((item, i) => (
-          <article
-            key={i}
-            aria-labelledby={`feature-title-${i}`}
-            aria-describedby={`feature-desc-${i}`}
-            className="bg-white  shadow-lg hover:shadow-2xl transition-shadow duration-300 flex flex-col overflow-hidden group"
-          >
-            <div className="relative h-56">
-              <Image
-                src={item.image}
-                alt={`${item.title} - Tabla Franchise`}
-                fill
-                className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
-                aria-describedby={`feature-desc-${i}`}
-                priority
-              />
-              <div
-                aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent opacity-0 group-hover:opacity-60 transition-opacity duration-300 rounded-t-3xl"
-              />
+        {/* Dynamic Editorial Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-y-16 gap-x-12">
+          {features.map((item, i) => (
+            <div key={i} className="group flex flex-col space-y-6">
+
+              {/* Image with Floating Frame Effect */}
+              <div className="relative aspect-[4/3] overflow-hidden bg-gray-100 rounded-sm">
+                <Image
+                  src={item.image}
+                  alt={item.title}
+                  fill
+                  className="object-cover"
+                />
+                {/* Number Overlay */}
+                <div className="absolute top-4 right-4 text-white/50 font-serif italic text-xl">
+                  0{i + 1}
+                </div>
+              </div>
+
+              {/* Text Content */}
+              <div className="space-y-4">
+                <div className="flex items-center justify-between">
+                  <div className="p-3 bg-red-50 text-red-800 rounded-full group-hover:bg-red-800 group-hover:text-white transition-colors duration-300">
+                    {item.icon}
+                  </div>
+                  <Link href="/contact" className="opacity-0 group-hover:opacity-100 transition-opacity">
+                    <ArrowUpRight className="text-gray-400 hover:text-red-800" />
+                  </Link>
+                </div>
+
+                <h3 className="text-xl font-bold text-gray-900 tracking-tight">
+                  {item.title}
+                </h3>
+
+                <p className="text-gray-500 text-md leading-relaxed group-hover:text-gray-700">
+                  {item.desc}
+                </p>
+
+                <div className="pt-2">
+                  <div className="h-[1px] w-full bg-gray-100 group-hover:bg-red-800 transition-colors duration-500"></div>
+                </div>
+              </div>
             </div>
-            <div className="p-6 flex flex-col flex-1">
-              <h3
-                id={`feature-title-${i}`}
-                className="text-2xl font-extrabold text-gray-900 mb-3 flex items-center gap-2"
-              >
-                {item.icon}
-                {item.title}
-              </h3>
-              <p
-                id={`feature-desc-${i}`}
-                className="text-gray-600 text-sm sm:text-base leading-relaxed tracking-wide mt-1 group-hover:text-gray-800 transition-colors duration-300"
-              >
-                {item.desc}
-              </p>
+          ))}
+        </div>
 
-              <Link
-                href="/contact"
-                className="mt-6 inline-flex items-center gap-2 font-semibold text-[#7D0C0C] hover:text-red-600 transition-colors"
-                aria-label={`Learn more about ${item.title}`}
-              >
-                Learn More
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  className="w-5 h-5"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  strokeWidth={2}
-                  aria-hidden="true"
-                >
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
-                </svg>
-              </Link>
-            </div>
-          </article>
-        ))}
+        {/* Bottom Callout */}
+        <div className="mt-24 p-12 bg-gray-700  text-center text-white relative overflow-hidden">
+          <div className="absolute top-0 right-0 w-64 h-64  blur-[100px] "></div>
+          <h3 className="text-3xl md:text-4xl font-light mb-6">Ready to start your <span className=" font-serif">Journey?</span></h3>
+          <Link href="/contact">
+            <button className="bg-white text-black cursor-pointer px-12 py-4 rounded-full font-bold hover:bg-red-800 hover:text-white transition-all duration-300 shadow-xl">
+              Get Started Now
+            </button>
+          </Link>
+        </div>
       </div>
     </section>
   );

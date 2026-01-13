@@ -1,4 +1,3 @@
-
 import type { Config } from "tailwindcss";
 
 const config: Config = {
@@ -9,20 +8,15 @@ const config: Config = {
     "./layouts/**/*.{js,ts,jsx,tsx,mdx}",
     "./lib/**/*.{js,ts,jsx,tsx}",
     "./ui/**/*.{js,ts,jsx,tsx}",
-
     "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/layouts/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/lib/**/*.{js,ts,jsx,tsx}",
     "./src/ui/**/*.{js,ts,jsx,tsx}",
-
-
     "./content/**/*.{md,mdx}",
   ],
   darkMode: "class",
-
-
   theme: {
     container: {
       center: true,
@@ -38,12 +32,17 @@ const config: Config = {
     extend: {
       animation: {
         "spin-slow": "spin 120s linear infinite",
+        marquee: "marquee 25s linear infinite", 
+      },
+      keyframes: {
+        marquee: {
+          "0%": { transform: "translateX(0%)" },
+          "100%": { transform: "translateX(-100%)" },
+        },
       },
     },
   },
-  plugins: [
-  ],
-
+  plugins: [],
 };
 
 export default config;

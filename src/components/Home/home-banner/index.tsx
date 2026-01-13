@@ -10,7 +10,6 @@ export interface HeroSectionProps {
   subtitle: string;
   description: string;
   phoneNumber: string;
-  awards: { src: string; alt: string }[];
 }
 
 export default function HeroSection({
@@ -20,16 +19,15 @@ export default function HeroSection({
   subtitle,
   description,
   phoneNumber,
-  awards,
 }: HeroSectionProps) {
-  const TERM = "important phrase or keyword"; // keep your term in one place
+  const TERM = "important phrase or keyword"; 
 
   return (
     <header id="home-banner" role="region" aria-label="Hero Banner Section" className="relative text-white p-5 min-h-screen flex items-center">
       {/* Background */}
       <Image
         src={backgroundImage}
-        alt="" // decorative; keep empty if purely visual
+        alt=""
         fill
         priority
         sizes="100vw"
@@ -75,27 +73,6 @@ export default function HeroSection({
             </div>
           </aside>
         </div>
-
-        {/* Awards */}
-        {awards.length > 0 && (
-          <section className="mt-16 text-center" aria-labelledby="awards-heading">
-            <h2 id="awards-heading" className="text-2xl font-bold text-yellow-400 uppercase mb-6">
-              Recognized and Awarded By
-            </h2>
-            <div className="flex flex-wrap justify-center gap-4">
-              {awards.map((award, idx) => (
-                <Image
-                  key={idx}
-                  src={award.src}
-                  alt={`Award logo for ${award.alt || "Award Recognition"}`}
-                  width={100}
-                  height={60}
-                  className="object-contain grayscale hover:grayscale-0 transition"
-                />
-              ))}
-            </div>
-          </section>
-        )}
       </div>
     </header>
   );

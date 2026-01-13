@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useRef, useState } from "react";
+import Image from "next/image"; 
 import "./index.scss";
 
 interface Video {
@@ -11,8 +12,6 @@ interface Video {
   description: string;
   poster?: string;
 }
-
-type Orientation = "landscape" | "portrait" | "square" | null;
 
 const isYouTube = (url: string) => /youtube\.com|youtu\.be/.test(url);
 const toNoCookie = (url: string) =>
@@ -107,7 +106,6 @@ const Testimonial: React.FC = () => {
   const [playingId, setPlayingId] = useState<number | null>(null);
   const sliderRef = useRef<HTMLDivElement>(null);
   const videoRefs = useRef<Record<number, HTMLVideoElement | null>>({});
-  const [orientations, setOrientations] = useState<Record<number, Orientation>>({});
 
   // Detect motion preference
   const prefersReducedMotion =
@@ -132,7 +130,6 @@ const Testimonial: React.FC = () => {
     const v = videoRefs.current[id];
     if (!v) return;
     if (v.paused) {
-      // Pause others
       Object.entries(videoRefs.current).forEach(([vid, ref]) => {
         if (Number(vid) !== id && ref && !ref.paused) ref.pause();
       });
@@ -142,17 +139,6 @@ const Testimonial: React.FC = () => {
       v.pause();
       if (playingId === id) setPlayingId(null);
     }
-  };
-
-  const handleMeta = (id: number) => {
-    const v = videoRefs.current[id];
-    if (!v) return;
-    const { videoWidth, videoHeight } = v;
-    let o: Orientation = null;
-    if (videoWidth && videoHeight) {
-      o = videoWidth > videoHeight ? "landscape" : videoWidth < videoHeight ? "portrait" : "square";
-    }
-    setOrientations((prev) => ({ ...prev, [id]: o }));
   };
 
   // Scroll helpers
@@ -168,12 +154,12 @@ const Testimonial: React.FC = () => {
 
   return (
     <section className="bg-white py-20 relative overflow-hidden" id="testimonial">
-      {/* Background Decor (Subtle) */}
+      {/* Background Decor */}
       <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-red-100/30 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 pointer-events-none" />
       <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-orange-100/30 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2 pointer-events-none" />
 
       <div className="container mx-auto px-6 relative z-10">
-
+        
         {/* Header Section */}
         <div className="mb-14 text-center max-w-3xl mx-auto">
           <div className="inline-flex items-center gap-2 rounded-full border border-red-200 bg-white px-4 py-1.5 text-sm font-bold tracking-wide text-red-900 shadow-sm mb-6">
@@ -185,10 +171,8 @@ const Testimonial: React.FC = () => {
           </div>
 
           <h2 className="text-4xl md:text-5xl font-extrabold text-stone-900 tracking-tight leading-tight">
-            Success Stories from <br />
-            <span className="text-red-800">
-              The Tabla Family
-            </span>
+            Success Stories from 
+             <span className="text-red-800"> The Tabla Family</span>
           </h2>
           <p className="mt-5 text-xl text-stone-600 font-light leading-relaxed">
             Don't just take our word for it. Hear directly from the owners building their future with us.
@@ -197,12 +181,12 @@ const Testimonial: React.FC = () => {
 
         {/* Slider Container */}
         <div className="relative group/slider">
-
-          {/* Scroll Buttons (Desktop) */}
+          
+          {/* Scroll Buttons */}
           <button
             onClick={scrollLeft}
             aria-label="Scroll left"
-            className="hidden md:flex absolute left-4 top-[40%] -translate-y-1/2 z-20 w-14 h-14 bg-white/90 backdrop-blur-md border border-stone-200 text-stone-800 rounded-full items-center justify-center shadow-xl hover:bg-red-700 hover:text-white hover:border-red-700 transition-all duration-300 transform hover:scale-110 focus:outline-none"
+            className="hidden md:flex absolute -left-10 top-[35%] -translate-y-1/2 z-20 w-18 h-18 bg-white/90 backdrop-blur-md border border-stone-200 text-stone-800 rounded-full items-center justify-center shadow-xl hover:bg-red-700 hover:text-white hover:border-red-700 transition-all duration-300 transform hover:scale-110 focus:outline-none"
           >
             <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
@@ -212,7 +196,7 @@ const Testimonial: React.FC = () => {
           <button
             onClick={scrollRight}
             aria-label="Scroll right"
-            className="hidden md:flex absolute right-4 top-[40%] -translate-y-1/2 z-20 w-14 h-14 bg-white/90 backdrop-blur-md border border-stone-200 text-stone-800 rounded-full items-center justify-center shadow-xl hover:bg-red-700 hover:text-white hover:border-red-700 transition-all duration-300 transform hover:scale-110 focus:outline-none"
+            className="hidden md:flex absolute -right-10 top-[35%] -translate-y-1/2 z-20 w-18 h-18 bg-white/90 backdrop-blur-md border border-stone-200 text-stone-800 rounded-full items-center justify-center shadow-xl hover:bg-red-700 hover:text-white hover:border-red-700 transition-all duration-300 transform hover:scale-110 focus:outline-none"
           >
             <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
@@ -224,81 +208,92 @@ const Testimonial: React.FC = () => {
             ref={sliderRef}
             className="flex gap-8 overflow-x-auto pb-10 px-4 pt-4 snap-x snap-mandatory scroll-smooth no-scrollbar"
           >
-            {videosData.map((video) => {
-              const o = orientations[video.id];
-              const objectClass = !isYouTube(video.videoUrl) && o === "portrait" ? "object-contain" : "object-cover";
+            {videosData.map((video) => (
+              <article
+                key={video.id}
+                className="min-w-[320px] md:min-w-[400px] lg:min-w-[450px] snap-center"
+              >
+                <div className="h-full bg-white rounded-3xl shadow-xl shadow-stone-200/50 border border-white overflow-hidden hover:shadow-2xl hover:shadow-red-900/10 transition-shadow duration-500 flex flex-col">
+                  
+                  {/* Media Container - Changed from aspect-[16/10] to aspect-video (16:9) for better standard fit */}
+                  <div 
+                    className="relative aspect-video bg-black group cursor-pointer overflow-hidden" 
+                    onClick={() => openModal(video)}
+                  >
+                    
+                    {/* Ambient Background Layer (Fixes the white space/black bars issue) */}
+                    {/* Only show if we have a poster */}
+                    {video.poster && (
+                       <div className="absolute inset-0 z-0">
+                           <Image 
+                              src={video.poster}
+                              alt="Background"
+                              fill
+                              className="object-cover opacity-60 blur-2xl scale-110"
+                           />
+                       </div>
+                    )}
 
-              return (
-                <article
-                  key={video.id}
-                  className="min-w-[320px] md:min-w-[400px] lg:min-w-[450px] snap-center"
-                >
-                  <div className="h-full bg-white rounded-3xl shadow-xl shadow-stone-200/50 border border-white overflow-hidden hover:shadow-2xl hover:shadow-red-900/10 transition-shadow duration-500 flex flex-col">
-
-                    {/* Media Container */}
-                    <div className="relative aspect-[16/10] bg-stone-900 group cursor-pointer overflow-hidden" onClick={() => openModal(video)}>
-                      {!isYouTube(video.videoUrl) ? (
-                        <>
-                          <video
-                            ref={(el) => { videoRefs.current[video.id] = el; }}
-                            className={`absolute inset-0 h-full w-full ${objectClass} opacity-90 group-hover:opacity-60 transition-opacity duration-500`}
-                            src={video.videoUrl}
-                            playsInline
-                            muted
-                            preload="metadata"
-                            onLoadedMetadata={() => handleMeta(video.id)}
-                            poster={playingId !== video.id ? video.poster || "/images/default-thumbnail.jpg" : ""}
-                          />
-                          {/* Play Button Overlay */}
-                          <div className={`absolute inset-0 flex items-center justify-center transition-all duration-500 ${playingId === video.id ? "opacity-0" : "opacity-100"}`}>
-                            {/* Pulse Ring */}
-                            <div className="absolute w-20 h-20 bg-red-800 rounded-full opacity-20 animate-ping" />
-                            {/* Glass Button */}
-                            <div className="relative w-16 h-16 bg-white/10 backdrop-blur-md border border-white/40 rounded-full flex items-center justify-center text-white group-hover:scale-110 group-hover:bg-red-700 group-hover:border-red-600 transition-all duration-300 shadow-2xl">
-                              <svg className="w-6 h-6 ml-1" fill="currentColor" viewBox="0 0 24 24">
-                                <path d="M8 5v14l11-7z" />
-                              </svg>
-                            </div>
-                          </div>
-                        </>
-                      ) : (
-                        <iframe
-                          className="absolute inset-0 h-full w-full pointer-events-none"
-                          src={`${toNoCookie(video.videoUrl)}?autoplay=0&controls=0&modestbranding=1&rel=0`}
-                          title={video.owner}
+                    {!isYouTube(video.videoUrl) ? (
+                      <>
+                        <video
+                          ref={(el) => { videoRefs.current[video.id] = el; }}
+                          // Changed to object-contain: Ensures the FULL video/thumbnail is visible inside the box
+                          className="absolute inset-0 z-10 h-full w-full object-contain"
+                          src={video.videoUrl}
+                          playsInline
+                          muted
+                          preload="metadata"
+                          poster={playingId !== video.id ? video.poster || "/images/default-thumbnail.jpg" : ""}
                         />
-                      )}
-                      <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/40 to-transparent pointer-events-none" />
-                    </div>
+                        {/* Play Button Overlay */}
+                        <div className={`absolute inset-0 z-20 flex items-center justify-center transition-all duration-500 ${playingId === video.id ? "opacity-0 pointer-events-none" : "opacity-100"}`}>
+                          <div className="absolute w-20 h-20 bg-red-800 rounded-full opacity-20 animate-ping" />
+                          <div className="relative w-16 h-16 bg-white/10 backdrop-blur-md border border-white/40 rounded-full flex items-center justify-center text-white group-hover:scale-110 group-hover:bg-red-700 group-hover:border-red-600 transition-all duration-300 shadow-2xl">
+                            <svg className="w-6 h-6 ml-1" fill="currentColor" viewBox="0 0 24 24">
+                              <path d="M8 5v14l11-7z" />
+                            </svg>
+                          </div>
+                        </div>
+                      </>
+                    ) : (
+                      <iframe
+                        className="absolute inset-0 z-10 h-full w-full"
+                        src={`${toNoCookie(video.videoUrl)}?autoplay=0&controls=0&modestbranding=1&rel=0`}
+                        title={video.owner}
+                      />
+                    )}
+                    
+                    {/* Bottom Gradient for Text Contrast */}
+                    <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/60 to-transparent pointer-events-none z-20" />
+                  </div>
 
-                    {/* Content Section */}
-                    <div className="p-8 flex-1 flex flex-col relative">
-                      {/* Decorative Quote Icon */}
-                      <div className="absolute top-6 right-6 text-red-50 text-6xl font-serif select-none pointer-events-none">❝</div>
+                  {/* Content Section */}
+                  <div className="p-8 flex-1 flex flex-col relative bg-white">
+                    <div className="absolute top-6 right-6 text-red-50 text-6xl font-serif select-none pointer-events-none">❝</div>
 
-                      <div className="relative z-10">
-                        <p className="text-stone-600 text-md leading-relaxed  mb-6 line-clamp-4">
-                          "{video.description.replace(/^“|”$/g, '')}"
-                        </p>
+                    <div className="relative z-10">
+                      <p className="text-stone-600 text-md leading-relaxed mb-6 line-clamp-4">
+                        "{video.description.replace(/^“|”$/g, '')}"
+                      </p>
 
-                        <div className="mt-auto flex items-center gap-4 pt-4 border-t border-stone-100">
-                          <div className="flex-1">
-                            <h4 className="text-stone-900 font-bold text-lg">
-                              {video.owner}
-                            </h4>
-                            <div className="flex items-center gap-1 text-red-700 text-sm font-medium mt-0.5">
-                              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
-                              {video.franchiseLocation}
-                            </div>
+                      <div className="mt-auto flex items-center gap-4 pt-4 border-t border-stone-100">
+                        <div className="flex-1">
+                          <h4 className="text-stone-900 font-bold text-lg">
+                            {video.owner}
+                          </h4>
+                          <div className="flex items-center gap-1 text-red-700 text-sm font-medium mt-0.5">
+                            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+                            {video.franchiseLocation}
                           </div>
                         </div>
                       </div>
                     </div>
-
                   </div>
-                </article>
-              );
-            })}
+
+                </div>
+              </article>
+            ))}
           </div>
         </div>
       </div>
@@ -310,8 +305,7 @@ const Testimonial: React.FC = () => {
           onClick={(e) => e.target === e.currentTarget && closeModal()}
         >
           <div className="relative bg-black w-full max-w-5xl rounded-2xl overflow-hidden shadow-2xl ring-1 ring-white/10 animate-in fade-in zoom-in duration-300">
-
-            {/* Close button */}
+            
             <button
               className="absolute top-4 right-4 z-20 w-10 h-10 flex items-center justify-center rounded-full bg-black/50 hover:bg-red-700 text-white backdrop-blur-sm transition-all duration-200"
               onClick={closeModal}
@@ -322,7 +316,7 @@ const Testimonial: React.FC = () => {
             <div className="relative aspect-video w-full bg-black">
               {!isYouTube(selectedVideo.videoUrl) ? (
                 <video
-                  className="absolute inset-0 w-full h-full"
+                  className="absolute inset-0 w-full h-full object-contain"
                   src={selectedVideo.videoUrl}
                   controls
                   autoPlay
@@ -341,7 +335,6 @@ const Testimonial: React.FC = () => {
               )}
             </div>
 
-            {/* Modal Content Footer */}
             <div className="bg-stone-900 px-6 py-6 text-white border-t border-white/10">
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div>

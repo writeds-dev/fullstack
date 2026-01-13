@@ -13,21 +13,24 @@ import Faq from "@/components/Home/faq";
 import SocialLinks from "@/components/Home/fixedLinks/page";
 import VideoSection from "@/components/Home/Video/page";
 import Testimonial from "@/components/Home/Testimonial/page";
-
+import Marquee from "@/components/chooseus/Marquee/page";
+import InfiniteMarquee from "@/components/Home/Marquee/page";
 
 export default async function Home() {
   return (
     <>
       <HeroBanner {...heroData} />
-      <About />
+      <InfiniteMarquee/>
       <WhyChoose {...dynamicData} />
-      <Invest {...investmentData} />
+      <About />
       <Testimonial/>
+      <Invest {...investmentData} />
       <FineDining />
       <ModernIndian />
       <Awards />
-      <Steps {...stepsData} />
       <Join content={joinContent} />
+      <Marquee/>
+      <Steps {...stepsData} />
       <Requirement content={pageContent} />
       <Founders />
       <VideoSection content={videoContent} />
@@ -158,7 +161,7 @@ const stepsData = {
 };
 // ----------------------------------------------------------------------------------------------
 import { JoinContent } from "@/components/Home/join";
-const joinContent: JoinContent = {
+export const joinContent: JoinContent = {
   title: "Join the Growth Movement",
   subtitle: "We are expanding rapidly across the country",
   description: "Join us and become a part of our fast-growing network of franchises.",
@@ -173,33 +176,59 @@ const joinContent: JoinContent = {
   markers: [
     {
       id: 1,
-      top: "60%",
+      top: "80%",
       left: "45%",
-      label: "Fort Worth,TX",
+      label: "Texas Area",
+      storeList: [
+        "Fort Worth", 
+        "The Colony", 
+        "Grapevine (Coming Soon)"
+      ],
     },
     {
       id: 2,
-      top: "67%",
+      top: "81%",
       left: "78%",
-      label: "Orlando, Winter Park,Oviedo,Lake Nona",
+      label: "Central Florida",
+      storeList: [
+        "Orlando", 
+        "Winter Park", 
+        "Lake Nona", 
+        "Oviedo", 
+        "Clermont", 
+        "St. Petersburg (Coming soon)"
+      ],
     },
     {
       id: 3,
       top: "45%",
       left: "62%",
-      label: "Schaumburg,IL",
-    },
-    {
-      id: 4,
-      top: "50%",
-      left: "82%",
-      label: "Clermont, FL",
+      label: "Schaumburg, IL",
+      storeList: [] 
     },
     {
       id: 5,
-      top: "35%",
+      top: "28%",
       left: "90%",
-      label: "Richmond,KY",
+      label: "Boston, MA",
+      storeList: ["Coming Soon"]
+    },
+    {
+      id: 6,
+      top: "50%",
+      left: "70%",
+      label: " Kentucky",
+      storeList: [
+        "Richmond", 
+        "Lexington (Coming soon)"
+      ],
+    },
+    {
+      id: 7,
+      top: "25%",
+      left: "53%",
+      label: "Eden Prairie, MN",
+      storeList: []
     },
   ],
 };

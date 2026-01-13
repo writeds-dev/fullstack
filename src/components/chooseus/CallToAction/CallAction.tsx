@@ -1,94 +1,110 @@
 import React from 'react';
 import Link from 'next/link';
-import { FaCheckCircle } from 'react-icons/fa';
+import {
+  ShieldCheck,
+  Users,
+  Trophy,
+  TrendingUp,
+  ArrowRight,
+  ChevronRight
+} from 'lucide-react';
 
 const CallToAction = () => {
+  const benefits = [
+    {
+      title: 'Operational Support',
+      desc: 'Comprehensive training from site selection to daily management.',
+      icon: <ShieldCheck className="w-6 h-6" />,
+      color: 'bg-blue-50 text-blue-600'
+    },
+    {
+      title: 'Chef-Independent',
+      desc: 'Standardized, simplified recipes that don’t rely on a head chef.',
+      icon: <Users className="w-6 h-6" />,
+      color: 'bg-red-50 text-red-600'
+    },
+    {
+      title: 'Strong Brand',
+      desc: 'A trusted identity with a track record across multiple states.',
+      icon: <Trophy className="w-6 h-6" />,
+      color: 'bg-yellow-50 text-yellow-600'
+    },
+    {
+      title: 'High ROI Growth',
+      desc: 'A proven business model designed for scalability and success.',
+      icon: <TrendingUp className="w-6 h-6" />,
+      color: 'bg-green-50 text-green-600'
+    }
+  ];
+
   return (
-    <section
-      className="relative py-20 md:py-28 px-2 sm:px-6 text-white font-sans overflow-hidden"
-      aria-labelledby="cta-heading"
-      style={{ background: 'linear-gradient(120deg, #fff 60%, #FBE8E8 100%)' }}
-    >
-      <div className="relative z-10 max-w-6xl mx-auto text-center">
-        <h2
-          id="cta-heading"
-          className="text-2xl xs:text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-black font-extrabold leading-tight mb-6 tracking-tight"
-        >
-          Build Your Future with{' '}
-          <span className="text-red-800">Tabla Franchise</span>
-        </h2>
+    <section className="py-24 px-6 bg-[#FCFCFC] overflow-hidden">
+      <div className="max-w-7xl mx-auto">
 
-        <p className="text-base xs:text-lg md:text-xl mb-10 max-w-3xl mx-auto leading-relaxed text-black">
-          Partner with a leading Indian fine-dining franchise. Get access to a proven business
-          model, strong brand identity, and complete operational support to grow your restaurant
-          business with confidence.
-        </p>
+        {/* Header Section */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-16">
+          <div className="max-w-2xl">
+            <span className="text-red-800  tracking-[0.2em] uppercase text-sm block mb-4">
+              Final Step Towards Success
+            </span>
+            <h2 className="text-4xl md:text-6xl font-black text-gray-900 leading-tight tracking-tighter">
+              Build Your Future with <br />
+              <span className="text-red-800 font-thin">Tabla Franchise</span>
+            </h2>
+          </div>
+          <div className="max-w-xs pb-2">
+            <p className="text-gray-500 text-md leading-relaxed border-l-2 border-red-800 pl-4">
+              Join a legacy of culinary excellence. Our support systems ensure you focus on growth while we handle the blueprint.
+            </p>
+          </div>
+        </div>
 
-        {/* Responsive Grid of Benefits */}
-        <div className="
-          grid grid-cols-1 
-          sm:grid-cols-2 
-          md:grid-cols-2 
-          lg:grid-cols-4 
-          gap-6 
-          md:gap-8 
-          max-w-6xl mx-auto mb-12
-        ">
-          {[
-            'Comprehensive training & operational support',
-            'Chef-independent, standardized menu',
-            'Strong brand & marketing assistance',
-            'Proven model with multi-state success',
-          ].map((benefit, idx) => (
+        {/* Detailed Cards Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+          {benefits.map((item, idx) => (
             <div
               key={idx}
-              className="
-                flex flex-col items-center text-center gap-3 
-                bg-gradient-to-b from-white via-[#F8FAFC] to-[#F1F5F9]
-                border border-gray-200
-                rounded-2xl shadow-md md:shadow-xl hover:shadow-2xl 
-                p-6 sm:p-7 md:p-8 transition-all duration-300 ease-in-out
-                hover:-translate-y-1 hover:scale-[1.025]
-                min-h-[150px] xs:min-h-[160px] md:min-h-[180px]
-              "
-              role="listitem"
-              aria-labelledby={`benefit-${idx}`}
+              className="group bg-white border border-gray-100 p-8 rounded-[2rem] shadow-[0_10px_30px_rgba(0,0,0,0.03)] hover:shadow-[0_20px_50px_rgba(0,0,0,0.08)] transition-all duration-500 hover:-translate-y-2"
             >
-              <span className="flex items-center justify-center rounded-full bg-yellow-100 p-3 md:p-4 mb-2 shadow-sm">
-                <FaCheckCircle
-                  className="text-yellow-500 text-2xl md:text-3xl"
-                  aria-hidden="true"
-                />
-              </span>
-              <span
-                id={`benefit-${idx}`}
-                className="text-base sm:text-lg font-semibold text-gray-800"
-              >
-                {benefit}
-              </span>
-              <div className="h-1 w-8 bg-gradient-to-r from-[#8B0000] to-[#E50914] rounded-full mt-3 mx-auto" />
+              <div className={`w-14 h-14 ${item.color} rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-500`}>
+                {item.icon}
+              </div>
+              <h3 className="text-xl font-bold text-gray-900 mb-3 tracking-tight">
+                {item.title}
+              </h3>
+              <p className="text-gray-500 text-sm leading-relaxed mb-6">
+                {item.desc}
+              </p>
+              <div className="flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-gray-400 group-hover:text-red-800 transition-colors">
+                Learn More <ChevronRight size={14} />
+              </div>
             </div>
           ))}
         </div>
 
-        {/* CTA Button */}
-        <Link
-          href="/contact"
-          className="inline-flex items-center gap-3 bg-gradient-to-r from-[#8B0000] to-[#E50914] text-white hover:scale-105 font-bold text-base sm:text-lg py-3 sm:py-4 px-7 sm:px-10 rounded-full shadow-[0_0_20px_rgba(255,0,0,0.4)] transition-transform duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-yellow-400 focus-visible:ring-offset-2"
-          aria-label="Contact Tabla to become a franchise partner"
-        >
-          <svg
-            className="w-5 h-5"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth={2}
-            viewBox="0 0 24 24"
-            aria-hidden="true"
-          >
-            <path strokeLinecap="round" strokeLinejoin="round" d="M16 12H8m8 0l-4-4m4 4l-4 4" />
-          </svg>
-          Become a Franchise Partner
-        </Link>
+        {/* Big CTA Action Bar */}
+        <div className="relative group overflow-hidden bg-gray-900 rounded-[2.5rem] p-1 shadow-2xl">
+          <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
+
+          <div className="relative bg-white lg:bg-transparent rounded-[2.3rem] py-10 px-8 md:px-16 flex flex-col lg:flex-row items-center justify-between gap-8">
+            <div className="text-center lg:text-left">
+              <h4 className="text-2xl md:text-3xl font-bold text-gray-900 lg:text-white mb-2">
+                Ready to become a partner?
+              </h4>
+              <p className="text-gray-500 lg:text-red-100 text-sm md:text-base">
+                Take the first step towards owning a successful franchise today.
+              </p>
+            </div>
+
+            <Link href="/contact" className="w-full lg:w-auto">
+              <button className="w-full lg:w-auto bg-red-800 lg:bg-white text-white lg:text-red-800 px-10 py-5 rounded-2xl font-black flex items-center justify-center gap-3 hover:bg-black lg:hover:bg-gray-100 hover:text-white lg:hover:text-black transition-all duration-300">
+                GET STARTED NOW
+                <ArrowRight size={20} />
+              </button>
+            </Link>
+          </div>
+        </div>
+
       </div>
     </section>
   );

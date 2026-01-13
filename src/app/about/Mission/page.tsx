@@ -1,165 +1,192 @@
+"use client";
+
 import Image from "next/image";
 import Values from "../../../components/mission/Values/page";
 import CalltoAction from "../../../components/mission/CTA/page";
-import Link from "next/link";
-import { Metadata } from "next";
 import Awards from "../../../components/mission/awards/page";
+import Link from "next/link";
+import { MoveRight, Star, Target, ShieldCheck,ArrowRight } from "lucide-react";
 
 export default function Mission() {
+  const focusPoints = [
+    {
+      title: "Genuine and Fresh",
+      desc: "Authentic Indian spices combined with real ingredients for an unmatched taste experience.",
+      image: "/Mission/fresh.webp",
+      number: "01"
+    },
+    {
+      title: "Consistent Quality",
+      desc: "Striking the balance between Striking taste and sustainable service quality—every time.",
+      image: "/Mission/service.webp",
+      number: "02"
+    },
+    {
+      title: "Unbeatable Value",
+      desc: "Generous portions and premium quality offered at just the right price point.",
+      image: "/Mission/Paneer.webp",
+      number: "03"
+    },
+    {
+      title: "Memorable Ambiance",
+      desc: "Creating lasting memories through a perfect blend of food, décor, and vibe.",
+      image: "/Mission/memory.webp",
+      number: "04"
+    },
+  ];
+
   return (
-    <>
-      <div className="max-w-full mx-auto space-y-20 sm:space-y-24 font-sans bg-gradient-to-b from-gray-50 to-gray-100">
-        {/* Hero Section */}
-        <div className="bg-gradient-to-r from-black to-black mt-10 py-20 px-8">
-          <div className="max-w-screen-xl mx-auto flex items-center justify-between">
-            <div className="space-y-6 max-w-lg text-white">
-              <h1 className="text-5xl font-extrabold tracking-tight leading-tight">
-                Bring the Tabla Experience to Your City
+    <div className="bg-white font-sans overflow-x-hidden">
+      
+      {/* ✅ HERO SECTION: Clean & Bright */}
+      <section className="relative pt-32 pb-20 lg:pt-48 lg:pb-32 px-6 bg-white text-gray-900 overflow-hidden">
+        {/* Subtle Decorative Orb */}
+        
+        
+        <div className="max-w-7xl mx-auto relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+            
+            {/* Left Content */}
+            <div className="lg:col-span-6 space-y-8">
+              <div className="inline-flex items-center space-x-3 bg-red-50 border border-red-100 px-4 py-2 rounded-full">
+                <Target className="text-red-700" size={16} />
+                <span className="text-[10px] font-black uppercase tracking-widest text-red-900">Our Mission</span>
+              </div>
+
+              <h1 className="text-5xl lg:text-7xl md:text-5xl font-black leading-[0.9] tracking-tighter text-gray-900">
+                Bring the <br />
+                <span className="font-thin text-red-700 lowercase tracking-normal">Experience</span> <br />
+                Home.
               </h1>
-              <p className="text-lg lg:text-xl text-gray-300">
-                Become part of a thriving fine dining legacy — built on a proven model, reliable support, and a flavorful menu that keeps guests coming back.
-                Explore our franchise opportunities today.
+
+              <p className="text-xl text-gray-500 leading-relaxed max-w-lg font-light border-l-2 border-red-700 pl-6">
+                Become part of a thriving fine dining legacy built on consistency, 
+                reliable support, and flavors that tell a story.
               </p>
 
-              {/* Updated Button */}
-              <div className="space-x-4 mt-6">
-            <Link href="/contact" passHref>
-  <div role="link" className="bg-red-600 text-white cursor-pointer py-3 px-8 w-[8rem] rounded-md font-semibold transform hover:scale-105 transition-all ease-in-out duration-300">
-    Join Us
-  </div>
-</Link>
-</div>
- </div>
-
-            {/* Images */}
-            <div className="w-full flex justify-center py-8">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-8 w-full max-w-screen-xl px-6">
-                {/* Image 1 */}
-                <div className="overflow-hidden rounded-xl shadow-xl transform transition-all hover:scale-105 hover:shadow-2xl">
-                  <Image 
-                    src="/FineDine/Crousel/05.webp"
-                    width={600}
-                    height={600}
-                    loading="lazy"
-                    alt="Dining room showing Tabla franchise ambiance"
-                    className="w-full h-full object-cover rounded-xl transition-transform duration-300 ease-in-out"
-                  />
-                </div>
-                {/* Image 2 */}
-                <div className="overflow-hidden rounded-xl shadow-xl transform transition-all hover:scale-105 hover:shadow-2xl">
-                  <Image 
-                    src="/FineDine/Crousel/orlando.jpeg" 
-                    width={600} 
-                    height={600} 
-                    loading="lazy"
-                    alt="Orlando Tabla franchise exterior" 
-                    className="w-full h-full object-cover rounded-xl transition-transform duration-300 ease-in-out" 
-                  />
-                </div>
+              <div className="pt-4">
+                <Link href="/contact">
+                  <button className="group relative bg-red-800 text-white px-10 py-5 rounded-2xl font-bold transition-all duration-300 hover:bg-gray-900 flex items-center gap-4 shadow-xl shadow-red-900/10">
+                    Join the Legacy
+                    <MoveRight className="group-hover:translate-x-2 transition-transform" />
+                  </button>
+                </Link>
               </div>
             </div>
+
+            {/* Right Images: Layered Composition */}
+            <div className="lg:col-span-6 relative flex justify-center lg:justify-end">
+              <div className="relative w-full max-w-md aspect-[4/5]  overflow-hidden shadow-2xl z-10 border-[10px] border-gray-50">
+                <Image 
+                  src="/FineDine/Crousel/05.webp"
+                  fill
+                  alt="Tabla Ambiance"
+                  className="object-cover"
+                  priority
+                />
+              </div>
+              <div className="absolute -bottom-10 -left-10 w-2/3 aspect-square  overflow-hidden border-[10px] border-white shadow-2xl z-20 hidden md:block">
+                <Image 
+                  src="/FineDine/Crousel/orlando.jpeg" 
+                  fill
+                  alt="Orlando Exterior" 
+                  className="object-cover" 
+                />
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      {/* ✅ AWARDS SECTION */}
+      <div className="bg-white border-y border-gray-50">
+        <Awards />
+      </div>
+
+      {/* ✅ FOCUS SECTION: Clean White Grid */}
+      <section className="py-24 bg-white overflow-hidden">
+      <div className="max-w-7xl mx-auto px-6">
+        
+        {/* --- Header --- */}
+        <div className="flex flex-col md:flex-row justify-between items-end gap-8 mb-32">
+          <div className="max-w-2xl">
+            <h2 className="text-6xl md:text-6xl font-black text-gray-900 tracking-tighter uppercase leading-[0.85]">
+              Our 
+              <span className="font-thin text-red-800  tracking-normal"> Focus.</span>
+            </h2>
+          </div>
+          <div className="pb-2">
+            <p className="text-gray-500 text-lg font-light max-w-xs border-l-2 border-red-700 pl-6">
+              Core priorities that shape every guest’s experience with passion and precision.
+            </p>
           </div>
         </div>
 
-        {/* Awards */}
-        <Awards />
+        {/* --- Alternating Content --- */}
+        <div className="space-y-32 md:space-y-48">
+          {focusPoints.map((point, idx) => (
+            <div 
+              key={idx} 
+              className={`flex flex-col gap-12 lg:gap-24 items-center ${
+                idx % 2 === 0 ? "md:flex-row" : "md:flex-row-reverse"
+              }`}
+            >
+              {/* Image Side */}
+              <div className="w-full md:w-1/2 group">
+                <div className="relative aspect-[4/5] md:aspect-[16/10] overflow-hidden rounded-[2rem] shadow-2xl transition-transform duration-700 group-hover:scale-[1.02]">
+                  <Image 
+                    src={point.image} 
+                    fill 
+                    alt={point.title} 
+                    className="object-cover transition-transform duration-1000 group-hover:scale-110" 
+                  />
+                  {/* Floating Icon */}
+                  <div className="absolute top-8 left-8 bg-white/90 backdrop-blur-md p-4 rounded-2xl shadow-xl">
+                    <Star size={20} className="text-red-700 fill-red-700" />
+                  </div>
+                </div>
+              </div>
 
-        {/* Focus Section */}
-        <section role="region" className="relative px-4 sm:px-8 md:px-20 shadow-xl overflow-hidden" aria-labelledby="focus-section-title">
-          <div className="container mx-auto p-6">
-            <div className="text-center mb-12">
-              <h2 className="text-4xl sm:text-4xl lg:text-5xl text-red-800 font-bold mb-4" id="focus-section-title">
-                Our Focus
-              </h2>
-              <p className="text-lg lg:text-xl text-black">
-                Core priorities that shape every guest’s experience with passion, precision, and consistency.
-              </p>
+              {/* Text Side */}
+              <div className="w-full md:w-1/2 space-y-6">
+                <div className="flex items-center gap-4">
+                  <span className="text-6xl font-black text-gray-700 group-hover:text-red-50 transition-colors">
+                    {point.number}
+                  </span>
+                  <div className="h-[2px] w-12 bg-red-700"></div>
+                </div>
+                
+                <h3 className="text-4xl md:text-3xl font-black text-gray-900 tracking-tight uppercase leading-none">
+                  {point.title}
+                </h3>
+                
+                <p className="text-gray-500 text-lg leading-relaxed font-light">
+                  {point.desc}
+                </p>
+                </div>
             </div>
+          ))}
+        </div>
+      </div>
 
-            {/* Accessible List for Core Focus Cards */}
-            <div role="list" aria-label="Core priorities list" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {/* Card 1 */}
-              <div role="listitem" className="bg-white p-6 rounded-lg shadow-lg overflow-hidden">
-                <Image src="/Mission/fresh.webp" alt="Genuine and Fresh - Authentic Indian spices" width={500} height={300} className="w-full h-56 object-cover rounded-md" />
-                <div className="mt-4">
-                  <h3 className="text-2xl text-red-800 font-semibold">Genuine and Fresh</h3>
-                  <p className="text-black mt-2">
-                    Our very own authentic Indian spices are combined with real ingredients to give you an authentic taste experience in every bite.
-                  </p>
-                </div>
-              </div>
-              {/* Card 2 */}
-              <div role="listitem" className="bg-white p-6 rounded-lg shadow-lg overflow-hidden">
-                <Image src="/Mission/service.webp" alt="Consistent and Dependable - Guest services" width={500} height={300} className="w-full h-56 object-cover rounded-md" />
-                <div className="mt-4">
-                  <h3 className="text-2xl text-red-800 font-semibold">Consistent and Dependable</h3>
-                  <p className="text-black mt-2">
-                    Crafting striking and sustainable architectural facades that stand out. We deliver great taste, quality, and service—every time.
-                  </p>
-                </div>
-              </div>
-              {/* Card 3 */}
-              <div role="listitem" className="bg-white p-6 rounded-lg shadow-lg overflow-hidden">
-                <Image src="/Mission/Paneer.webp" alt="Value - Generous portions and quality" width={500} height={300} className="w-full h-56 object-cover rounded-md" />
-                <div className="mt-4">
-                  <h3 className="text-2xl text-red-800 font-semibold">Value</h3>
-                  <p className="text-black mt-2">
-                    You get generous portions and great quality for just the right price.
-                  </p>
-                </div>
-              </div>
-              {/* Card 4 */}
-              <div role="listitem" className="bg-white p-6 rounded-lg shadow-lg overflow-hidden">
-                <Image src="/Mission/memory.webp" alt="A Memorable Experience - Tabla ambiance" width={500} height={300} className="w-full h-56 object-cover rounded-md" />
-                <div className="mt-4">
-                  <h3 className="text-2xl font-semibold text-red-800">A Memorable Experience</h3>
-                  <p className="text-black mt-2">
-                    Food and ambiance - every experience at Tabla is memorable.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
+      {/* Background Decorative Element */}
+      <div className="absolute top-1/2 left-0 -translate-y-1/2 opacity-[0.02] pointer-events-none -z-10">
+        <ShieldCheck size={800} strokeWidth={0.5} />
+      </div>
+    </section>
+    
+    
 
-        {/* Core Values Carousel Section */}
+      {/* ✅ VALUES & CTA COMPONENTS */}
+      <div className="bg-white">
         <Values />
-
-        {/* CTA Section */}
+      </div>
+      
+      <div className="mt-10 mb-20">
         <CalltoAction />
       </div>
-    </>
+
+    </div>
   );
 }
-
-export const metadata: Metadata = {
-  title: "Our Mission – Tabla Franchise",
-  description:
-    "At Tabla Franchise, our mission is to bring authentic Indian cuisine to communities across the USA while empowering entrepreneurs through successful restaurant franchise opportunities.",
-  keywords: ["mission tabla franchise"],
-  alternates: {
-    canonical: "https://www.tablafranchise.com/about/Mission",
-  },
-  openGraph: {
-    title: "Our Mission – Tabla Franchise",
-    description:
-      "Discover Tabla Franchise's mission to bring rich Indian flavors to the nation and empower restaurateurs.",
-    url: "https://www.tablafranchise.com/about-us/Mission",
-    type: "website",
-    images: [
-      {
-        url: "https://www.tablafranchise.com/shared/logo-new.svg",
-        width: 800,
-        height: 600,
-        alt: "Tabla Franchise Logo",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Our Mission – Tabla Franchise",
-    description:
-      "Bringing authentic Indian food to communities across America with our visionary franchise model.",
-    images: ["https://www.tablafranchise.com/shared/logo-new.svg"],
-  },
-};

@@ -1,14 +1,10 @@
 import React from "react";
-import Link from "next/link";
 import Image from "next/image";
 
-
-
-// Define types for steps and content
 export interface StepItem {
   title: string;
   desc: string;
-  icon: React.ComponentType<React.SVGProps<SVGSVGElement>>; 
+  icon: React.ComponentType<React.SVGProps<SVGSVGElement>>;
 }
 
 export interface StepsContent {
@@ -16,7 +12,7 @@ export interface StepsContent {
   heading: string;
   description: string;
   steps: StepItem[];
-  cta?: { 
+  cta?: {
     text: string;
     href: string;
   };
@@ -28,7 +24,7 @@ export interface StepsContent {
   };
 }
 
-const Steps: React.FC<StepsContent> = ({
+const StepsSplit: React.FC<StepsContent> = ({
   sectionTagline,
   heading,
   description,
@@ -37,61 +33,81 @@ const Steps: React.FC<StepsContent> = ({
   image,
 }) => {
   return (
-    <section className="bg-white py-5 px-6 md:px-20">
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-        {/* Left Column */}
-        <div>
-          <p className="text-orange-600 font-semibold mb-2 uppercase tracking-wide">
-            {sectionTagline}
-          </p>
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-            {heading}
-          </h2>
-          <p className="text-gray-900 text-xl mb-10 max-w-xl leading-relaxed whitespace-pre-line">
-            {description}
-          </p>
+    <section className="bg-slate-50 py-20 px-6 md:px-12 lg:px-20 overflow-hidden">
+      <div className="max-w-7xl mx-auto">
+        <div className="grid lg:grid-cols-2 gap-16 items-start">
+          
+          {/* LEFT COLUMN: Sticky Header & Image */}
+          <div className="lg:sticky lg:top-10 h-fit space-y-10 order-1 lg:order-1">
+            <div>
+              <span className="inline-block py-1 px-3 rounded-full bg-orange-100 text-orange-700 font-bold text-xs uppercase tracking-widest mb-4">
+                {sectionTagline}
+              </span>
+              <h2 className="text-2xl md:text-5xl font-extrabold text-slate-900 leading-[1.1] mb-6">
+                {heading}
+              </h2>
+              <p className="text-lg text-slate-600 leading-relaxed mb-8">
+                {description}
+              </p>
+              
+              {cta && (
+                <a
+                  href={cta.href}
+                  className="inline-flex items-center justify-center h-12 px-8 rounded-lg bg-slate-900 text-white font-medium hover:bg-orange-600 transition-colors duration-300"
+                >
+                  {cta.text}
+                </a>
+              )}
+            </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-            {steps.map((step, index) => (
-              <div
-                key={index}
-                className="flex items-start gap-4 bg-gray-50 p-4 rounded-lg shadow-sm hover:shadow-md transition"
-              >
-                <div className="p-3 bg-orange-100 text-orange-600 rounded-full">
-                  <step.icon className="w-6 h-6" />
-                </div>
-                <div>
-                  <h4 className="font-semibold text-xl text-black">{step.title}</h4>
-                  <p className="text-lg text-gray-900">{step.desc}</p>
-
-                </div>
-              </div>
-            ))}
+            <div className="relative aspect-[4/3] w-full rounded-2xl overflow-hidden shadow-2xl">
+              <Image
+                src={image.src}
+                alt={image.alt}
+                fill
+                className="object-cover hover:scale-105 transition-transform duration-700"
+              />
+            </div>
           </div>
 
-          {cta && ( 
-         <Link
-  href={cta.href}
-  className="mt-10 inline-flex items-center gap-2 bg-orange-600 text-white font-bold px-6 py-3 rounded-full shadow-md hover:bg-orange-700 hover:gap-3 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-orange-400 focus:ring-offset-2"
->
-  {cta.text}
-</Link>
-          )}
-        </div>
+          {/* RIGHT COLUMN: Vertical Steps */}
+          <div className="relative order-2 lg:order-2 lg:pl-10 lg:py-10">
+            {/* Vertical Line */}
+            <div className="absolute left-4 lg:left-14 top-12 bottom-12 w-0.5 bg-slate-200" />
 
-        {/* Right Column - Image */}
-        <div className="w-full">
-          <Image
-            src={image.src}
-            alt={image.alt}
-            width={image.width}
-            height={image.height}
-            className="rounded-xl shadow-md object-cover"
-          />
+            <div className="space-y-16">
+              {steps.map((step, index) => (
+                <div key={index} className="relative flex gap-6 md:gap-10 group">
+                  {/* Icon Marker */}
+                  <div className="relative z-10 shrink-0">
+                    <div className="flex items-center justify-center w-8 h-8 md:w-16 md:h-16 rounded-full bg-white border-2 border-slate-100 shadow-sm group-hover:border-orange-500 group-hover:bg-orange-50 transition-all duration-300">
+                      <div className="text-slate-400 group-hover:text-orange-600 transition-colors">
+                        <step.icon className="w-4 h-4 md:w-7 md:h-7" />
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Text Content */}
+                  <div className="pt-1 md:pt-3">
+                    <span className="block text-sm font-mono text-orange-600 mb-2 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300">
+                      Step 0{index + 1}
+                    </span>
+                    <h3 className="text-xl md:text-2xl font-bold text-slate-900 mb-3 group-hover:text-orange-600 transition-colors">
+                      {step.title}
+                    </h3>
+                    <p className="text-slate-600 leading-relaxed">
+                      {step.desc}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
         </div>
       </div>
     </section>
   );
 };
 
-export default Steps;
+export default StepsSplit;

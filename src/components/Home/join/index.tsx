@@ -2,13 +2,15 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { ArrowRight, MapPin } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
+// 1. Interface updated to include storeList
 export interface Marker {
   id: number;
   top: string;
   left: string;
   label: string;
+  storeList?: string[]; // Added storeList support
 }
 
 export interface JoinContent {
@@ -30,132 +32,147 @@ interface JoinProps {
   content: JoinContent;
 }
 
-export default function Join({ content }: JoinProps) {
-  const [hovered, setHovered] = useState<number | null>(null);
-
-  // Split subtitle for styling
-  const subtitleWords = content.subtitle.split(" ");
-  const mainSubtitle = subtitleWords.slice(0, -1).join(" ");
-  const highlightWord = subtitleWords.slice(-1);
+export default function JoinClean({ content }: JoinProps) {
+  const [activeId, setActiveId] = useState<number | null>(null);
 
   return (
-    <section
-      id="join-us"
-      className="relative bg-white py-24 overflow-hidden"
-      aria-label="Join Us and Growth Locations"
-    >
-      {/* Decorative Background Blob (Subtle) */}
-      <div className="absolute top-0 right-0 -mr-20 -mt-20 w-[500px] h-[500px] bg-red-100/50 rounded-full blur-3xl opacity-60 pointer-events-none" />
+    <section className="bg-gray-50 py-20">
+      <div className="max-w-7xl mx-auto px-6">
 
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-center relative z-10">
-
-        {/* TEXT SECTION */}
-        <div className="lg:col-span-5 space-y-8 order-2 lg:order-1 text-center lg:text-left">
-          <div className="space-y-4">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-100 text-red-800 text-xs font-bold uppercase tracking-wider mb-2">
-              <MapPin className="w-3 h-3" />
-              Global Presence
-            </div>
-
-            <h2 className="text-4xl lg:text-3xl font-extrabold tracking-tight text-stone-900 leading-[1.1]">
-              {content.title}
-            </h2>
-
-            <h3 className="text-2xl lg:text-3xl font-medium text-stone-600">
-              {mainSubtitle}{" "}
-              <span className="relative inline-block text-red-700 font-bold">
-                {highlightWord}
-                {/* Underline decoration */}
-                <svg className="absolute w-full h-2 bottom-0 left-0 translate-y-1 text-red-300 -z-10" viewBox="0 0 100 10" preserveAspectRatio="none">
-                  <path d="M0 5 Q 50 10 100 5" stroke="currentColor" strokeWidth="4" fill="none" />
-                </svg>
-              </span>
-            </h3>
-          </div>
-
-          <p className="text-lg text-stone-600 leading-relaxed font-light">
-            {content.description}
+        {/* HEADER */}
+        <div className="mb-10">
+          <p className="text-sm font-semibold uppercase tracking-widest text-gray-500">
+            {content.subtitle}
           </p>
-
-          <div className="pt-2">
-            <a
-              href={content.ctaHref}
-              className="group inline-flex items-center gap-3 bg-red-700 text-white px-8 py-4 rounded-full text-lg font-semibold shadow-xl shadow-red-900/10 hover:bg-red-800 hover:shadow-2xl hover:shadow-red-900/20 transition-all duration-300 transform hover:-translate-y-1"
-            >
-              {content.ctaText}
-              <ArrowRight className="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1" />
-            </a>
-          </div>
+          <h2 className="mt-2 text-3xl md:text-4xl font-bold text-gray-900">
+            {content.title}
+          </h2>
         </div>
 
-        {/* MAP SECTION (Right Side) - FIXED CROPPING */}
-        <div className="lg:col-span-7 order-1 lg:order-2 relative z-20">
-          {/* Main Container defining aspect ratio */}
-          <div className="relative w-full aspect-[4/3]">
+        {/* CONTAINER */}
+        <div className="grid lg:grid-cols-3 rounded-2xl overflow-hidden border border-gray-200 bg-white shadow-sm">
 
-            {/* --- LAYER 1: The Image (Clipped and Framed) --- */}
-            {/* This layer has overflow-hidden to round the image corners */}
-            <div className="absolute inset-0 rounded-[2.5rem] overflow-hidden shadow-2xl shadow-stone-300/50 bg-black ring-8 ring-white z-0">
-              <Image
-                width={content.mapImage.width}
-                height={content.mapImage.height}
-                src={content.mapImage.src}
-                alt={content.mapImage.alt}
-                className="w-full h-full object-cover grayscale-[20%] hover:grayscale-0 transition-all duration-700"
-                priority
-              />
+          {/* LEFT – LIST */}
+          <div className="col-span-1 border-r border-gray-200 flex flex-col h-[500px]">
+            <div className="px-6 py-4 border-b border-gray-100 bg-gray-50/50">
+              <p className="text-md font-semibold text-gray-700">
+                Locations ({content.markers.length})
+              </p>
             </div>
 
-            {/* --- LAYER 2: The Markers (Unclipped) --- */}
-            {/* This layer sits on top (z-20) and allows overflows.
-                pointer-events-none on wrapper ensures clicks pass through where there are no markers. */}
-            <div className="absolute inset-0 z-20 pointer-events-none font-sans">
-              {content.markers.map(({ id, top, left, label }) => (
-                <div
-                  key={id}
-                  // pointer-events-auto re-enables interaction for the marker itself
-                  className="absolute pointer-events-auto"
-                  style={{ top, left, transform: "translate(-50%, -50%)" }}
+            <div className="flex-1 overflow-y-auto">
+              {content.markers.map((marker) => (
+                <button
+                  key={marker.id}
+                  onMouseEnter={() => setActiveId(marker.id)}
+                  onMouseLeave={() => setActiveId(null)}
+                  className={`w-full px-6 py-4 flex items-center justify-between text-left border-b border-gray-100 transition duration-200
+                    ${activeId === marker.id
+                      ? "bg-gray-100 text-gray-900"
+                      : "text-gray-600 hover:bg-gray-50"}
+                  `}
                 >
-                  <button
-                    className="relative group focus:outline-none block"
-                    onMouseEnter={() => setHovered(id)}
-                    onMouseLeave={() => setHovered(null)}
-                    onFocus={() => setHovered(id)}
-                    onBlur={() => setHovered(null)}
-                    aria-describedby={`tooltip-${id}`}
-                    aria-label={label}
-                  >
-                    {/* Ripple Effect */}
-                    <span className="absolute -inset-2 rounded-full bg-red-500/20 animate-ping" />
-                    <span className="absolute -inset-4 rounded-full bg-red-500/10 animate-pulse duration-1000" />
-
-                    {/* The Dot */}
-                    <div className="relative w-4 h-4 bg-red-600 rounded-full border-[3px] border-white shadow-lg transition-transform duration-300 group-hover:scale-125" />
-
-                    {/* Modern Tooltip (White) - Now can overflow! */}
-                    <div
-                      id={`tooltip-${id}`}
-                      className={`
-                        absolute bottom-full left-1/2 -translate-x-1/2 mb-5 px-4 py-2
-                        bg-white text-stone-900 text-sm font-bold tracking-wide
-                        rounded-xl shadow-[0_10px_25px_-5px_rgba(0,0,0,0.1),0_8px_10px_-6px_rgba(0,0,0,0.1)]
-                        border border-stone-100 whitespace-nowrap
-                        transition-all duration-300 origin-bottom z-30
-                        ${hovered === id ? "opacity-100 scale-100 translate-y-0 visible" : "opacity-0 scale-95 translate-y-2 invisible pointer-events-none"}
-                      `}
-                    >
-                      {label}
-                      {/* Tooltip Arrow */}
-                      <div className="absolute top-full left-1/2 -translate-x-1/2 -mt-2 w-4 h-4 bg-white border-b border-r border-stone-100 rotate-45 transform rounded-sm" />
-                    </div>
-                  </button>
-                </div>
+                  <div className="flex flex-col pr-4">
+                    <span className={`font-medium ${activeId === marker.id ? "text-gray-900" : "text-gray-700"}`}>
+                        {marker.label}
+                    </span>
+                    
+                    {/* Show storeList in sidebar (small text) */}
+                    {marker.storeList && marker.storeList.length > 0 && (
+                        <span className="text-sm text-gray-500 mt-1 leading-relaxed">
+                            {marker.storeList.join(", ")}
+                        </span>
+                    )}
+                  </div>
+                  
+                  {activeId === marker.id && (
+                    <ArrowRight className="w-4 h-4 text-gray-900 shrink-0" />
+                  )}
+                </button>
               ))}
             </div>
-          </div>
-        </div>
 
+            <div className="p-6 border-t border-gray-100 bg-white z-10">
+              <a
+                href={content.ctaHref}
+                className="block text-center py-3 rounded-lg bg-gray-900 text-white font-medium hover:bg-gray-800 transition shadow-md"
+              >
+                {content.ctaText}
+              </a>
+            </div>
+          </div>
+
+          {/* RIGHT – MAP */}
+          <div className="col-span-2 relative h-[500px] bg-gray-100 overflow-hidden">
+            <Image
+              src={content.mapImage.src}
+              alt={content.mapImage.alt}
+              fill
+              className="object-cover"
+              sizes="(max-width: 1024px) 100vw, 66vw"
+            />
+
+            {content.markers.map((marker) => (
+              <div
+                key={marker.id}
+                style={{ top: marker.top, left: marker.left }}
+                className="absolute"
+              >
+                <div
+                  onMouseEnter={() => setActiveId(marker.id)}
+                  onMouseLeave={() => setActiveId(null)}
+                  className="relative -translate-x-1/2 -translate-y-1/2 cursor-pointer p-3 group"
+                  style={{ zIndex: activeId === marker.id ? 50 : 10 }}
+                >
+                  {/* --- NEW POINTER DESIGN (Pulsing Dot) --- */}
+                  <div className="relative flex items-center justify-center">
+                    {/* The Ripple Ping Animation */}
+                    <span className={`absolute inline-flex rounded-full opacity-40 transition-all
+                        ${activeId === marker.id
+                            ? "animate-ping w-8 h-8 bg-gray-400 duration-1000"
+                            : "w-6 h-6 bg-gray-300 group-hover:animate-ping duration-[2000ms]"} // Slow ping on idle/hover
+                    `}></span>
+
+                    {/* The Main Solid Dot */}
+                    <div
+                    className={`relative rounded-full border-2 border-white shadow-lg transition-all duration-300 ease-out z-10
+                        ${activeId === marker.id
+                        ? "w-5 h-5 bg-gray-900 scale-110" // Active state
+                        : "w-3.5 h-3.5 bg-gray-600 group-hover:bg-gray-800 group-hover:scale-105"} // Idle/Hover state
+                    `}
+                    />
+                  </div>
+                  {/* --------------------------------------- */}
+
+
+                  {/* TOOLTIP (Unchanged) */}
+                  {activeId === marker.id && (
+                    <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-4 bg-white text-gray-900 p-3 rounded-lg shadow-xl border border-gray-100 min-w-[160px] z-50">
+                      <div className="text-sm font-bold border-b border-gray-100 pb-1 mb-1 whitespace-nowrap">
+                        {marker.label}
+                      </div>
+                      
+                      {/* Show list in tooltip if exists */}
+                      {marker.storeList && marker.storeList.length > 0 && (
+                          <div className="flex flex-col gap-1">
+                              {marker.storeList.map((store, i) => (
+                                  <span key={i} className="text-sm text-gray-500 whitespace-nowrap">
+                                      • {store}
+                                  </span>
+                              ))}
+                          </div>
+                      )}
+
+                      {/* Triangle Pointer */}
+                      <div className="absolute top-full left-1/2 -translate-x-1/2 -mt-[1px] border-4 border-transparent border-t-white" />
+                    </div>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+
+        </div>
       </div>
     </section>
   );

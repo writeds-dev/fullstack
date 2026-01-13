@@ -1,0 +1,34 @@
+.marquee-container {
+    display: flex;
+    user-select: none;
+    gap: 0; // No gap between the two rows to ensure seamless loop
+    
+    .marquee-content {
+      display: flex;
+      flex-shrink: 0; // Prevents the content from shrinking
+      min-width: 100%;
+      align-items: center;
+      justify-content: space-around;
+      animation: scroll-marquee 25s linear infinite;
+    }
+  
+    &:hover .marquee-content {
+      animation-play-state: paused; // Modern touch: stops on hover
+    }
+  }
+  
+  @keyframes scroll-marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-100%);
+    }
+  }
+  
+  // Make it faster on mobile if needed
+  @media (max-width: 768px) {
+    .marquee-content {
+      animation-duration: 15s;
+    }
+  }

@@ -3,208 +3,123 @@ import Image from "next/image";
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 
-// Icons (Using SVGs for zero dependencies)
+// Icons same as above...
 const Icons = {
-  Zap: () => (
-    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-6 h-6">
-      <path strokeLinecap="round" strokeLinejoin="round" d="m3.75 13.5 10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75Z" />
-    </svg>
-  ),
-  Check: () => (
-    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={3} stroke="currentColor" className="w-4 h-4">
-      <path strokeLinecap="round" strokeLinejoin="round" d="m4.5 12.75 6 6 9-13.5" />
-    </svg>
-  ),
-  ArrowRight: () => (
-    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-4 h-4">
-      <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
-    </svg>
-  ),
-};
+    Zap: () => (<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-5 h-5"><path strokeLinecap="round" strokeLinejoin="round" d="m3.75 13.5 10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75Z" /></svg>),
+    Check: () => (<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={3} stroke="currentColor" className="w-4 h-4"><path strokeLinecap="round" strokeLinejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>),
+    ArrowRight: () => (<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-4 h-4"><path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" /></svg>),
+  };
 
-const FeatureSection = () => {
+const FeatureSectionEditorial = () => {
   const [count, setCount] = useState(0);
   const sectionRef = useRef(null);
 
-  // Counter Logic
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries[0].isIntersecting) {
           let counter = 1;
           const interval = setInterval(() => {
-            if (counter <= 11) {
-              setCount(counter);
-              counter += 1;
-            } else {
-              clearInterval(interval);
-            }
-          }, 150); // Slightly faster for punchier effect
+            if (counter <= 11) { setCount(counter); counter += 1; } else { clearInterval(interval); }
+          }, 150);
         }
-      },
-      { threshold: 0.5 }
+      }, { threshold: 0.5 }
     );
-
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current);
-    }
-
-    return () => {
-      if (sectionRef.current) {
-        observer.unobserve(sectionRef.current);
-      }
-    };
+    if (sectionRef.current) observer.observe(sectionRef.current);
+    return () => { if (sectionRef.current) observer.unobserve(sectionRef.current); };
   }, []);
 
   const featureCards = [
-    {
-      id: 1,
-      title: "Trusted Vendor Partners",
-      image: "/shared/partners.webp",
-      alt: "trusted vendors partner",
-      description: "Benefit from established relationships with reliable suppliers, marketing platforms, and tech partners.",
-    },
-    {
-      id: 2,
-      title: "Proven Track Record",
-      image: "/shared/record.webp",
-      alt: "record partner",
-      description: "With multiple thriving locations in Central Florida and beyond, Tabla offers one of the most reliable restaurant franchise opportunities.",
-    },
-    {
-      id: 3,
-      title: "New Locations Open!",
-      locations: ["Eden Prairie, MN", "Clermont, FL", "Colony, TX"],
-      ctaLink: "/Stories",
-    },
-    {
-      id: 4,
-      title: "Higher Revenue",
-      image: "/shared/revenue.webp",
-      alt: "revenue partner",
-      description: "Our diverse menu, loyal customer base, and scalable model help maximize profitability in both fast casual and fine dining formats.",
-    },
-    {
-      id: 5,
-      title: "Expert Training & Support",
-      image: "/shared/record.webp",
-      alt: "training partner",
-      description: "Franchise owners receive 2-3 weeks of comprehensive pre-opening training and full onsite launch assistance.",
-    },
+    { id: 1, title: "Trusted Vendor Partners", description: "Benefit from established relationships with reliable suppliers, marketing platforms, and tech partners." },
+    { id: 2, title: "Proven Track Record", description: "With multiple thriving locations in Central Florida and beyond, Tabla offers one of the most reliable restaurant franchise opportunities." },
+    { id: 3, title: "New Locations Coming Soon!", locations: ["Boston, MA,", "Lexington, KY", "Grapevine, TX","St. Petersburg, FL"], ctaLink: "/Stories" },
+    { id: 4, title: "Higher Revenue", description: "Our diverse menu, loyal customer base, and scalable model help maximize profitability in both fast casual and fine dining formats." },
+    { id: 5, title: "Expert Training & Support", description: "Franchise owners receive 2-3 weeks of comprehensive pre-opening training and full onsite launch assistance." },
   ];
 
   return (
-    <section className="py-24 bg-neutral-50" ref={sectionRef}>
+    <section className="py-24 bg-stone-50 text-stone-900" ref={sectionRef}>
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         
-        {/* Header */}
-        <div className="max-w-2xl mx-auto text-center mb-16">
-          <h2 className="text-4xl lg:text-5xl font-bold tracking-tight text-gray-900">
-            Why Partner with <span className="text-red-700">Tabla?</span>
-          </h2>
-          <p className="mt-6 text-lg leading-8 text-gray-600">
-            Discover the core advantages that make our franchise platform an unbeatable choice for your entrepreneurial journey.
-          </p>
-        </div>
-
-        {/* Bento Grid Layout */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20">
           
-          {/* Card 0: The Counter (Integrated as a grid item) */}
-          <div className="relative group overflow-hidden rounded-[2rem] bg-white p-8 shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 flex flex-col justify-center items-center text-center">
-            <div className="absolute top-0 right-0 p-4 opacity-10">
-              <Icons.Zap /> {/* Background decor */}
+          {/* Left Column: Sticky Header */}
+          <div className="lg:col-span-4">
+            <div className="sticky top-24">
+              <p className="text-red-700 font-bold uppercase tracking-widest text-xs mb-4">The Tabla Advantage</p>
+              <h2 className="text-5xl font-serif font-medium leading-tight mb-8">
+                Why partner <br/> with us?
+              </h2>
+              <p className="text-lg text-stone-600 mb-12 leading-relaxed">
+                Discover the core advantages that make our franchise platform an unbeatable choice for your entrepreneurial journey.
+              </p>
+              
+              {/* Minimal Counter */}
+              <div className="py-8 border-y border-stone-200">
+                <span className="block text-6xl font-serif text-stone-900 mb-1">{count}+</span>
+                <span className="text-sm font-medium text-stone-500">Active Locations</span>
+              </div>
             </div>
-            <span className="text-6xl lg:text-8xl font-black text-red-700 tracking-tighter tabular-nums">
-              {count}+
-            </span>
-            <h3 className="mt-2 text-xl font-bold text-gray-900">Locations Nationwide</h3>
-            <p className="text-sm text-gray-500 mt-1">We are always nearby</p>
           </div>
 
-          {/* Map Remaining Cards */}
-          {featureCards.map((card) => {
-            const isSpecialCard = card.id === 3;
-
-            return (
-              <div
-                key={card.id}
-                className={`relative group overflow-hidden rounded-[2rem] p-8 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl
-                  ${isSpecialCard 
-                    ? "bg-gradient-to-br from-red-800 to-red-950 text-white shadow-lg ring-1 ring-white/10" 
-                    : "bg-white text-gray-900 shadow-sm border border-gray-100 hover:border-red-100"
+          {/* Right Column: List Layout */}
+          <div className="lg:col-span-8 flex flex-col gap-6">
+            {featureCards.map((card) => {
+               const isSpecial = card.id === 3;
+               
+               return (
+                <div 
+                  key={card.id}
+                  className={`relative p-8 md:p-10 rounded-xl transition-all duration-300
+                  ${isSpecial 
+                    ? "bg-red-900 text-white shadow-xl" 
+                    : "bg-white border border-stone-100 shadow-sm hover:border-stone-300 hover:shadow-md"
                   }`}
-              >
-                {/* --- Special Card Content (Locations) --- */}
-                {isSpecialCard ? (
-                  <div className="h-full flex flex-col justify-between relative z-10">
-                    <div>
-                      <div className="flex items-center gap-2 mb-6 text-red-200">
-                        <div className="p-2 bg-white/10 rounded-full backdrop-blur-md">
-                          <Icons.Zap />
-                        </div>
-                        <span className="text-sm font-semibold uppercase tracking-wider">Growth Mode</span>
-                      </div>
-                      <h3 className="text-3xl font-bold mb-6 leading-tight">{card.title}</h3>
-                      
-                      <ul className="space-y-4">
-                        {card.locations?.map((loc, idx) => (
-                          <li key={idx} className="flex items-center gap-3 text-lg font-medium">
-                            <span className="flex items-center justify-center w-6 h-6 rounded-full bg-green-500 text-white shadow-sm">
-                              <Icons.Check />
-                            </span>
-                            {loc}
-                          </li>
-                        ))}
-                      </ul>
+                >
+                  <div className="flex flex-col md:flex-row gap-6 md:items-start">
+                    
+                    {/* Icon/Number */}
+                    <div className={`shrink-0 flex items-center justify-center w-12 h-12 rounded-full border 
+                      ${isSpecial ? "border-white/20 bg-white/10 text-white" : "border-stone-200 bg-stone-50 text-red-800"}`}>
+                        {isSpecial ? <Icons.Zap /> : <span className="font-serif font-bold text-xl">{card.id}</span>}
                     </div>
 
-                    {card.ctaLink && (
-                      <Link
-                        href={card.ctaLink}
-                        className="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-white px-6 py-4 text-sm font-bold text-red-900 transition-colors hover:bg-gray-100"
-                      >
-                        Check Footprints
-                        <Icons.ArrowRight />
-                      </Link>
-                    )}
-                  </div>
-                ) : (
-                  // --- Standard Card Content ---
-                  <div className="h-full flex flex-col items-start">
-                    {/* Icon / Image Wrapper */}
-                    <div className="mb-6 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-red-50 text-red-700">
-                      {card.image ? (
-                        <Image
-                          src={card.image}
-                          alt={card.alt}
-                          width={32}
-                          height={32}
-                          className="object-contain"
-                        />
+                    <div className="flex-1">
+                      <h3 className={`text-2xl font-serif mb-3 ${isSpecial ? "text-white" : "text-stone-900"}`}>
+                        {card.title}
+                      </h3>
+                      
+                      {isSpecial ? (
+                        <div>
+                          <div className="flex flex-wrap gap-3 mt-4">
+                            {card.locations?.map((loc, i) => (
+                              <span key={i} className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-sm border border-white/10">
+                                <Icons.Check /> {loc}
+                              </span>
+                            ))}
+                          </div>
+                          {card.ctaLink && (
+                             <Link href={card.ctaLink} className="inline-block mt-6 text-sm font-bold uppercase tracking-widest border-b border-white pb-1 hover:text-red-200 hover:border-red-200 transition-colors">
+                               View Success Stories
+                             </Link>
+                          )}
+                        </div>
                       ) : (
-                        <Icons.Zap />
+                        <p className="text-stone-600 leading-relaxed text-lg">
+                          {card.description}
+                        </p>
                       )}
                     </div>
-
-                    <h3 className="text-xl font-bold leading-8 tracking-tight text-gray-900 mb-3">
-                      {card.title}
-                    </h3>
-                    <p className="text-base leading-7 text-gray-600 flex-grow">
-                      {card.description}
-                    </p>
-                    
-                    {/* Decorative hover line */}
-                    <div className="mt-6 h-1 w-12 bg-gray-100 rounded-full group-hover:w-full group-hover:bg-red-700 transition-all duration-500" />
                   </div>
-                )}
-              </div>
-            );
-          })}
+                </div>
+               )
+            })}
+          </div>
+
         </div>
       </div>
     </section>
   );
 };
 
-export default FeatureSection;
+export default FeatureSectionEditorial;

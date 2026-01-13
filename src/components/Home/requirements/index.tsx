@@ -1,128 +1,87 @@
 import Image from "next/image";
-import Link from "next/link";
 import React from "react";
-import { ArrowRight, Check, Wallet } from "lucide-react";
+import { Shield, Target, Zap, Award, ArrowDown } from "lucide-react";
 
-interface Feature {
-  title: string;
-  description: string | (() => string);
-  bg: string; // Expecting tailwind color classes like "bg-red-100"
-}
+// (Keep interfaces Feature, FinancialData, Props the same)
+interface Feature { title: string; description: string | (() => string); bg: string; }
+interface FinancialData { heading: string; image: { src: string; alt: string; width: number; height: number; }; features: Feature[]; }
+interface Props { content: FinancialData; }
 
-interface FinancialData {
-  heading: string;
-  description: string;
-  image: {
-    src: string;
-    alt: string;
-    width: number;
-    height: number;
-  };
-  features: Feature[];
-  ctaText: string;
-  ctaHref: string;
-}
+const RequirementStacked = ({ content }: Props) => {
+  const icons = [
+    <Shield key="1" className="w-8 h-8" />,
+    <Target key="2" className="w-8 h-8" />,
+    <Zap key="3" className="w-8 h-8" />,
+    <Award key="4" className="w-8 h-8" />,
+  ];
 
-interface Props {
-  content: FinancialData;
-}
-
-const Requirement = ({ content }: Props) => {
   return (
-    <section
-      className="bg-white py-24 lg:py-32 overflow-hidden"
-      aria-labelledby="requirement-heading"
-    >
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        <div className="grid lg:grid-cols-2 gap-16 items-start">
-          
-          {/* Left Column: Narrative & Image */}
-          <article className="space-y-10">
-            <div className="space-y-6">
-              <div className="flex items-center gap-3">
-                 <div className="h-px w-8 bg-red-800" />
-                 <span className="text-red-800 font-bold uppercase tracking-widest text-sm">
-                   Franchise Details
-                 </span>
-              </div>
-              
-              <h2
-                id="requirement-heading"
-                className="text-4xl lg:text-5xl font-bold text-gray-900 leading-tight tracking-tight"
-              >
-                {content.heading}
-              </h2>
+    <section className="bg-[#050505] relative">
+      {/* Sticky Background Image Container */}
+      <div className="sticky top-0 h-screen w-full overflow-hidden z-0">
+        <Image
+            src={content.image.src}
+            alt={content.image.alt}
+            fill
+            className="object-cover opacity-30 grayscale"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#050505] via-[#050505]/80 to-[#050505]" />
+      </div>
 
-              <p
-                className="text-lg text-gray-600 leading-relaxed font-light"
-                id="requirement-description"
-              >
-                {content.description}
-              </p>
+      <div className="max-w-5xl mx-auto px-6 relative z-10 -mt-[80vh] pb-32">
+        {/* Header */}
+        <div className="text-center mb-32 ">
+            <div className="inline-flex items-center gap-2 mb-6 px-4 py-2 bg-white/5 rounded-full border border-white/10 backdrop-blur-md">
+              <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
+              <span className="text-white/70 uppercase tracking-widest text-xs font-bold">
+                Core Requirements
+              </span>
             </div>
+            <h2 className="text-3xl md:text-5xl lg:text-6xl font-black text-white tracking-tighter mb-8 leading-[1.1]">
+              {content.heading}
+            </h2>
+            <div className="flex justify-center animate-bounce text-white/50">
+                <ArrowDown className="w-6 h-6" />
+            </div>
+        </div>
 
-            {/* Image with styling */}
-            <figure className="relative rounded-2xl overflow-hidden shadow-2xl aspect-[4/3] group">
-              <Image
-                src={content.image.src}
-                alt={content.image.alt}
-                fill
-                className="object-cover transition-transform duration-700 group-hover:scale-105"
-                sizes="(max-width: 768px) 100vw, 50vw"
-                priority
-              />
-              {/* Subtle gradient overlay for depth */}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
-            </figure>
-          </article>
+        {/* Stacked Feature Cards */}
+        <div className="space-y-12">
+            {content.features.map((feature, idx) => (
+            <div
+                key={idx}
+                className="sticky top-32 bg-[#121212] border-t border-white/10 p-8 md:p-12 rounded-[2.5rem] shadow-[0_-20px_40px_-20px_rgba(0,0,0,0.8)] overflow-hidden group transition-all duration-500 hover:-translate-y-2"
+                style={{
+                    backgroundColor: idx === 0 ? '#121212' : idx === 1 ? '#151515' : idx === 2 ? '#181818' : '#1a1a1a',
+                    top: `${130 + idx * 20}px` 
+                }}
+            >
+                <span className="absolute -bottom-10 right-2 lg:text-[12rem] font-black text-white select-none group-hover:text-white/[0.06] transition-colors">
+                    {idx + 1}
+                </span>
 
-          {/* Right Column: Requirements List */}
-          <aside className="lg:mt-8 space-y-10">
-            <ul className="space-y-6">
-              {content.features.map((item, idx) => (
-                <li
-                  key={idx}
-                  className="group flex gap-5 p-6 rounded-xl border border-gray-100 bg-gray-50/50 hover:bg-white hover:border-red-100 hover:shadow-lg transition-all duration-300"
-                >
-                  {/* Icon Box */}
-                  <div
-                    className={`flex-shrink-0 w-12 h-12 flex items-center justify-center rounded-full ${item.bg} text-gray-900 shadow-sm`}
-                    aria-hidden="true"
-                  >
-                    <Check className="w-5 h-5 opacity-70" />
-                  </div>
-
-                  {/* Content */}
-                  <div className="space-y-1">
-                    <h3 className="text-lg font-bold text-gray-900 group-hover:text-red-800 transition-colors">
-                      {item.title}
-                    </h3>
-                    <div className="text-base text-gray-600 leading-relaxed">
-                      {typeof item.description === "string"
-                        ? item.description
-                        : item.description()}
+                <div className="relative flex flex-col md:flex-row gap-10 items-start">
+                    {/* Icon Box */}
+                    <div className="shrink-0 p-6 bg-white/5 border border-white/10 rounded-2xl text-white group-hover:bg-white group-hover:text-black transition-all duration-500">
+                        {icons[idx]}
                     </div>
-                  </div>
-                </li>
-              ))}
-            </ul>
 
-            {/* CTA Button */}
-            <div className="pt-4">
-              <Link
-                href={content.ctaHref}
-                className="group inline-flex items-center gap-2 bg-red-800 text-white px-8 py-4 text-lg font-semibold rounded-full shadow-lg hover:bg-red-900 hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
-              >
-                {content.ctaText}
-                <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1" />
-              </Link>
+                    <div className="flex-1 pt-2">
+                        <h3 className="text-2xl lg:text-3xl font-bold text-white mb-6">
+                            <span className="text-white/40 mr-4">0{idx+1}.</span>
+                            {feature.title}
+                        </h3>
+                        <p className="text-xl text-gray-400 leading-relaxed max-w-2xl">
+                            {typeof feature.description === "string" ? feature.description : feature.description()}
+                        </p>
+                    </div>
+                </div>
             </div>
-          </aside>
-          
+            ))}
         </div>
       </div>
     </section>
   );
 };
 
-export default Requirement;
+export default RequirementStacked;

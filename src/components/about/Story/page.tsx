@@ -1,55 +1,75 @@
 import React from "react";
+import { Play, MoveRight } from "lucide-react";
 
 const Story = () => {
   return (
-    <section className=" bg-white py-20 sm:py-20 md:py-24 overflow-hidden">
-      <div className=" py-16 px-4">
-        <div className="container mx-auto flex flex-col md:flex-row items-center">
-          {/* Video Section */}
-        <div className="md:w-1/2 mb-8 md:mb-0 flex justify-center">
-  {/*
-    Removed the intrinsic ratio hack (pb-[56.25%]) and replaced with
-    a defined height using Tailwind's 'h-' utilities.
-    'h-[400px]' is a custom height value for a significant increase.
-    You can adjust this, for example: h-[300px], h-[500px], etc.
-    We also made the max-width larger to give the video more horizontal space.
-  */}
-  <div className="relative w-full max-w-[800px] h-[450px] sm:h-[450px] lg:h-[500px]">
-    <iframe
-      // Added 'aspect-video' and 'object-cover' to help fill the container
-      className="w-full h-full absolute top-0 left-0 shadow-2xl aspect-video object-cover"
-      src="https://tabla-static.s3.us-east-2.amazonaws.com/franchise_video_Updated_hpvxea.mp4"
-      allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
-      title="Franchise Video"
-      allowFullScreen
-      style={{ border: 'none' }}
-    />
-  </div>
-</div>
-
-          {/* Text Content Section */}
-          <div className="md:w-1/2 md:pl-12">
-            <h2 className="text-5xl font-semibold text-red-800 mb-6 leading-tight">
-              Our Story
+    <section className="bg-white py-24 md:py-32">
+      <div className="max-w-[1400px] mx-auto px-6">
+        
+        {/* Editorial Header */}
+        <div className="flex flex-col md:flex-row justify-between items-baseline mb-16 gap-6 border-b border-gray-100 pb-12">
+          <div className="max-w-2xl">
+            <h2 className="text-4xl md:text-6xl font-black uppercase tracking-tighter text-gray-900 leading-[0.85]">
+              The <span className="font-serif  text-red-800 lowercase tracking-normal">Story</span> <br />
+              <span className="text-gray-800 mt-2">of Tabla.</span>
             </h2>
-            <p className="text-lg lg:text-xl text-black mb-6">
-              We started Tabla in 2008 with a vision to bring authentic and high-quality Indian food to our hometown, Orlando.
-            </p>
-            <blockquote className="bg-white p-6 rounded-lg shadow-md mb-6">
-              <p className="text-lg lg:text-xl text-black italic">
-  &quot;What began as a local restaurant quickly became a community favorite. Later, we added a ballroom to allow guests a welcoming space to meet, celebrate, and create memories over delicious food.&quot;
-</p>
-
-              <footer className="mt-4 text-right text-gray-800 font-medium">
-                — Anshu Jain
-                <br />
-                <span className="text-red-800">CEO & Founder</span>
-              </footer>
-            </blockquote>
-            <p className="text-lg lg:text-xl text-black mb-6 leading-relaxed max-w-2xl mx-auto">
-              The passion and drive to take <strong>Tabla</strong> to the next step—closer to the dream of becoming a franchise and evolving as a company. What started as a way to serve a city is now a mission to serve the nation.
+          </div>
+          <div className="max-w-xs">
+            <p className="text-gray-500 font-medium text-sm tracking-widest uppercase leading-loose">
+              From a family dream in Orlando to a nationwide culinary mission.
             </p>
           </div>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          
+          {/* LEFT: Cinematic Video Panel (7 Cols) */}
+          <div className="lg:col-span-7 relative group">
+            {/* Minimalist Image behind video for depth */}
+            <div className="absolute -top-10 -left-10 w-40 h-40 bg-red-50 rounded-full -z-10 group-hover:scale-110 transition-transform duration-700"></div>
+            
+            <div className="relative aspect-video w-full rounded-sm overflow-hidden shadow-[20px_20px_0px_0px_rgba(153,27,27,0.05)] border border-gray-100 bg-black">
+              <iframe
+                className="w-full h-full object-cover"
+                src="https://tabla-static.s3.us-east-2.amazonaws.com/franchise_video_Updated_hpvxea.mp4"
+                title="Tabla Legacy Video"
+                allow="autoplay; fullscreen"
+                allowFullScreen
+              />
+            </div>
+          </div>
+
+          {/* RIGHT: Sophisticated Content (5 Cols) */}
+          <div className="lg:col-span-5 space-y-12">
+            <div className="space-y-6">
+              <p className="text-2xl text-gray-900 font-light leading-snug">
+                "What started as a way to serve a city is now a mission to <span className="text-red-800 font-serif italic">serve the nation.</span>"
+              </p>
+              <div className="h-1 w-12 bg-red-800"></div>
+            </div>
+
+            <div className="space-y-8">
+              <p className="text-gray-500 leading-relaxed text-lg">
+                We started Tabla in 2008 with a simple vision: authentic, high-quality Indian food. 
+                What began as a local restaurant quickly became a community favorite, evolving with every memory shared over our tables.
+              </p>
+
+              {/* Founder Quote Card - Very Clean */}
+              <div className="bg-gray-50 p-8 border-l-2 border-red-800">
+                <p className="text-gray-700  text-lg mb-6">
+                  &quot;We added a ballroom to allow guests a space to meet, celebrate, and create memories.&quot;
+                </p>
+                <div className="flex items-center gap-4">
+                   <div className="w-10 h-10 rounded-full bg-red-800 flex items-center justify-center text-white font-bold text-xs uppercase">AJ</div>
+                   <div>
+                     <p className="text-sm font-bold text-gray-900 uppercase tracking-widest">Anshu Jain</p>
+                     <p className="text-xs text-red-800 font-semibold">Founder & CEO</p>
+                   </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
         </div>
       </div>
     </section>
