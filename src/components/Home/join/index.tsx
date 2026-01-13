@@ -114,7 +114,7 @@ export default function JoinClean({ content }: JoinProps) {
 
           {/* RIGHT COLUMN: MAP DISPLAY */}
           <div className="lg:col-span-8 order-1 lg:order-2">
-            <div className="relative w-full rounded-3xl overflow-hidden bg-gray-50 border border-gray-100 shadow-2xl">
+            <div className="relative w-full rounded-3xl overflow-hidden bg-black border border-gray-100 shadow-2xl">
               
               {/* --- PRODUCTION FIX WRAPPER --- */}
               {/* This wrapper forces the div to keep the exact aspect ratio of your map image */}
@@ -131,7 +131,7 @@ export default function JoinClean({ content }: JoinProps) {
                   fill
                   priority
                   // 'contain' ensures the whole map is always visible within the box
-                  className="object-contain" 
+                  className="object-cover" 
                   sizes="(max-width: 1024px) 100vw, 66vw"
                 />
 
