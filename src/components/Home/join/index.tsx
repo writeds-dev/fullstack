@@ -4,13 +4,12 @@ import Image from "next/image";
 import { useState } from "react";
 import { ArrowRight } from "lucide-react";
 
-// 1. Interface updated to include storeList
 export interface Marker {
   id: number;
   top: string;
   left: string;
   label: string;
-  storeList?: string[]; // Added storeList support
+  storeList?: string[];
 }
 
 export interface JoinContent {
@@ -38,7 +37,6 @@ export default function JoinClean({ content }: JoinProps) {
   return (
     <section className="bg-gray-50 py-20">
       <div className="max-w-7xl mx-auto px-6">
-
         {/* HEADER */}
         <div className="mb-10">
           <p className="text-sm font-semibold uppercase tracking-widest text-gray-500">
@@ -51,7 +49,6 @@ export default function JoinClean({ content }: JoinProps) {
 
         {/* CONTAINER */}
         <div className="grid lg:grid-cols-3 rounded-2xl overflow-hidden border border-gray-200 bg-white shadow-sm">
-
           {/* LEFT – LIST */}
           <div className="col-span-1 border-r border-gray-200 flex flex-col h-[500px]">
             <div className="px-6 py-4 border-b border-gray-100 bg-gray-50/50">
@@ -67,24 +64,32 @@ export default function JoinClean({ content }: JoinProps) {
                   onMouseEnter={() => setActiveId(marker.id)}
                   onMouseLeave={() => setActiveId(null)}
                   className={`w-full px-6 py-4 flex items-center justify-between text-left border-b border-gray-100 transition duration-200
-                    ${activeId === marker.id
-                      ? "bg-gray-100 text-gray-900"
-                      : "text-gray-600 hover:bg-gray-50"}
+                    ${
+                      activeId === marker.id
+                        ? "bg-gray-100 text-gray-900"
+                        : "text-gray-600 hover:bg-gray-50"
+                    }
                   `}
                 >
                   <div className="flex flex-col pr-4">
-                    <span className={`font-medium ${activeId === marker.id ? "text-gray-900" : "text-gray-700"}`}>
-                        {marker.label}
+                    <span
+                      className={`font-medium ${
+                        activeId === marker.id
+                          ? "text-gray-900"
+                          : "text-gray-700"
+                      }`}
+                    >
+                      {marker.label}
                     </span>
-                    
-                    {/* Show storeList in sidebar (small text) */}
+
+                    {/* Show storeList in sidebar */}
                     {marker.storeList && marker.storeList.length > 0 && (
-                        <span className="text-sm text-gray-500 mt-1 leading-relaxed">
-                            {marker.storeList.join(", ")}
-                        </span>
+                      <span className="text-sm text-gray-500 mt-1 leading-relaxed">
+                        {marker.storeList.join(", ")}
+                      </span>
                     )}
                   </div>
-                  
+
                   {activeId === marker.id && (
                     <ArrowRight className="w-4 h-4 text-gray-900 shrink-0" />
                   )}
@@ -102,76 +107,86 @@ export default function JoinClean({ content }: JoinProps) {
             </div>
           </div>
 
-          {/* RIGHT – MAP */}
-          <div className="col-span-2 relative h-[500px] bg-gray-100 overflow-hidden">
-            <Image
-              src={content.mapImage.src}
-              alt={content.mapImage.alt}
-              fill
-              className="object-cover"
-              sizes="(max-width: 1024px) 100vw, 66vw"
-            />
+          {/* RIGHT – MAP (FIXED FOR PRODUCTION) */}
+          <div className="col-span-2 relative h-[500px] bg-gray-100 overflow-hidden flex items-center justify-center p-4">
+            <div 
+              className="relative w-full max-w-full"
+              style={{ 
+                aspectRatio: `${content.mapImage.width} / ${content.mapImage.height}` 
+              }}
+            >
+              <Image
+                src={content.mapImage.src}
+                alt={content.mapImage.alt}
+                fill
+                className="object-cover" 
+                sizes="(max-width: 1024px) 100vw, 66vw"
+              />
 
-            {content.markers.map((marker) => (
-              <div
-                key={marker.id}
-                style={{ top: marker.top, left: marker.left }}
-                className="absolute"
-              >
+              {content.markers.map((marker) => (
                 <div
-                  onMouseEnter={() => setActiveId(marker.id)}
-                  onMouseLeave={() => setActiveId(null)}
-                  className="relative -translate-x-1/2 -translate-y-1/2 cursor-pointer p-3 group"
-                  style={{ zIndex: activeId === marker.id ? 50 : 10 }}
+                  key={marker.id}
+                  style={{ top: marker.top, left: marker.left }}
+                  className="absolute"
                 >
-                  {/* --- NEW POINTER DESIGN (Pulsing Dot) --- */}
-                  <div className="relative flex items-center justify-center">
-                    {/* The Ripple Ping Animation */}
-                    <span className={`absolute inline-flex rounded-full opacity-40 transition-all
-                        ${activeId === marker.id
+                  <div
+                    onMouseEnter={() => setActiveId(marker.id)}
+                    onMouseLeave={() => setActiveId(null)}
+                    className="relative -translate-x-1/2 -translate-y-1/2 cursor-pointer p-3 group"
+                    style={{ zIndex: activeId === marker.id ? 50 : 10 }}
+                  >
+                    {/* --- POINTER DOT ANIMATION --- */}
+                    <div className="relative flex items-center justify-center">
+                      <span
+                        className={`absolute inline-flex rounded-full opacity-40 transition-all
+                        ${
+                          activeId === marker.id
                             ? "animate-ping w-8 h-8 bg-gray-400 duration-1000"
-                            : "w-6 h-6 bg-gray-300 group-hover:animate-ping duration-[2000ms]"} // Slow ping on idle/hover
-                    `}></span>
+                            : "w-6 h-6 bg-gray-300 group-hover:animate-ping duration-[2000ms]"
+                        }
+                      `}
+                      ></span>
 
-                    {/* The Main Solid Dot */}
-                    <div
-                    className={`relative rounded-full border-2 border-white shadow-lg transition-all duration-300 ease-out z-10
-                        ${activeId === marker.id
-                        ? "w-5 h-5 bg-gray-900 scale-110" // Active state
-                        : "w-3.5 h-3.5 bg-gray-600 group-hover:bg-gray-800 group-hover:scale-105"} // Idle/Hover state
-                    `}
-                    />
-                  </div>
-                  {/* --------------------------------------- */}
-
-
-                  {/* TOOLTIP (Unchanged) */}
-                  {activeId === marker.id && (
-                    <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-4 bg-white text-gray-900 p-3 rounded-lg shadow-xl border border-gray-100 min-w-[160px] z-50">
-                      <div className="text-sm font-bold border-b border-gray-100 pb-1 mb-1 whitespace-nowrap">
-                        {marker.label}
-                      </div>
-                      
-                      {/* Show list in tooltip if exists */}
-                      {marker.storeList && marker.storeList.length > 0 && (
-                          <div className="flex flex-col gap-1">
-                              {marker.storeList.map((store, i) => (
-                                  <span key={i} className="text-sm text-gray-500 whitespace-nowrap">
-                                      • {store}
-                                  </span>
-                              ))}
-                          </div>
-                      )}
-
-                      {/* Triangle Pointer */}
-                      <div className="absolute top-full left-1/2 -translate-x-1/2 -mt-[1px] border-4 border-transparent border-t-white" />
+                      <div
+                        className={`relative rounded-full border-2 border-white shadow-lg transition-all duration-300 ease-out z-10
+                        ${
+                          activeId === marker.id
+                            ? "w-5 h-5 bg-gray-900 scale-110"
+                            : "w-3.5 h-3.5 bg-gray-600 group-hover:bg-gray-800 group-hover:scale-105"
+                        }
+                      `}
+                      />
                     </div>
-                  )}
-                </div>
-              </div>
-            ))}
-          </div>
 
+                    {/* TOOLTIP */}
+                    {activeId === marker.id && (
+                      <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-4 bg-white text-gray-900 p-3 rounded-lg shadow-xl border border-gray-100 min-w-[160px] z-50">
+                        <div className="text-sm font-bold border-b border-gray-100 pb-1 mb-1 whitespace-nowrap">
+                          {marker.label}
+                        </div>
+
+                        {marker.storeList && marker.storeList.length > 0 && (
+                          <div className="flex flex-col gap-1">
+                            {marker.storeList.map((store, i) => (
+                              <span
+                                key={i}
+                                className="text-sm text-gray-500 whitespace-nowrap"
+                              >
+                                • {store}
+                              </span>
+                            ))}
+                          </div>
+                        )}
+
+                        {/* Triangle Pointer */}
+                        <div className="absolute top-full left-1/2 -translate-x-1/2 -mt-[1px] border-4 border-transparent border-t-white" />
+                      </div>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     </section>
