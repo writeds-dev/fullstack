@@ -37,7 +37,7 @@ const RequirementStacked = ({ content }: Props) => {
                 Core Requirements
               </span>
             </div>
-            <h2 className="text-3xl md:text-5xl lg:text-6xl font-black text-white tracking-tighter mb-8 leading-[1.1]">
+            <h2 className="text-3xl md:text-5xl lg:text-5xl font-black text-white tracking-tighter mb-8 leading-[1.1]">
               {content.heading}
             </h2>
             <div className="flex justify-center animate-bounce text-white/50">
@@ -56,7 +56,7 @@ const RequirementStacked = ({ content }: Props) => {
                     top: `${130 + idx * 20}px` 
                 }}
             >
-                <span className="absolute -bottom-10 right-2 lg:text-[12rem] font-black text-white select-none group-hover:text-white/[0.06] transition-colors">
+                <span className="absolute -bottom-10 right-2 lg:text-[10rem] font-black text-white select-none group-hover:text-white/[0.06] transition-colors">
                     {idx + 1}
                 </span>
 
@@ -67,7 +67,7 @@ const RequirementStacked = ({ content }: Props) => {
                     </div>
 
                     <div className="flex-1 pt-2">
-                        <h3 className="text-2xl lg:text-3xl font-bold text-white mb-6">
+                        <h3 className="text-2xl lg:text-2xl font-bold text-white mb-6">
                             <span className="text-white/40 mr-4">0{idx+1}.</span>
                             {feature.title}
                         </h3>

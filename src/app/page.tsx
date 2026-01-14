@@ -187,8 +187,8 @@ export const joinContent: JoinContent = {
     },
     {
       id: 2,
-      top: "70%",
-      left: "79%",
+      top: "76%",
+      left: "78%",
       label: "Central Florida",
       storeList: [
         "Orlando", 
@@ -208,7 +208,7 @@ export const joinContent: JoinContent = {
     },
     {
       id: 5,
-      top: "37%",
+      top: "28%",
       left: "90%",
       label: "Boston, MA",
       storeList: ["Coming Soon"]
@@ -225,7 +225,7 @@ export const joinContent: JoinContent = {
     },
     {
       id: 7,
-      top: "35%",
+      top: "30%",
       left: "53%",
       label: "Eden Prairie, MN",
       storeList: []
