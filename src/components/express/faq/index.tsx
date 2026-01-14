@@ -1,3 +1,4 @@
+"use client"
 import React from "react";
 import { Plus, Minus, HelpCircle, X } from "lucide-react";
 import Form from "@/shared/form";

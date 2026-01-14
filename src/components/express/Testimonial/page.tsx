@@ -1,3 +1,4 @@
+"use client"
 import React from 'react';
 import { Award, CookingPot, TrendingUp, Zap, Settings } from 'lucide-react';
 import ClientForm from '@/shared/Client';
