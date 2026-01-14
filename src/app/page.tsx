@@ -176,7 +176,7 @@ export const joinContent: JoinContent = {
   markers: [
     {
       id: 1,
-      top: "80%",
+      top: "65%",
       left: "45%",
       label: "Texas Area",
       storeList: [
@@ -187,8 +187,8 @@ export const joinContent: JoinContent = {
     },
     {
       id: 2,
-      top: "81%",
-      left: "78%",
+      top: "70%",
+      left: "79%",
       label: "Central Florida",
       storeList: [
         "Orlando", 
@@ -208,7 +208,7 @@ export const joinContent: JoinContent = {
     },
     {
       id: 5,
-      top: "28%",
+      top: "37%",
       left: "90%",
       label: "Boston, MA",
       storeList: ["Coming Soon"]
@@ -225,7 +225,7 @@ export const joinContent: JoinContent = {
     },
     {
       id: 7,
-      top: "25%",
+      top: "35%",
       left: "53%",
       label: "Eden Prairie, MN",
       storeList: []
