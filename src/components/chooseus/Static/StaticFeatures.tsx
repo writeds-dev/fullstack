@@ -45,7 +45,7 @@ const features = [
     icon: <FaChartLine />,
     title: 'Proven Success',
     desc: 'Proven success with restaurants operating in Florida, Texas, Chicago, and expanding to additional locations soon.',
-    image: '/About/map.png',
+    image: '/About/newmap.webp',
   },
 ];
 
