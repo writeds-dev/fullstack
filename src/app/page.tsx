@@ -168,7 +168,7 @@ export const joinContent: JoinContent = {
   ctaText: "Get Started",
   ctaHref: "#home-form",
   mapImage: {
-    src: "/about/newmap.webp",
+    src: "/About/newmap.webp",
     alt: "Map showing growth locations",
     width: 1200,
     height: 800,
