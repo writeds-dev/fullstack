@@ -35,7 +35,7 @@ export default function JoinClean({ content }: JoinProps) {
   const [activeId, setActiveId] = useState<number | null>(null);
 
   return (
-    <section className="bg-stone-50 py-24 overflow-visible">
+    <section className="bg-white py-24 overflow-visible">
       <div className="max-w-7xl mx-auto px-6">
         
         {/* --- HEADER --- */}
@@ -44,10 +44,10 @@ export default function JoinClean({ content }: JoinProps) {
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100 text-orange-700 text-xs font-bold tracking-wider uppercase mb-4">
               {content.subtitle}
             </div>
-            <h2 className="text-4xl md:text-5xl font-bold text-stone-900 tracking-tight">
+            <h2 className="text-2xl md:text-5xl font-bold text-stone-900 tracking-tight">
               {content.title}
             </h2>
-            <p className="mt-4 text-lg text-stone-500 max-w-xl leading-relaxed">
+            <p className="mt-4 text-md text-stone-500 max-w-xl leading-relaxed">
               {content.description || "Join our rapidly growing network."}
             </p>
           </div>
@@ -68,11 +68,6 @@ export default function JoinClean({ content }: JoinProps) {
           {/* --- LEFT COLUMN: FULL LIST (NO SCROLL) --- */}
           <div className="lg:col-span-4 flex flex-col order-2 lg:order-1">
             <div className="bg-white rounded-2xl shadow-sm border border-stone-100 overflow-hidden">
-              <div className="p-4 bg-stone-50 border-b border-stone-100 flex justify-between items-center">
-                <span className="text-xs font-bold text-stone-400 uppercase tracking-widest">Available Locations</span>
-                <span className="text-xs font-bold text-stone-900">{content.markers.length} Active</span>
-              </div>
-              
               <div className="flex flex-col">
                 {content.markers.map((marker) => {
                    const isActive = activeId === marker.id;

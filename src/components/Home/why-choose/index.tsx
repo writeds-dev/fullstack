@@ -1,8 +1,6 @@
 "use client";
 import Image from "next/image";
 import { useState, useEffect } from "react";
-
-// --- Interfaces ---
 interface ImageItem {
   src: string;
   alt: string;
@@ -25,8 +23,6 @@ interface WhyChooseUsProps {
   ctaHref: string;
   images: ImageItem[];
 }
-
-// --- Component ---
 const WhyChooseUsMinimal = ({
   sectionTagline,
   headingLine1,
@@ -40,8 +36,6 @@ const WhyChooseUsMinimal = ({
   images,
 }: WhyChooseUsProps) => {
   const [currentSlide, setCurrentSlide] = useState(0);
-
-  // Auto-scroll logic for images
   useEffect(() => {
     if (images.length === 0) return;
     const interval = setInterval(() => {
@@ -49,12 +43,8 @@ const WhyChooseUsMinimal = ({
     }, 4000);
     return () => clearInterval(interval);
   }, [images.length]);
-
-  // --- FIX: Smooth Scroll Handler ---
   const handleScroll = (e: React.MouseEvent<HTMLAnchorElement, MouseEvent>) => {
     const targetId = ctaHref || "#home-form";
-    
-    // Only intercept if it's an anchor link (starts with #)
     if (targetId.startsWith("#")) {
       e.preventDefault();
       const element = document.querySelector(targetId);
@@ -69,11 +59,9 @@ const WhyChooseUsMinimal = ({
   if (images.length === 0) return null;
 
   return (
-    <section className="bg-stone-50 py-24 border-y border-gray-100 overflow-hidden">
+    <section className="bg-white py-24 border-y border-gray-100 overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         <div className="flex flex-col lg:flex-row gap-16">
-          
-          {/* LEFT SIDE: Sticky Image Area */}
           <div className="lg:w-1/2 relative">
             <div className="sticky top-24">
               <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-gray-100">
@@ -93,7 +81,7 @@ const WhyChooseUsMinimal = ({
 
                 {/* Floating Badge */}
                 <div className="absolute bottom-6 left-6 right-6 bg-white/90 backdrop-blur-md p-6 rounded-xl border border-white/20 shadow-lg z-20">
-                  <p className="font-semibold text-gray-900">{introHeading}</p>
+                  <p className="font-thin text-gray-900">{introHeading}</p>
                   <div
                     className="text-sm text-gray-600 mt-1 line-clamp-3"
                     dangerouslySetInnerHTML={{ __html: introText }}
@@ -109,10 +97,10 @@ const WhyChooseUsMinimal = ({
               {sectionTagline}
             </span>
 
-            <h2 className="text-5xl font-extrabold text-gray-900 tracking-tight mb-2">
+            <h2 className="text-2xl md:text-4xl font-extrabold text-gray-900 tracking-tight mb-2">
               {headingLine1}
             </h2>
-            <h3 className="text-5xl font-extrabold text-gray-800 tracking-tight mb-12">
+            <h3 className="text-2xl md:text-4xl font-extrabold text-gray-800 tracking-tight mb-12">
               {headingLine2}
             </h3>
 
@@ -131,10 +119,10 @@ const WhyChooseUsMinimal = ({
                       </div>
                     </div>
                     <div>
-                      <h5 className="font-bold text-gray-900 text-xl group-hover:text-blue-600 transition-colors">
+                      <h5 className="font-bold text-gray-900 text-lg md:text-xl group-hover:text-blue-600 transition-colors">
                         {item.title}
                       </h5>
-                      <p className="text-gray-500 mt-2 leading-relaxed">
+                      <p className="text-gray-500 mt-2 leading-relaxed text-[13px] md:text-lg">
                         {item.description}
                       </p>
                     </div>
@@ -144,7 +132,6 @@ const WhyChooseUsMinimal = ({
             </div>
 
             <div className="pt-6">
-              {/* FIX: Using standard <a> with onClick handler for reliable scrolling */}
               <a
                 href={ctaHref || "#home-form"}
                 onClick={handleScroll}

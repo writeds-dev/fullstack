@@ -131,7 +131,6 @@ const FormClient = () => {
                     console.error(`Email API call ${index + 1} failed with status: ${res.status}`);
                 }
             });
-             // Optionally throw an error or handle failure
              throw new Error("One or more emails failed to send.");
         }
       } catch (error) {
@@ -281,5 +280,3 @@ const FormClient = () => {
 };
 
 export default FormClient;
-
-//adding this for the testing purpose only

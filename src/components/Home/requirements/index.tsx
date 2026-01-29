@@ -16,8 +16,7 @@ const RequirementStacked = ({ content }: Props) => {
   ];
 
   return (
-    <section className="bg-[#050505] relative">
-      {/* Sticky Background Image Container */}
+    <section className="bg-white relative">
       <div className="sticky top-0 h-screen w-full overflow-hidden z-0">
         <Image
             src={content.image.src}
@@ -67,11 +66,11 @@ const RequirementStacked = ({ content }: Props) => {
                     </div>
 
                     <div className="flex-1 pt-2">
-                        <h3 className="text-2xl lg:text-2xl font-bold text-white mb-6">
+                        <h3 className="text-xl lg:text-2xl text-white mb-6">
                             <span className="text-white/40 mr-4">0{idx+1}.</span>
                             {feature.title}
                         </h3>
-                        <p className="text-xl text-gray-400 leading-relaxed max-w-2xl">
+                        <p className="text-md text-gray-400 leading-relaxed max-w-2xl">
                             {typeof feature.description === "string" ? feature.description : feature.description()}
                         </p>
                     </div>

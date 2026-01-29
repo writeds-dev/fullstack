@@ -98,10 +98,10 @@ const FAQHandbook: React.FC = () => {
         
         {/* Simple, Elegant Header */}
         <div className="text-center max-w-3xl mx-auto mb-16 animate-in fade-in slide-in-from-bottom duration-700">
-          <h2 className="text-4xl font-bold tracking-tight text-black sm:text-5xl mb-6">
+          <h2 className="text-2xl font-bold tracking-tight text-black sm:text-5xl mb-6">
             Frequently <span className="text-red-800">Asked</span> Questions
           </h2>
-          <p className="text-lg text-black/80 leading-relaxed font-light">
+          <p className="text-md md:text-lg text-black/80 leading-relaxed font-light">
             Everything you need to know about the Tabla Franchise opportunity.
           </p>
         </div>
@@ -117,7 +117,7 @@ const FAQHandbook: React.FC = () => {
             >
               <details className="group h-full flex flex-col">
                 <summary className="flex justify-between items-start w-full p-6 text-left list-none outline-none cursor-pointer focus-visible:ring-2 focus-visible:ring-black">
-                  <h3 className="text-md text-black leading-tight pr-4">
+                  <h3 className="text-sm md:text-md text-black font-thin leading-tight pr-4">
                     {faq.question}
                   </h3>
                   
@@ -129,7 +129,7 @@ const FAQHandbook: React.FC = () => {
                   </span>
                 </summary>
 
-                <div className="px-6 pb-6 text-base leading-relaxed text-black/80 animate-in fade-in slide-in-from-top-1 duration-200 flex-grow">
+                <div className="px-6 pb-6 text-sm md:text-md leading-relaxed text-black/80 animate-in fade-in slide-in-from-top-1 duration-200 flex-grow">
                   {faq.answer}
                 </div>
               </details>

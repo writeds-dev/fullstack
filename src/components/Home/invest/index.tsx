@@ -24,7 +24,7 @@ const InvestMagazine = ({
   image,
 }: InvestContent) => {
   return (
-    <section className="bg-[#f8f5f2] py-24 lg:py-32" aria-labelledby="invest-heading">
+    <section className="bg-white py-24 lg:py-32" aria-labelledby="invest-heading">
       <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
         
         <div className="relative flex flex-col lg:block">

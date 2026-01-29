@@ -174,19 +174,9 @@ export const joinContent: JoinContent = {
     height: 800,
   },
   markers: [
+   
     {
       id: 1,
-      top: "65%",
-      left: "45%",
-      label: "Texas Area",
-      storeList: [
-        "Fort Worth", 
-        "The Colony", 
-        "Grapevine (Coming Soon)"
-      ],
-    },
-    {
-      id: 2,
       top: "76%",
       left: "78%",
       label: "Central Florida",
@@ -197,6 +187,17 @@ export const joinContent: JoinContent = {
         "Oviedo", 
         "Clermont", 
         "St. Petersburg (Coming soon)"
+      ],
+    },
+    {
+      id: 2,
+      top: "65%",
+      left: "45%",
+      label: "Texas Area",
+      storeList: [
+        "Fort Worth", 
+        "The Colony", 
+        "Grapevine (Coming Soon)"
       ],
     },
     {

@@ -167,7 +167,7 @@ const Testimonial: React.FC = () => {
             <span className="inline-block h-2 w-2 rounded-full bg-red-700" />
             Partner Stories
           </p>
-          <h2 className="mt-4 text-3xl md:text-5xl font-extrabold tracking-tight text-gray-900">
+          <h2 className="mt-4 text-3xl md:text-5xl tracking-tight text-gray-900">
             What <span className="text-red-800">Partners</span> Say About{" "}
             <span className="text-red-800">Our Franchise</span>
           </h2>

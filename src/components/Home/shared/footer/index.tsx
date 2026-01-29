@@ -7,10 +7,7 @@ export default function Footer() {
   return (
     <footer className="bg-gray-100 py-12 px-6 md:px-12 lg:px-24 border-t border-gray-300">
       <div className="max-w-7xl mx-auto">
-        {/*
-          Updated to a 4-column layout on medium screens (md:grid-cols-4)
-          to properly align the map in its own dedicated space.
-        */}
+       
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           {/* Column 1: Logo & About (Full width on mobile, 1/4 on desktop) */}
           <div className="md:col-span-1">

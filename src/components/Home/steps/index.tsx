@@ -33,7 +33,7 @@ const StepsSplit: React.FC<StepsContent> = ({
   image,
 }) => {
   return (
-    <section className="bg-slate-50 py-20 px-6 md:px-12 lg:px-20 overflow-hidden">
+    <section className="bg-white py-20 px-6 md:px-12 lg:px-20 overflow-hidden">
       <div className="max-w-7xl mx-auto">
         <div className="grid lg:grid-cols-2 gap-16 items-start">
           
@@ -43,7 +43,7 @@ const StepsSplit: React.FC<StepsContent> = ({
               <span className="inline-block py-1 px-3 rounded-full bg-orange-100 text-orange-700 font-bold text-xs uppercase tracking-widest mb-4">
                 {sectionTagline}
               </span>
-              <h2 className="text-2xl md:text-5xl font-extrabold text-slate-900 leading-[1.1] mb-6">
+              <h2 className="text-xl md:text-5xl font-extrabold text-slate-900 leading-[1.1] mb-6">
                 {heading}
               </h2>
               <p className="text-lg text-slate-600 leading-relaxed mb-8">

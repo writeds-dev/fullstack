@@ -11,13 +11,13 @@ const benefits = [
 
 const FineDiningSection = () => {
   return (
-    <section className="relative bg-white  py-20 overflow-hidden" aria-labelledby="fast-casual-franchise-heading">
-      <h2 id="fast-casual-franchise-heading" className="text-4xl text-center lg:text-5xl font-extrabold text-[#7A1515] leading-tight mb-4">
+    <section className="relative bg-white py-0 lg:py-20 overflow-hidden" aria-labelledby="fast-casual-franchise-heading">
+      <h2 id="fast-casual-franchise-heading" className="text-2xl text-center lg:text-5xl font-bold text-[#7A1515] leading-tight mb-10">
         Fine Dining <span className="text-black">Franchise</span>
       </h2>
 
       {/* Decorative Elements */}
-      <div className="absolute top-0 left-20 w-24 sm:w-36 lg:w-44 opacity-30 rotate-[12deg] z-0 pointer-events-none">
+      <div className="absolute hidden lg:block top-0 left-20 w-24 sm:w-36 lg:w-44 opacity-30 rotate-[12deg] z-0 pointer-events-none">
         <Image src="/SVG/2.png" alt="" width={244} height={244} />
       </div>
       <div className="absolute top-12 right-6 w-20 sm:w-28 md:w-36 lg:w-48 opacity-25 z-0 pointer-events-none hidden sm:block">
@@ -28,13 +28,13 @@ const FineDiningSection = () => {
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-8 lg:px-16 flex flex-col lg:flex-row gap-12 items-center">
         {/* Content Right */}
         <div className="w-full lg:w-1/2 flex items-center justify-center flex-col text-center">
-          <p className="text-xl sm:text-2xl font-serif text-gray-800 mb-8">
+          <p className="text-md sm:text-2xl md:text-2xl text-gray-800 mb-8">
             Leading Indian Restaurant & Catering Franchise Brand Since 2008
           </p>
 
           {/* Pre-Opening Support */}
           <div className="bg-gradient-to-br from-white to-gray-50/80 backdrop-blur-lg rounded-3xl shadow-xl border border-gray-200 p-6 sm:p-8 lg:p-10 mb-8">
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-green-800 mb-6">
+            <h2 className="text-md sm:text-3xl md:text-xl font-extrabold text-green-800 mb-6">
               Pre-Opening Support & Training
             </h2>
             <ul className="space-y-5">
@@ -62,7 +62,7 @@ const FineDiningSection = () => {
 
       {/* Reasons to Own a Franchise Section */}
       <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-16 py-12">
-        <h2 className="text-3xl font-bold text-gray-800 mb-6 text-center lg:text-left">
+        <h2 className="text-xl md:text-2xl font-bold text-gray-800 mb-6 text-center lg:text-left">
           Reasons You Should Own a Franchise
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -71,8 +71,8 @@ const FineDiningSection = () => {
               key={index}
               className="flex items-center gap-4 bg-gradient-to-br from-white to-gray-100 border border-gray-200 rounded-xl p-5 shadow-md hover:shadow-lg transition duration-300"
             >
-              <FaCheckCircle className="text-green-600 text-2xl" aria-hidden="true" />
-              <p className="text-lg font-semibold text-gray-800">{benefit}</p>
+              <FaCheckCircle className="text-green-600 text-xl" aria-hidden="true" />
+              <p className="text-md md:text-xl font-semibold text-gray-800">{benefit}</p>
             </div>
           ))}
         </div>

@@ -1,9 +1,6 @@
 "use client";
-import Image from "next/image";
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
-
-// Icons same as above...
 const Icons = {
     Zap: () => (<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-5 h-5"><path strokeLinecap="round" strokeLinejoin="round" d="m3.75 13.5 10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75Z" /></svg>),
     Check: () => (<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={3} stroke="currentColor" className="w-4 h-4"><path strokeLinecap="round" strokeLinejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>),
@@ -38,7 +35,7 @@ const FeatureSectionEditorial = () => {
   ];
 
   return (
-    <section className="py-24 bg-stone-50 text-stone-900" ref={sectionRef}>
+    <section className="py-24 bg-white text-stone-900" ref={sectionRef}>
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20">
@@ -47,8 +44,8 @@ const FeatureSectionEditorial = () => {
           <div className="lg:col-span-4">
             <div className="sticky top-24">
               <p className="text-red-700 font-bold uppercase tracking-widest text-xs mb-4">The Tabla Advantage</p>
-              <h2 className="text-5xl font-serif font-medium leading-tight mb-8">
-                Why partner <br/> with us?
+              <h2 className="text-3xl md:text-3xl font-serif font-medium leading-tight mb-8">
+                Why partner with us?
               </h2>
               <p className="text-lg text-stone-600 mb-12 leading-relaxed">
                 Discover the core advantages that make our franchise platform an unbeatable choice for your entrepreneurial journey.

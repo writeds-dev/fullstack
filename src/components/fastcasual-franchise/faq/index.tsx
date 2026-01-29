@@ -47,7 +47,7 @@ const FAQHandbook: React.FC = () => {
   };
 
   return (
-    <div className="bg-gray-100 p-8">
+    <div className="bg-white p-8">
       <div className="max-w-7xl text-center mx-auto">
         <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-black mb-6">
           Got{" "}
@@ -69,7 +69,7 @@ const FAQHandbook: React.FC = () => {
               className="bg-white p-6 rounded-lg shadow-lg hover:shadow-xl transition-shadow duration-300 ease-in-out"
             >
               <div className="flex justify-between items-center">
-                <h3 className="font-semibold text-lg text-[#4A2C2A]">
+                <h3 className=" text-lg text-[#4A2C2A]">
                   {faq.question}
                 </h3>
                <button

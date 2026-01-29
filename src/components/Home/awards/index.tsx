@@ -226,7 +226,7 @@ const HorizontalTimeline: React.FC = () => {
 
               {/* Label */}
               <span
-                className={`text-md px-3 py-1 rounded-full font-semibold mb-4 ${event.labelColor}`}
+                className={`text-sm md:text-md px-3 py-1 rounded-full font-semibold mb-4 ${event.labelColor}`}
               >
                 {event.label}
               </span>

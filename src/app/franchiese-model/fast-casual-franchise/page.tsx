@@ -10,6 +10,8 @@ import Gallery from "@/components/fastcasual-franchise/Gallary/page";
 import { Metadata } from "next";
 import ImageSlider from "@/components/fastcasual-franchise/ImageSlider/page";
 import Testimonial from "@/components/fastcasual-franchise/Testimonial/page";
+import TrainingCard from "@/components/fastcasual-franchise/Training/page";
+import Marquee from "@/components/chooseus/Marquee/page";
 
 export default function TablaFranchisePage() {
   const imageUrls = [
@@ -51,10 +53,12 @@ export default function TablaFranchisePage() {
         </div>
         <Chooseus />
         <FastCasualFeatureSection />
+        <TrainingCard/>
         <Gallery />
         <Testimonial/>
         <FastCasualSection />
         <MenuHighlightSection />
+        <Marquee/>
         <CallToAction />
         <FAQHandbook />
       </div>

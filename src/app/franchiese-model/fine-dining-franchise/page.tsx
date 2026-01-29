@@ -11,6 +11,8 @@ import Contact from '@/components/finedining-franchise/CTA/page';
 import ImageSlider from '@/components/finedining-franchise/ImageSlider/pages';
 import FinePackages from '@/components/finedining-franchise/finedineExp/page';
 import Testimonial from '@/components/finedining-franchise/Testimonial/page';
+import TrainingComponent from '@/components/finedining-franchise/Training/page';
+import Marquee from '@/components/chooseus/Marquee/page';
 
 const imageUrls = [
   '/FineDine/Crousel/01.webp',
@@ -55,12 +57,13 @@ export default function FineDiningPage() {
 
         {/* Other Sections */}
         <TablaFranchise />
+        <TrainingComponent/>
         <FinePackages />
         <Testimonial />
         <Beliefs />
+        <Marquee/>
         <ChooseUs />
         <CallToAction />
-        <Contact />
       </div>
 
       {/* FAQ Section */}

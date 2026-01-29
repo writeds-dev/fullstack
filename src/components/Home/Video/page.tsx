@@ -64,11 +64,11 @@ const VideoSection: React.FC<Props> = ({ content }) => {
         
         {/* Header Section */}
         <div className="max-w-3xl mx-auto text-center mb-16 space-y-6">
-          <h2 className="text-4xl md:text-5xl font-bold text-gray-900 tracking-tight leading-tight">
+          <h2 className="text-xl md:text-5xl font-bold text-gray-900 tracking-tight leading-tight">
             {content?.heading || "Discover the Opportunity"}
           </h2>
           <div className="w-20 h-1 bg-red-800 mx-auto rounded-full" />
-          <p className="text-lg md:text-xl text-gray-800 font-light ">
+          <p className="text-md md:text-xl text-gray-800 font-light ">
             {content?.description ||
               "An exciting opportunity to grow your business and reach new heights in the market."}
           </p>
@@ -146,7 +146,7 @@ const VideoSection: React.FC<Props> = ({ content }) => {
           <div className="mt-16 text-center">
             <Link
               href={content.ctaHref}
-              className="group inline-flex items-center gap-2 bg-red-800 text-white  text-lg px-8 py-4 rounded-full shadow-lg hover:bg-red-900 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1"
+              className="group inline-flex items-center gap-2 bg-red-800 text-white  text-md md:text-lg px-8 py-4 rounded-full shadow-lg hover:bg-red-900 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1"
             >
               {content.ctaText}
               <ArrowRight className="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1" />

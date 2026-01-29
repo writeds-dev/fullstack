@@ -170,7 +170,7 @@ const Testimonial: React.FC = () => {
             FRANCHISE SPOTLIGHTS
           </div>
 
-          <h2 className="text-4xl md:text-5xl font-extrabold text-stone-900 tracking-tight leading-tight">
+          <h2 className="text-3xl md:text-4xl  text-stone-900 tracking-tight leading-tight">
             Success Stories from 
              <span className="text-red-800"> The Tabla Family</span>
           </h2>
@@ -214,15 +214,10 @@ const Testimonial: React.FC = () => {
                 className="min-w-[320px] md:min-w-[400px] lg:min-w-[450px] snap-center"
               >
                 <div className="h-full bg-white rounded-3xl shadow-xl shadow-stone-200/50 border border-white overflow-hidden hover:shadow-2xl hover:shadow-red-900/10 transition-shadow duration-500 flex flex-col">
-                  
-                  {/* Media Container - Changed from aspect-[16/10] to aspect-video (16:9) for better standard fit */}
                   <div 
                     className="relative aspect-video bg-black group cursor-pointer overflow-hidden" 
                     onClick={() => openModal(video)}
                   >
-                    
-                    {/* Ambient Background Layer (Fixes the white space/black bars issue) */}
-                    {/* Only show if we have a poster */}
                     {video.poster && (
                        <div className="absolute inset-0 z-0">
                            <Image 
