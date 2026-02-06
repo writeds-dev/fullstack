@@ -32,8 +32,6 @@ interface JoinProps {
 
 export default function Join({ content }: JoinProps) {
   const [hovered, setHovered] = useState<number | null>(null);
-
-  // Split subtitle for styling
   const subtitleWords = content.subtitle.split(" ");
   const mainSubtitle = subtitleWords.slice(0, -1).join(" ");
   const highlightWord = subtitleWords.slice(-1);
@@ -44,7 +42,6 @@ export default function Join({ content }: JoinProps) {
       className="relative bg-white py-24 overflow-hidden"
       aria-label="Join Us and Growth Locations"
     >
-      {/* Decorative Background Blob (Subtle) */}
       <div className="absolute top-0 right-0 -mr-20 -mt-20 w-[500px] h-[500px] bg-red-100/50 rounded-full blur-3xl opacity-60 pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-center relative z-10">
@@ -87,14 +84,9 @@ export default function Join({ content }: JoinProps) {
             </a>
           </div>
         </div>
-
-        {/* MAP SECTION (Right Side) - FIXED CROPPING */}
         <div className="lg:col-span-7 order-1 lg:order-2 relative z-20">
-          {/* Main Container defining aspect ratio */}
           <div className="relative w-full aspect-[4/3]">
 
-            {/* --- LAYER 1: The Image (Clipped and Framed) --- */}
-            {/* This layer has overflow-hidden to round the image corners */}
             <div className="absolute inset-0 rounded-[2.5rem] overflow-hidden shadow-2xl shadow-stone-300/50 bg-black ring-8 ring-white z-0">
               <Image
                 width={content.mapImage.width}
@@ -105,15 +97,10 @@ export default function Join({ content }: JoinProps) {
                 priority
               />
             </div>
-
-            {/* --- LAYER 2: The Markers (Unclipped) --- */}
-            {/* This layer sits on top (z-20) and allows overflows.
-                pointer-events-none on wrapper ensures clicks pass through where there are no markers. */}
             <div className="absolute inset-0 z-20 pointer-events-none font-sans">
               {content.markers.map(({ id, top, left, label }) => (
                 <div
                   key={id}
-                  // pointer-events-auto re-enables interaction for the marker itself
                   className="absolute pointer-events-auto"
                   style={{ top, left, transform: "translate(-50%, -50%)" }}
                 >
@@ -126,19 +113,18 @@ export default function Join({ content }: JoinProps) {
                     aria-describedby={`tooltip-${id}`}
                     aria-label={label}
                   >
-                    {/* Ripple Effect */}
+                   
                     <span className="absolute -inset-2 rounded-full bg-red-500/20 animate-ping" />
                     <span className="absolute -inset-4 rounded-full bg-red-500/10 animate-pulse duration-1000" />
 
-                    {/* The Dot */}
                     <div className="relative w-4 h-4 bg-red-600 rounded-full border-[3px] border-white shadow-lg transition-transform duration-300 group-hover:scale-125" />
 
-                    {/* Modern Tooltip (White) - Now can overflow! */}
+                    
                     <div
                       id={`tooltip-${id}`}
                       className={`
                         absolute bottom-full left-1/2 -translate-x-1/2 mb-5 px-4 py-2
-                        bg-white text-stone-900 text-sm font-bold tracking-wide
+                        bg-white text-stone-900 text-xsm font-bold tracking-wide
                         rounded-xl shadow-[0_10px_25px_-5px_rgba(0,0,0,0.1),0_8px_10px_-6px_rgba(0,0,0,0.1)]
                         border border-stone-100 whitespace-nowrap
                         transition-all duration-300 origin-bottom z-30
@@ -146,7 +132,7 @@ export default function Join({ content }: JoinProps) {
                       `}
                     >
                       {label}
-                      {/* Tooltip Arrow */}
+                      
                       <div className="absolute top-full left-1/2 -translate-x-1/2 -mt-2 w-4 h-4 bg-white border-b border-r border-stone-100 rotate-45 transform rounded-sm" />
                     </div>
                   </button>

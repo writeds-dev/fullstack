@@ -12,6 +12,7 @@ import Founders from "@/components/AdPages/Special-Offer-Franchise/founders";
 import Faq from "@/components/AdPages/Special-Offer-Franchise/faq";
 import SocialLinks from "@/components/AdPages/Special-Offer-Franchise/fixedLinks/page";
 import VideoSection from "@/components/AdPages/Special-Offer-Franchise/Video/page";
+import TablaExpressFranchise from "@/components/Home/Express/page";
 
 export default async function Home() {
   return (
@@ -22,6 +23,7 @@ export default async function Home() {
       <Invest {...investmentData} />
       <FineDining />
       <ModernIndian />
+      <TablaExpressFranchise/>
       <Awards />
       <Steps {...stepsData} />
       <Join content={joinContent} />
@@ -163,7 +165,7 @@ const joinContent: JoinContent = {
   ctaText: "Bring Authentic Indian Flavors to Your City",
   ctaHref: "#home-form",
   mapImage: {
-    src: "/About/map.png",
+    src: "/About/newmap.webp",
     alt: "Map showing growth locations",
     width: 1200,
     height: 800,

@@ -1058,7 +1058,7 @@ export default async function RootLayout({
         <InitialUrl />
         <Layout>{children}</Layout>
       </PostHogProvider>
-      
+
     </body>
   </html>
 );
