@@ -15,6 +15,7 @@ import VideoSection from "@/components/Home/Video/page";
 import Testimonial from "@/components/Home/Testimonial/page";
 import Marquee from "@/components/chooseus/Marquee/page";
 import InfiniteMarquee from "@/components/Home/Marquee/page";
+import SimpleTablaExpress from "@/components/Home/Express/page";
 
 export default async function Home() {
   return (
@@ -26,6 +27,7 @@ export default async function Home() {
       <Testimonial/>
       <Invest {...investmentData} />
       <FineDining />
+      <SimpleTablaExpress/>
       <ModernIndian />
       <Awards />
       <Join content={joinContent} />

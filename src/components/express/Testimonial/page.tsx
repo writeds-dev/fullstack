@@ -29,31 +29,24 @@ const benefits = [
 const TablaPartnerSection = () => {
   return (
     <div className="flex flex-col lg:flex-row min-h-screen w-full font-sans bg-white overflow-hidden relative">
-
-      {/* LEFT SECTION: Bold Branding */}
       <div className="relative w-full lg:w-5/12 p-10 md:p-20 flex flex-col justify-center border-r border-gray-100">
         <div className="absolute top-10 left-0 text-[12rem] font-black text-gray-50 select-none leading-none -z-0">
           Tabla
         </div>
-
         <div className=" z-10">
           <div className="flex items-center gap-2 mb-6">
             <div className="h-1 w-12 bg-[#C41230]"></div>
             <span className="text-sm font-black uppercase tracking-[0.3em] text-gray-400">Franchise Program</span>
           </div>
-
           <h1 className="text-xl md:text-5xl font-black text-gray-900 leading-[0.9] mb-8">
             OWN THE 
             <span className="text-red-800"> EXPRESS </span> 
             REVOLUTION
           </h1>
-
           <p className="text-gray-500 text-lg md:text-md leading-relaxed max-w-md mb-10">
             Tabla Express is redefining Asian Fast Casual dining. Become a partner in a
             high-growth, tech-driven culinary venture.
           </p>
-
-          {/* HERE IS THE CLIENT COMPONENT */}
           <ClientForm />
         </div>
       </div>
@@ -62,7 +55,7 @@ const TablaPartnerSection = () => {
       <div className="w-full lg:w-7/12 bg-[#111] relative p-10 md:p-24 flex flex-col justify-center">
         <div className="absolute right-0 top-0 w-64 h-64 bg-[#C41230] opacity-10 rounded-full blur-[100px]"></div>
 
-        <div className="relative z-10 grid grid-cols-1 sm:grid-cols-2 gap-x-16 gap-y-16">
+        <div className="relative  grid grid-cols-1 sm:grid-cols-2 gap-x-16 gap-y-16">
           {benefits.map((item, index) => (
             <div key={index} className="flex flex-col items-start group">
               <div className="mb-6 p-4 bg-[#1a1a1a] border border-white/5 rounded-2xl group-hover:bg-[#C41230] transition-colors duration-500">

@@ -64,7 +64,7 @@ const SimpleTablaExpress = () => {
       <section className="py-5 px-6 max-w-7xl mx-auto">
         <div className="grid lg:grid-cols-12 gap-16 text-slate-900">
           <div className="lg:col-span-5">
-            <h2 className="text-3xl font-bold mb-8 leading-tight tracking-tight">Ideal for Malls, Food Courts, and Airports.</h2>
+            <h2 className="text-3xl mb-8 leading-tight tracking-tight">Ideal for Malls, Food Courts, and Airports.</h2>
             <p className="text-slate-500 text-lg leading-relaxed mb-12">
               Built for today’s fast-moving consumer, Tabla Express is a quick-service version of Tabla—ideal for malls, food courts, airports, and high-traffic locations. The model is thoughtfully designed for a compact kitchen setup, smooth workflow, faster service, and operational efficiency.
             </p>
@@ -102,7 +102,7 @@ const SimpleTablaExpress = () => {
           
           <div className="lg:col-span-5 space-y-8">
             <div>
-              <h3 className="text-3xl font-bold mb-6 tracking-tight text-slate-900">
+              <h3 className="text-2xl md:text:4xl lg:text-4xl  mb-6 tracking-tight text-slate-900">
                 Why Choose <span className="text-red-800">Tabla Express?</span>
               </h3>
               <p className="text-slate-500 text-lg leading-relaxed">
@@ -121,7 +121,7 @@ const SimpleTablaExpress = () => {
 
             <button 
               onClick={() => setIsModalOpen(true)}
-              className="flex items-center ml-[40rem] justify-center w-full md:w-80 px-8 py-5 border-2 cursor-pointer border-slate-900 rounded-full hover:bg-slate-900 hover:text-white transition-all group"
+              className="flex items-center ml-[40rem] justify-center w-full md:w-80 px-8 py-5 border-2 cursor-pointer  text-white bg-red-800 rounded-full hover:bg-slate-900 hover:text-white transition-all group"
             >
               <span className="font-bold cursor-pointer uppercase tracking-widest text-sm">Apply For Franchise</span>
               <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform ml-2" />
